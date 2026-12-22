@@ -47,3 +47,44 @@ Owner direction: Aetherius OS must have **binary, ternary, quantum, time-crystal
 - `native/kernel/` host scaffold: `test_kernel.exe` 126 checks (x86_64, not a bootable OS).
 - DTC-8spin research experiment recorded in Aetherius OS research docs (`accel-dtc-sim-r1`, SIMULATED_LOCAL).
 - **Missing:** kernel/UAPI integration, bootable image, `ak_ai` hooks, kernel-side HAL enforcement, QEMU tests, ISO. Not built yet — this document is the requirement of record.
+
+## 5. Per-agent Model Cells — VM + virtual quantum stack + own time crystal (owner direction, 2026-12-22)
+
+**Requirement:** every AI agent/model runs in its **own virtual environment** — a VM (isolated cell) with its **own virtual quantum computer stack** and **its own time crystal** attached to that VM. No two models share a cell, a quantum simulator state, or a time-crystal state.
+
+### Model Cell layout
+```
+Model Cell (per agent/model)
+├── VM / microVM (Firecracker, Cloud Hypervisor, QEMU/KVM, Kata; lighter tiers: WASM/container only when policy permits)
+├── vCPU · vRAM · vGPU/vNPU · vStorage · vNetwork (deny-by-default egress)
+├── vBitAccel (ak_binary / ak_ternary)  — capability report per cell
+├── vQuantum stack (per-cell simulator, own seed + qubit cap)
+├── vTimeCrystal (per-cell DTC driver, own seed + step budget)
+├── model weights mounted READ-ONLY (never a shared writable volume)
+├── inference server inside the cell; tools via Agent-Bridge only (policy + approvals + audit)
+└── cell_id bound to all logs, RNG seeds, experiment IDs and snapshots
+```
+
+### Rules
+1. **Isolation first:** no shared memory, no shared mutable state between cells; one cell crashing or leaking cannot affect another; teardown wipes cell RAM/state.
+2. **Honest labels per cell:** `vQuantum` = **SIMULATED** (state-vector; capped qubits) and `vTimeCrystal` = **SIMULATED research driver** (driven spin chain, e.g. DTC-8spin) unless real hardware is separately qualified. Every cell's capability report says `SIMULATED`; simulated devices are never `PHYSICAL_LOCAL`.
+3. **Determinism & provenance:** each cell's quantum RNG seed and time-crystal seed are recorded with `cell_id`; experiments are reproducible from the cell snapshot (state + seed + config).
+4. **Resource quotas per cell:** max qubits, max simulator steps, vCPU/RAM/disk, egress allowlist, token/cost budget; enforced by the cell supervisor + Agent-Bridge; over-budget = explicit refusal, no silent fallback.
+5. **No implicit sharing of quantum/time-crystal resources:** a remote QPU or shared hardware backend is opt-in per policy, never automatically attached; cross-cell entanglement/state sharing is forbidden.
+6. **Tool access:** the model in a cell proposes tool calls; **Agent-Bridge executes** them; the cell has no direct host filesystem/network beyond its allowed vResources.
+7. **Snapshot/restore:** checkpoint cell state (incl. simulator state + seeds) for durable recovery; restoring a cell must reproduce identical simulated results.
+8. **Weights read-only:** model files mounted read-only; model updates create a new cell image/version (rollback = start previous cell snapshot).
+
+### Work packages (evidence required)
+| ID | Package | Gate |
+|---|---|---|
+| CELL-1 | Cell runtime: microVM/VM per agent with virtual hardware bus + per-cell capability report | boot two cells; capabilities reported as SIMULATED/NATIVE correctly |
+| CELL-2 | vQuantum per-cell simulator (own seed, qubit/step limits, isolated state) | two cells same seed reproducible; no cross-cell state; quota refusal test |
+| CELL-3 | vTimeCrystal per-cell DTC driver (DTC-8spin profile, own seed, step budget) | deterministic replay from snapshot; labeled SIMULATED |
+| CELL-4 | Cell supervisor + Agent-Bridge routing: tool calls only via policy, budgets, audit | denied egress/tool; audit record per cell; budget exceeded → refusal |
+| CELL-5 | Snapshot/restore + evidence IDs (cell_id, seeds, image digest) | restore reproduces results; no state leakage after teardown |
+| CELL-6 | Scale test: N cells concurrently on one host within RAM/CPU quotas | N=4+ cells measured; scheduler honors caps |
+| CELL-7 | Aetherius-OS UI truth panel: per-cell backend states, no phantom labels | UI matches capability report; test asserts no PHYSICAL_LOCAL for simulated backends |
+
+### Current state (honest)
+- **Not built.** Existing `aetherius_kernel` simulators run in one process; there is no per-agent VM runtime, no cell supervisor, no vQuantum/vTimeCrystal attachment, no cell snapshots. The virtualization research and isolation-ladder notes exist (Genesis BitNet handoff §14). This section is the requirement of record; no real quantum or time-crystal hardware is claimed.
