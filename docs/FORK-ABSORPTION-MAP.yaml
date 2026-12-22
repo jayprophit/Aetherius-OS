@@ -1,0 +1,4245 @@
+schema_version: 1.0.0
+generated: 2026-12-22
+source: live GitHub API for jayprophit (353 forks) + docs/FORK-ROUTING-REGISTRY.yaml
+notes:
+  - "Each fork is assigned exactly one primary project and exactly one primary layer."
+  - "Fork presence is a routing decision, not proof of absorption, endorsement or licence clearance."
+  - "NOASSERTION/unknown licences are reference-only until reviewed; GPL/AGPL/MPL/EPL obligations must be honoured."
+  - "The requested layers are CONTAINERS, DOCKER_CONTAINERS, FRONTEND, BACKEND, FULLSTACK, DATABASE, NETWORK, BLOCKCHAIN and NOSTR_ONION_ROUTER; domain layers continue below."
+forks:
+  - name: agent-framework
+    repository: jayprophit/agent-framework
+    upstream: agent-framework
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: antigravity-sdk-python
+    repository: jayprophit/antigravity-sdk-python
+    upstream: antigravity-sdk-python
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: Apache-2.0
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: autogen
+    repository: jayprophit/autogen
+    upstream: autogen
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: CC-BY-4.0
+    language: null
+    use: "multi-agent orchestration reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: browser-use
+    repository: jayprophit/browser-use
+    upstream: browser-use
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "browser-control agent patterns"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: crewAI
+    repository: jayprophit/crewAI
+    upstream: crewAI
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "role/team-agent orchestration reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: graphiti
+    repository: jayprophit/graphiti
+    upstream: graphiti
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: Apache-2.0
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: langgraph
+    repository: jayprophit/langgraph
+    upstream: langgraph
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "stateful agent-graph orchestration reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenHands
+    repository: jayprophit/OpenHands
+    upstream: OpenHands
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "autonomous coding-agent workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: pydantic-ai
+    repository: jayprophit/pydantic-ai
+    upstream: pydantic-ai
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "typed agent/tool contracts"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: SkillSpector
+    repository: jayprophit/SkillSpector
+    upstream: SkillSpector
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: Apache-2.0
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: smolagents
+    repository: jayprophit/smolagents
+    upstream: smolagents
+    project: Pi-Agent
+    layer: AGENT_AND_DEVELOPER
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: Apache-2.0
+    language: null
+    use: "small agent runtime reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: pennylane
+    repository: jayprophit/pennylane
+    upstream: pennylane
+    project: Genesis
+    layer: AI_MODEL_RUNTIME
+    domain: CHIP_FPGA_QUANTUM
+    licence: Apache-2.0
+    language: null
+    use: "hybrid quantum ML/optimization framework"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: qiskit
+    repository: jayprophit/qiskit
+    upstream: qiskit
+    project: Genesis
+    layer: AI_MODEL_RUNTIME
+    domain: CHIP_FPGA_QUANTUM
+    licence: Apache-2.0
+    language: null
+    use: "quantum SDK/simulation/hardware interface"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: stable-baselines3
+    repository: jayprophit/stable-baselines3
+    upstream: stable-baselines3
+    project: Genesis
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_MEMORY_COGNITION
+    licence: MIT
+    language: null
+    use: "reinforcement-learning algorithms for controlled experiments"
+    absorption: "Use as experimental/reference components for retrieval, memory and RL; integrate only through Genesis-owned memory/cognitive interfaces with provenance."
+    migration_mode: REFERENCE_EXPERIMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: accelerate
+    repository: jayprophit/accelerate
+    upstream: accelerate
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: BitNet
+    repository: jayprophit/BitNet
+    upstream: BitNet
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: MIT
+    language: null
+    use: "low-bit/ternary-style model inference research"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: ComfyUI
+    repository: jayprophit/ComfyUI
+    upstream: ComfyUI
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: GPL-3.0
+    language: null
+    use: "node-based generative-media workflow reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: dask
+    repository: jayprophit/dask
+    upstream: dask
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: BSD-3-Clause
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: Depth-Anything-V2
+    repository: jayprophit/Depth-Anything-V2
+    upstream: Depth-Anything-V2
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "monocular depth estimation"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: detectron2
+    repository: jayprophit/detectron2
+    upstream: detectron2
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "Genesis avatar/voice/vision/realtime-media reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: diffusers
+    repository: jayprophit/diffusers
+    upstream: diffusers
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "diffusion image/video model pipeline"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: executorch
+    repository: jayprophit/executorch
+    upstream: executorch
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: NOASSERTION
+    language: null
+    use: "edge/mobile model runtime"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: F5-TTS
+    repository: jayprophit/F5-TTS
+    upstream: F5-TTS
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "neural TTS/voice-cloning reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: faster-whisper
+    repository: jayprophit/faster-whisper
+    upstream: faster-whisper
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "accelerated Whisper STT"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: ggml
+    repository: jayprophit/ggml
+    upstream: ggml
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: MIT
+    language: null
+    use: "low-level tensor/quantization runtime concepts"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: iree
+    repository: jayprophit/iree
+    upstream: iree
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "portable ML compiler/runtime"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: kokkos
+    repository: jayprophit/kokkos
+    upstream: kokkos
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: NOASSERTION
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: llama.cpp
+    repository: jayprophit/llama.cpp
+    upstream: llama.cpp
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: MIT
+    language: null
+    use: "CPU-first GGUF/quantized inference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: mediapipe
+    repository: jayprophit/mediapipe
+    upstream: mediapipe
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "realtime face/body/hand tracking"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: mlc-llm
+    repository: jayprophit/mlc-llm
+    upstream: mlc-llm
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "cross-platform compiled LLM deployment"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: mmpose
+    repository: jayprophit/mmpose
+    upstream: mmpose
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "human pose estimation"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: ollama
+    repository: jayprophit/ollama
+    upstream: ollama
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: MIT
+    language: null
+    use: "local model lifecycle and inference UX/runtime"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: onnxruntime
+    repository: jayprophit/onnxruntime
+    upstream: onnxruntime
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: MIT
+    language: null
+    use: "portable ONNX inference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: opencv
+    repository: jayprophit/opencv
+    upstream: opencv
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "general computer vision pipeline"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenVoice
+    repository: jayprophit/OpenVoice
+    upstream: OpenVoice
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "voice cloning/style transfer reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenVoiceOS
+    repository: jayprophit/OpenVoiceOS
+    upstream: OpenVoiceOS
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: null
+    language: null
+    use: "open voice-assistant stack reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenXR-SDK-Source
+    repository: jayprophit/OpenXR-SDK-Source
+    upstream: OpenXR-SDK-Source
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "XR runtime/application interface"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: peft
+    repository: jayprophit/peft
+    upstream: peft
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: protobuf
+    repository: jayprophit/protobuf
+    upstream: protobuf
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: NOASSERTION
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: ray
+    repository: jayprophit/ray
+    upstream: ray
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: sam2
+    repository: jayprophit/sam2
+    upstream: sam2
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "image/video segmentation"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: sherpa-onnx
+    repository: jayprophit/sherpa-onnx
+    upstream: sherpa-onnx
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: Apache-2.0
+    language: null
+    use: "offline STT/TTS/speech runtime"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: transformers
+    repository: jayprophit/transformers
+    upstream: transformers
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: tvm
+    repository: jayprophit/tvm
+    upstream: tvm
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "tensor compiler/runtime"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: ultralytics
+    repository: jayprophit/ultralytics
+    upstream: ultralytics
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: AGPL-3.0
+    language: null
+    use: "Genesis avatar/voice/vision/realtime-media reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: unsupervised-speech-translation
+    repository: jayprophit/unsupervised-speech-translation
+    upstream: unsupervised-speech-translation
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: null
+    language: null
+    use: "Genesis avatar/voice/vision/realtime-media reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: VibeVoice
+    repository: jayprophit/VibeVoice
+    upstream: VibeVoice
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "TTS/voice generation reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: VibeVoice-community
+    repository: jayprophit/VibeVoice-community
+    upstream: VibeVoice-community
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "expressive long-form/multi-speaker TTS reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: vllm
+    repository: jayprophit/vllm
+    upstream: vllm
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "high-throughput model serving"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: whisper.cpp
+    repository: jayprophit/whisper.cpp
+    upstream: whisper.cpp
+    project: Genesis-Model
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "local CPU-first speech recognition"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: video-use
+    repository: jayprophit/video-use
+    upstream: video-use
+    project: Pi-Agent
+    layer: AI_MODEL_RUNTIME
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: MIT
+    language: null
+    use: "Genesis avatar/voice/vision/realtime-media reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: BEBE-datasets
+    repository: jayprophit/BEBE-datasets
+    upstream: BEBE-datasets
+    project: Aetherius-OS
+    layer: AUDIO_AND_MUSIC
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: GPL-3.0
+    language: null
+    use: "biology/neuroscience/health research reference"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: alp-data
+    repository: jayprophit/alp-data
+    upstream: alp-data
+    project: Genesis-Model
+    layer: AUDIO_AND_MUSIC
+    domain: VERIFY_UPSTREAM
+    licence: MIT
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: avex
+    repository: jayprophit/avex
+    upstream: avex
+    project: Genesis-Model
+    layer: AUDIO_AND_MUSIC
+    domain: VERIFY_UPSTREAM
+    licence: MIT
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: voxaboxen
+    repository: jayprophit/voxaboxen
+    upstream: voxaboxen
+    project: Genesis-Model
+    layer: AUDIO_AND_MUSIC
+    domain: GENESIS_AVATAR_VOICE_VIDEO
+    licence: AGPL-3.0
+    language: null
+    use: "Genesis avatar/voice/vision/realtime-media reference"
+    absorption: "Benchmark STT/TTS/vision/avatar/video components, then integrate selected engines behind provider-agnostic media interfaces; Genesis identity remains separate."
+    migration_mode: ADAPTER_BENCHMARK_OR_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: acoustic-representation-toolbox
+    repository: jayprophit/acoustic-representation-toolbox
+    upstream: acoustic-representation-toolbox
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: null
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: animalsynth
+    repository: jayprophit/animalsynth
+    upstream: animalsynth
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: null
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: aubio
+    repository: jayprophit/aubio
+    upstream: aubio
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: GPL-3.0
+    language: null
+    use: "audio onset/pitch/tempo analysis"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: audio-embeddings
+    repository: jayprophit/audio-embeddings
+    upstream: audio-embeddings
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: null
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: audiocraft
+    repository: jayprophit/audiocraft
+    upstream: audiocraft
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: basic-pitch
+    repository: jayprophit/basic-pitch
+    upstream: basic-pitch
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: Apache-2.0
+    language: null
+    use: "audio-to-MIDI transcription"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: BEBE
+    repository: jayprophit/BEBE
+    upstream: BEBE
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: GPL-3.0
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: bioacoustic-ssl
+    repository: jayprophit/bioacoustic-ssl
+    upstream: bioacoustic-ssl
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: bioacoustics-model-zoo
+    repository: jayprophit/bioacoustics-model-zoo
+    upstream: bioacoustics-model-zoo
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: biodenoising
+    repository: jayprophit/biodenoising
+    upstream: biodenoising
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: BirdNET-Analyzer
+    repository: jayprophit/BirdNET-Analyzer
+    upstream: BirdNET-Analyzer
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: demucs
+    repository: jayprophit/demucs
+    upstream: demucs
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "music source separation"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: essentia
+    repository: jayprophit/essentia
+    upstream: essentia
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: AGPL-3.0
+    language: null
+    use: "music/audio analysis"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: librosa
+    repository: jayprophit/librosa
+    upstream: librosa
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: ISC
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: multiband-audio
+    repository: jayprophit/multiband-audio
+    upstream: multiband-audio
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: null
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: NatureLM-audio
+    repository: jayprophit/NatureLM-audio
+    upstream: NatureLM-audio
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: opensoundscape
+    repository: jayprophit/opensoundscape
+    upstream: opensoundscape
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pedalboard
+    repository: jayprophit/pedalboard
+    upstream: pedalboard
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: GPL-3.0
+    language: null
+    use: "audio effects/plugin processing"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rnnoise
+    repository: jayprophit/rnnoise
+    upstream: rnnoise
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: BSD-3-Clause
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sound-event-detection
+    repository: jayprophit/sound-event-detection
+    upstream: sound-event-detection
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sound-separation
+    repository: jayprophit/sound-separation
+    upstream: sound-separation
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: Apache-2.0
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sperm-whale-clan-and-coda-detection
+    repository: jayprophit/sperm-whale-clan-and-coda-detection
+    upstream: sperm-whale-clan-and-coda-detection
+    project: Poietek
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: Apache-2.0
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: clap
+    repository: jayprophit/clap
+    upstream: clap
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "CLAP audio plugin standard"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: csound
+    repository: jayprophit/csound
+    upstream: csound
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: LGPL-2.1
+    language: null
+    use: "audio synthesis/DSP engine"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: fluidsynth
+    repository: jayprophit/fluidsynth
+    upstream: fluidsynth
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: LGPL-2.1
+    language: null
+    use: "SoundFont synthesizer"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: jack2
+    repository: jayprophit/jack2
+    upstream: jack2
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: GPL-2.0
+    language: null
+    use: "low-latency audio/MIDI server"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: JUCE
+    repository: jayprophit/JUCE
+    upstream: JUCE
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "cross-platform audio/plugin application framework reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: liblo
+    repository: jayprophit/liblo
+    upstream: liblo
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: LGPL-2.1
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: libpd
+    repository: jayprophit/libpd
+    upstream: libpd
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: libremidi
+    repository: jayprophit/libremidi
+    upstream: libremidi
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "modern cross-platform MIDI I/O"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: libsamplerate
+    repository: jayprophit/libsamplerate
+    upstream: libsamplerate
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: BSD-2-Clause
+    language: null
+    use: "sample-rate conversion"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: libsndfile
+    repository: jayprophit/libsndfile
+    upstream: libsndfile
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: LGPL-2.1
+    language: null
+    use: "audio file I/O"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: lilv
+    repository: jayprophit/lilv
+    upstream: lilv
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: ISC
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: lv2
+    repository: jayprophit/lv2
+    upstream: lv2
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: ISC
+    language: null
+    use: "open audio plugin standard"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: miniaudio
+    repository: jayprophit/miniaudio
+    upstream: miniaudio
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pipewire
+    repository: jayprophit/pipewire
+    upstream: pipewire
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "Linux professional audio/video graph"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: portaudio
+    repository: jayprophit/portaudio
+    upstream: portaudio
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "cross-platform audio I/O"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pure-data
+    repository: jayprophit/pure-data
+    upstream: pure-data
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "visual audio/DSP patching"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: python-rtmidi
+    repository: jayprophit/python-rtmidi
+    upstream: python-rtmidi
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rtaudio
+    repository: jayprophit/rtaudio
+    upstream: rtaudio
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "cross-platform realtime audio I/O"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rtmidi
+    repository: jayprophit/rtmidi
+    upstream: rtmidi
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sfizz
+    repository: jayprophit/sfizz
+    upstream: sfizz
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: BSD-2-Clause
+    language: null
+    use: "audio/music/media engine or workflow reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: supercollider
+    repository: jayprophit/supercollider
+    upstream: supercollider
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: GPL-3.0
+    language: null
+    use: "audio synthesis/DSP language and server"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: tracktion_engine
+    repository: jayprophit/tracktion_engine
+    upstream: tracktion_engine
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: NOASSERTION
+    language: null
+    use: "DAW/audio engine reference"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: vst3sdk
+    repository: jayprophit/vst3sdk
+    upstream: vst3sdk
+    project: Universal-Bridge
+    layer: AUDIO_AND_MUSIC
+    domain: AETHERIUS_FIRST_PARTY_AUDIO_MEDIA
+    licence: MIT
+    language: null
+    use: "VST3 plugin/host interfaces"
+    absorption: "Use as DSP, audio I/O, plugin, MIDI, analysis or media-engine reference/dependency; build Aetherius-owned app UX and data model."
+    migration_mode: DEPENDENCY_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: A2A
+    repository: jayprophit/A2A
+    upstream: A2A
+    project: Aetherius-OS
+    layer: BACKEND
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: Apache-2.0
+    language: null
+    use: "agent-to-agent interoperability protocol"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: fastapi
+    repository: jayprophit/fastapi
+    upstream: fastapi
+    project: Aetherius-OS
+    layer: BACKEND
+    domain: VERIFY_UPSTREAM
+    licence: MIT
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: keycloak
+    repository: jayprophit/keycloak
+    upstream: keycloak
+    project: Aetherius-OS
+    layer: BACKEND
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: Apache-2.0
+    language: null
+    use: "identity/OIDC/OAuth/RBAC"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: livekit
+    repository: jayprophit/livekit
+    upstream: livekit
+    project: Aetherius-OS
+    layer: BACKEND
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: Apache-2.0
+    language: null
+    use: "realtime WebRTC voice/video rooms"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: opa
+    repository: jayprophit/opa
+    upstream: opa
+    project: Aetherius-OS
+    layer: BACKEND
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: Apache-2.0
+    language: null
+    use: "policy-as-code authorization"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: openbao
+    repository: jayprophit/openbao
+    upstream: openbao
+    project: Aetherius-OS
+    layer: BACKEND
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: MPL-2.0
+    language: null
+    use: "self-hosted secrets management"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: inspector
+    repository: jayprophit/inspector
+    upstream: inspector
+    project: Agent-Bridge
+    layer: BACKEND
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: null
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: playwright
+    repository: jayprophit/playwright
+    upstream: playwright
+    project: Agent-Bridge
+    layer: BACKEND
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: Apache-2.0
+    language: null
+    use: "deterministic browser automation/testing"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: python-sdk
+    repository: jayprophit/python-sdk
+    upstream: python-sdk
+    project: Agent-Bridge
+    layer: BACKEND
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: MIT
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: servers
+    repository: jayprophit/servers
+    upstream: servers
+    project: Agent-Bridge
+    layer: BACKEND
+    domain: VERIFY_UPSTREAM
+    licence: NOASSERTION
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: typescript-sdk
+    repository: jayprophit/typescript-sdk
+    upstream: typescript-sdk
+    project: Agent-Bridge
+    layer: BACKEND
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: NOASSERTION
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: grpc
+    repository: jayprophit/grpc
+    upstream: grpc
+    project: Genesis-Model
+    layer: BACKEND
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: litellm
+    repository: jayprophit/litellm
+    upstream: litellm
+    project: Genesis-Model
+    layer: BACKEND
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: NOASSERTION
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: temporal
+    repository: jayprophit/temporal
+    upstream: temporal
+    project: IDE-Workspace
+    layer: BACKEND
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "durable workflow execution reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: biopython
+    repository: jayprophit/biopython
+    upstream: biopython
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "general bioinformatics toolkit"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: brainflow
+    repository: jayprophit/brainflow
+    upstream: brainflow
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "biosensor/EEG acquisition abstraction"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: brian2
+    repository: jayprophit/brian2
+    upstream: brian2
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "spiking neural simulation"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: cellpose
+    repository: jayprophit/cellpose
+    upstream: cellpose
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: BSD-3-Clause
+    language: null
+    use: "cell segmentation"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: CRISPResso2
+    repository: jayprophit/CRISPResso2
+    upstream: CRISPResso2
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "CRISPR editing outcome analysis"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: DeepLabCut
+    repository: jayprophit/DeepLabCut
+    upstream: DeepLabCut
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: LGPL-3.0
+    language: null
+    use: "markerless animal/human pose tracking"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: gatk
+    repository: jayprophit/gatk
+    upstream: gatk
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "genomics variant analysis"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: mne-python
+    repository: jayprophit/mne-python
+    upstream: mne-python
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: BSD-3-Clause
+    language: null
+    use: "EEG/MEG signal analysis"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: nengo
+    repository: jayprophit/nengo
+    upstream: nengo
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "neural engineering/neuromorphic modelling"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: nest-simulator
+    repository: jayprophit/nest-simulator
+    upstream: nest-simulator
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: GPL-2.0
+    language: null
+    use: "spiking neural-network simulation"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: nextflow
+    repository: jayprophit/nextflow
+    upstream: nextflow
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: Apache-2.0
+    language: null
+    use: "biology/neuroscience/health research reference"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: nrn
+    repository: jayprophit/nrn
+    upstream: nrn
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "NEURON biophysical neural simulation"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: opensim-core
+    repository: jayprophit/opensim-core
+    upstream: opensim-core
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: Apache-2.0
+    language: null
+    use: "biology/neuroscience/health research reference"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pysam
+    repository: jayprophit/pysam
+    upstream: pysam
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: MIT
+    language: null
+    use: "biology/neuroscience/health research reference"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: samtools
+    repository: jayprophit/samtools
+    upstream: samtools
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "genomics alignment processing"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: scanpy
+    repository: jayprophit/scanpy
+    upstream: scanpy
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: BSD-3-Clause
+    language: null
+    use: "single-cell omics analysis"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: scikit-bio
+    repository: jayprophit/scikit-bio
+    upstream: scikit-bio
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: BSD-3-Clause
+    language: null
+    use: "biology/neuroscience/health research reference"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sleap
+    repository: jayprophit/sleap
+    upstream: sleap
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: BSD-3-Clause-Clear
+    language: null
+    use: "animal pose estimation"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: snntorch
+    repository: jayprophit/snntorch
+    upstream: snntorch
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: MIT
+    language: null
+    use: "spiking neural networks in PyTorch"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: spikeinterface
+    repository: jayprophit/spikeinterface
+    upstream: spikeinterface
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: MIT
+    language: null
+    use: "biology/neuroscience/health research reference"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: tvb-root
+    repository: jayprophit/tvb-root
+    upstream: tvb-root
+    project: Aetherius-OS
+    layer: BIO_NEURO_AND_HEALTH
+    domain: GENESIS_BIO_NEURO_HEALTH
+    licence: NOASSERTION
+    language: null
+    use: "large-scale brain network simulation"
+    absorption: "Use as simulation/data-analysis references; clearly separate biological evidence from computational analogy and speculative Genesis design."
+    migration_mode: RESEARCH_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: anoncreds-rs
+    repository: jayprophit/anoncreds-rs
+    upstream: anoncreds-rs
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: Apache-2.0
+    language: null
+    use: "privacy-preserving verifiable credentials"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: c2pa-rs
+    repository: jayprophit/c2pa-rs
+    upstream: c2pa-rs
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: NOASSERTION
+    language: null
+    use: "media provenance/content credentials"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: circom
+    repository: jayprophit/circom
+    upstream: circom
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: GPL-3.0
+    language: null
+    use: "zero-knowledge circuit tooling"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: kubo
+    repository: jayprophit/kubo
+    upstream: kubo
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: openfhe-development
+    repository: jayprophit/openfhe-development
+    upstream: openfhe-development
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: BSD-2-Clause
+    language: null
+    use: "homomorphic encryption research/library"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: risc0
+    repository: jayprophit/risc0
+    upstream: risc0
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: Apache-2.0
+    language: null
+    use: "zkVM / verifiable compute reference"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: SEAL
+    repository: jayprophit/SEAL
+    upstream: SEAL
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: MIT
+    language: null
+    use: "homomorphic encryption library"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: snarkjs
+    repository: jayprophit/snarkjs
+    upstream: snarkjs
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: GPL-3.0
+    language: null
+    use: "zk proof tooling"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sp1
+    repository: jayprophit/sp1
+    upstream: sp1
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: Apache-2.0
+    language: null
+    use: "zkVM / verifiable compute reference"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: tfhe-rs
+    repository: jayprophit/tfhe-rs
+    upstream: tfhe-rs
+    project: Aetherius-OS
+    layer: BLOCKCHAIN
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: NOASSERTION
+    language: null
+    use: "fully homomorphic encryption library"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: beans-next
+    repository: jayprophit/beans-next
+    upstream: beans-next
+    project: Aetherius-OS
+    layer: BUSINESS_AND_APPS
+    domain: AETHERIUS_FIRST_PARTY_BUSINESS_APPS
+    licence: null
+    language: null
+    use: "business/accounting/productivity app workflow reference"
+    absorption: "Mine workflows, schemas and UX; build original Aetherius-owned apps on shared identity/data/notification/payment services."
+    migration_mode: REFERENCE_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: crm
+    repository: jayprophit/crm
+    upstream: crm
+    project: Aetherius-OS
+    layer: BUSINESS_AND_APPS
+    domain: AETHERIUS_FIRST_PARTY_BUSINESS_APPS
+    licence: MIT
+    language: null
+    use: "business CRM workflow/schema reference"
+    absorption: "Mine workflows, schemas and UX; build original Aetherius-owned apps on shared identity/data/notification/payment services."
+    migration_mode: REFERENCE_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: 9front
+    repository: jayprophit/9front
+    upstream: 9front
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: null
+    language: null
+    use: "small coherent OS/userland design reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: cFS
+    repository: jayprophit/cFS
+    upstream: cFS
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: coreboot
+    repository: jayprophit/coreboot
+    upstream: coreboot
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: GPL-2.0
+    language: null
+    use: "firmware/boot architecture"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: cosign
+    repository: jayprophit/cosign
+    upstream: cosign
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: Apache-2.0
+    language: null
+    use: "artifact/container signing"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: edk2
+    repository: jayprophit/edk2
+    upstream: edk2
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: FreeRTOS-Kernel
+    repository: jayprophit/FreeRTOS-Kernel
+    upstream: FreeRTOS-Kernel
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: MIT
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: helm
+    repository: jayprophit/helm
+    upstream: helm
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "Kubernetes packaging"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: in-toto
+    repository: jayprophit/in-toto
+    upstream: in-toto
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: NOASSERTION
+    language: null
+    use: "software supply-chain provenance/attestations"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: opentofu
+    repository: jayprophit/opentofu
+    upstream: opentofu
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: MPL-2.0
+    language: null
+    use: "infrastructure-as-code"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pyOCD
+    repository: jayprophit/pyOCD
+    upstream: pyOCD
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: qemu
+    repository: jayprophit/qemu
+    upstream: qemu
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "machine virtualization/emulation"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: redox
+    repository: jayprophit/redox
+    upstream: redox
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: MIT
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: renode
+    repository: jayprophit/renode
+    upstream: renode
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: seL4
+    repository: jayprophit/seL4
+    upstream: seL4
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "capability-based microkernel/security reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: systemd
+    repository: jayprophit/systemd
+    upstream: systemd
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: GPL-2.0
+    language: null
+    use: "service lifecycle/logging/socket activation reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: tock
+    repository: jayprophit/tock
+    upstream: tock
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: u-boot
+    repository: jayprophit/u-boot
+    upstream: u-boot
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: UNCLASSIFIED
+    licence: null
+    language: null
+    use: "\"Das U-Boot\" Source Tree"
+    absorption: "Study upstream licence/architecture; integrate only through Aetherius-owned adapter after security and licence review."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: wasmtime
+    repository: jayprophit/wasmtime
+    upstream: wasmtime
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "sandboxed WebAssembly runtime"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: zephyr
+    repository: jayprophit/zephyr
+    upstream: zephyr
+    project: Aetherius-OS
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: firecracker
+    repository: jayprophit/firecracker
+    upstream: firecracker
+    project: Agent-Bridge
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "microVM isolation and fast disposable worker sandboxes"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: gvisor
+    repository: jayprophit/gvisor
+    upstream: gvisor
+    project: Agent-Bridge
+    layer: CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "userspace kernel/container isolation"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: blender
+    repository: jayprophit/blender
+    upstream: blender
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: NOASSERTION
+    language: null
+    use: "3D/DCC/modifier/node/render pipeline reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: CuraEngine
+    repository: jayprophit/CuraEngine
+    upstream: CuraEngine
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: AGPL-3.0
+    language: null
+    use: "3D-print slicing engine"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: FFmpeg
+    repository: jayprophit/FFmpeg
+    upstream: FFmpeg
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: NOASSERTION
+    language: null
+    use: "media codecs/transcoding pipeline"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: FreeCAD
+    repository: jayprophit/FreeCAD
+    upstream: FreeCAD
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: LGPL-2.1
+    language: null
+    use: "parametric CAD architecture/workbench reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: godot-official
+    repository: jayprophit/godot-official
+    upstream: godot-official
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: MIT
+    language: null
+    use: "realtime 2D/3D/game/UI engine reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: IfcOpenShell
+    repository: jayprophit/IfcOpenShell
+    upstream: IfcOpenShell
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: LGPL-3.0
+    language: null
+    use: "BIM/IFC parsing and geometry"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: kicad-source-mirror
+    repository: jayprophit/kicad-source-mirror
+    upstream: kicad-source-mirror
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: GPL-3.0
+    language: null
+    use: "EDA/PCB design reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: OCCT
+    repository: jayprophit/OCCT
+    upstream: OCCT
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: LGPL-2.1
+    language: null
+    use: "CAD geometry kernel"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: openfx
+    repository: jayprophit/openfx
+    upstream: openfx
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: BSD-3-Clause
+    language: null
+    use: "creative/CAD/3D/application framework reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: openscad
+    repository: jayprophit/openscad
+    upstream: openscad
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: NOASSERTION
+    language: null
+    use: "scripted solid modelling"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenTimelineIO
+    repository: jayprophit/OpenTimelineIO
+    upstream: OpenTimelineIO
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: Apache-2.0
+    language: null
+    use: "editorial timeline interchange"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenUSD
+    repository: jayprophit/OpenUSD
+    upstream: OpenUSD
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: NOASSERTION
+    language: null
+    use: "scene description/interchange"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: plugin-GUI
+    repository: jayprophit/plugin-GUI
+    upstream: plugin-GUI
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: GPL-3.0
+    language: null
+    use: "creative/CAD/3D/application framework reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: PrusaSlicer
+    repository: jayprophit/PrusaSlicer
+    upstream: PrusaSlicer
+    project: Poietek
+    layer: CREATIVE_MEDIA_AND_GAMES
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: AGPL-3.0
+    language: null
+    use: "3D-print slicer/workflow reference"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: arrow
+    repository: jayprophit/arrow
+    upstream: arrow
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: automerge
+    repository: jayprophit/automerge
+    upstream: automerge
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: MIT
+    language: null
+    use: "CRDT collaboration/sync"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ceph
+    repository: jayprophit/ceph
+    upstream: ceph
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "distributed object/block/file storage"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: cockroach
+    repository: jayprophit/cockroach
+    upstream: cockroach
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: cr-sqlite
+    repository: jayprophit/cr-sqlite
+    upstream: cr-sqlite
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: MIT
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ditto
+    repository: jayprophit/ditto
+    upstream: ditto
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: EPL-2.0
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: duckdb---community
+    repository: jayprophit/duckdb---community
+    upstream: duckdb---community
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: MIT
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: electric
+    repository: jayprophit/electric
+    upstream: electric
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: git-lfs
+    repository: jayprophit/git-lfs
+    upstream: git-lfs
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: NOASSERTION
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: influxdb
+    repository: jayprophit/influxdb
+    upstream: influxdb
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "time-series telemetry"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: juicefs
+    repository: jayprophit/juicefs
+    upstream: juicefs
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: neo4j
+    repository: jayprophit/neo4j
+    upstream: neo4j
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: GPL-3.0
+    language: null
+    use: "knowledge-graph relationships"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pglite
+    repository: jayprophit/pglite
+    upstream: pglite
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: qdrant
+    repository: jayprophit/qdrant
+    upstream: qdrant
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "vector retrieval engine"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rclone
+    repository: jayprophit/rclone
+    upstream: rclone
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: MIT
+    language: null
+    use: "multi-cloud storage transport"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: restic
+    repository: jayprophit/restic
+    upstream: restic
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: BSD-2-Clause
+    language: null
+    use: "encrypted backup/restore"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rxdb
+    repository: jayprophit/rxdb
+    upstream: rxdb
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "offline-first reactive client database"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: scylladb
+    repository: jayprophit/scylladb
+    upstream: scylladb
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: seaweedfs
+    repository: jayprophit/seaweedfs
+    upstream: seaweedfs
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "distributed file/object storage"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sqlite
+    repository: jayprophit/sqlite
+    upstream: sqlite
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "embedded relational persistence"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: surrealdb
+    repository: jayprophit/surrealdb
+    upstream: surrealdb
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "multi-model database patterns"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: syncthing
+    repository: jayprophit/syncthing
+    upstream: syncthing
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: MPL-2.0
+    language: null
+    use: "peer-to-peer file synchronization"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: tikv
+    repository: jayprophit/tikv
+    upstream: tikv
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: Apache-2.0
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: timescaledb
+    repository: jayprophit/timescaledb
+    upstream: timescaledb
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "PostgreSQL time-series patterns"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: valkey
+    repository: jayprophit/valkey
+    upstream: valkey
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: BSD-3-Clause
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: yjs
+    repository: jayprophit/yjs
+    upstream: yjs
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "realtime collaborative CRDT data"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: yugabyte-db
+    repository: jayprophit/yugabyte-db
+    upstream: yugabyte-db
+    project: Aetherius-OS
+    layer: DATABASE
+    domain: AETHERIUS_STORAGE_DATA
+    licence: NOASSERTION
+    language: null
+    use: "storage/database/synchronization capability reference"
+    absorption: "Extract storage, sync, replication, vector/graph/time-series patterns; select minimal engines via adapters and preserve export/migration paths."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: bootc
+    repository: jayprophit/bootc
+    upstream: bootc
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "transactional bootable-container/OS image update pattern"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: buildkit
+    repository: jayprophit/buildkit
+    upstream: buildkit
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: UNCLASSIFIED
+    licence: null
+    language: null
+    use: "concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit"
+    absorption: "Study upstream licence/architecture; integrate only through Aetherius-owned adapter after security and licence review."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: compose
+    repository: jayprophit/compose
+    upstream: compose
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: VERIFY_UPSTREAM
+    licence: Apache-2.0
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: containerd
+    repository: jayprophit/containerd
+    upstream: containerd
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "container lifecycle runtime"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: k3s
+    repository: jayprophit/k3s
+    upstream: k3s
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: kind
+    repository: jayprophit/kind
+    upstream: kind
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: moby
+    repository: jayprophit/moby
+    upstream: moby
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "container engine architecture"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: oras
+    repository: jayprophit/oras
+    upstream: oras
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "OCI artifact distribution"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: runc
+    repository: jayprophit/runc
+    upstream: runc
+    project: Aetherius-OS
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OS_CORE
+    licence: Apache-2.0
+    language: null
+    use: "OCI low-level container execution"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: devops-directive-docker-course
+    repository: jayprophit/devops-directive-docker-course
+    upstream: devops-directive-docker-course
+    project: hive-mind-rea-template
+    layer: DOCKER_CONTAINERS
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: null
+    language: Roff
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: cesium
+    repository: jayprophit/cesium
+    upstream: cesium
+    project: IDE-Workspace
+    layer: FRONTEND
+    domain: GEO_RADIO_SENSOR
+    licence: Apache-2.0
+    language: null
+    use: "3D geospatial globe/tiles reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: monaco-editor
+    repository: jayprophit/monaco-editor
+    upstream: monaco-editor
+    project: IDE-Workspace
+    layer: FRONTEND
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "code-editor component"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: napari
+    repository: jayprophit/napari
+    upstream: napari
+    project: IDE-Workspace
+    layer: FRONTEND
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: BSD-3-Clause
+    language: null
+    use: "scientific multidimensional image viewer"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: openvsx
+    repository: jayprophit/openvsx
+    upstream: openvsx
+    project: IDE-Workspace
+    layer: FRONTEND
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: EPL-2.0
+    language: null
+    use: "open extension registry"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: xterm.js
+    repository: jayprophit/xterm.js
+    upstream: xterm.js
+    project: IDE-Workspace
+    layer: FRONTEND
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "web terminal component"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: gods-eye-view
+    repository: jayprophit/gods-eye-view
+    upstream: gods-eye-view
+    project: hive-mind-rea-template
+    layer: FRONTEND
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "geospatial/radio/sensor capability reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: n8n
+    repository: jayprophit/n8n
+    upstream: n8n
+    project: Aetherius-OS
+    layer: FULLSTACK
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: NOASSERTION
+    language: null
+    use: "visual workflow/automation reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: open-webui
+    repository: jayprophit/open-webui
+    upstream: open-webui
+    project: Aetherius-OS
+    layer: FULLSTACK
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: NOASSERTION
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: code-server
+    repository: jayprophit/code-server
+    upstream: code-server
+    project: IDE-Workspace
+    layer: FULLSTACK
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "IDE/agent/developer workflow reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: tauri
+    repository: jayprophit/tauri
+    upstream: tauri
+    project: IDE-Workspace
+    layer: FULLSTACK
+    domain: AETHERIUS_FIRST_PARTY_CREATIVE_CAD
+    licence: Apache-2.0
+    language: null
+    use: "lightweight cross-platform desktop app shell"
+    absorption: "Study mature document/scene/plugin/import/export pipelines; wrap or reuse libraries where licensing allows, while Aetherius owns app identity/UX/APIs."
+    migration_mode: REFERENCE_LIBRARY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: theia
+    repository: jayprophit/theia
+    upstream: theia
+    project: IDE-Workspace
+    layer: FULLSTACK
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: EPL-2.0
+    language: null
+    use: "extensible IDE platform reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: vscode
+    repository: jayprophit/vscode
+    upstream: vscode
+    project: IDE-Workspace
+    layer: FULLSTACK
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "editor/workbench/extension architecture reference"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: craft-anything
+    repository: jayprophit/craft-anything
+    upstream: craft-anything
+    project: hive-mind-rea-template
+    layer: FULLSTACK
+    domain: UNCLASSIFIED
+    licence: Apache-2.0
+    language: -
+    use: "Craft Anything: understand how any software works, and craft your own."
+    absorption: "Study upstream licence/architecture; integrate only through Aetherius-owned adapter after security and licence review."
+    migration_mode: ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: chisel
+    repository: jayprophit/chisel
+    upstream: chisel
+    project: Aetherius-OS
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: Apache-2.0
+    language: null
+    use: "secure TCP-over-HTTP tunnelling reference"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: OpenROAD
+    repository: jayprophit/OpenROAD
+    upstream: OpenROAD
+    project: Aetherius-OS
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: BSD-3-Clause
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: verible
+    repository: jayprophit/verible
+    upstream: verible
+    project: Aetherius-OS
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: NOASSERTION
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: circt
+    repository: jayprophit/circt
+    upstream: circt
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "compiler infrastructure for hardware design"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: cocotb
+    repository: jayprophit/cocotb
+    upstream: cocotb
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: BSD-3-Clause
+    language: null
+    use: "Python hardware verification"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: cva6
+    repository: jayprophit/cva6
+    upstream: cva6
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "RISC-V CPU core reference"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: ibex
+    repository: jayprophit/ibex
+    upstream: ibex
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: Apache-2.0
+    language: null
+    use: "small RISC-V core reference"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: litex
+    repository: jayprophit/litex
+    upstream: litex
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "chip/FPGA/quantum toolchain research reference"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: nextpnr
+    repository: jayprophit/nextpnr
+    upstream: nextpnr
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: ISC
+    language: null
+    use: "FPGA place-and-route"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: opentitan
+    repository: jayprophit/opentitan
+    upstream: opentitan
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: Apache-2.0
+    language: null
+    use: "open silicon/root-of-trust reference"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: riscv-gnu-toolchain
+    repository: jayprophit/riscv-gnu-toolchain
+    upstream: riscv-gnu-toolchain
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "RISC-V compiler toolchain"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: riscv-isa-sim
+    repository: jayprophit/riscv-isa-sim
+    upstream: riscv-isa-sim
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "RISC-V ISA simulator"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: rocket-chip
+    repository: jayprophit/rocket-chip
+    upstream: rocket-chip
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "RISC-V SoC generator reference"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: verilator
+    repository: jayprophit/verilator
+    upstream: verilator
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: NOASSERTION
+    language: null
+    use: "RTL simulation"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: xls
+    repository: jayprophit/xls
+    upstream: xls
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: Apache-2.0
+    language: null
+    use: "hardware synthesis from higher-level programs"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: yosys
+    repository: jayprophit/yosys
+    upstream: yosys
+    project: Genesis
+    layer: KERNEL_HARDWARE_AND_CHIP
+    domain: CHIP_FPGA_QUANTUM
+    licence: ISC
+    language: null
+    use: "RTL synthesis"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: llama_index
+    repository: jayprophit/llama_index
+    upstream: llama_index
+    project: Genesis
+    layer: MEMORY_AND_KNOWLEDGE
+    domain: GENESIS_MEMORY_COGNITION
+    licence: MIT
+    language: null
+    use: "retrieval/context framework reference"
+    absorption: "Use as experimental/reference components for retrieval, memory and RL; integrate only through Genesis-owned memory/cognitive interfaces with provenance."
+    migration_mode: REFERENCE_EXPERIMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: mem0
+    repository: jayprophit/mem0
+    upstream: mem0
+    project: Genesis
+    layer: MEMORY_AND_KNOWLEDGE
+    domain: GENESIS_MEMORY_COGNITION
+    licence: Apache-2.0
+    language: null
+    use: "agent memory abstraction/reference"
+    absorption: "Use as experimental/reference components for retrieval, memory and RL; integrate only through Genesis-owned memory/cognitive interfaces with provenance."
+    migration_mode: REFERENCE_EXPERIMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: connectedhomeip
+    repository: jayprophit/connectedhomeip
+    upstream: connectedhomeip
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: Apache-2.0
+    language: null
+    use: "Matter smart-home/device protocol"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: core
+    repository: jayprophit/core
+    upstream: core
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: VERIFY_UPSTREAM
+    licence: Apache-2.0
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: esphome
+    repository: jayprophit/esphome
+    upstream: esphome
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: NOASSERTION
+    language: null
+    use: "networking/messaging/device protocol reference"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: gdal
+    repository: jayprophit/gdal
+    upstream: gdal
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "geospatial raster/vector I/O"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: gnuradio
+    repository: jayprophit/gnuradio
+    upstream: gnuradio
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: GPL-3.0
+    language: null
+    use: "signal-processing/SDR flowgraphs"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: gqrx
+    repository: jayprophit/gqrx
+    upstream: gqrx
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: GPL-3.0
+    language: null
+    use: "SDR receiver UI/workflow"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: hidapi
+    repository: jayprophit/hidapi
+    upstream: hidapi
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "geospatial/radio/sensor capability reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: liblsl
+    repository: jayprophit/liblsl
+    upstream: liblsl
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: NOASSERTION
+    language: null
+    use: "networking/messaging/device protocol reference"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: libsigrok
+    repository: jayprophit/libsigrok
+    upstream: libsigrok
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: GPL-3.0
+    language: null
+    use: "instrument/device acquisition abstraction"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: libusb
+    repository: jayprophit/libusb
+    upstream: libusb
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: LGPL-2.1
+    language: null
+    use: "geospatial/radio/sensor capability reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: nats-server
+    repository: jayprophit/nats-server
+    upstream: nats-server
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: Apache-2.0
+    language: null
+    use: "lightweight messaging/event bus"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: openthread
+    repository: jayprophit/openthread
+    upstream: openthread
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: BSD-3-Clause
+    language: null
+    use: "Thread mesh networking"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: Orekit
+    repository: jayprophit/Orekit
+    upstream: Orekit
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: Apache-2.0
+    language: null
+    use: "orbital mechanics/spaceflight library"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: PDAL
+    repository: jayprophit/PDAL
+    upstream: PDAL
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "point-cloud geospatial processing"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: PROJ
+    repository: jayprophit/PROJ
+    upstream: PROJ
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "coordinate-reference transformations"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pulseview
+    repository: jayprophit/pulseview
+    upstream: pulseview
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: GPL-3.0
+    language: null
+    use: "logic/signal analyzer UI"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pyserial
+    repository: jayprophit/pyserial
+    upstream: pyserial
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "geospatial/radio/sensor capability reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pyusb
+    repository: jayprophit/pyusb
+    upstream: pyusb
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: BSD-3-Clause
+    language: null
+    use: "geospatial/radio/sensor capability reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: rtl-sdr
+    repository: jayprophit/rtl-sdr
+    upstream: rtl-sdr
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: GPL-2.0
+    language: null
+    use: "low-cost software-defined radio device support"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: SatDump
+    repository: jayprophit/SatDump
+    upstream: SatDump
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: GPL-3.0
+    language: null
+    use: "satellite signal decoding"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: SigMF
+    repository: jayprophit/SigMF
+    upstream: SigMF
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: CC-BY-SA-4.0
+    language: null
+    use: "RF dataset metadata standard"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: SoapySDR
+    repository: jayprophit/SoapySDR
+    upstream: SoapySDR
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: BSL-1.0
+    language: null
+    use: "SDR hardware abstraction"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: uhd
+    repository: jayprophit/uhd
+    upstream: uhd
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: GEO_RADIO_SENSOR
+    licence: NOASSERTION
+    language: null
+    use: "USRP hardware driver/API"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: zenoh
+    repository: jayprophit/zenoh
+    upstream: zenoh
+    project: Aetherius-OS
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: NOASSERTION
+    language: null
+    use: "distributed pub/sub/query for edge/robotics"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: phone-harness
+    repository: jayprophit/phone-harness
+    upstream: phone-harness
+    project: Agent-Bridge
+    layer: NETWORK
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: MIT
+    language: null
+    use: "networking/messaging/device protocol reference"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ardupilot
+    repository: jayprophit/ardupilot
+    upstream: ardupilot
+    project: Genesis
+    layer: NETWORK
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: GPL-3.0
+    language: null
+    use: "autopilot architecture/reference"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: FAST_LIO
+    repository: jayprophit/FAST_LIO
+    upstream: FAST_LIO
+    project: Genesis
+    layer: NETWORK
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: GPL-2.0
+    language: null
+    use: "LiDAR-inertial odometry"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: liquid-dsp
+    repository: jayprophit/liquid-dsp
+    upstream: liquid-dsp
+    project: Genesis
+    layer: NETWORK
+    domain: CHIP_FPGA_QUANTUM
+    licence: MIT
+    language: null
+    use: "chip/FPGA/quantum toolchain research reference"
+    absorption: "Study toolchains/simulators and expose real hardware/simulation capabilities explicitly; never label simulation as physical hardware."
+    migration_mode: REFERENCE_TOOLCHAIN_OR_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: mavlink
+    repository: jayprophit/mavlink
+    upstream: mavlink
+    project: Genesis
+    layer: NETWORK
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "drone/vehicle telemetry protocol"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: open_vins
+    repository: jayprophit/open_vins
+    upstream: open_vins
+    project: Genesis
+    layer: NETWORK
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: GPL-3.0
+    language: null
+    use: "visual-inertial navigation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: PX4-Autopilot
+    repository: jayprophit/PX4-Autopilot
+    upstream: PX4-Autopilot
+    project: Genesis
+    layer: NETWORK
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: BSD-3-Clause
+    language: null
+    use: "autopilot architecture/reference"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: robot_localization
+    repository: jayprophit/robot_localization
+    upstream: robot_localization
+    project: Genesis
+    layer: NETWORK
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "state estimation/fusion"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rust-libp2p
+    repository: jayprophit/rust-libp2p
+    upstream: rust-libp2p
+    project: Aetherius-OS
+    layer: NOSTR_ONION_ROUTER
+    domain: AETHERIUS_NETWORK_IOT_MESSAGING
+    licence: MIT
+    language: null
+    use: "peer-to-peer networking"
+    absorption: "Use protocols and transport patterns through replaceable adapters; keep policy/identity in Aetherius, not in the external transport."
+    migration_mode: PROTOCOL_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: 7zip
+    repository: jayprophit/7zip
+    upstream: 7zip
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OS_CORE
+    licence: null
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: ansible
+    repository: jayprophit/ansible
+    upstream: ansible
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: GPL-3.0
+    language: null
+    use: "configuration automation"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: bazel
+    repository: jayprophit/bazel
+    upstream: bazel
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "large-scale reproducible builds"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: CMake
+    repository: jayprophit/CMake
+    upstream: CMake
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: BSD-3-Clause
+    language: null
+    use: "cross-platform native build system"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: conan
+    repository: jayprophit/conan
+    upstream: conan
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: MIT
+    language: null
+    use: "C/C++ package management"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: dagster
+    repository: jayprophit/dagster
+    upstream: dagster
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: libarchive
+    repository: jayprophit/libarchive
+    upstream: libarchive
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OS_CORE
+    licence: NOASSERTION
+    language: null
+    use: "OS/runtime/virtualization capability reference"
+    absorption: "Study architecture and tests; reimplement/adapt only the required boot, isolation, process, VM/container, update or runtime patterns behind Aetherius-owned APIs."
+    migration_mode: REFERENCE_REIMPLEMENT_OR_UPSTREAM_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: llvm-project
+    repository: jayprophit/llvm-project
+    upstream: llvm-project
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: NOASSERTION
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: meson
+    repository: jayprophit/meson
+    upstream: meson
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "fast native build system"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ninja
+    repository: jayprophit/ninja
+    upstream: ninja
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "build executor"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pyinstaller
+    repository: jayprophit/pyinstaller
+    upstream: pyinstaller
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: NOASSERTION
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ruff
+    repository: jayprophit/ruff
+    upstream: ruff
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: MIT
+    language: null
+    use: "build/DevOps/observability capability reference"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: vcpkg
+    repository: jayprophit/vcpkg
+    upstream: vcpkg
+    project: Aetherius-OS
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: MIT
+    language: null
+    use: "C/C++ dependency management"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: emscripten
+    repository: jayprophit/emscripten
+    upstream: emscripten
+    project: Genesis-Model
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: NOASSERTION
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: uv
+    repository: jayprophit/uv
+    upstream: uv
+    project: Genesis-Model
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: Apache-2.0
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: tree-sitter
+    repository: jayprophit/tree-sitter
+    upstream: tree-sitter
+    project: IDE-Workspace
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_IDE_AGENT_DEVELOPER
+    licence: MIT
+    language: null
+    use: "incremental code parsing/syntax trees"
+    absorption: "Extract agent loops, browser control, code editing, terminal, workflow, extension and multi-agent patterns; keep Aetherius Orchestrator canonical."
+    migration_mode: REFERENCE_ADAPTER_REIMPLEMENT
+    status: MAPPED_NOT_ABSORBED
+  - name: grafana
+    repository: jayprophit/grafana
+    upstream: grafana
+    project: hive-mind-rea-template
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: AGPL-3.0
+    language: null
+    use: "observability dashboards"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: opentelemetry-collector
+    repository: jayprophit/opentelemetry-collector
+    upstream: opentelemetry-collector
+    project: hive-mind-rea-template
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "distributed tracing/metrics/log pipeline"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: prometheus
+    repository: jayprophit/prometheus
+    upstream: prometheus
+    project: hive-mind-rea-template
+    layer: OBSERVABILITY_AND_TOOLCHAIN
+    domain: AETHERIUS_OBSERVABILITY_DEVOPS_BUILD
+    licence: Apache-2.0
+    language: null
+    use: "metrics collection/alerting"
+    absorption: "Adopt proven build, packaging, IaC, telemetry and release patterns; expose them through Aetherius developer/release tooling."
+    migration_mode: TOOL_DEPENDENCY_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: hello-world-1
+    repository: jayprophit/hello-world-1
+    upstream: hello-world-1
+    project: Aetherius_One
+    layer: REFERENCE_AND_LEARNING
+    domain: VERIFY_UPSTREAM
+    licence: null
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: link
+    repository: jayprophit/link
+    upstream: link
+    project: Universal-Bridge
+    layer: REFERENCE_AND_LEARNING
+    domain: VERIFY_UPSTREAM
+    licence: NOASSERTION
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: AliceVision
+    repository: jayprophit/AliceVision
+    upstream: AliceVision
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "photogrammetry/3D reconstruction"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: bullet3
+    repository: jayprophit/bullet3
+    upstream: bullet3
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "physics/robot simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: Carla
+    repository: jayprophit/Carla
+    upstream: Carla
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: null
+    language: null
+    use: "autonomous-vehicle simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: colmap
+    repository: jayprophit/colmap
+    upstream: colmap
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "photogrammetry/SfM/MVS"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: depthai-core
+    repository: jayprophit/depthai-core
+    upstream: depthai-core
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: MIT
+    language: null
+    use: "robotics/perception/simulation/embodiment reference"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: drake
+    repository: jayprophit/drake
+    upstream: drake
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "robotics planning/control/simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: genesis-world
+    repository: jayprophit/genesis-world
+    upstream: genesis-world
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: VERIFY_UPSTREAM
+    licence: Apache-2.0
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: gtsam
+    repository: jayprophit/gtsam
+    upstream: gtsam
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "factor-graph estimation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: gz-sim
+    repository: jayprophit/gz-sim
+    upstream: gz-sim
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: Apache-2.0
+    language: null
+    use: "robotics/physics simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: habitat-lab
+    repository: jayprophit/habitat-lab
+    upstream: habitat-lab
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: MIT
+    language: null
+    use: "embodied-agent simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: IsaacLab
+    repository: jayprophit/IsaacLab
+    upstream: IsaacLab
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: BSD-3-Clause
+    language: null
+    use: "robot learning/simulation reference"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: kalibr
+    repository: jayprophit/kalibr
+    upstream: kalibr
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "camera/IMU calibration"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: lerobot
+    repository: jayprophit/lerobot
+    upstream: lerobot
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: Apache-2.0
+    language: null
+    use: "robot-learning datasets/models/tooling"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: moveit2
+    repository: jayprophit/moveit2
+    upstream: moveit2
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: BSD-3-Clause
+    language: null
+    use: "robot motion planning/manipulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: mujoco
+    repository: jayprophit/mujoco
+    upstream: mujoco
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: Apache-2.0
+    language: null
+    use: "physics/robot simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: navigation2
+    repository: jayprophit/navigation2
+    upstream: navigation2
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "robot navigation stack"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: Open3D
+    repository: jayprophit/Open3D
+    upstream: Open3D
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "3D geometry/point-cloud toolkit"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: openMVG
+    repository: jayprophit/openMVG
+    upstream: openMVG
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: MPL-2.0
+    language: null
+    use: "structure-from-motion"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ORB_SLAM3
+    repository: jayprophit/ORB_SLAM3
+    upstream: ORB_SLAM3
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: GPL-3.0
+    language: null
+    use: "visual/inertial SLAM"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pcl
+    repository: jayprophit/pcl
+    upstream: pcl
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "point-cloud processing"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pinocchio
+    repository: jayprophit/pinocchio
+    upstream: pinocchio
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: BSD-2-Clause
+    language: null
+    use: "rigid-body dynamics"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ros2
+    repository: jayprophit/ros2
+    upstream: ros2
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: null
+    language: null
+    use: "robotics middleware and node graph"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: ros2_control
+    repository: jayprophit/ros2_control
+    upstream: ros2_control
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: Apache-2.0
+    language: null
+    use: "robot hardware/control abstraction"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: rtabmap
+    repository: jayprophit/rtabmap
+    upstream: rtabmap
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: NOASSERTION
+    language: null
+    use: "RGB-D/LiDAR SLAM and mapping"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: sofa
+    repository: jayprophit/sofa
+    upstream: sofa
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: VERIFY_UPSTREAM
+    licence: LGPL-2.1
+    language: null
+    use: "purpose not safe to infer from repository name; upstream verification required"
+    absorption: "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination."
+    migration_mode: VERIFY_BEFORE_USE
+    status: MAPPED_NOT_ABSORBED
+  - name: webots
+    repository: jayprophit/webots
+    upstream: webots
+    project: Genesis
+    layer: ROBOTICS_AND_EMBODIMENT
+    domain: ROBOTICS_EMBODIMENT_SIMULATION
+    licence: Apache-2.0
+    language: null
+    use: "robot simulation"
+    absorption: "Integrate ROS/simulation/perception/planning via controlled adapters and sandbox tests, then hardware-in-loop only after safety gates."
+    migration_mode: SIMULATION_ADAPTER_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED
+  - name: pyvisa
+    repository: jayprophit/pyvisa
+    upstream: pyvisa
+    project: Aetherius-OS
+    layer: SCIENCE_AND_MATERIALS
+    domain: GEO_RADIO_SENSOR
+    licence: MIT
+    language: null
+    use: "geospatial/radio/sensor capability reference"
+    absorption: "Use mature parsing, coordinate, RF, device and visualization libraries behind Aetherius adapters; preserve raw-data provenance."
+    migration_mode: DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: scipy-community
+    repository: jayprophit/scipy-community
+    upstream: scipy-community
+    project: Genesis-Model
+    layer: SCIENCE_AND_MATERIALS
+    domain: AETHERIUS_COMPUTE_AI_RUNTIME
+    licence: BSD-3-Clause
+    language: null
+    use: "compute/model runtime or compiler reference"
+    absorption: "Benchmark as replaceable engines/backends; wrap behind canonical inference/execution-target contracts rather than hard-code into Genesis."
+    migration_mode: ADAPTER_OR_PINNED_DEPENDENCY
+    status: MAPPED_NOT_ABSORBED
+  - name: aiida-core
+    repository: jayprophit/aiida-core
+    upstream: aiida-core
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "scientific workflow/provenance engine"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: cantera
+    repository: jayprophit/cantera
+    upstream: cantera
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "chemical kinetics/thermodynamics"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: dolfinx
+    repository: jayprophit/dolfinx
+    upstream: dolfinx
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: LGPL-3.0
+    language: null
+    use: "finite-element simulation"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: EnergyPlus
+    repository: jayprophit/EnergyPlus
+    upstream: EnergyPlus
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "building energy simulation"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: lammps
+    repository: jayprophit/lammps
+    upstream: lammps
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: GPL-2.0
+    language: null
+    use: "molecular dynamics simulation"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: matminer
+    repository: jayprophit/matminer
+    upstream: matminer
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "materials feature/data mining"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: mfem
+    repository: jayprophit/mfem
+    upstream: mfem
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: BSD-3-Clause
+    language: null
+    use: "finite-element methods"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: moose
+    repository: jayprophit/moose
+    upstream: moose
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: LGPL-2.1
+    language: null
+    use: "scientific/materials/engineering engine or data reference"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: openbabel
+    repository: jayprophit/openbabel
+    upstream: openbabel
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: GPL-2.0
+    language: null
+    use: "chemical format/conversion toolkit"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: openmm
+    repository: jayprophit/openmm
+    upstream: openmm
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: null
+    language: null
+    use: "molecular simulation"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: petsc
+    repository: jayprophit/petsc
+    upstream: petsc
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "scalable numerical solver toolkit"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: PlasmaPy
+    repository: jayprophit/PlasmaPy
+    upstream: PlasmaPy
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: BSD-3-Clause
+    language: null
+    use: "plasma-physics analysis"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pymatgen
+    repository: jayprophit/pymatgen
+    upstream: pymatgen
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "materials/crystal analysis"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pymatgen-core
+    repository: jayprophit/pymatgen-core
+    upstream: pymatgen-core
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "scientific/materials/engineering engine or data reference"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pymeasure
+    repository: jayprophit/pymeasure
+    upstream: pymeasure
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: MIT
+    language: null
+    use: "scientific/materials/engineering engine or data reference"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: pyscf
+    repository: jayprophit/pyscf
+    upstream: pyscf
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: Apache-2.0
+    language: null
+    use: "quantum chemistry"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: q-e
+    repository: jayprophit/q-e
+    upstream: q-e
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: GPL-2.0
+    language: null
+    use: "electronic-structure/materials simulation"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: rdkit
+    repository: jayprophit/rdkit
+    upstream: rdkit
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: BSD-3-Clause
+    language: null
+    use: "cheminformatics/molecular descriptors"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: SU2
+    repository: jayprophit/SU2
+    upstream: SU2
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "CFD/multiphysics solver"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: warpx
+    repository: jayprophit/warpx
+    upstream: warpx
+    project: Materials-Atlas-Table-Codex---MAT
+    layer: SCIENCE_AND_MATERIALS
+    domain: MAT_SCIENCE_ENGINEERING
+    licence: NOASSERTION
+    language: null
+    use: "particle-in-cell plasma simulation"
+    absorption: "Use as validated calculation/simulation/materials engines and data sources through provenance-aware adapters; do not merge raw scientific code into Genesis."
+    migration_mode: SCIENTIFIC_DEPENDENCY_OR_ADAPTER
+    status: MAPPED_NOT_ABSORBED
+  - name: no-ai-slop
+    repository: jayprophit/no-ai-slop
+    upstream: no-ai-slop
+    project: Pi-Agent
+    layer: SECURITY_AND_IDENTITY
+    domain: AETHERIUS_SECURITY_IDENTITY_PROVENANCE
+    licence: MIT
+    language: null
+    use: "security/identity/provenance capability reference"
+    absorption: "Reuse standards/cryptographic libraries where appropriate; reimplement control-plane policy; never invent cryptography from scratch."
+    migration_mode: DEPENDENCY_STANDARD_OR_REFERENCE
+    status: MAPPED_NOT_ABSORBED

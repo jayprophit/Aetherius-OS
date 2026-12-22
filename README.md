@@ -749,3 +749,10 @@ This repository follows the Aetherius OS open-core multi-licence model:
 AGPL-3.0-or-later by default, Apache-2.0 for designated foundation paths, and
 commercial terms for designated modules. See [LICENSE](LICENSE) and
 [LICENSING.md](LICENSING.md).
+
+## Estate maps and inspiration
+
+- [Fork Absorption Map](docs/FORK-ABSORPTION-MAP.md) — every forked repository routed to one project and one layer.
+- [Platform Layers](docs/PLATFORM-LAYERS.md) — containers, Docker containers, front end, back end, full stack, database, network, blockchain, Nostr/onion router.
+- [Inspiration Register](docs/INSPIRATION-REGISTER.md) — science, technology, inventions/patents, theories, fiction, film, anime, games, books, history and art (clearly labelled; inspiration only).
+- [Live Research Feed](docs/LIVE-RESEARCH-FEED-2026-12-22.md) — public web/HN/arXiv/Wikipedia/YouTube-RSS scan and live URL checks.
