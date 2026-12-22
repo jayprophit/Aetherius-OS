@@ -1,0 +1,58 @@
+name: Deploy web app (GitHub Pages)
+
+# Publishes the Aetherius OS web shell as a real URL:
+#   https://<owner>.github.io/Aetherius-OS/
+# The same PWA then installs/runs in a browser on Windows, macOS, Linux,
+# ChromeOS, Android, iOS/iPadOS and Raspberry Pi OS. The Pages site is
+# enabled by configure-pages (enablement: true) on first run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, "deploy/pages-*"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build web shell for the Pages sub-path
+        env:
+          AETHERIUS_WEB_BASE: /${{ github.event.repository.name }}/
+          AETHERIUS_BUILD_ID: ${{ github.sha }}
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

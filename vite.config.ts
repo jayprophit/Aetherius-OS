@@ -39,6 +39,9 @@ function pwaPrecache(): Plugin {
 
 export default defineConfig(() => {
     return {
+      // Sub-path hosting (e.g. GitHub Pages at /Aetherius-OS/) sets this;
+      // local dev, tests and root-hosted builds stay '/'.
+      base: process.env.AETHERIUS_WEB_BASE || '/',
       server: {
         port: 3000,
         host: '0.0.0.0',
