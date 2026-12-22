@@ -56,6 +56,111 @@ function number(env) {
   return Number.isFinite(value) ? value : 0;
 }
 
+// Directories below are gitignored nested repositories (not part of this repo's
+// history); a fresh checkout has no apps/<dir> for them, but the catalogue must
+// stay identical everywhere. Snapshot of their manifest-derived entries; values
+// read from disk win whenever the directory is present.
+const EXTERNAL_APP_SNAPSHOT = [
+  {
+    "directory": "Food Wiki App",
+    "packageName": null,
+    "aetheriusSlice": false,
+    "id": "food-wiki-app",
+    "name": "Food Wiki App",
+    "kind": "placeholder",
+    "description": "A project folder reserved for the Food Wiki / FaturaWiki application. It contains a single empty design directory and nothing else.",
+    "status": "NOT_STARTED",
+    "lastVerified": "2026-10-20",
+    "hasSource": false,
+    "testFiles": 0,
+    "testScript": null
+  },
+  {
+    "directory": "IDE-Workspace",
+    "packageName": null,
+    "aetheriusSlice": false,
+    "id": "ide-workspace",
+    "name": "IDE-Workspace",
+    "kind": "product",
+    "description": "The Aetherius IDE supervisor surface and its Python bridge host. A Vite front end under workspace/app, with a Python integration layer that exercises the bridge under workspace/integration.",
+    "status": "VERIFIED",
+    "lastVerified": "2026-10-20",
+    "hasSource": false,
+    "testFiles": 0,
+    "testScript": null
+  },
+  {
+    "directory": "LedgerLands",
+    "packageName": "ledgerlands",
+    "aetheriusSlice": false,
+    "id": "ledgerlands",
+    "name": "LedgerLands",
+    "kind": "product",
+    "description": "Aetherius OS property-trading strategy and GameFi application. An npm-workspaces monorepo with a Fastify server-authoritative API, a React/Vite gameplay UI, a deterministic game engine, a double-entry ledger and a Prisma/PostgreSQL persistence schema.",
+    "status": "VERIFIED",
+    "lastVerified": "2026-10-20",
+    "hasSource": true,
+    "testFiles": 0,
+    "testScript": "npm run test --workspaces --if-present"
+  },
+  {
+    "directory": "Multi-Cross-Platform-Trading-Bot",
+    "packageName": "@aetherius/trading-bot",
+    "aetheriusSlice": true,
+    "id": "trading-bot",
+    "name": "Multi-Cross-Platform Trading Bot",
+    "kind": "application",
+    "description": "A paper-only trading bot slice: an SMA crossover strategy, an integer-cent paper broker with commissions, idempotent client order ids, hard risk limits, a daily-loss kill switch, a deterministic backtest and an audit trail. No live exchange adapter is claimed.",
+    "status": "PARTIAL",
+    "lastVerified": "2026-11-02",
+    "hasSource": true,
+    "testFiles": 2,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
+    "directory": "Poietek",
+    "packageName": "poietek-studio",
+    "aetheriusSlice": false,
+    "id": "poietek",
+    "name": "Poietek",
+    "kind": "product",
+    "description": "Poietek Studio: a local-first cross-platform creative production system with a Tauri desktop shell, a web preview build, and a native audio core. Canonical creative surface of the Aetherius ecosystem.",
+    "status": "VERIFIED",
+    "lastVerified": "2026-10-20",
+    "hasSource": true,
+    "testFiles": 0,
+    "testScript": "npm run typecheck:core && node ./scripts/prepare-core-tests.mjs && node --test tests/*.test.js"
+  },
+  {
+    "directory": "aetherion-engine",
+    "packageName": null,
+    "aetheriusSlice": false,
+    "id": "aetherion-engine",
+    "name": "aetherion-engine",
+    "kind": "engine",
+    "description": "Design seed and corpus-derived requirements for the aetherion engine: video, graphics, audio and game engine in one runtime.",
+    "status": "NOT_STARTED",
+    "lastVerified": "2026-10-27",
+    "hasSource": false,
+    "testFiles": 0,
+    "testScript": null
+  },
+  {
+    "directory": "football-card-game",
+    "packageName": "football-card-game",
+    "aetheriusSlice": false,
+    "id": "football-card-game",
+    "name": "football-card-game",
+    "kind": "product",
+    "description": "Football card game in the style of chess, with an AI coaching dashboard and a database schema.",
+    "status": "PARTIAL",
+    "lastVerified": "2026-10-20",
+    "hasSource": true,
+    "testFiles": 0,
+    "testScript": "react-scripts test"
+  }
+];
+
 const entries = [];
 
 for (const dirName of readdirSync(APPS).sort()) {
@@ -101,6 +206,11 @@ for (const dirName of readdirSync(APPS).sort()) {
 // ICU data and locale, so the Windows and Linux outputs diverged and the
 // byte-identical catalogue test failed only in CI. This comparator is
 // stable on every host Node runs on.
+const seenDirectories = new Set(entries.map((entry) => entry.directory));
+for (const entry of EXTERNAL_APP_SNAPSHOT) {
+  if (!seenDirectories.has(entry.directory)) entries.push(entry);
+}
+
 entries.sort((a, b) => (a.directory < b.directory ? -1 : a.directory > b.directory ? 1 : 0));
 
 function js(value) {
