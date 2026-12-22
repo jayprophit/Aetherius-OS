@@ -1,5 +1,8 @@
 # AI Productivity Platform - Comprehensive Documentation v2.0
 
+> **AI assistance disclosure:** This project was built with the assistance of AI coding assistants under the direction and review of Jonathan Powell. AI tools are not authors or copyright holders. See [AI_ASSISTANCE.md](AI_ASSISTANCE.md) and [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md) for details.
+
+
 > **Status: historical design document, not a build claim.**
 >
 > This README describes an early, aspirational vision. It is retained for
@@ -739,3 +742,10 @@ A unified AI productivity platform that integrates and reimplements multiple AI 
 - User guides and tutorials
 
 This documentation will continue to evolve as the project develops, with all changes tracked in the Change History section.
+
+## Licence
+
+This repository follows the Aetherius OS open-core multi-licence model:
+AGPL-3.0-or-later by default, Apache-2.0 for designated foundation paths, and
+commercial terms for designated modules. See [LICENSE](LICENSE) and
+[LICENSING.md](LICENSING.md).

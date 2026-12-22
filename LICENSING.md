@@ -8,6 +8,13 @@ licences.
 Copyright (C) 2026 The Aetherius OS Authors. All rights reserved except as
 expressly granted below.
 
+## AI assistance
+
+Parts of this repository were written with the assistance of AI coding tools
+under the direction and review of the copyright holder. AI tools are not
+authors or copyright holders and do not change the licence of any file. See
+[`README.md`](README.md) for the AI assistance disclosure.
+
 ## The model in one sentence
 
 Aetherius OS is **open-core**: the foundation is Apache-2.0, the default OS and
