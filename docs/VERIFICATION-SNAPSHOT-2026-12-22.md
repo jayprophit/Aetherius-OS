@@ -1,0 +1,52 @@
+# Verification snapshot — 2026-12-22
+
+This file records what was actually run after the AI-disclosure, licensing, fork-routing, inspiration-register and live-research changes. It is evidence of checks, not a claim that every repository is production-ready.
+
+## Local checks (iPad Python 3.14 runtime)
+
+| Check | Result | Notes |
+|---|---|---|
+| `tools/verify_research_registers.py` | PASS | 353 forks, 11 projects, 22 layers, 9 requested cross-cutting layers present, 0 errors |
+| Pi-Agent `harness/tests` (pytest installed only into workspace `.pydeps`) | PASS | 452 passed, 30 subtests passed in 62.25s |
+| Pi-Agent `harness/tests/test_evidence_paths.py` after `__test__ = False` fix | PASS | 4 passed, 3 subtests in 0.10s |
+| Aetherius-OS `research/build86/hal/test_hal.py` | PASS | All HAL no-phantom/simulated-device checks passed; exited 0 |
+| Aetherius-OS compileall (`kernel`, `research/build85`, `research/build86`, `tools`) | PASS | exit 0 |
+| Agent-Bridge `tests/test_realtime.py` after timer-resolution test fix | PASS | 15 passed in 0.12s |
+| hive-mind `python3 -m compileall -q scripts` | PASS | exit 0 |
+| hive-mind `python3 scripts/doctor.py --json` | non-zero/expected warnings | local runtime lacks optional external tools; CI cross-OS smoke is the environment check |
+| Docs raw-file reachability (9 updated core repos + Aetherius-OS docs/tool) | PASS | all checked raw GitHub URLs returned HTTP 200 |
+
+## Not run locally (with reason)
+
+- **Node/vitest/Playwright suites (Aetherius-OS JS, IDE-Workspace, Materials, Poietek, Nivo/etc.)** — no Node/npm on iPad; delegated to GitHub Actions and recorded below.
+- **Genesis-Model PyTorch tests** — `ImportError: No module named 'torch'` locally (native wheel unavailable on iOS); GitHub Actions CPU CI ran green on the docs/licence commit (`Genesis-Model CI` success).
+- **Aetherius-OS kernel numpy tests** — `ModuleNotFoundError: No module named 'numpy'` locally; CI kernel-tests job is the runner of record.
+- **Social platforms (TikTok, Instagram, X)** — anonymous pages returned HTML shells/login walls; not scraped or bypassed. Official APIs/owner exports needed for useful data.
+- **Agent-Bridge full 2205-test suite locally** — CI Windows runner executes it; two failures found and fixed in this pass (see below).
+
+## CI status at time of writing
+
+| Repo / workflow | Result | Notes |
+|---|---|---|
+| Aetherius-OS — Aetherius OS + Pages deploy | SUCCESS | commit 5bd2d1b (repo maps + inspiration + live feed) |
+| Pi-Agent — validate | SUCCESS | commit b51bd21 (`__test__ = False` test collection fix) |
+| Genesis-Model — CI | SUCCESS | commit e6efbf6 (AI disclosure + AGPL licence) |
+| hive-mind-rea-template — verify-repo | SUCCESS | commits 4cc2685 and 3e8f32d (CI fix + disclosure/licence) |
+| IDE-Workspace — Pages deploy | SUCCESS | commit 6a5de64 |
+| Genesis — Graph Update | SUCCESS | commit 66e3b90 |
+| Agent-Bridge — ci | in progress / rerun | 2205 passed after licence-hygiene fix; timing assertion fixed in bb2824e, rerun of 15 realtime tests local PASS |
+| Materials-Atlas-Table-Codex---MAT — generated freshness | fix pushed cfc8566 | publication chapter + source-navigation SHA refreshed; full CI rerun after fix |
+
+## Fixes made because tests failed
+
+1. **Agent-Bridge `test_secret_hygiene`** forbade `LICENSE` without owner approval; updated to assert the owner-approved AGPL-3.0-or-later licence, AI_ASSISTANCE.md, README disclosure and pyproject licence.
+2. **Agent-Bridge `test_realtime`** asserted `model_ttft_ms > 0.0`; Windows runner timer resolution produced same-tick `0.0`. Updated to non-negative/ordered latency assertions.
+3. **Pi-Agent pytest collection** pulled in imported helper `test_reference_valid` as a test; marked `__test__ = False`.
+4. **Materials generated indexes** went stale when README changed; refreshed chapter body/hash and source-navigation input hash.
+
+## Live data checks (2026-12-22)
+
+- GitHub API live inventory: 615 repositories owned, 353 forks mapped.
+- Public web probes: Hacker News Algolia, arXiv API, Wikipedia REST summaries, Lobsters RSS, YouTube channel RSS (two stale channel IDs returned 404 and were skipped), and 5 live GitHub Pages URLs (all HTTP 200).
+- Feed details: `docs/LIVE-RESEARCH-FEED-2026-12-22.md`.
+- Social platform access limits documented in the same feed; no credentials reused and no CAPTCHA/anti-bot bypass.

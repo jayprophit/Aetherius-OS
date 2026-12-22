@@ -756,3 +756,4 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 - [Platform Layers](docs/PLATFORM-LAYERS.md) — containers, Docker containers, front end, back end, full stack, database, network, blockchain, Nostr/onion router.
 - [Inspiration Register](docs/INSPIRATION-REGISTER.md) — science, technology, inventions/patents, theories, fiction, film, anime, games, books, history and art (clearly labelled; inspiration only).
 - [Live Research Feed](docs/LIVE-RESEARCH-FEED-2026-12-22.md) — public web/HN/arXiv/Wikipedia/YouTube-RSS scan and live URL checks.
+- [Verification Snapshot](docs/VERIFICATION-SNAPSHOT-2026-12-22.md) — what was tested locally/CI, failures fixed and limits.
