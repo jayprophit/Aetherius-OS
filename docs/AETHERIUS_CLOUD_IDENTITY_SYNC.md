@@ -64,3 +64,27 @@ Owner direction: all projects must sync and share **one unique login** and **one
 - Keycloak/Postgres are only entries in the self-host compose; **nothing started or configured**; no account exists; no sync code exists.
 - Web URLs live: `https://jayprophit.github.io/Aetherius-OS/` and `https://jayprophit.github.io/IDE-Workspace/` (static, no login yet).
 - This document is the plan of record; no completion is claimed.
+
+## 7. Managed cloud options — Supabase, Firebase, Vercel (owner direction, 2026-12-22)
+
+The CLOUD-1..7 design is provider-neutral. Two implementation routes:
+
+### Route A — managed (fastest; Supabase + Vercel)
+| Need | Service | Notes |
+|---|---|---|
+| One login (email, Google, Apple, passkeys) | **Supabase Auth** | OIDC/OAuth provider; same account across web/IDE/desktop/mobile; refresh tokens; free tier includes social providers |
+| One synced profile (Postgres) | **Supabase Postgres** with row-level security; `profile_items` table enforces `user_id = auth.uid()` | RLS means the client never sees another user's rows; `updated_at` + `rev` for conflict copies; Realtime optional for live cross-device updates |
+| Avatar/blob storage | **Supabase Storage** (RLS buckets) | public avatar + private attachments |
+| Hosting / functions | **Vercel** (web/IDE preview + serverless API routes) or GitHub Pages (already live) | Vercel preview deployments per branch; serverless routes can hold OAuth callbacks + sync API |
+| Keys | Supabase **URL + anon (publishable) key** are client-safe; **service_role key and DB password are server secrets only** — added in GitHub/Vercel Secrets, never committed or pasted into chat | free tiers first; no paid plans without owner approval |
+
+### Route B — self-hosted (no vendor lock-in; what the repo already lists)
+Keycloak + Postgres + a small Sync API from `deploy/selfhost/docker-compose.yml` on an owner VPS (~£3–5/mo). Full control, but more moving parts and one server to run.
+
+### Firebase (alternative to Supabase)
+Firebase Auth + Firestore/Storage + Cloud Functions covers the same features; choose Firebase instead of Supabase only if Apple/Google sign-in or Firestore realtime is preferred. Do not use two identity providers for the same users.
+
+### Decision
+Start **Route A (Supabase Auth + Postgres/RLS)** for the identity/profile MVP while both web URLs stay on GitHub Pages; add Vercel only when server-side endpoints are needed. Aetherius ONE IDE/desktop/mobile reuse the same Supabase project so it is genuinely **one account and one profile** everywhere.
+
+Owner-provided inputs needed to start CLOUD-1: create the Supabase project (free tier), set site redirect URLs later; put only `SUPABASE_URL` + `SUPABASE_ANON_KEY` into app config / repo Actions secrets; keep `SERVICE_ROLE_KEY` out of the browser and out of chat. No payments are made by the agent.
