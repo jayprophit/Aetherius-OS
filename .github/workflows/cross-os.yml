@@ -7,7 +7,7 @@ name: Cross-OS verify
 on:
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [master, "ci/**"]
 
 permissions:
   contents: read
