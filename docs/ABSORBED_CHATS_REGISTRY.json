@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 5,
+  "version": 6,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1060,6 +1060,121 @@
         "AC-12"
       ],
       "scope_notes": "Only later portion of chat loaded; book docx was a skeleton (one paragraph/chapter) not a capability claim; all earlier overstatements corrected (speculative/medical/energy claims); proposals only."
+    },
+    {
+      "id": "AC-17",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis / Aetherius — AI Protocol Ecosystem",
+      "chat_title": "AI Protocols Comparison",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/69664d1b-0498-8325-97f4-d597ba6a1e8a",
+      "date": "no date stamp shown (absorbed 2026-12-23)",
+      "conversation_doc": "docs/GENESIS_AI_PROTOCOL_ECOSYSTEM_CONVERSATION_2026-12-23.md",
+      "handoff_doc": "docs/GENESIS_AI_PROTOCOL_ECOSYSTEM_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_AI_PROTOCOL_ECOSYSTEM_CONVERSATION_2026-12-23.md (pointer in other repos)",
+      "aetherius_os_commit": "8cd928d17e2a9cb8c1e27aab4ec5a844f9d73765",
+      "genesis_commit": "da82a0237034f7c1b8f57077568a35e5cd252b97",
+      "aetherius_os_handoff_commit": "4595e3dca3f487dd963ffe0c73ffb19587a500b1",
+      "genesis_handoff_commit": "a42543426675b6860486b4956106872e6bea8769",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "protocol map sections 81–100 (education/skill transfer, apprenticeship/imitation, marketplaces, self-healing/maintenance, energy/sustainability, culture, collective creation, archival/preservation, succession, end-of-life/sunset, minimal Civilization-Safe Core, unknown/uncertainty/epistemic control, truth maintenance, formal logic/maths, scientific integrity, beyond-model safety, human-AI responsibility, non-exploitative human modelling, meta-stability, final meta-protocols)",
+        "accuracy rule: real standards (MCP, A2A) vs patterns (RAG, GraphRAG) vs CS infra (CRDT/RPC/pub-sub/Saga/OAuth/OIDC) vs research architectures (SOAR/ACT-R/GWT/WBE) vs Genesis proposed protocols vs speculative",
+        "retrieval/context/memory map",
+        "agent communication & Agent Communication Fabric",
+        "reasoning/planning styles",
+        "formal reasoning",
+        "cognitive architectures (no consciousness claims)",
+        "learning/adaptation",
+        "gated self-maintenance/self-improvement",
+        "goals/values/motivation",
+        "governance/safety/human control",
+        "layered security",
+        "privacy",
+        "identity & authorization (+ persona persistence/lineage proposals)",
+        "data provenance & truth management",
+        "uncertainty/unknown handling states",
+        "tool use & execution",
+        "planning-to-execution",
+        "workflows & state machines",
+        "agent scheduling & compute management",
+        "multi-agent coordination",
+        "event bus / AI nervous system",
+        "determinism/replay/debugging",
+        "observability/AI Ops",
+        "evaluation",
+        "model runtime & distribution",
+        "multimodal systems",
+        "voice",
+        "computer use/GUI control",
+        "files & documents object protocols",
+        "connectors",
+        "cross-device/local-first CRDT",
+        "artifacts + manifest",
+        "protocol meta-layer",
+        "protocol registry schema & status values",
+        "scientific & research AI",
+        "physics/material labelling",
+        "biological/neural systems",
+        "quantum/neuromorphic/alternative compute",
+        "world models & simulation",
+        "robotics & embodied AI",
+        "human-AI interaction",
+        "avatars & personas",
+        "economics & marketplaces",
+        "education",
+        "collaborative creation",
+        "archiving & preservation",
+        "succession & long-lived agents",
+        "end-of-life",
+        "failure & recovery",
+        "environmental/resource awareness",
+        "cultural & language context",
+        "semantic layer",
+        "AI constitution/governance layer",
+        "collective intelligence",
+        "post-model experimental ideas",
+        "Core AI Kernel",
+        "10-stage agent execution pipeline",
+        "Universal Interoperability Stack",
+        "Genesis/Aetherius relationship",
+        "Agent Bridge relationship",
+        "next research task (verify real standards)",
+        "verified protocol registry categories A–F",
+        "GEN-/EXT-/AI- namespacing",
+        "registry JSON schema",
+        "protocols/ repository structure",
+        "8-phase implementation priority",
+        "protocol abstraction layer",
+        "final instruction"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-08",
+        "AC-11",
+        "AC-13",
+        "AC-14",
+        "AC-15"
+      ],
+      "scope_notes": "Only later portion of chat loaded; compiled handoff §1–68 + protocol sections 81–100 reproduced in full; most acronyms are proposed labels not standards; verification pass is the required next step; proposals only."
     }
   ],
   "mapping_matrix": {
@@ -1075,7 +1190,8 @@
       "AC-13",
       "AC-14",
       "AC-15",
-      "AC-16"
+      "AC-16",
+      "AC-17"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1083,7 +1199,8 @@
       "AC-10",
       "AC-12",
       "AC-13",
-      "AC-16"
+      "AC-16",
+      "AC-17"
     ],
     "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
       "AC-03",
@@ -1095,7 +1212,8 @@
       "AC-13",
       "AC-14",
       "AC-15",
-      "AC-16"
+      "AC-16",
+      "AC-17"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1105,7 +1223,8 @@
       "AC-13",
       "AC-14",
       "AC-15",
-      "AC-16"
+      "AC-16",
+      "AC-17"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1118,11 +1237,14 @@
     ],
     "GENESIS_OMNISYNTHESIS_HANDOFF": [
       "AC-16"
+    ],
+    "GENESIS_AI_PROTOCOL_ECOSYSTEM_HANDOFF": [
+      "AC-17"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
