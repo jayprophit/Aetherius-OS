@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 2,
+  "version": 3,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -8,7 +8,17 @@
     "conversation_doc": "docs/<NAME>_CONVERSATION_<DATE>.md (transcript / absorbed content)",
     "handoff_doc": "docs/<NAME>_HANDOFF.md (derived structured handoff; labelled derived where ChatGPT's own handoff was unavailable)",
     "pointer_doc": "same filename in other ecosystem repos, containing a link to Aetherius-OS",
-    "status_labels": ["PROPOSED", "DESIGNED", "PARTIAL", "IMPLEMENTED", "TESTED", "VERIFIED", "BLOCKED", "DEPRECATED", "OBSOLETE"],
+    "status_labels": [
+      "PROPOSED",
+      "DESIGNED",
+      "PARTIAL",
+      "IMPLEMENTED",
+      "TESTED",
+      "VERIFIED",
+      "BLOCKED",
+      "DEPRECATED",
+      "OBSOLETE"
+    ],
     "global_status": "All absorbed material is proposal/research/design only unless an entry says otherwise. No implementation or verification is claimed by absorption."
   },
   "entries": [
@@ -23,11 +33,69 @@
       "handoff_doc": null,
       "pointer_doc": "docs/AI_OS_ARCHITECTURE_INVENTORY.md (pointer text in other repos)",
       "aetherius_os_commit": "d554ef9c82949e894c20f2d9075091a6749a44cd",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["AI OS layers", "core AI apps", "desktop interface", "model architecture", "inference engine", "cognitive architecture", "memory", "knowledge/research", "agents", "continuous engineering protocol", "training", "multimodal", "productivity", "software engineering", "science", "robotics/IoT", "creative", "business", "education", "social", "health/accessibility", "cybersecurity", "kernel/firmware/hardware", "interoperability", "settings", "configuration files", "daemons", "cross-platform", "operating modes", "emerging tech", "commonly-missed capabilities", "checklist", "reference ecosystems", "Aetherius ecosystem integration"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-11"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "AI OS layers",
+        "core AI apps",
+        "desktop interface",
+        "model architecture",
+        "inference engine",
+        "cognitive architecture",
+        "memory",
+        "knowledge/research",
+        "agents",
+        "continuous engineering protocol",
+        "training",
+        "multimodal",
+        "productivity",
+        "software engineering",
+        "science",
+        "robotics/IoT",
+        "creative",
+        "business",
+        "education",
+        "social",
+        "health/accessibility",
+        "cybersecurity",
+        "kernel/firmware/hardware",
+        "interoperability",
+        "settings",
+        "configuration files",
+        "daemons",
+        "cross-platform",
+        "operating modes",
+        "emerging tech",
+        "commonly-missed capabilities",
+        "checklist",
+        "reference ecosystems",
+        "Aetherius ecosystem integration"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
       "scope_notes": "Pasted twice in the prompt; stored once (deduplicated); source-favicon lines and utm_source params stripped."
     },
     {
@@ -41,11 +109,60 @@
       "handoff_doc": null,
       "pointer_doc": "docs/COMMUNICATION_OS_ARCHITECTURE_INVENTORY.md (pointer text in other repos)",
       "aetherius_os_commit": "3a6059f3b0b1cafadfc7ace0affb2888193754c0",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["communication layers", "core communication apps", "messaging", "email", "voice/telecom", "video/conferencing", "social", "enterprise", "broadcasting", "radio/wireless", "satellite/space", "decentralised communication", "AI communication", "M2M/IoT/robotics", "emergency/public safety", "accessibility", "file/data communication", "protocols/standards", "kernel/hardware", "middleware", "multimedia engines", "security/privacy", "settings", "configuration files", "databases", "plugins", "cross-platform", "deployment modes", "advanced mechanisms", "emerging technologies", "developer/test apps", "benchmark products", "Aetherius Communication Engine COM-001..COM-040"],
-      "mapped_inventories": ["COMMUNICATION_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-01", "AC-03"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "communication layers",
+        "core communication apps",
+        "messaging",
+        "email",
+        "voice/telecom",
+        "video/conferencing",
+        "social",
+        "enterprise",
+        "broadcasting",
+        "radio/wireless",
+        "satellite/space",
+        "decentralised communication",
+        "AI communication",
+        "M2M/IoT/robotics",
+        "emergency/public safety",
+        "accessibility",
+        "file/data communication",
+        "protocols/standards",
+        "kernel/hardware",
+        "middleware",
+        "multimedia engines",
+        "security/privacy",
+        "settings",
+        "configuration files",
+        "databases",
+        "plugins",
+        "cross-platform",
+        "deployment modes",
+        "advanced mechanisms",
+        "emerging technologies",
+        "developer/test apps",
+        "benchmark products",
+        "Aetherius Communication Engine COM-001..COM-040"
+      ],
+      "mapped_inventories": [
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-01",
+        "AC-03"
+      ],
       "scope_notes": "Pasted twice; stored once. COM-001..COM-040 are proposed IDs."
     },
     {
@@ -59,11 +176,50 @@
       "handoff_doc": null,
       "pointer_doc": "docs/ENCRYPTED_OS_ARCHITECTURE_INVENTORY.md (pointer text in other repos)",
       "aetherius_os_commit": "6a2316b4b2e01d7412dc8e789096f7ee33de5a1e",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["reference encrypted/security OSes", "19-layer EOS architecture", "163+ proposed native apps ENC-APP-001..165", "hardware security", "boot/firmware/kernel", "cryptographic engine", "encryption coverage", "key management", "identity/authentication", "encrypted networking", "isolation/compartmentalisation", "settings/security profiles", "software references", "AI security", "blockchain/decentralised", "enterprise security", "cross-platform", "emerging crypto technologies", "commonly overlooked mechanisms", "technology stack", "Aetherius Security Core", "roadmap", "standards"],
-      "mapped_inventories": ["ENCRYPTED_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-01", "AC-10"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "reference encrypted/security OSes",
+        "19-layer EOS architecture",
+        "163+ proposed native apps ENC-APP-001..165",
+        "hardware security",
+        "boot/firmware/kernel",
+        "cryptographic engine",
+        "encryption coverage",
+        "key management",
+        "identity/authentication",
+        "encrypted networking",
+        "isolation/compartmentalisation",
+        "settings/security profiles",
+        "software references",
+        "AI security",
+        "blockchain/decentralised",
+        "enterprise security",
+        "cross-platform",
+        "emerging crypto technologies",
+        "commonly overlooked mechanisms",
+        "technology stack",
+        "Aetherius Security Core",
+        "roadmap",
+        "standards"
+      ],
+      "mapped_inventories": [
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-01",
+        "AC-10"
+      ],
       "scope_notes": "Pasted twice; stored once. ENC-APP IDs are proposed inventory identifiers."
     },
     {
@@ -78,11 +234,48 @@
       "pointer_doc": "docs/GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17.md (pointer in other repos; file content in other repos is pointer under legacy name GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17.md)",
       "aetherius_os_commit": "ec0b1137f16416f4f57c90d7e826208b957c8e5f",
       "genesis_commit": "c82977df31696386c1a1a1404e41be8ba7615ada",
-      "repos_full_copy": ["Aetherius-OS", "Genesis"],
-      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["ZION OS final consolidation", "spatial OS", "unified pointer input", "SpatialSurface", "radial/constellation menus", "home/launcher", "groups/decks", "rooms/workspaces", "persistence", "runtime adapters", "permissions/sandbox", "Architect Mode", "selectable pathways/popups", "AI action API", "collaboration protocol", "renderer separation XR", "accessibility", "performance", "tests", "Codex integration prompt", "33-section inheritance handoff", "scientific/status correction (prototype vs implemented)"],
-      "mapped_inventories": ["GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"],
-      "related": ["AC-05"],
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "ZION OS final consolidation",
+        "spatial OS",
+        "unified pointer input",
+        "SpatialSurface",
+        "radial/constellation menus",
+        "home/launcher",
+        "groups/decks",
+        "rooms/workspaces",
+        "persistence",
+        "runtime adapters",
+        "permissions/sandbox",
+        "Architect Mode",
+        "selectable pathways/popups",
+        "AI action API",
+        "collaboration protocol",
+        "renderer separation XR",
+        "accessibility",
+        "performance",
+        "tests",
+        "Codex integration prompt",
+        "33-section inheritance handoff",
+        "scientific/status correction (prototype vs implemented)"
+      ],
+      "mapped_inventories": [
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-05"
+      ],
       "scope_notes": "Only the later portion of the chat was loaded ('Loading older messages…' could not be scrolled); the conversation's own 33-section handoff is captured in full."
     },
     {
@@ -97,11 +290,36 @@
       "pointer_doc": "docs/GENESIS_SPATIAL_OS_CONVERSATION_2025-12-19.md (pointer in other repos)",
       "aetherius_os_commit": "4452408de4c5221f0df59f637c03c9209070b7d6",
       "genesis_commit": "db82b8cd9850398f0ade12cac65de5af1f9a2e5f",
-      "repos_full_copy": ["Aetherius-OS", "Genesis"],
-      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["AI co-pilot capability/command model (AICapability/AICommand/AICoPilot)", "multi-user shared space (ZionUser, WorkspaceEvent, transport)", "AR/holographic renderer interface", "gesture mapping", "final architecture layers", "feature matrix", "zion_os/ repo tree", "unified PointerEvent", "five modes", "build/run commands"],
-      "mapped_inventories": ["GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"],
-      "related": ["AC-04"],
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "AI co-pilot capability/command model (AICapability/AICommand/AICoPilot)",
+        "multi-user shared space (ZionUser, WorkspaceEvent, transport)",
+        "AR/holographic renderer interface",
+        "gesture mapping",
+        "final architecture layers",
+        "feature matrix",
+        "zion_os/ repo tree",
+        "unified PointerEvent",
+        "five modes",
+        "build/run commands"
+      ],
+      "mapped_inventories": [
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-04"
+      ],
       "scope_notes": "Only later portion loaded; includes 'FINAL CONSOLIDATION + HANDOFF' for ZION OS; prototype Dart/Flutter code only."
     },
     {
@@ -116,11 +334,41 @@
       "pointer_doc": "docs/AETHERIUS_AI_BUSINESS_SMART_CONTRACTS_CONVERSATION_2025-11-08.md (pointer in other repos)",
       "aetherius_os_commit": "7cc7611e1ad4a2776a4720bffb9681f2e6781ead",
       "aetherius_os_handoff_commit": "33c4d50c9041e184396c61b75a8458c4418794b3",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["multi-agent multi-model AI organisation", "independent verification & client protection", "departments/structure", "QA independence", "model diversity", "ORG-01..ORG-12 gap table", "cloud infrastructure implications", "dispute panel", "feasibility assessment", "three products to build first", "five risks", "Aetherius AI Business + Aetherius Contract & Commerce", "chat export request"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-09", "AC-10"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "multi-agent multi-model AI organisation",
+        "independent verification & client protection",
+        "departments/structure",
+        "QA independence",
+        "model diversity",
+        "ORG-01..ORG-12 gap table",
+        "cloud infrastructure implications",
+        "dispute panel",
+        "feasibility assessment",
+        "three products to build first",
+        "five risks",
+        "Aetherius AI Business + Aetherius Contract & Commerce",
+        "chat export request"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-09",
+        "AC-10"
+      ],
       "scope_notes": "Downloadable ChatGPT files were not retrievable; derived handoff supplied. Earlier thread portion partial per ChatGPT's own export notice; only later page loaded on device."
     },
     {
@@ -135,11 +383,37 @@
       "pointer_doc": "docs/AETHERIUS_GENESIS_RESEARCH_CONVERSATION_2026-11-08.md (pointer in other repos)",
       "aetherius_os_commit": "62b9203fcdfad572e022e1bd7623893b5ba35e95",
       "aetherius_os_handoff_commit": "51c3b17587a7b94afa14cb048b3ddb00276a3efa",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["GENESIS MODEL OPTIMISATION GATE (no pruning until validated baseline)", "development order Build→Train→Evaluate→Stabilise→Optimise→Retest→Deploy", "Model Factory training-algorithm interface", "Dust Q Labs paper", "activation-space perturbation", "VQPU-style experiment matrix A–D", "research directions table (Byte+EOT, HybridAgent, Grassmann Flows, Mamba, pruning, quantisation)", "BF16/GTX 1050 Ti constraint", "deterministic seeds/independent checkpoints", "research filing path"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-01"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "GENESIS MODEL OPTIMISATION GATE (no pruning until validated baseline)",
+        "development order Build→Train→Evaluate→Stabilise→Optimise→Retest→Deploy",
+        "Model Factory training-algorithm interface",
+        "Dust Q Labs paper",
+        "activation-space perturbation",
+        "VQPU-style experiment matrix A–D",
+        "research directions table (Byte+EOT, HybridAgent, Grassmann Flows, Mamba, pruning, quantisation)",
+        "BF16/GTX 1050 Ti constraint",
+        "deterministic seeds/independent checkpoints",
+        "research filing path"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-01"
+      ],
       "scope_notes": "Only later portion loaded. ChatGPT export said verbatim transcript incomplete, 40 image attachments referenced, not embedded."
     },
     {
@@ -154,11 +428,62 @@
       "pointer_doc": "docs/AETHERIUS_CLOUD_FABRIC_CONVERSATION_2025-11-08.md (pointer in other repos)",
       "aetherius_os_commit": "84860c5386c7395843f5e437c8e3b9433cc10646",
       "aetherius_os_handoff_commit": "04be45cadf7af5fca72b86c5ee4b75fab3bab760",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["verified £0/freemium provider baseline (Drive/OneDrive/Proton/Box, GitHub, Cloudflare Workers/R2/D1/Workers AI, Vercel/Deno/Netlify/Koyeb/Render, Neon/Turso/Supabase/Upstash/Hugging Face)", "gap analysis table", "MASTER HANDOFF / BUILD PROMPT sections 1–37", "cost policy LEVEL0–4, trial-only exclusion", "zero-surprise billing", "service classification", "provider registry schema", "storage routing", "unified namespace /Aetherius", "object registry", "dedup", "local-first DB + sync engine", "replication classes/tiers", "KeePass Credential Broker", "secret handling", "Provisioning/Bootstrap Agent", "HUMAN_GATE", "resumable provisioning", "IaC", "MCP architecture", "agent compute/AI router", "quota routing", "health states", "change detection", "portability", "security classes", "repo standard", "cloud dependency manifest", "dashboard", "backup/DR", "P0–P12 build priority", "tests", "required first output"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY", "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-09", "AC-10"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "verified £0/freemium provider baseline (Drive/OneDrive/Proton/Box, GitHub, Cloudflare Workers/R2/D1/Workers AI, Vercel/Deno/Netlify/Koyeb/Render, Neon/Turso/Supabase/Upstash/Hugging Face)",
+        "gap analysis table",
+        "MASTER HANDOFF / BUILD PROMPT sections 1–37",
+        "cost policy LEVEL0–4, trial-only exclusion",
+        "zero-surprise billing",
+        "service classification",
+        "provider registry schema",
+        "storage routing",
+        "unified namespace /Aetherius",
+        "object registry",
+        "dedup",
+        "local-first DB + sync engine",
+        "replication classes/tiers",
+        "KeePass Credential Broker",
+        "secret handling",
+        "Provisioning/Bootstrap Agent",
+        "HUMAN_GATE",
+        "resumable provisioning",
+        "IaC",
+        "MCP architecture",
+        "agent compute/AI router",
+        "quota routing",
+        "health states",
+        "change detection",
+        "portability",
+        "security classes",
+        "repo standard",
+        "cloud dependency manifest",
+        "dashboard",
+        "backup/DR",
+        "P0–P12 build priority",
+        "tests",
+        "required first output"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-09",
+        "AC-10"
+      ],
       "scope_notes": "Conversation export said transcript appears complete for visible chat; downloads not retrievable on device; provider limits are historical snapshot to re-verify."
     },
     {
@@ -173,11 +498,48 @@
       "pointer_doc": "docs/AETHERIUS_GENESIS_AI_CLOUD_WORKFORCE_CONVERSATION_2026-10-16.md (pointer in other repos)",
       "aetherius_os_commit": "798c3e6312d390dfee4821f15537c4a282bce7db",
       "aetherius_os_handoff_commit": "53c998b01b4a4b1f491f496e3e321f58f0e732b2",
-      "repos_full_copy": ["Aetherius-OS"],
-      "repos_pointer": ["Genesis", "Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["free-first phases: GroqCloud, OpenRouter, Google Jules, Cloudflare Workers/AI Gateway/secrets, Supabase Free", "phase-4 providers (Firebase Spark, Vercel AI Gateway, OpenCode Zen, Gemini, Oracle Always Free, NVIDIA Build, Cerebras)", "phase-5 paid APIs deferred", "credential naming scheme + storage destinations", "Free-First Provisioning instruction for Hermes/OpenCode", "Enterprise AI Workforce deep dive: identity vs model vs environment vs isolation", "environment options table", "Genesis org structure", "team sizes 2..50+", "role template library (18 departments)", "team configurations by work type", "five execution levels 0–4", "Windows WSL2/Podman local deploy + cloud control plane", "resource limits and RAM estimates", "coordination model", "VM decision by trust/risk", "10-stage milestone plan", "worker resource governor", "DBOS reference", "addendum + master handoff v2 references"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "AETHERIUS_CLOUD_FABRIC_HANDOFF"],
-      "related": ["AC-08", "AC-10"],
+      "repos_full_copy": [
+        "Aetherius-OS"
+      ],
+      "repos_pointer": [
+        "Genesis",
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "free-first phases: GroqCloud, OpenRouter, Google Jules, Cloudflare Workers/AI Gateway/secrets, Supabase Free",
+        "phase-4 providers (Firebase Spark, Vercel AI Gateway, OpenCode Zen, Gemini, Oracle Always Free, NVIDIA Build, Cerebras)",
+        "phase-5 paid APIs deferred",
+        "credential naming scheme + storage destinations",
+        "Free-First Provisioning instruction for Hermes/OpenCode",
+        "Enterprise AI Workforce deep dive: identity vs model vs environment vs isolation",
+        "environment options table",
+        "Genesis org structure",
+        "team sizes 2..50+",
+        "role template library (18 departments)",
+        "team configurations by work type",
+        "five execution levels 0–4",
+        "Windows WSL2/Podman local deploy + cloud control plane",
+        "resource limits and RAM estimates",
+        "coordination model",
+        "VM decision by trust/risk",
+        "10-stage milestone plan",
+        "worker resource governor",
+        "DBOS reference",
+        "addendum + master handoff v2 references"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "AETHERIUS_CLOUD_FABRIC_HANDOFF"
+      ],
+      "related": [
+        "AC-08",
+        "AC-10"
+      ],
       "scope_notes": "ChatGPT export said verbatim not guaranteed, reconstructed responses; 17 user/16 assistant turns; downloads not retrievable."
     },
     {
@@ -194,11 +556,36 @@
       "genesis_commit": "6bf1e94419eade6032264a7f323e4c63e7231834",
       "aetherius_os_handoff_commit": "4ab9e4f3ceab3201bd022f4f6a385394177d85a0",
       "genesis_handoff_commit": "2c36f1fc40f8c7167ed1a598ba920165119f6ee2",
-      "repos_full_copy": ["Aetherius-OS", "Genesis"],
-      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["critical additions: IAM", "logging & auditing", "data privacy and user data ownership", "GDPR-equivalent compliance", "governance/transparency", "mass adoption + monetisation", "cross-map to ENCRYPTED_OS §9/§19/§20/§21"],
-      "mapped_inventories": ["ENCRYPTED_OS_ARCHITECTURE_INVENTORY", "AI_OS_ARCHITECTURE_INVENTORY", "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-03", "AC-01"],
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "critical additions: IAM",
+        "logging & auditing",
+        "data privacy and user data ownership",
+        "GDPR-equivalent compliance",
+        "governance/transparency",
+        "mass adoption + monetisation",
+        "cross-map to ENCRYPTED_OS §9/§19/§20/§21"
+      ],
+      "mapped_inventories": [
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-03",
+        "AC-01"
+      ],
       "scope_notes": "Only tail of conversation loaded (earlier architecture not loaded). ChatGPT handoff compile stopped at usage limit; derived handoff supplied."
     },
     {
@@ -215,11 +602,40 @@
       "genesis_commit": "5410bb01d9bf18e75c5e2a94f6052974c8af928c",
       "aetherius_os_handoff_commit": "202bad768653254771b586e5e66d3b57c5cbcd03",
       "genesis_handoff_commit": "b537dedcd570ca84634088afd60cc57f3981aded",
-      "repos_full_copy": ["Aetherius-OS", "Genesis"],
-      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["DeepSeek foundation prompt (VM, prime assistant, AI subsystems, quantum sim, nanotech, RL, packetized data)", "add-all-layers prompt (Surface/Bergie/Deep/Dark/Charter/Mariana/Tarterian/Primordial Web + quantum/photonic/spintronic/superconducting/neuromorphic/biological/nanotech/time-crystal/gravitational/universal/neural/AI/blockchain/speculative layers)", "compiled 77-section handoff", "scientific classification A–F", "VQPU", "LayerPlugin SDK", "layer:// addressing", "packet envelope", "search pipeline", "provenance engine", "contradiction engine", "10-stage development order", "explicit corrections (no FTL entanglement; time crystals not free energy; folklore layers)"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-04", "AC-05"],
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "DeepSeek foundation prompt (VM, prime assistant, AI subsystems, quantum sim, nanotech, RL, packetized data)",
+        "add-all-layers prompt (Surface/Bergie/Deep/Dark/Charter/Mariana/Tarterian/Primordial Web + quantum/photonic/spintronic/superconducting/neuromorphic/biological/nanotech/time-crystal/gravitational/universal/neural/AI/blockchain/speculative layers)",
+        "compiled 77-section handoff",
+        "scientific classification A–F",
+        "VQPU",
+        "LayerPlugin SDK",
+        "layer:// addressing",
+        "packet envelope",
+        "search pipeline",
+        "provenance engine",
+        "contradiction engine",
+        "10-stage development order",
+        "explicit corrections (no FTL entanglement; time crystals not free energy; folklore layers)"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-04",
+        "AC-05"
+      ],
       "scope_notes": "Only later portion loaded; original 8-layer opening not loaded; compiled 77-section handoff captured in full."
     },
     {
@@ -236,11 +652,59 @@
       "genesis_commit": "fac2dda10a2825508b2279f4d092424b807dec5a",
       "aetherius_os_handoff_commit": "72b8f52aa7ef9473da102caa379b79a8968cc759",
       "genesis_handoff_commit": "4218e4ac60ecd9ece7ecde2bbef3f8b425a3f2a6",
-      "repos_full_copy": ["Aetherius-OS", "Genesis"],
-      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["persistent artificial digital organism architecture", "dual anatomy", "genome→cell→tissue→organ→organism", "heterogeneous compute as tissues", "identity vs implementation", "evidence separation", "assessment table", "scope control / vertical proof", "Epistemic Constitution", "causal-science engine", "Organism Kernel", "non-bypassable Physical Safety Kernel", "graceful degradation", "Self/Other Boundary Model", "unified interoceptive state + allostasis", "formal agency theory", "consciousness status ladder", "Human Rights Charter (UDHR/UNESCO/EU AI Act anchors)", "vulnerable/children protection", "Precautionary Digital Being Charter", "Digital Being Status Ladder", "digital children protections", "environmental externalities", "rights+duties reciprocity", "power-asymmetry ethics", "procedural fairness", "constitutional amendment mechanism", "Minimal Living Loop milestone"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY", "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"],
-      "related": ["AC-03", "AC-04", "AC-05", "AC-06"],
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "persistent artificial digital organism architecture",
+        "dual anatomy",
+        "genome→cell→tissue→organ→organism",
+        "heterogeneous compute as tissues",
+        "identity vs implementation",
+        "evidence separation",
+        "assessment table",
+        "scope control / vertical proof",
+        "Epistemic Constitution",
+        "causal-science engine",
+        "Organism Kernel",
+        "non-bypassable Physical Safety Kernel",
+        "graceful degradation",
+        "Self/Other Boundary Model",
+        "unified interoceptive state + allostasis",
+        "formal agency theory",
+        "consciousness status ladder",
+        "Human Rights Charter (UDHR/UNESCO/EU AI Act anchors)",
+        "vulnerable/children protection",
+        "Precautionary Digital Being Charter",
+        "Digital Being Status Ladder",
+        "digital children protections",
+        "environmental externalities",
+        "rights+duties reciprocity",
+        "power-asymmetry ethics",
+        "procedural fairness",
+        "constitutional amendment mechanism",
+        "Minimal Living Loop milestone"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"
+      ],
+      "related": [
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ],
       "scope_notes": "Only loaded portion loaded; ChatGPT handoff request errored ('Something went wrong') then usage limit; derived handoff supplied."
     },
     {
@@ -257,25 +721,210 @@
       "genesis_commit": "a704dfbd5d3ba0c79d0ad0dac4f3872c15ab510a",
       "aetherius_os_handoff_commit": "a64e8189faedaa40f01a6afeef1a600e8f95b997",
       "genesis_handoff_commit": "110045af8d4f1040ccbfe692cd0b3b192de84045",
-      "repos_full_copy": ["Aetherius-OS", "Genesis"],
-      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
-      "topics": ["cross-industry AI procurement programme", "location-first supplier discovery", "total landed cost", "quality/spec matching (exact/compatible/approved substitute/possible substitute/incompatible)", "requirements extraction (BOM/BOQ/CAD/BIM/PDF/ERP)", "supplier connectors and normalized entities", "procurement agent roster", "reverse auctions/RFQ", "AI negotiation"],
-      "more_topics": ["inventory fields and restock modes (manual/recommendation/approval/limited auto/full policy-based)", "predictive inventory", "logistics and route optimization", "user controls", "AI/ML + self-improving pipeline (CI/CD, MLOps, canary, flags, rollback)", "data architecture and event types", "digital twins", "IoT and edge", "robotics/ROS 2/perception/locomotion/underwater/teleop/fleet/swarm/predictive maintenance", "protocol abstraction and adaptive communication", "blockchain where justified", "advanced cryptography", "zero-trust security", "human safety layers", "sustainability and circular economy", "UX, conversational procurement, explainability", "quantum and future tech behind interfaces", "IP provenance/FTO classification (corrects 'all patents')", "regulatory modules", "modular/API-first/event-driven/resilient/observable/tested architecture", "Genesis integration decision and Codex audit-first workflow", "proposed docs/procurement file set", "approval/policy engine", "payments and fraud", "market intelligence", "industry plugins", "construction and hobbyist examples", "future marketplace", "technology maturity labels", "core and development principles", "long-term economic/resource coordination vision"],
-      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "COMMUNICATION_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY", "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"],
-      "related": ["AC-04", "AC-08", "AC-10", "AC-12"],
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "cross-industry AI procurement programme",
+        "location-first supplier discovery",
+        "total landed cost",
+        "quality/spec matching (exact/compatible/approved substitute/possible substitute/incompatible)",
+        "requirements extraction (BOM/BOQ/CAD/BIM/PDF/ERP)",
+        "supplier connectors and normalized entities",
+        "procurement agent roster",
+        "reverse auctions/RFQ",
+        "AI negotiation"
+      ],
+      "more_topics": [
+        "inventory fields and restock modes (manual/recommendation/approval/limited auto/full policy-based)",
+        "predictive inventory",
+        "logistics and route optimization",
+        "user controls",
+        "AI/ML + self-improving pipeline (CI/CD, MLOps, canary, flags, rollback)",
+        "data architecture and event types",
+        "digital twins",
+        "IoT and edge",
+        "robotics/ROS 2/perception/locomotion/underwater/teleop/fleet/swarm/predictive maintenance",
+        "protocol abstraction and adaptive communication",
+        "blockchain where justified",
+        "advanced cryptography",
+        "zero-trust security",
+        "human safety layers",
+        "sustainability and circular economy",
+        "UX, conversational procurement, explainability",
+        "quantum and future tech behind interfaces",
+        "IP provenance/FTO classification (corrects 'all patents')",
+        "regulatory modules",
+        "modular/API-first/event-driven/resilient/observable/tested architecture",
+        "Genesis integration decision and Codex audit-first workflow",
+        "proposed docs/procurement file set",
+        "approval/policy engine",
+        "payments and fraud",
+        "market intelligence",
+        "industry plugins",
+        "construction and hobbyist examples",
+        "future marketplace",
+        "technology maturity labels",
+        "core and development principles",
+        "long-term economic/resource coordination vision"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-04",
+        "AC-08",
+        "AC-10",
+        "AC-12"
+      ],
       "scope_notes": "Only later portion of chat loaded; ChatGPT compiled 79-section handoff reproduced in full in conversation doc; existing Genesis repo is authoritative; proposals only."
+    },
+    {
+      "id": "AC-14",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis Financial Intelligence System",
+      "chat_title": "Financial AI System Build",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/69ec948b-47a8-83eb-ad10-1f7db773d9be",
+      "date": "2026-04-25 (handoff request Sep 17)",
+      "conversation_doc": "docs/GENESIS_FINANCIAL_INTELLIGENCE_CONVERSATION_2026-04-25.md",
+      "handoff_doc": "docs/GENESIS_FINANCIAL_INTELLIGENCE_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_FINANCIAL_INTELLIGENCE_CONVERSATION_2026-04-25.md (pointer in other repos)",
+      "aetherius_os_commit": "2d9a9765ef2d79a087497e6be97a00c9bd280fc0",
+      "genesis_commit": "85345c331ae286373855e37f32c446b47a69883c",
+      "aetherius_os_handoff_commit": "ea317968d1289cfff2d08a40cf23cf5150701eb8",
+      "genesis_handoff_commit": "6e3ecb0b92dbf780290dae225d056e6b4d84c106",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "financial operating layer inside Genesis",
+        "capital building (£1/day; £40 = £31 working + £9 buffer; configurable/scalable)",
+        "BTC accumulation concept & multi-denomination reporting",
+        "multi-engine architecture (Capital, Portfolio, Trading, Yield, Risk, AI Intelligence, Execution, Learning/Simulation)",
+        "Research → Paper → Live (LIVE disabled by default)",
+        "AI never bypasses deterministic risk engine + policy engine",
+        "self-learning AI brain with controlled promotion",
+        "deterministic risk controls & global emergency stop",
+        "ExchangeAdapter capability interface",
+        "API security / encrypted credentials / no-withdraw keys",
+        "BrokerAdapter",
+        "fiat engine",
+        "stocks/shares/ETFs",
+        "bonds/gilts",
+        "physical-world assets",
+        "YieldProvider & comparison (no hard-coded rates)",
+        "compound interest engine",
+        "staking subsystem",
+        "DeFi adapters + risks (flash loans sim-only)",
+        "NFT/minting research",
+        "mining research calculator",
+        "manual trading training & journal",
+        "backtesting realism + metrics + bias guards",
+        "PostgreSQL schema entities + event types",
+        "web/mobile/desktop & versioned API",
+        "security program",
+        "Docker/compose/cloud deployment",
+        "observability",
+        "testing (mock APIs; no real trades in CI)",
+        "reconciliation",
+        "monetisable tiers",
+        "multi-tenancy",
+        "compliance (UK/jurisdiction; no 'AI' exemption)",
+        "existing Genesis repo authoritative",
+        "first Codex stage audit-only docs/finance/*",
+        "git workflow feature/genesis-financial-intelligence",
+        "implementation order Stage 0–12",
+        "corrections: revalidate provider fees/APYs/availability",
+        "do not assume profits",
+        "design philosophy Observe→Understand→Simulate→Learn→Recommend→Risk-check→Execute→Monitor→Reconcile",
+        "final vision"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17",
+        "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF"
+      ],
+      "related": [
+        "AC-13",
+        "AC-08",
+        "AC-03",
+        "AC-12",
+        "AC-06"
+      ],
+      "scope_notes": "Only later portion of chat loaded; prototype Python tool call failed (no files/zip created — random-choice AI stub is unexecuted illustration); conversation's 50-section handoff reproduced in full; compliance/legal review required before any real-money or regulated capability; proposals only."
     }
   ],
   "mapping_matrix": {
-    "AI_OS_ARCHITECTURE_INVENTORY": ["AC-01", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13"],
-    "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": ["AC-02", "AC-08", "AC-10", "AC-12", "AC-13"],
-    "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": ["AC-03", "AC-06", "AC-07", "AC-08", "AC-10", "AC-12", "AC-13"],
-    "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": ["AC-04", "AC-05", "AC-08", "AC-11", "AC-13"],
-    "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": ["AC-13"]
+    "AI_OS_ARCHITECTURE_INVENTORY": [
+      "AC-01",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-09",
+      "AC-10",
+      "AC-11",
+      "AC-12",
+      "AC-13",
+      "AC-14"
+    ],
+    "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
+      "AC-02",
+      "AC-08",
+      "AC-10",
+      "AC-12",
+      "AC-13"
+    ],
+    "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
+      "AC-03",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-10",
+      "AC-12",
+      "AC-13",
+      "AC-14"
+    ],
+    "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
+      "AC-04",
+      "AC-05",
+      "AC-08",
+      "AC-11",
+      "AC-13",
+      "AC-14"
+    ],
+    "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
+      "AC-13"
+    ],
+    "GENESIS_FINANCIAL_INTELLIGENCE_HANDOFF": [
+      "AC-14"
+    ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
