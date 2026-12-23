@@ -8,14 +8,16 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
-from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from tools.architecture_registry import LAYERS, DEPLOYMENT_PROFILES, NAMESPACE_LAYERS
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.architecture_registry import LAYERS, DEPLOYMENT_PROFILES, NAMESPACE_LAYERS
 
 TOOL_LAYER_RULES: list[tuple[tuple[str, ...], str]] = [
     (("os_kernel_sim",), "kernel"),
