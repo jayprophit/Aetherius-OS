@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 3,
+  "version": 4,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -875,6 +875,99 @@
         "AC-06"
       ],
       "scope_notes": "Only later portion of chat loaded; prototype Python tool call failed (no files/zip created — random-choice AI stub is unexecuted illustration); conversation's 50-section handoff reproduced in full; compliance/legal review required before any real-money or regulated capability; proposals only."
+    },
+    {
+      "id": "AC-15",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — AI Core Values, Constitutional Core, Simulation & Intelligence Architecture",
+      "chat_title": "AI Core Values Design",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/67dbde0d-a094-8006-ad08-e22383a27115",
+      "date": "handoff stamp Sep 17 7:46 PM (year not shown)",
+      "conversation_doc": "docs/GENESIS_AI_CORE_VALUES_CONSTITUTION_CONVERSATION_2026-09-17.md",
+      "handoff_doc": "docs/GENESIS_AI_CORE_VALUES_CONSTITUTION_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_AI_CORE_VALUES_CONSTITUTION_CONVERSATION_2026-09-17.md (pointer in other repos)",
+      "aetherius_os_commit": "e6eeed1fcc9b6781935f79aa52d0d1e0b147860e",
+      "genesis_commit": "4eba985cd26236b6de7ced23ce649e4676ffe128",
+      "aetherius_os_handoff_commit": "805f5470fed159c120895faf9603932786c0825a",
+      "genesis_handoff_commit": "ab53f9f94cfe50ff71c2ddc9424b4745ee9728eb",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "immutable Constitutional Core (peace, love, harmony, respect, honour, honesty, compassion, empathy, protection of life/humanity/nature, ecological responsibility, non-destructive progress, responsible science)",
+        "L0–L10 governance hierarchy",
+        "Constitutional Governor intercepting whole stack",
+        "operational definitions of peace/love/harmony/respect",
+        "Environmental Guardian (ecology literacy)",
+        "least-destructive-path optimisation",
+        "planetary/environmental digital twin",
+        "policy/technology sandbox + uncertainty",
+        "time horizons (1–100 years)",
+        "historical reconstruction & counterfactuals",
+        "branching parallel scenarios (computational)",
+        "Universal Bio-Signal Translator",
+        "multimodal biological sensing",
+        "probabilistic communication learning loop",
+        "plant signal interpretation",
+        "microbial intelligence",
+        "DNA/RNA intelligence + CRISPR safety boundary",
+        "evidence classification E0–E7",
+        "knowledge provenance fields",
+        "all-domain knowledge",
+        "fiction-to-science pipeline",
+        "patent intelligence (patent ≠ proof)",
+        "research knowledge graph",
+        "predictive discovery engine",
+        "scientific theory engine",
+        "nested Genesis Worlds + virtualisation technologies",
+        "independent evolution",
+        "periodic synchronised evaluated merge (Genesis Prime)",
+        "multi-agent civilisation",
+        "Scientific Council adversarial workflow",
+        "NanoBrain/neuromorphic research layer",
+        "cognitive twin levels 1–4 / WBE long-term only",
+        "quantum compute + simulation + QPU",
+        "virtual QuantumDevice profiles",
+        "time-crystal research corrections",
+        "multidimensional/quantum simulation",
+        "dinker codes unresolved",
+        "self-learning vs unrestricted self-modification",
+        "controlled self-improvement pipeline",
+        "constitution security mechanisms",
+        "universal reasoning loop",
+        "digital laboratories",
+        "interdisciplinary discovery",
+        "observation→new knowledge",
+        "human+AI collaboration",
+        "scientific honesty law",
+        "high-level architecture stack",
+        "Genesis World contents",
+        "Genesis Prime",
+        "overall purpose & central philosophy",
+        "continuity instructions (classify EXISTS/IMPLEMENTABLE/SIMULATED/RESEARCH/SPECULATIVE)"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-12",
+        "AC-11",
+        "AC-03",
+        "AC-01",
+        "AC-08"
+      ],
+      "scope_notes": "Only later portion of chat loaded; compiled spec and 56-section inheritance handoff reproduced in full; corrections preserved; 'dinker codes' term unresolved pending owner definition; proposals only."
     }
   ],
   "mapping_matrix": {
@@ -888,7 +981,8 @@
       "AC-11",
       "AC-12",
       "AC-13",
-      "AC-14"
+      "AC-14",
+      "AC-15"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -905,7 +999,8 @@
       "AC-10",
       "AC-12",
       "AC-13",
-      "AC-14"
+      "AC-14",
+      "AC-15"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -913,18 +1008,22 @@
       "AC-08",
       "AC-11",
       "AC-13",
-      "AC-14"
+      "AC-14",
+      "AC-15"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
     ],
     "GENESIS_FINANCIAL_INTELLIGENCE_HANDOFF": [
       "AC-14"
+    ],
+    "GENESIS_AI_CORE_VALUES_CONSTITUTION_HANDOFF": [
+      "AC-15"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
