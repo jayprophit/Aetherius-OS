@@ -6,7 +6,7 @@
 - Projects: **47**
 - States: VERIFIED 8 · PARTIAL 32 · NOT_STARTED 7
 - Source date: 2026-10-29
-- Project detail below: **19 of 47** — the projects whose
+- Project detail below: **22 of 47** — the projects whose
   manifests this repository tracks. The rest live in their own
   repositories and are reported there.
 
@@ -93,16 +93,16 @@ finished before it.
 | Agent-Bridge (supervisor UI / worker telemetry) | ⚠️ PARTIAL | - | - | - | agent-bridge, ide-workspace |
 | Agent-Bridge (runtime safety) | ⚠️ PARTIAL | - | - | - | agent-bridge, genesis |
 | ai-digital-clone | ❌ NOT_STARTED | - | - | - | - |
-| Architecture of Shadows Book | ⚠️ PARTIAL | - | - | - | - |
+| Architecture of Shadows Book | ⚠️ PARTIAL | dataset | - | pandoc + headless chromium (build-book.py) | - |
 | Athena | ⚠️ PARTIAL | application | - | node --test | aetherius-os, agent-bridge |
 | crossplatform | ⚠️ PARTIAL | library | - | node --test | aetherius-os |
 | Decentralized Messaging App | ⚠️ PARTIAL | application | - | node --test | aetherius-os, agent-bridge |
 | Food Wiki App (FaturaWiki) | ⚠️ PARTIAL | application | - | node --test | aetherius-os |
-| football-card-game | ⚠️ PARTIAL | - | - | - | aetherius-os |
+| football-card-game | ⚠️ PARTIAL | application | main | node/npm | aetherius-os |
 | Hermes-Config-Audit | 🟢 VERIFIED | - | - | - | aetherius-os |
 | holonav-os | ❌ NOT_STARTED | application | main | unknown | - |
 | IDE-Workspace (post-publication corrections review) | 🟢 VERIFIED | - | - | - | ide-workspace, agent-bridge, genesis |
-| LedgerLands | 🟢 VERIFIED | - | - | - | aetherius-os |
+| LedgerLands | 🟢 VERIFIED | application | - | npm/workspaces | aetherius-os |
 | niche-platform | ⚠️ PARTIAL | - | - | - | aetherius-os |
 | OpenClaw Model Catalogue | ⚠️ PARTIAL | library | - | node --test | aetherius-os |
 | Poietek | 🟢 VERIFIED | - | - | - | - |
@@ -197,6 +197,17 @@ finished before it.
 |---|---|---|---|
 | 🟠 high | No UI, window, or host filesystem adapter. | OPEN | - |
 
+### Architecture of Shadows Book
+
+| Sev | Issue | Status | Todo |
+|---|---|---|---|
+| 🟠 high | The PDF is printed from HTML by headless Edge at A4 with CSS margins. It is not the XeLaTeX layout described … | OPEN | TODO-AOSB-001 |
+| 🟡 medium | The title page still contains the placeholders [Author Name], [Publisher Name] and [ISBN Number]. They are pr… | OPEN | TODO-AOSB-003 |
+| 🟡 medium | The title page and copyright page describe a 17-Volume set, but the master tree contains 16 volumes (VOLUME-I… | OPEN | TODO-AOSB-004 |
+| 🟡 medium | No epubcheck run and no editorial accuracy review. The verification is structural: ZIP container, OPF, spine,… | OPEN | TODO-AOSB-005 |
+| ⚪ low | The book carries two tables of contents: the Pandoc-generated navigation document and the hand-written 00-FRO… | OPEN | TODO-AOSB-006 |
+| ⚪ low | The root transcript file is not the build source. The editions are built from the chapter tree, and the 138 K… | ACCEPTED | TODO-AOSB-007 |
+
 ### Athena
 
 | Sev | Issue | Status | Todo |
@@ -232,6 +243,22 @@ finished before it.
 | 🟡 medium | Rife-style frequency claims are not supported by robust clinical evidence. The library records them as cultur… | ACCEPTED | - |
 | 🟡 medium | Locations, foods and recipes are caller-supplied seed data. There is no map provider, geocoder, shop inventor… | OPEN | - |
 | 🟡 medium | The slice is in-memory. There is no persistent database, multi-device sync service or encrypted storage. | OPEN | - |
+
+### football-card-game
+
+| Sev | Issue | Status | Todo |
+|---|---|---|---|
+| 🟡 medium | No licence file. The owner chooses which licence applies. | OPEN | - |
+
+### LedgerLands
+
+| Sev | Issue | Status | Todo |
+|---|---|---|---|
+| 🔴 critical | TypeScript 7 removed the baseUrl compiler option and the shared base config still uses it, so every workspace… | OPEN | TODO-LL-001 |
+| ⚪ low | The npm install reports that three packages have install scripts not covered by allowScripts, so the esbuild … | OPEN | TODO-LL-008 |
+| 🟠 high | The active phase is LL-P2 persistence: the in-memory MatchStore has not been replaced with a PostgreSQL repos… | OPEN | TODO-LL-003 |
+| 🟡 medium | The repository has never been pushed, so none of the verified work exists outside this machine. | OPEN | TODO-LL-006 |
+| 🟡 medium | Three related trees are present (crypto-property-game-mvp, LedgerLands-Aetherius-App-Repo, LedgerLands-source… | OPEN | TODO-LL-005 |
 
 ### OpenClaw Model Catalogue
 
@@ -396,6 +423,24 @@ Evidence:
 
 Commands: `test` · `verify`
 
+### Architecture of Shadows Book
+
+The content is present and substantial: sixteen volumes, fifty-three parts and four hundred and three chapters in the master edition; twelve volumes, forty-six parts and three hundred and sixty four chapters in the student edition; a web version; and a hundred and thirty eight kilobyte transcript. All four artifacts were built on 2026-10-29: master EPUB 0.57 MB with 410 spine items, master PDF 8.60 MB with 462 pages, student EPUB 0.51 MB with 365 spine items, and student PDF 7.47 MB with 397 pages. The build and the structural verification are reproducible through build-book.py and verify-book.py. The state remains PARTIAL because the PDF is A4 Chromium print output rather than the documented XeLaTeX layout, there is no print-ready letter PDF, the title page still carries three metadata placeholders, the title and copyright pages say 17-Volume on a 16-volume tree, and no epubcheck or editorial accuracy review has been run.
+
+Evidence:
+
+- 2026-10-29: python build-book.py --edition all --format all -> exit 0; four artifacts rebuilt from the Markdown tree.
+- MASTER EPUB: 600,028 bytes (0.57 MB), 416 ZIP entries, 410 XHTML documents, 410 spine items, nav.xhtml present, 0 malformed XML, dc:title and dc:language en-GB present.
+- MASTER PDF: 9,022,742 bytes (8.60 MB), header %PDF-1.4, 462 pages, 462 /Type /Page objects, producer Skia/PDF m156.
+- STUDENT EPUB: 530,026 bytes (0.51 MB), 371 ZIP entries, 365 XHTML documents, 365 spine items, 0 malformed XML.
+- STUDENT PDF: 7,833,682 bytes (7.47 MB), header %PDF-1.4, 397 pages, 397 /Type /Page objects.
+- 2026-10-29: python verify-book.py -> PASS; four artifacts and both source trees match the manifest; four content findings reported as warnings.
+- Sources: MASTER-EDITION 16 volumes / 53 parts / 403 chapters / 6 front-matter files / 0 empty chapters; STUDENT-EDITION 12 volumes / 46 parts / 364 chapters / 0 empty chapters.
+- Inputs: 409 Markdown files for the master edition (6 front matter + 403 chapters) and 364 for the student edition.
+- Pandoc 3.13 and Microsoft Edge 156.0.4314.50 were present and used. xelatex was absent.
+
+Commands: `build` · `build-master-epub` · `build-master-pdf` · `build-student-epub` · `build-student-pdf` · `verify` · `verify-strict`
+
 ### Athena
 
 The intelligence runtime is built and tested: deterministic model routing, a tool registry with permission checks, planning, bounded working memory, long-term memory retrieval, delegation, durable task checkpoints, evaluation and a local-model contract. It is not connected to a hosted model provider and has no user interface. The original Athena requirements have not been recovered.
@@ -449,6 +494,20 @@ Evidence:
 
 Commands: `test` · `typecheck` · `verify`
 
+### football-card-game
+
+The project holds 28448 lines of its own source across 4 language(s) and 2 test file(s). The build has not been run as part of the workspace gate, so the recorded state is partial rather than verified.
+
+Evidence:
+
+- git remote get-url origin -> https://github.com/jayprophit/football-card-game.git
+- git rev-parse --abbrev-ref HEAD -> main
+- git log -1 --format=%H -> 78a44edc17ba6e4b6bccb4f38a3fa546d86ea2b7
+- git log -1 --format=%ad --date=short -> 2025-03-09
+- Measured own source lines: 28448. Measured test files: 2.
+
+Commands: `build` · `test`
+
 ### holonav-os
 
 The project is registered so that it is visible and owned, and so that the work to build it is tracked rather than forgotten. It holds no buildable source at the time of recording.
@@ -459,6 +518,20 @@ Evidence:
 - Measured own source lines: 0
 
 Commands: `inspect`
+
+### LedgerLands
+
+The workspace typechecks, builds and tests. Every package compiles under TypeScript 7 with project references, the web UI builds through Vite, and 33 tests pass. It previously could not typecheck a single file: the shared base config used the baseUrl option that TypeScript 7 removed, and the package aliases pointed at build output that had never been produced.
+
+Evidence:
+
+- npm install -> dependencies installed; @types/node 24.19.0
+- npx tsc -b -> exit 0, the whole solution builds in dependency order
+- npm run typecheck -> exit 0, all eight workspaces typecheck
+- npm run build -> exit 0; web built in 305ms through Vite
+- npm test -> exit 0; 3 suites, 33 tests passed, 0 failed
+
+Commands: `install` · `typecheck` · `test` · `build` · `verify` · `engine-smoke` · `simulate` · `db-generate`
 
 ### OpenClaw Model Catalogue
 
