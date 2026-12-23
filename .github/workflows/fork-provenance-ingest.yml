@@ -1,0 +1,32 @@
+name: Fork Provenance Ingest
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ingest live upstream provenance for all forks
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/fork_provenance_ingest.py
+      - name: Commit provenance index and per-project manifests
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/FORK-PROVENANCE-INDEX.json docs/FORK-PROVENANCE-INDEX.md docs/project-fork-intake
+          if git diff --cached --quiet; then
+            echo "No provenance changes"
+            exit 0
+          fi
+          git commit -m "chore(forks): ingest live upstream provenance for all forks"
+          git push
