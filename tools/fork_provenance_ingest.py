@@ -60,29 +60,19 @@ def api_get(path: str, retries: int = 3) -> Any:
     return None
 
 
-def list_own_repos() -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    for page in range(1, 20):
-        batch = api_get(f"/user/repos?affiliation=owner&per_page=100&page={page}")
-        if not isinstance(batch, list) or not batch:
-            break
-        rows.extend(batch)
-        if len(batch) < 100:
-            break
-    return rows
-
-
 def main() -> int:
     assignment = json.loads((DOCS / "FORK-ABSORPTION-MAP.json").read_text())
     by_name = {f["name"]: f for f in assignment["forks"]}
-    repos = list_own_repos()
-    live_forks = {r["name"]: r for r in repos if r.get("fork")}
-    missing_live = sorted(set(by_name) - set(live_forks))
-    new_live = sorted(set(live_forks) - set(by_name))
     entries: list[dict[str, Any]] = []
-    for name in sorted(live_forks):
-        base = live_forks[name]
-        detail = api_get(f"/repos/jayprophit/{name}") or {}
+    missing_live: list[str] = []
+    live_forks: dict[str, dict[str, Any]] = {}
+    for name in sorted(by_name):
+        detail = api_get(f"/repos/jayprophit/{name}")
+        if not detail or not detail.get("fork"):
+            missing_live.append(name)
+            continue
+        live_forks[name] = detail
+        base = detail
         parent = detail.get("parent") or {}
         source = detail.get("source") or parent
         branch = detail.get("default_branch") or base.get("default_branch") or "main"
