@@ -69,3 +69,21 @@ The 12 repositories outside the app Keychain token's write scope were synced thr
 - self-building-ai
 
 Verification: **84/84 staged files** across all 21 active first-party repositories matched the pushed raw contents byte-for-byte; temporary sync workflows removed from every repository; `estate-sync-pending` branch deleted. No unpushed staged changes remain.
+
+## Service activation, protocol layer and cyber checks (2026-12-23)
+
+- **Services/ports registry:** `registry/estate-services.json` — 24 loopback services, 5 plugin groups, protocol components.
+- **Validation:** `tools/estate_activation.py --validate --workspace ../..` → 0 problems; all loopback, unique ports, acyclic dependencies, 5/5 plugin groups present.
+- **Simulation:** `--simulate` → 24/24 `active_simulated` in deterministic dependency order (simulation, not process execution).
+- **Live probes:** GitHub Pages 3 URLs HTTP 200; Nostr NIP-11 `relay.damus.io` HTTP 200 (strfry 1.1.0-158); Bitcoin tip height 981257; Ethereum block 26689867; local ports listening 0/24 on iPad (no Node/Docker/process runner; requires owner Linux/VPS or Crabbox stack).
+- **Nostr/ledger/onion:** `tools/estate_protocols.py` + `tests/test_estate_protocols.py` → 4 passed (BIP340 sign/verify, NIP-01 event sign/verify + tamper fail, EvidenceLedger tamper fail, simulated onion route + hop-limit).
+- **Communication bridge:** Genesis-Model `tests/test_communication_bridge.py` → 12 passed; ATSM/MCP/A2A/FIPA-ACL/KQML/AgentSpeak, Gobble SPEC_REQUIRED.
+- **Security:** secret-pattern scan of 126 staged files → 0 hits; loopback-only manifest; no keys/secrets in code; `ServiceRegistry.tsx` fake Active/random-latency/blocked-IP UI replaced with truthful configured status and live-probe pointer.
+- **CI after push `8dcd502`:** Aetherius OS workflow SUCCESS — kernel binary/ternary/quantum tests, secret scan tree + history, typecheck/test/build, registers, Pages build+deploy all green.
+
+### Honest limits
+
+- Local microservices/plugins are **configured and simulated active**, not actually listening on iPad. Owner stack commands: start `deploy/selfhost/docker-compose.yml`, Agent-Bridge `:8471`, MAT `:8472`, IDE `:5199`, Ollama `:11434`, then run `python3 tools/estate_activation.py --live`.
+- Nostr publishing/relay WebSocket/NIP-44 and chain writes/wallets remain owner-gated; no keys were created.
+- Onion router is SIM_ONLY; no live Tor/Arti on iPad.
+- Not a security certification; external review/pentest/DNS/TLS/WAF/backups belong on a real host.
