@@ -65,6 +65,18 @@ def main() -> int:
         problems.append("Aetherius-OS manifest hash differs from index")
     if idx.get("total_forks") != len(forks) or idx.get("assignment_unique") != len(set(names)):
         problems.append("index totals mismatch")
+    # Pending-repo staged copies must match the index hashes exactly.
+    for pending in ("Poietek", "Universal-Bridge"):
+        pfile = DOCS / "project-fork-intake" / pending / "FORK-INTAKE.json"
+        pmd = DOCS / "project-fork-intake" / pending / "FORK-INTAKE.md"
+        if not pfile.exists() or not pmd.exists():
+            problems.append(f"missing staged copy for {pending}")
+        elif hashlib.sha256(pfile.read_bytes()).hexdigest() != projects.get(pending, {}).get("manifest_sha256"):
+            problems.append(f"staged copy hash mismatch for {pending}")
+        else:
+            pdoc = json.loads(pfile.read_text())
+            if pdoc.get("fork_count") != projects[pending]["fork_count"]:
+                problems.append(f"staged count mismatch for {pending}")
     if problems:
         print("FORK INTAKE ERRORS:")
         for p in problems:
