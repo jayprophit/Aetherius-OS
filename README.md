@@ -760,3 +760,9 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 - [Estate Structure](docs/ESTATE-STRUCTURE.md) — main projects, apps, book; Pi-Agent foundation → Aetherius One; IDE → Aetherius OS + Aetherius One + standalone IDE; hive-mind → Genesis + Aetherius OS + Aetherius One.
 - [Starred Repo Absorption Map](docs/STARRED-REPO-ABSORPTION-MAP.md) — the 28 starred repos + Athena app alias, destinations, actions, analysis and deletion gate.
 - [Agent Communication Bridge](docs/AGENT-COMMUNICATION-BRIDGE.md) — Genesis/hive-mind agent language bridge (ATSM, MCP, A2A, FIPA-ACL/KQML, AgentSpeak/Jason, Gobble spec-gated).
+
+## Activation and security
+
+- [Service Activation & Ports](docs/SERVICE-ACTIVATION-AND-PORTS.md) — 24 services/ports, 5 plugin groups, simulation + live probes.
+- [Nostr, Blockchain & Onion Router](docs/NOSTR-BLOCKCHAIN-ONION-ROUTER.md) — BIP340/NIP-01, evidence ledger, read-only chain/relay probes, onion SIM_ONLY.
+- [Security Activation Audit](docs/SECURITY-ACTIVATION-AUDIT.md) — secret scan, loopback validation, cyber gates and honest limits.

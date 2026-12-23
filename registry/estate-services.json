@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0.0",
+  "generated": "2026-12-23",
+  "policy": "All service binds are 127.0.0.1 unless an owner-approved reverse proxy/TLS layer exposes them. Presence in this manifest = configured/intended; active status must be observed by --live, never assumed. No secrets appear here.",
+  "services": [
+    {
+      "id": "agent-bridge",
+      "name": "Agent Bridge runtime",
+      "host": "127.0.0.1",
+      "port": 8471,
+      "health": "/health",
+      "kind": "core",
+      "source": "Agent-Bridge",
+      "dependencies": [],
+      "security": "loopback only; approvals/policy/audit authority",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "mat",
+      "name": "Materials Atlas query service",
+      "host": "127.0.0.1",
+      "port": 8472,
+      "health": "/health",
+      "kind": "core",
+      "source": "Materials-Atlas-Table-Codex---MAT",
+      "dependencies": [],
+      "security": "loopback only; read-only data",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "ide-workspace",
+      "name": "Aetherius IDE dev server",
+      "host": "127.0.0.1",
+      "port": 5199,
+      "health": "/",
+      "kind": "core",
+      "source": "IDE-Workspace",
+      "dependencies": [],
+      "security": "loopback bind 127.0.0.1",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "engineering-studio-dev",
+      "name": "Engineering Studio Vite dev",
+      "host": "127.0.0.1",
+      "port": 5174,
+      "health": "/",
+      "kind": "microservice",
+      "source": "Aetherius-OS/apps/aetherius-engineering-studio",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "engineering-studio-preview",
+      "name": "Engineering Studio preview",
+      "host": "127.0.0.1",
+      "port": 4174,
+      "health": "/",
+      "kind": "microservice",
+      "source": "Aetherius-OS/apps/aetherius-engineering-studio",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "ollama",
+      "name": "Local Ollama inference",
+      "host": "127.0.0.1",
+      "port": 11434,
+      "health": "/api/tags",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback; no cloud dependency",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio OpenAI-compatible local",
+      "host": "127.0.0.1",
+      "port": 1234,
+      "health": "/v1/models",
+      "kind": "microservice",
+      "source": "external-local",
+      "dependencies": [
+        "ollama"
+      ],
+      "security": "loopback only; external host process",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL self-host",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "health": "tcp",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback 127.0.0.1",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey/Redis self-host",
+      "host": "127.0.0.1",
+      "port": 6379,
+      "health": "tcp",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak identity provider",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "health": "/realms",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [
+        "postgres"
+      ],
+      "security": "loopback; admin secrets only in env/Keychain",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud self-host",
+      "host": "127.0.0.1",
+      "port": 8081,
+      "health": "/",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [
+        "postgres",
+        "valkey"
+      ],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "collabora",
+      "name": "Collabora Office self-host",
+      "host": "127.0.0.1",
+      "port": 9980,
+      "health": "/",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [
+        "nextcloud"
+      ],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "seaweedfs-s3",
+      "name": "SeaweedFS S3",
+      "host": "127.0.0.1",
+      "port": 8333,
+      "health": "/",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback 127.0.0.1",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "seaweedfs-master",
+      "name": "SeaweedFS master",
+      "host": "127.0.0.1",
+      "port": 9333,
+      "health": "/",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "metabase",
+      "name": "Metabase analytics",
+      "host": "127.0.0.1",
+      "port": 3000,
+      "health": "/api/health",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [
+        "postgres"
+      ],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "forgejo",
+      "name": "Forgejo git",
+      "host": "127.0.0.1",
+      "port": 3001,
+      "health": "/api/healthz",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [
+        "postgres"
+      ],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus metrics",
+      "host": "127.0.0.1",
+      "port": 9090,
+      "health": "/-/healthy",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana dashboards",
+      "host": "127.0.0.1",
+      "port": 3002,
+      "health": "/api/health",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [
+        "prometheus"
+      ],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "host": "127.0.0.1",
+      "port": 3003,
+      "health": "/",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant vector store",
+      "host": "127.0.0.1",
+      "port": 6333,
+      "health": "/readyz",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "searxng",
+      "name": "SearXNG private search",
+      "host": "127.0.0.1",
+      "port": 8088,
+      "health": "/",
+      "kind": "microservice",
+      "source": "deploy/selfhost/docker-compose.yml",
+      "dependencies": [],
+      "security": "loopback",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "aetherius-protocol-bridge",
+      "name": "ATSM/Nostr/ledger/onion protocol bridge",
+      "host": "127.0.0.1",
+      "port": 8473,
+      "health": "/health",
+      "kind": "protocol-bridge",
+      "source": "Aetherius-OS/tools/estate_protocols.py + Genesis-Model/genesis_model/communication_bridge.py",
+      "dependencies": [
+        "agent-bridge"
+      ],
+      "security": "reserved loopback port; library + simulation implemented, HTTP daemon owner-stack gated",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "nostr-relay-adapter",
+      "name": "Nostr NIP-01/NIP-11 adapter",
+      "host": "127.0.0.1",
+      "port": 8474,
+      "health": "/health",
+      "kind": "protocol-adapter",
+      "source": "Aetherius-OS/tools/estate_protocols.py",
+      "dependencies": [
+        "aetherius-protocol-bridge"
+      ],
+      "security": "reserved loopback port; sign/verify implemented; publishing owner-gated",
+      "activation": "owner_stack_or_runtime"
+    },
+    {
+      "id": "onion-router-sim",
+      "name": "Onion routing simulator/Arti adapter slot",
+      "host": "127.0.0.1",
+      "port": 8475,
+      "health": "/health",
+      "kind": "protocol-adapter",
+      "source": "Aetherius-OS/tools/estate_protocols.py",
+      "dependencies": [
+        "aetherius-protocol-bridge"
+      ],
+      "security": "reserved loopback port; SIM_ONLY; live Tor/Arti owner-gated",
+      "activation": "owner_stack_or_runtime"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "aetherius-graphify",
+      "repo": "Aetherius-OS",
+      "path": ".opencode/plugins/",
+      "files": [
+        "graphify.js"
+      ],
+      "kind": "opencode-plugin"
+    },
+    {
+      "id": "pi-agent-extensions",
+      "repo": "Pi-Agent",
+      "path": "extensions/",
+      "files": [
+        "aetherius_app.ts",
+        "harness_bridge.ts",
+        "mission.ts",
+        "receipts.ts",
+        "repo_batch.ts",
+        "repo_sync.ts",
+        "research_tool.ts",
+        "subagents.ts"
+      ],
+      "kind": "pi-extension"
+    },
+    {
+      "id": "pi-agent-skills",
+      "repo": "Pi-Agent",
+      "path": "skills/",
+      "files": [
+        "aetherius-cloud-sync/SKILL.md",
+        "genesis-model-build/SKILL.md",
+        "pi-agent-engineering/SKILL.md"
+      ],
+      "kind": "pi-skill"
+    },
+    {
+      "id": "agent-bridge-tools",
+      "repo": "Agent-Bridge",
+      "path": "tools/",
+      "files": [
+        "__init__.py",
+        "adapter.py",
+        "artifacts.py",
+        "cat_comms.py",
+        "cat_core.py",
+        "cat_data.py",
+        "cat_knowledge.py",
+        "cat_media.py",
+        "cat_nodes.py",
+        "cat_science.py",
+        "cat_sys.py",
+        "metrics.py",
+        "phase4_adapter.py",
+        "registry.py",
+        "router.py",
+        "tool_audit.py",
+        "toolkit.py"
+      ],
+      "kind": "runtime-tool-catalog"
+    },
+    {
+      "id": "agent-bridge-providers",
+      "repo": "Agent-Bridge",
+      "path": "models/providers/",
+      "files": [
+        "__init__.py",
+        "anthropic_provider.py",
+        "copilot_provider.py",
+        "deepseek_provider.py",
+        "gemini_provider.py",
+        "kimi_provider.py",
+        "llama_cpp_provider.py",
+        "lm_studio_provider.py",
+        "ollama_provider.py",
+        "openai_compatible_provider.py",
+        "openai_provider.py"
+      ],
+      "kind": "provider-adapters"
+    }
+  ],
+  "protocols": {
+    "nostr": {
+      "status": "implemented_stdlib_sign_verify; live relay read-only check via --live; no key storage, no publishing, no NIP-44 yet",
+      "module": "tools/estate_protocols.py"
+    },
+    "blockchain": {
+      "status": "internal hash-chained evidence ledger implemented; no wallet, no keys, no mainnet/testnet writes",
+      "module": "tools/estate_protocols.py"
+    },
+    "onion_router": {
+      "status": "SIMULATED_ONLY; live Tor/Arti not installed on iPad; no bypass of network controls",
+      "module": "tools/estate_protocols.py"
+    }
+  }
+}
