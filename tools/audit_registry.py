@@ -151,6 +151,33 @@ def main() -> int:
             problems.append("v1.3 declared total mismatch")
         if v13.get("categories") != 400:
             problems.append("v1.3 should record 400 numbered entries")
+    gen_path = ROOT / "docs/audit/GENESIS-INSPIRATION-REGISTRY-401-425.json"
+    gen_cats = gen_caps = gen_refs = 0
+    if not gen_path.exists():
+        problems.append("missing docs/audit/GENESIS-INSPIRATION-REGISTRY-401-425.json")
+    else:
+        gd = json.loads(gen_path.read_text(encoding="utf-8"))
+        gen_cats = len(gd.get("category_detail", []))
+        gen_caps = sum(c.get("capability_count", 0) for c in gd.get("category_detail", []))
+        gen_refs = len(gd.get("reference_entries", []))
+        if gen_cats != 25 or gen_caps != 321:
+            problems.append(f"expected 25 Genesis inspiration categories / 321 capabilities, got {gen_cats}/{gen_caps}")
+        if len(gd.get("maturity_levels", [])) != 14:
+            problems.append("expected 14 Genesis maturity levels G0-G13")
+        if gen_refs < 100:
+            problems.append(f"expected reference inspiration entries captured, got {gen_refs}")
+    v14_path = ROOT / "docs/audit/MASTER-REGISTRY-v1.4.json"
+    v14_n = v14_declared = 0
+    if not v14_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-v1.4.json")
+    else:
+        v14 = json.loads(v14_path.read_text(encoding="utf-8"))
+        v14_n = len(v14.get("items", []))
+        v14_declared = v14.get("declared_total_entries", 0)
+        if v14_n != v13_n + gen_cats:
+            problems.append(f"v1.4 explicit entries {v14_n} != {v13_n}+{gen_cats}")
+        if v14.get("numbered_entries") != 425:
+            problems.append("v1.4 numbered entries should be 425")
     print(json.dumps({"mode": "audit-registry", "ext_candidates": len(ids),
                       "gmr_entries": gmr, "platform_entries": ext_n,
                       "combined_v11_entries": comb_n,
@@ -158,6 +185,8 @@ def main() -> int:
                       "combined_v12_explicit": v12_n, "combined_v12_declared": v12_declared,
                       "additional_entries_127_400": add_n,
                       "combined_v13_explicit": v13_n, "combined_v13_declared": v13_declared,
+                      "genesis_inspiration_categories": gen_cats, "genesis_inspiration_capabilities_declared": gen_caps, "genesis_reference_entries": gen_refs,
+                      "combined_v14_explicit": v14_n, "combined_v14_declared": v14_declared,
                       "problems": problems}, indent=1))
     return 1 if problems else 0
 if __name__ == "__main__":

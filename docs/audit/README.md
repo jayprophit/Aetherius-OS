@@ -143,3 +143,11 @@ The owner-provided **GENESIS & AETHERIUS UNIFIED MASTER REGISTRY v1.0** has been
 - All remain `New candidate` / `implementation_status: Unverified`.
 - Combined v1.3: 400 numbered entries; **3408 explicit rows**; **4943 declared total** including pending OS feature details.
 - `tools/audit_registry.py` validates all -> 0 problems.
+
+## Genesis synthetic-intelligence inspiration registry GMR-401–425 captured (2026-12-23)
+
+- Files: `GENESIS-INSPIRATION-REGISTRY-401-425.yaml` / `.json` / `.md`; combined `MASTER-REGISTRY-v1.4.json`.
+- 25 categories (GMR-401–425), **321 declared capabilities** (individual capability names not supplied in paste — not fabricated), **14 maturity levels G0–G13**, **205 fictional/real/historical inspiration reference entries** captured.
+- All fictional/mythological/speculative references are inspiration only, not evidence of functioning technology.
+- Combined v1.4: **425 numbered entries**, **3433 explicit rows**, **5264 declared total**.
+- `tools/audit_registry.py` validates -> 0 problems.
