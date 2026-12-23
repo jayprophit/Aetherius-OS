@@ -108,3 +108,13 @@ GitHub access works. Exhaustive ChatGPT conversation access does not. To progres
 Until that export is available and reconciled, this audit remains **discovery/partial**, and no repository or research claim is marked complete.
 
 Related: `EXT-TECHNOLOGY-REGISTER.yaml`, `AUDIT-RECORD-SCHEMA.yaml`, `docs/AGENT-COMMUNICATION-BRIDGE.md`, `docs/NOSTR-BLOCKCHAIN-ONION-ROUTER.md`, `docs/STARRED-REPO-ABSORPTION-MAP.md`.
+
+## Unified Master Registry v1.0 captured (2026-12-23)
+
+The owner-provided **GENESIS & AETHERIUS UNIFIED MASTER REGISTRY v1.0** has been parsed and committed:
+
+- `MASTER-REGISTRY-v1.0.yaml` / `MASTER-REGISTRY-v1.0.json`
+- **1187 unique entries** across **31 sections** (`GMR-001-001` … `GMR-031-036`); duplicate pasted copies collapsed (2373 raw item lines → 1187 unique; 0 conflicts).
+- Report-status counts: **New candidate 651 · Unverified 196 · Partial 132 · Research 116 · Implemented 64 · Missing 28**.
+- Every entry keeps `reported_status` as **audit-reported**, not independently verified; section owner preserved.
+- These GMR IDs are a new unified audit registry; existing canonical Aetherius ONE IDs remain untouched/not replaced.
