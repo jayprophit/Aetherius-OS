@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Not built / next
+- [ ] Cross-chain consensus end goal (ordos.io-inspired, improved): simulation prototype exists (4 tests), no live chains/contracts/wallets; audit ordos.io, specify BFT/bridge/finality/reorg, implement real attestations on testnet after security/legal gate.
 - [ ] Build UI + backend/API + persistence adapters for every app slice listed in `apps/TODO_APPS.md` (domain cores are not complete apps).
 - [ ] Implement vertical slices for all 1835 platform features (`docs/audit/MASTER-REGISTRY-EXT-032-072.*`) — currently registered, all Unverified.
 - [ ] Obtain missing individual feature names for OS categories GMR-073–112 (1535 declared, detail rows not supplied); implement OS features (boot/kernel/drivers/settings/security/accessibility etc.).

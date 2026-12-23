@@ -774,3 +774,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## TODO
 
 - [AI Handoff TODO](TODO_AI_HANDOFF.md) — remaining app/OS/platform build items and known gaps.
+
+## Blockchain end goal
+
+- [Cross-Chain Consensus End Goal](docs/CROSS_CHAIN_CONSENSUS_GOAL.md) — owner ordos.io-inspired end goal; simulation built, live chains remain owner-gated.

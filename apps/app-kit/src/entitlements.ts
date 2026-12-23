@@ -137,12 +137,16 @@ export class NotificationService {
   }
 
   list(accountId: string, options: { unreadOnly?: boolean } = {}): Notification[] {
+    // Newest first. If two notifications share the same timestamp, the one
+    // inserted later is newer; use insertion order as deterministic tie-breaker
+    // so ordering does not depend on sort stability or host timing.
     return this.notifications
       .all()
-      .filter((notification) => notification.accountId === accountId)
-      .filter((notification) => options.unreadOnly !== true || notification.readAt === null)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .map((notification) => structuredClone(notification));
+      .map((notification, index) => ({ notification, index }))
+      .filter(({ notification }) => notification.accountId === accountId)
+      .filter(({ notification }) => options.unreadOnly !== true || notification.readAt === null)
+      .sort((a, b) => b.notification.createdAt.localeCompare(a.notification.createdAt) || b.index - a.index)
+      .map(({ notification }) => structuredClone(notification));
   }
 
   markRead(accountId: string, notificationId: string): Notification {
