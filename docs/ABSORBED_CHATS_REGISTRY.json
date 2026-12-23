@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 7,
+  "version": 8,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1300,6 +1300,70 @@
         "AC-15"
       ],
       "scope_notes": "Only later portion of chat loaded; earlier 'Zero knowledge' phrasing interpreted correctly as ZKPs; corrections §76 preserved (AES≠ZKP, bulk data off-chain, don't defeat legitimate redactions, deep≠dark web, patent≠proof, Proof-of-X maturity); proposals only."
+    },
+    {
+      "id": "AC-19",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — 60-State Cognitive Architecture",
+      "chat_title": "60 cognitive states",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/67d7a00b-a520-8006-a240-8d22e03044e3",
+      "date": "2026-09-17 (compiled handoff)",
+      "conversation_doc": "docs/GENESIS_60_STATE_COGNITIVE_ARCHITECTURE_CONVERSATION_2026-09-17.md",
+      "handoff_doc": "docs/GENESIS_60_STATE_COGNITIVE_ARCHITECTURE_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_60_STATE_COGNITIVE_ARCHITECTURE_CONVERSATION_2026-09-17.md (pointer in other repos)",
+      "aetherius_os_commit": "d4d60b477f22b8eb6bbc2865d8020c4d88b429a3",
+      "genesis_commit": "09a09ea547a02b1870c8a4c1bd909a4d4b64f6a4",
+      "aetherius_os_handoff_commit": "f389c6aad3e680660f5461c0fe087746b5b52263",
+      "genesis_handoff_commit": "1c8e6c11a3e634bdba4bf151a232362403a4c12b",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "Genesis Cognitive State Matrix (60 conceptual states mapped to Genesis subsystems)",
+        "weighted concurrent activation (mixture of cognitive modes, not 60 personalities; softmax score formula; cannot override safety)",
+        "display names vs engineering roles (Akashic Records→FederatedKnowledgeRetrieval, Ethical Soul→ValueReasoningState, iRobot4→policy invariants, Self-Destruction/Reset→safe quarantine/revoke/restore)",
+        "non-binary EpistemicStatus (supported/refuted/unknown/conflicted/insufficient_evidence/not_applicable) over BeliefModel",
+        "ConsciousWorkspace integration (WorkspaceItem fields; focus/introspect/clear)",
+        "10-step cognitive pipeline; Overseer coordinates not superuser",
+        "state precedence tiers 0–5 (constitutional → epistemic → arbitration → reasoning → modulation → exploration/simulation)",
+        "Independent Choice bounded autonomy (ActionOption struct)",
+        "Chaos controlled divergence mechanisms",
+        "Maat/Chakra/Sanskrit/Metatron kept with explicit epistemic status",
+        "registry/TSV extensibility; proposed states 61–70",
+        "per-cycle provenance/replay record fields",
+        "stages 7A–7J",
+        "per-state benchmarks",
+        "cultural/philosophical/speculative states labelled",
+        "repo snapshot observations (src/cognition files)",
+        "evidence-gate completion principle (enum ≠ implemented)",
+        "next-chat audit instructions",
+        "security corrections (no destructive self-destruct; defensive mechanisms; cryptography distinctions)",
+        "2100+ proposal detail included in transcript"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-15",
+        "AC-12",
+        "AC-16",
+        "AC-17",
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "scope_notes": "Only later portion of chat loaded; state-matrix proposal and compiled 27-section handoff reproduced in full; conceptual names preserved with precise engineering meanings; no consciousness/omniscience/immortality/zero-point capability claims; repo snapshot must be re-checked; proposals only."
     }
   ],
   "mapping_matrix": {
@@ -1317,7 +1381,8 @@
       "AC-15",
       "AC-16",
       "AC-17",
-      "AC-18"
+      "AC-18",
+      "AC-19"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1341,7 +1406,8 @@
       "AC-15",
       "AC-16",
       "AC-17",
-      "AC-18"
+      "AC-18",
+      "AC-19"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1353,7 +1419,8 @@
       "AC-15",
       "AC-16",
       "AC-17",
-      "AC-18"
+      "AC-18",
+      "AC-19"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1372,11 +1439,14 @@
     ],
     "GENESIS_UNIVERSAL_SEARCH_ENGINE_HANDOFF": [
       "AC-18"
+    ],
+    "GENESIS_60_STATE_COGNITIVE_ARCHITECTURE_HANDOFF": [
+      "AC-19"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
