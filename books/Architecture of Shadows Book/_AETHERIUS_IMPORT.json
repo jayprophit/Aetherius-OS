@@ -1,0 +1,4001 @@
+{
+  "repository": "jayprophit/THE-ARCHITECTURE-OF-SHADOWS",
+  "source_url": "https://github.com/jayprophit/THE-ARCHITECTURE-OF-SHADOWS",
+  "source_head_sha": "112578fb3da00ce116dee4c788b4079050c0a8b9",
+  "default_branch": "main",
+  "license": "MIT",
+  "language": "Python",
+  "imported_at": "2026-12-23T08:45:14Z",
+  "target": "books/Architecture of Shadows Book",
+  "files_imported": 797,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "BUILD-INSTRUCTIONS.md",
+      "bytes": 5405,
+      "sha256": "61f988d35b676aeecc08679c3479d14ea69f2e63429b72f6fe5f52dd65c9aa76"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1072,
+      "sha256": "f1d0dff840b936545ae5ef65b8b53f8ce2f9db1c1a523eb966c3412df3e2aba5"
+    },
+    {
+      "path": "MASTER-EDITION/00-FRONT-MATTER/authors-note.md",
+      "bytes": 2033,
+      "sha256": "661eb6f3b53b73cc10b465ea3a598d5a0598dab8158c34139ae24eb5faab74e9"
+    },
+    {
+      "path": "MASTER-EDITION/00-FRONT-MATTER/copyright.md",
+      "bytes": 2649,
+      "sha256": "cb273632f45ee80a0eb68b1e027b651c71c06ffa6266767e904014cebeb28b9f"
+    },
+    {
+      "path": "MASTER-EDITION/00-FRONT-MATTER/professional-review.md",
+      "bytes": 2145,
+      "sha256": "ccbe24ee0d1e67283944ba403fb824da4e2f5275a1fcd3f76386b695a6f1a541"
+    },
+    {
+      "path": "MASTER-EDITION/00-FRONT-MATTER/table-of-contents.md",
+      "bytes": 20689,
+      "sha256": "bd3816819be77ee9ce431e48f1bbd4f24c24bea3ab346834bd3e447b4e1382db"
+    },
+    {
+      "path": "MASTER-EDITION/00-FRONT-MATTER/title-page.md",
+      "bytes": 567,
+      "sha256": "ddc6aaa424391144f2718aa544fcfc69c4481f628908a9013bf749181328bbca"
+    },
+    {
+      "path": "MASTER-EDITION/00-FRONT-MATTER/verification-statement.md",
+      "bytes": 1709,
+      "sha256": "9a797e68c19f07c2ce8aceb4a96b2d90938f92e01528487ed8257167692e5787"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-01-what-is-the-drug-trade.md",
+      "bytes": 1407,
+      "sha256": "1924cb1b5c54597c393347e31aac560f35c4c9a8058c2710d643e3e7d904226d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-02-brief-history.md",
+      "bytes": 2493,
+      "sha256": "a1d9a7d91a200efabb7a9896cd6b004df3d12bbac5f682990a6f1f44a2dced84"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-03-global-scale.md",
+      "bytes": 1645,
+      "sha256": "137f05bf96556b0e3cba255d96fa46c7e5585adc185db92d923250c7a6d09832"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-04-war-on-drugs.md",
+      "bytes": 1793,
+      "sha256": "a73d3e582e8f1e98a1a16b2bdf41b0f4c36dedcbea298423755dc8ba8e151686"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-05-popular-culture.md",
+      "bytes": 1615,
+      "sha256": "86322879827bda23abe856d927182db8f289e724b55e9b850d43ebe57fef1ff6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-06-language-drug-trade.md",
+      "bytes": 1644,
+      "sha256": "ff92832e6d4c41e619ad611f7e74be9dce7715639251f7c291db496cdfe95a7d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-07-science-of-drugs.md",
+      "bytes": 1560,
+      "sha256": "d638bd9978185430f1e14c060d806fcf7504126c3b2629763a309d884e7afde7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-08-natural-drugs.md",
+      "bytes": 2266,
+      "sha256": "1784174bb654055a5c4d3f95f4f6fe42e9917f7a522fde49786829cc1a6df200"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-09-synthetic-drugs.md",
+      "bytes": 2603,
+      "sha256": "8e3b7392ccae071f0afe021e001b2d5f38eb91a10e1ac27655c68d5b3dcab159"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-10-nps.md",
+      "bytes": 1880,
+      "sha256": "8e0cd929e6aa0590e36c0eb919041afd0f475ecd3e965be939b6a7d7ee228a7a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-11-future-drugs.md",
+      "bytes": 1840,
+      "sha256": "22d474be9469d778d338d5edc900af5d2e6d7c54fe3da2a6df0c2555f18f6a89"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-12-cutting-agents.md",
+      "bytes": 1416,
+      "sha256": "918dad786880a97ee625047c0728e2b7ffb213505d186a966db8e37caf8bc75e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-13-geography-cultivation.md",
+      "bytes": 3339,
+      "sha256": "76bbae85b88b713dc4e4c0bf3567bccb9d7be4d11d5eeb825217fa427c7712d4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-14-legal-byproducts.md",
+      "bytes": 2973,
+      "sha256": "576ce3d45ee8cf98797f781ab0c06e4bb4d9cea42d52282b181e2211eb8ed522"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-15-stimulants.md",
+      "bytes": 1351,
+      "sha256": "4d2be1a548aae36a65ae32a90060ff5aa5d07104fa2612600099d84173a49639"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-16-depressants.md",
+      "bytes": 1386,
+      "sha256": "2f5282e4eefd8e81fe4411acec49e5a1639d89fe46de6de35bc8906398a2e74c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-17-opioids.md",
+      "bytes": 1578,
+      "sha256": "5f4b3fcfe14e8d0c2375b5b86ccc6687fcc4750aae34e10f377e8ca30aef4478"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-18-hallucinogens.md",
+      "bytes": 1991,
+      "sha256": "093071fa4a177c2680b39a1ea1b9b86cac3bb9cee83892af5775618940f5bb55"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-19-dissociatives.md",
+      "bytes": 1503,
+      "sha256": "584239fcf2a1301d772c5823c2b801a982af2a3435c1675857e313360d38505d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-20-synthetic-cannabinoids.md",
+      "bytes": 1426,
+      "sha256": "6ed76f0fcada5f3782f8012ecabdf2c4cc0bde84a5a5d539b976222f11f0b90b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-21-pros-vs-cons.md",
+      "bytes": 1826,
+      "sha256": "f487d6564d9d5ef33414b60bb6f4dba6f37187cdaa29957f923d1299b2741742"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-22-quality-shelf-life.md",
+      "bytes": 2614,
+      "sha256": "865070e1217d6780f399da86133d5e3e391cb9f62e81250e5c53016b9fc0ab11"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-23-therapeutic-potential.md",
+      "bytes": 4379,
+      "sha256": "fb63bf5709b73c542590a9a326f06ddf6120017c633486735efa848eb73c53cb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-24-body-frequency-senses.md",
+      "bytes": 3672,
+      "sha256": "d01595253f7a10ac3a761e11b3a98781cbb6dc5a505a56355304331c05e8c920"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-25-chakras-kundalini.md",
+      "bytes": 4833,
+      "sha256": "988bbc141c2bd999d2c429d0fb20df820f664d704d2c9eb7f02270338f9ffbbe"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-26-gateway-experience.md",
+      "bytes": 4173,
+      "sha256": "3d83b866d6889be9f017593d9f0c7391a3f5b09e32df45184bf4af83440c3ba6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-77-addict-victim.md",
+      "bytes": 1729,
+      "sha256": "4abb9e0523c900f584c1c1144e417ec1857d16ee36b332f1a2ad13b62e9b57c7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-78-family-addict.md",
+      "bytes": 1788,
+      "sha256": "c302479694bd1a5eadffbeb8e3688f23996802f8f590bd368e84663fd4e50f57"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-79-child-addict.md",
+      "bytes": 1964,
+      "sha256": "78775d1bfa4665ed9989deb156935c3bcc7b3e387a908d2edb0db5619d131879"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-80-child-dealer.md",
+      "bytes": 1976,
+      "sha256": "aaf43718a9f87ded7558c0217453a9f7cd13f1b9d1863e8d240452c977e2adc3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-81-cuckooed-resident.md",
+      "bytes": 1812,
+      "sha256": "d0df1250f621db5632cfc994f632e66bdd5666a3583ff54a18667f1d2ee78dcb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-82-innocent-bystander.md",
+      "bytes": 1963,
+      "sha256": "3588bdb1a6f8748a20c9d756737814c5bdfeb7a56a5b0724a269115918295958"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-83-healthcare-worker.md",
+      "bytes": 1638,
+      "sha256": "dc7129e097cd68cca6009b95d61da99c966a38e87e59be9461f519c967cc8a9b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-84-police-officer-victim.md",
+      "bytes": 1792,
+      "sha256": "2d4a36c1b2bb2563fea67d6bf2a4b1b5e9d60c22d3c54f8b5077efbffafd7871"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-85-social-worker.md",
+      "bytes": 1621,
+      "sha256": "f9a5481807f498421bd60dd27a88f100987156ea41bde886caa3f3792c44670c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-86-community.md",
+      "bytes": 1898,
+      "sha256": "c5a1f689f4d3d9f41fdcfd39b475b8b667ae839e7607289883678627c4509620"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-87-human-rights-abuses.md",
+      "bytes": 2950,
+      "sha256": "106cae7acb31aee39030848ad2df9431517da7680fee2f86d1078a385666b781"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-88-corrupt-officer-detailed.md",
+      "bytes": 2667,
+      "sha256": "3c8d65ff07a151ce7b8775fe74391fd820af4232eb2d9c7cbdd7d9b9d9be52ca"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-89-corrupt-politician.md",
+      "bytes": 2261,
+      "sha256": "46ae14f6a9b5b0996e7e2f8eb8ea32412feb454c60204ec84ca56ff6d08b01fa"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-90-corrupt-judge.md",
+      "bytes": 2069,
+      "sha256": "69ab4bf4f9bdce33d62ec1343e4633d57cd234990ef3e3b309de455dfd738470"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-91-corrupt-banker.md",
+      "bytes": 2335,
+      "sha256": "7c95c2f07ed2adf9ce2436d40d4e4e2e9c67c3ed58f59c9a9467ac7cfd642848"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-92-corrupt-border-agent.md",
+      "bytes": 2286,
+      "sha256": "8588b2c9041e9a268a6833c847275b8a24eac582ee8a120338dc0fef9c3e4def"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-93-informant.md",
+      "bytes": 1976,
+      "sha256": "63d3372a3003a11a17650cd8cb44d443338f3e623bd01fedf0be0f532513caca"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-94-deep-state-actor.md",
+      "bytes": 2860,
+      "sha256": "42b7e3a0e4a9eaf9aa5a75048221415dd91901974d694eb5afbd1f77d370a155"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-95-organised-crime-player.md",
+      "bytes": 2404,
+      "sha256": "83ba0c562abd7ccd322e22e0679ee0895ceabfaa9ad05a2ec576897bee91c170"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-100-one-percenters.md",
+      "bytes": 2356,
+      "sha256": "4c98f84db6685260de5283bdacacbbcd8c981c52450a63fbe489c0a9ee284dc7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-101-interlocking-network.md",
+      "bytes": 2445,
+      "sha256": "2ec7538e6f9eb966c922b96c34c979c8651fa2e8d1accd4ffb2d564228aa2403"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-102-crime-terror-connection.md",
+      "bytes": 2373,
+      "sha256": "09b612e08419f5d0d75ac9233d2df78f421cca6504748f617708ed16c1cb9f28"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-103-narco-geopolitics.md",
+      "bytes": 2473,
+      "sha256": "ace3a730d6b7565d642fa296ab5bec6bbd0c37490673e8dd3aaea9382f62e37d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-104-shadow-government.md",
+      "bytes": 2898,
+      "sha256": "55ce0d5245fc2e34b80c24e854815b91f4a2ba037bd91df0d2bd808a4a704950"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-96-dynastic-families.md",
+      "bytes": 2287,
+      "sha256": "cd38f0943883ad3abd43c1e6d01197b1b231870019d1f9ad875825f8c79dcba1"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-97-sovereign-wealth-funds.md",
+      "bytes": 2308,
+      "sha256": "24c881e234c7c888b291aec9cfb058c9db2ebaba4f8609df745e54cf58e6d845"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-98-corporate-empires.md",
+      "bytes": 2532,
+      "sha256": "e83fdbaef4973bdc7df0bf82cf446de7a8ed9a9262528597bab63859ac6e7866"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-99-media-empires.md",
+      "bytes": 2647,
+      "sha256": "440df1a09ec28b12f1d80e6317ce041f1c6576cef14a96af17859febcd3166ed"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-27-profile-user.md",
+      "bytes": 1831,
+      "sha256": "a2a17023fd676dca5526ecec3b705ef6fd7a74078714f8f5872cff840997b1b4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-28-addict.md",
+      "bytes": 1697,
+      "sha256": "7599c0ef4328c7ce02fa1243687e0f9d77dadb83a588892e86581df699fb8829"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-29-recreational-user.md",
+      "bytes": 1912,
+      "sha256": "9c9ef45f31b1cc8075dda65f36929ad45894ce151e8bc980836f22ddfed4baf4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-30-functional-user.md",
+      "bytes": 2224,
+      "sha256": "ad1668910142014c9eb648cbb05c690551b977ee535d37a6e476a2c452d3bc22"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-31-self-medicating-user.md",
+      "bytes": 2527,
+      "sha256": "5c5c3c3c2903af4a4b802865b357b93a23a6362d892b954ead61fe2eec896b15"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-32-rich-user.md",
+      "bytes": 2342,
+      "sha256": "899b64e09faaa45f1e0308882cf07e6efd57ce22c5ecf1a1639ebece91186108"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-33-poor-user.md",
+      "bytes": 2264,
+      "sha256": "3ac85bbd7c923761261d03d397330d546069e3ae6d959a4b143bd46dba4033ad"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-34-overdose-victim.md",
+      "bytes": 3971,
+      "sha256": "1ed64acd18c6a89636e0444dad381b1ca43fbb504edd0031d774c3110175659c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-35-street-dealer.md",
+      "bytes": 3110,
+      "sha256": "9315538da86cdad0d34b4ea232521f8cf7bb22460a386746c36f92337790367c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-36-county-lines-dealer.md",
+      "bytes": 2944,
+      "sha256": "90e5d25ffe31cf2d835b1cdfcdcb74a0b1e6086e135b888fea58f5146b1cb189"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-37-wholesaler.md",
+      "bytes": 2856,
+      "sha256": "b3b4b5608e503efae7fa66ada940eaed31edd248332e71ead8e0097fa925f11b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-38-trafficker.md",
+      "bytes": 2471,
+      "sha256": "7566209d84b070d9a07d9d758f1615aae66768f45ccc8da309f84721e1354977"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-39-cartel-member.md",
+      "bytes": 2931,
+      "sha256": "86129a147e9463037ff33ae50d0abbf90c61d8576774682483a4f2f03cad57b2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-40-cooker.md",
+      "bytes": 2736,
+      "sha256": "c6fb42d414b3c5f24501d1bf9faaf09c421e4e14d8f2221c78c97bc8e036a680"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-41-money-launderer.md",
+      "bytes": 2960,
+      "sha256": "27c4636e123324168a01187746f75c0b61c9f58ac3505797ec7e8da5d0f621db"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-42-lawyer.md",
+      "bytes": 2491,
+      "sha256": "e47a91e1892ea793aa2f470cb450d6873bc192decdd0a8b89b9945fbe43457bd"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-43-accountant.md",
+      "bytes": 2411,
+      "sha256": "2b7a0a2d31bd34b318809209ca8df3a9712e2b6cdcac09cca8c13f2bd6c4bebe"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-44-coca-farmer.md",
+      "bytes": 2665,
+      "sha256": "2298f11414e5eb15566372ce780021f66e4a554e690a9926a069effb2373fec9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-45-opium-farmer.md",
+      "bytes": 2516,
+      "sha256": "18663c28b9357e8fc4bc7ac1cb67498121d1ffff29f24fecfaf2efcb75124258"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-46-cannabis-grower.md",
+      "bytes": 2225,
+      "sha256": "0f9b4e7ade8c6a6d9bb55d7924483983c6ace3244484ad152be5b62667f4e844"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-47-synthetic-manufacturer.md",
+      "bytes": 2189,
+      "sha256": "68c4fc096464b761240395d3449908fb7d3c7dc3c596018b97c142b29f014504"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-48-pill-presser.md",
+      "bytes": 1790,
+      "sha256": "ef161841dcff490bb81291be42873ca4e246dbacac3cdf2324312d54ebd6d269"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-49-edible-producer.md",
+      "bytes": 2140,
+      "sha256": "c716bb7ffaa631d2dcff121a84ffebe245582bc72b6e3ce2035a65eeb647d0c9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-50-equipment-supplier.md",
+      "bytes": 2873,
+      "sha256": "d6d5b5ec663a5f5518fa1b70642ef38ecb8ed939c213f7ba89f4eaf21aa26402"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-51-equipment-manufacturer.md",
+      "bytes": 2361,
+      "sha256": "631c2248164347be30ab327e5ab138d7301e27faf1f9a9093d0d3f6f05347103"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-52-cannabis-cultivation.md",
+      "bytes": 2295,
+      "sha256": "2943302826adc1657f4324c12c3bcaf4189fd0e6ccb964fd8c6ac995d40f66dc"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-53-coca-cultivation.md",
+      "bytes": 1887,
+      "sha256": "c20831df49ce7a5446f520c9fd17a9baeddabb6f7b578bb3fd46db0f25e4b40d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-54-opium-cultivation.md",
+      "bytes": 2015,
+      "sha256": "93e8fbdb3049cb6f701978939226200af64acab3b59f885265113bab01afd558"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-55-synthetic-manufacturing.md",
+      "bytes": 3010,
+      "sha256": "3a7b776309e016b0da25c6e553baf2bbce5b33f8aab51efe0cf287d98578ea7e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-56-police-officer.md",
+      "bytes": 1793,
+      "sha256": "1bc6e40588f85bbe1152a499d83fbb5cd8891621bf52f1f41d877c972ed31275"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-57-border-control-agent.md",
+      "bytes": 1761,
+      "sha256": "fe7c94c7481cb73bf4a0907eceb7d9db5e4dfa60f7962df84064d4fbad2f4ab0"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-58-nca-investigator.md",
+      "bytes": 1739,
+      "sha256": "1e3334462d8532144774542451bad10f15f4d985b54a25a9f2c3720e58df2daa"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-59-dea-agent.md",
+      "bytes": 1740,
+      "sha256": "bec24236862250b9f5db6a9c5825b445e0b588eb3deb705f9dbff40cef1662c3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-60-interpol-officer.md",
+      "bytes": 1832,
+      "sha256": "244c26b29d38d9cdcf9ace6c2aab9213cbe8ec019660fd030f8da408f8c970cc"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-61-unodc-official.md",
+      "bytes": 1730,
+      "sha256": "340f9270769f71bd38e17be0a01909e7a537fe70c4ab0b5dfc92406cc4538f65"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-62-judge.md",
+      "bytes": 2064,
+      "sha256": "71c820c0530a9708ef6ebec2f19147bcf415bd15c2cf0a8032224118d945f191"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-63-corrupt-officer.md",
+      "bytes": 2078,
+      "sha256": "1d50e07fb04efaa32101216dbbdcafd60860d862f322fcd78a5766d546e074f3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-64-national-politician.md",
+      "bytes": 2027,
+      "sha256": "d2277727549003cb0714600bd6a4495548699d5f9720cfc8009034b39cbb263e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-65-international-diplomat.md",
+      "bytes": 1917,
+      "sha256": "94fca59c1b4ecd087176fb2eb40afc23ec86954a0f13cdd52b398e0baea175e2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-66-lobbyist.md",
+      "bytes": 2047,
+      "sha256": "a60607f55575c8e319442f9b3062af7b8cc6c805f9040d9528d7054404550733"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-67-reformer.md",
+      "bytes": 2163,
+      "sha256": "83f24465950b655820cc4233eb3d1cbe0e7b13cdd4447368d62aafca23917780"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-68-conservative.md",
+      "bytes": 2199,
+      "sha256": "b5b278713f1a06d018b4e25904c0b04a0f88e151ffe0ce6ba7be99a031001029"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-69-media-mogul.md",
+      "bytes": 2089,
+      "sha256": "2f19a7017ffd1caf78065584091cd5116c46a37e3897433140141f8ce540212b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-70-bank.md",
+      "bytes": 2089,
+      "sha256": "587298cdd846632a7e37eb9022776d8b133fe3cc9c774029d401048449dbb967"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-71-accountant.md",
+      "bytes": 1716,
+      "sha256": "a123eb549e4d4063b3829fc87960ecdf2e960e6004b1245ee7fe42a90ba827ea"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-72-real-estate-agent.md",
+      "bytes": 1741,
+      "sha256": "3ddef8e3144e2947f692a6b9014e93627735601853f89fe87e2d103580d78729"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-73-cryptocurrency-exchange.md",
+      "bytes": 1815,
+      "sha256": "697e2ca0dcc8e54b04d920429d7f02b3a28198bef51a6af96f81dc2ae5b5af98"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-74-front-business.md",
+      "bytes": 1838,
+      "sha256": "da347b1045b728333cc9eca61a22e5bfd25d787da22c58e16ec41d36928928a7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-75-offshore-account.md",
+      "bytes": 2006,
+      "sha256": "f0e18d202a0e4dbed03fe65b7d84489a159b966d48263557e1428b9d1d937953"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-76-specialist-launderer.md",
+      "bytes": 2367,
+      "sha256": "576475b8dbecb52fc387c9671097cff91744a708010672af190cd3dfe678ecee"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-105-production-chain.md",
+      "bytes": 2036,
+      "sha256": "75de4829a13be662f8d5b999f090eecffbbf2757f9c39fdf679e2dd674a2c06d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-106-trafficking-routes.md",
+      "bytes": 2157,
+      "sha256": "16252c2b00e2b03a02cb386241f46860c550d56d2e9415d0636f4f77e3507b3d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-107-smuggling-methods.md",
+      "bytes": 2199,
+      "sha256": "a365118441986e5187d6d7852271b796de7e4230d493a678cef45b4470503f3b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-108-equipment.md",
+      "bytes": 2364,
+      "sha256": "ba1f947f51251fbf549c0613a4946787f878db06fd5a91a5b15529d024530785"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-109-cutting-dilution.md",
+      "bytes": 2392,
+      "sha256": "03532c5aa9375b9443ecef677851b3a5bf45412ddd27cc2d28510ecde7618e5d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-110-packaging.md",
+      "bytes": 2258,
+      "sha256": "59f389b0f044b32ab68542da32a57fea243f15bb086bc13851b0a24bb5f682e9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-111-logistics.md",
+      "bytes": 2247,
+      "sha256": "fadba4a8512f88fd378c0393dc6e36bc992040f9c561572a9784fa4c9969cee7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-112-drugs-in-prisons.md",
+      "bytes": 2240,
+      "sha256": "fa4b522339859837b7c3ab5e8a0945773f232fe0bd8747fad23ceb0ed1d567ac"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-113-drugs-workplace.md",
+      "bytes": 2398,
+      "sha256": "ece02355ec4375222a12a604003de266d8c0c0b1303a9a52782a6f804792fd5d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-114-drugs-carnivals-festivals.md",
+      "bytes": 2075,
+      "sha256": "6c8a5a7b3e81de1fa65f90fe575cb2f5cef5bde0fcc3ccf857e56bd1b884cbb9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-115-drugs-clubs-events.md",
+      "bytes": 2676,
+      "sha256": "cc7d022f911c075bcf4d10e452ed313700f1bf3942b2b30b2977c10947145360"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-116-drugs-conflict-zones.md",
+      "bytes": 2424,
+      "sha256": "2c1b73741dcb27e2396e016c02137ed51ba0ee3fa380a24aa52624e728e70390"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-117-metric-system.md",
+      "bytes": 1584,
+      "sha256": "1e808642e376e25137e2943e43d663c3fc89551ebb2cad234765deefca795d52"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-118-imperial-system.md",
+      "bytes": 1641,
+      "sha256": "47d2f8ca1c7860442abdf32486c3b7e9bf34bba23c5f132d1e181f8b9a891021"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-119-street-slang.md",
+      "bytes": 1603,
+      "sha256": "c69d7d3604732f1405efcb803609c2d76ee1bc118e4232b9e829bb992d169b6a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-120-scales.md",
+      "bytes": 1963,
+      "sha256": "74594575841cea6228c43ca32bacccd4682c206398eb14a794a887cad68a1d22"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-121-purity-testing.md",
+      "bytes": 2085,
+      "sha256": "5bac6c4e91c43a10a5c60f7a5f50431a62f6015d4ee410888a0038e0491144d8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-122-cutting-agent-detection.md",
+      "bytes": 2171,
+      "sha256": "e86004ae834971aeec0fe7ca174f57ba2636de42a68c7d3cfc4a94e8ba094523"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-123-dosage-measurement.md",
+      "bytes": 2310,
+      "sha256": "69be2c525a5a87f5dae7ef80ab40161c936ba9cb338fdc402dbc20df95583832"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-124-quality-assessment.md",
+      "bytes": 2200,
+      "sha256": "069e4667880808bde0ca0ff370ea91d7b6d45403be0b09812e1dfae0d268281a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-125-pricing.md",
+      "bytes": 2034,
+      "sha256": "2c76120c431bb8efa3b5a00c5cb8ccd69580e404baa7b8f7d90e82052798aeb4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-126-legal-definitions.md",
+      "bytes": 2666,
+      "sha256": "d78e3e6de8ce0b3f5636ea421d431bbb15b1f68ce9d081f84025ecd50c114d76"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-127-money-laundering-overview.md",
+      "bytes": 2363,
+      "sha256": "fdbd692b232829f2dc7e5ac96f6835f16df36b2767a0ebb618171c4d4195e7e2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-128-placement.md",
+      "bytes": 2135,
+      "sha256": "a1e04d30d9a7eaabcf2d5f7af27e5ec235707b0ed9c640030588cbb05ce178d2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-129-layering.md",
+      "bytes": 2082,
+      "sha256": "707ee1c778fc962de0e27be7f59b5b25352b947efe73440e3aa91fd9e60ba663"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-130-integration.md",
+      "bytes": 2093,
+      "sha256": "e14a55a3a9b19db6e73a263307b3d72c1ab051af0352f7b29246b35d1cd7f11b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-131-trade-based-laundering.md",
+      "bytes": 2221,
+      "sha256": "9cdd863fa4352384ed83b983c18b37c5bff7922c73e1308da6d25324b101abc2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-132-shell-companies.md",
+      "bytes": 2086,
+      "sha256": "0e363b32098a3acd11890ec6d62400c5aaf42119053d4f4c19f84263b495cdd0"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-133-offshore-accounts.md",
+      "bytes": 2095,
+      "sha256": "5a7638a4b4171b7d9bc135dab7db8aa63bc94889a1b9af15c69df0b47395c8d7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-134-cryptocurrency.md",
+      "bytes": 2125,
+      "sha256": "476b2be21e351619afaef1696f15a03fba17860b5d6732f3794818e0bf5bf837"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-135-real-estate.md",
+      "bytes": 2059,
+      "sha256": "8a542ba3d43f43faef3b127fcfd887ab098d58c1e191ddcfd626102093a9f5ce"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-136-detection-prevention.md",
+      "bytes": 2234,
+      "sha256": "1e31185c1a7de25629b8aefdbef480031eb79493ecccfed0d54e8937b731c614"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-137-dark-web-overview.md",
+      "bytes": 2082,
+      "sha256": "2a081c923e7569c502f5e636f8f9506d51de0b2920158c4b747bf9d2faca385a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-138-dark-web-markets.md",
+      "bytes": 2363,
+      "sha256": "710a6ecf4bab4676b78385790ec2132d2e393514795c1d0e9e10fe1bdfe1bd5c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-139-cryptocurrency-payments.md",
+      "bytes": 2236,
+      "sha256": "4eeb09203e019e7222b32054f0160a899fb55ae2066f222c08963af72a645106"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-140-vendor-operations.md",
+      "bytes": 1923,
+      "sha256": "b8fbb37554577fa4b546cc61e7b9ae41b935366cfe54c2e58979a7774e8a0139"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-141-shipping-methods.md",
+      "bytes": 1987,
+      "sha256": "414c3aee8f318f073b70cb6e4bd70c6718b9d58b1e9305ff0db33a4e84108bc1"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-142-reputation-systems.md",
+      "bytes": 2020,
+      "sha256": "52f6d409e558e2c1e98c02b26017f485b973949bdde607bd633d7eba9ac1fd0e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-143-law-enforcement.md",
+      "bytes": 2033,
+      "sha256": "c1f872ea387392ffd69426dff2b24b36f2d0bcbf419bd39c684fa5aa5ac72d7c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-144-risks-users.md",
+      "bytes": 1948,
+      "sha256": "8002c84a3da7935e2dfffee93a065dd505d7907fb54456c278787fd88adc2ad9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-145-impact-drug-trade.md",
+      "bytes": 2201,
+      "sha256": "03dc5d9c55977b0de181a714f968ee6c0e99f2d407dbbc2052a9cbd1226e78dd"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-146-future-dark-web.md",
+      "bytes": 2088,
+      "sha256": "ca3ddf73c2e62873550b3954f16d732bde59a67f699ee55f76deb30f9c9c0b9a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-147-communication-methods.md",
+      "bytes": 1827,
+      "sha256": "99ad47921e18b5d89ee0cbf4af432d91e498fa7c92b71e8165d7cafda11c9f4d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-148-encryption-overview.md",
+      "bytes": 2096,
+      "sha256": "82c6bb84beb085b69b15f9e4895a8e05d04abcd9b57db6838785c42bf21d6aeb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-149-pgp-encryption.md",
+      "bytes": 2217,
+      "sha256": "cf0f9d1d4d956a3d9906b07bf28954e385534a8050eec3822b806502cfa02e5b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-150-signal-whatsapp.md",
+      "bytes": 2300,
+      "sha256": "4d90c21366b57ae62e15aee8bfc9de5d8b800c3b676b8ffa9bf2c365090aab0e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-151-burner-phones.md",
+      "bytes": 2374,
+      "sha256": "c7d7fa1f0be15d350189aa2bdf6760ca52fdf459eda29dc1fa3b8b54728c8d89"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-152-dead-drops.md",
+      "bytes": 1965,
+      "sha256": "cb540045b4ef508c8e604f21bd66cbfb98c3efc05b4d9c63f71500474aad8feb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-153-codes-slang.md",
+      "bytes": 1902,
+      "sha256": "e616b4bd58ae7db9625ef0146b7fba77c2b9d9d70e556b8d7f59bbe2afd1623a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-154-operational-security.md",
+      "bytes": 2143,
+      "sha256": "421831da25a3c215ca624f32c5c53573952ca1846b5c4ab6bd2a2474be2c7b7f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-155-surveillance-countermeasures.md",
+      "bytes": 2320,
+      "sha256": "8a6f541fe5a5df08a33075d5cc3731345c263d430523b9f7698149e534571902"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-156-law-enforcement-interception.md",
+      "bytes": 2201,
+      "sha256": "886a1c218bb8d1877b6702b3eb1353113d1c8b9ee09cfdbb09cd2bdbf0eb3c3a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-157-future-communication.md",
+      "bytes": 2214,
+      "sha256": "08751372889d25086e4df1c72afd1ec90f66d2d8269fb196f636bdd3d65f8528"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-158-violence-overview.md",
+      "bytes": 1967,
+      "sha256": "aefdb1b482ab3e8853ccb3b72ef6ad4a33c38ca2c1cf1d6f44b47ae79e1da5e2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-159-cartel-violence.md",
+      "bytes": 1960,
+      "sha256": "c1c2eeb94256101d28128df84050a2c91c218bfd50943e78d7c8caf14b561cd4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-160-gang-violence.md",
+      "bytes": 1959,
+      "sha256": "23357c1a68b0304bb6154c89f40357676eb3d8f01972976d2db817114ca40f34"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-161-state-violence.md",
+      "bytes": 2063,
+      "sha256": "fea52b090c4812dec19e4f69c3f018ee168741da220dbd8f1fc6ac7957aa6466"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-162-intimidation.md",
+      "bytes": 1927,
+      "sha256": "215faf5949ac9fcfb50739086ed46688d7afa0b611c4daff83bdcf22a9c59913"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-163-corruption-violence.md",
+      "bytes": 2249,
+      "sha256": "cd6fd77a082bcf2a145e2cca05217ffafc7718756bf88878dc20aae23332a263"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-164-arms-trade.md",
+      "bytes": 1968,
+      "sha256": "b5399ebf2fe03528dfd14af654a56b5d2f66be741c911107add98878112d35a6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-165-hire-kill.md",
+      "bytes": 1854,
+      "sha256": "c2633b3e477c7b50dc69cecf4951c5e29ec35f1c5f13ae0876f55f50b60452f8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-166-torture.md",
+      "bytes": 1857,
+      "sha256": "01052d64de67ebd9a1929e954c75e0ebeebb1f5e726ea2f669eadda4f541e8ed"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-167-forced-displacement.md",
+      "bytes": 2067,
+      "sha256": "dc74f6a628fff1026172b7f4da2fff5f7b86e11e3c2c441246df2ed7e9b33549"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-168-child-soldiers.md",
+      "bytes": 1912,
+      "sha256": "f3243ba578c65147a648591da47dd71375e249960d4e55af8a4f8522d56453ca"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-169-violence-prevention.md",
+      "bytes": 2148,
+      "sha256": "8166087403848b280a0afb6dc5a8948c9b04d663fde1953a88aa4a4a612478b4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-170-enforcement-overview.md",
+      "bytes": 1983,
+      "sha256": "b3154e3df2c9708da39dcb626a376abebafbe6b048bce235802c9c1135c43aa8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-171-interdiction.md",
+      "bytes": 1993,
+      "sha256": "a853347b8ad64322e6f872e195002a48e90437c04ba251a40cc1a6b45af4a013"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-172-crop-eradication.md",
+      "bytes": 2007,
+      "sha256": "4927727e38c3d148ec4ac6218b4752d8f2569f33ab1fa21b151d0151bfd1e6cf"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-173-lab-destruction.md",
+      "bytes": 2064,
+      "sha256": "47f588bf40a3665558c1b4ca10c2a7e1e1b990c9627fa8acf87024bf6cf4afcb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-174-arrests-prosecutions.md",
+      "bytes": 2179,
+      "sha256": "7b5aade4fa71221a32518e70cee1e2bd445d89b28e79510275fee5f44bf80a2b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-175-asset-forfeiture.md",
+      "bytes": 1963,
+      "sha256": "ae88f9b7933c179ab16a0a84b63153f467fa53d1e11616360d5cae8fcb0714b2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-176-intelligence.md",
+      "bytes": 2117,
+      "sha256": "8071527212aa7790b5cb0c68d5220d22f87f6f966a10177a1549eab07716c80b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-177-international-cooperation.md",
+      "bytes": 2142,
+      "sha256": "fad600d45bfac46dd84cc4932dfb7b9977885cbf48f188d88d6d085e50791778"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-178-effectiveness.md",
+      "bytes": 2036,
+      "sha256": "d1ab33b15e5fa3cd3400f9f96cf106ef00aa1b8b83ae2558f37734d00f932b43"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-179-treatment-overview.md",
+      "bytes": 2037,
+      "sha256": "10f43320d3678b65acc97c8dbd2148217c615de35fc053cc4ce20e60dd85548d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-180-medication-assisted.md",
+      "bytes": 2275,
+      "sha256": "3b1183bafb152875669ef012346a654958d5304f5f345de25b8e0af4df796c33"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-181-behavioural-therapy.md",
+      "bytes": 2489,
+      "sha256": "a556cc0d87c550d9c0c6dc6b8f80086a3762fee37375a6f36f4dbd2d6fa7c33e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-182-support-groups.md",
+      "bytes": 2299,
+      "sha256": "5ef707366ab0caa2515008d314c9eaf2f6861610f980208be30551a3fc9241f2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-183-harm-reduction.md",
+      "bytes": 2523,
+      "sha256": "aac676b7bd7b1388a5c63e2c3ba0c5db4ce1a1aa36afe2001094e696a87ebedf"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-184-recovery-process.md",
+      "bytes": 2271,
+      "sha256": "5267f60f94f45f308c071155fec58c815e4d0026d3a9be2278dbfcea48304fb0"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-185-barriers-treatment.md",
+      "bytes": 2072,
+      "sha256": "370bd675807a0005093429972c49f8c9549f4e6d42729f581d6fff8cead668a4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-186-prevention-overview.md",
+      "bytes": 2210,
+      "sha256": "d6b11698bbfb60d824a2f156b8f908be01e2d8660c383c8af02891a7114c10eb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-187-school-programs.md",
+      "bytes": 2102,
+      "sha256": "24da2f08fb4f8b7c5bcdfbfbbddc2e6c1fbcf5a8c8df0e0487391ea0e5b1bab9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-188-family-prevention.md",
+      "bytes": 2150,
+      "sha256": "cc27719a995f1232f84bbf5eef7599e71ca69c26c7f42fe2382715310135e9bd"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-189-community-prevention.md",
+      "bytes": 2176,
+      "sha256": "6fb926ce51361f02e79d0c296d007c17a3903252f75c3a5e8c96467f861668d9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-190-media-campaigns.md",
+      "bytes": 2150,
+      "sha256": "185886ccc27e3c2d3ea2c003688ae8410845b0d55a66ea8023d55051940405f6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-191-international-drug-control.md",
+      "bytes": 2119,
+      "sha256": "c18bc8b51bc68639d66b965f751836b6e88e50fc4ae1a6ac03a166c8f50fe1c6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-192-national-drug-policy.md",
+      "bytes": 2400,
+      "sha256": "da30ffe5b8c5568b42d5c28352b242805efb964fdae8fc954ee3d686249ffc98"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-193-drug-scheduling.md",
+      "bytes": 2430,
+      "sha256": "a1170c0b112eb681e2dac298a61f1449aca8fd1ba3a7e96a8c2678bf4ca0d1ff"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-194-prescription-regulation.md",
+      "bytes": 2194,
+      "sha256": "9626a6670b399fed4a78a7cc5f959328a76349d8353eff07d34b3744af8062d3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-195-alcohol-tobacco-regulation.md",
+      "bytes": 2004,
+      "sha256": "740a3e995ab990f7a54173d3ec34ceb6e8fcc14459bb5c734d9365cc630b14d2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-196-cannabis-regulation.md",
+      "bytes": 2320,
+      "sha256": "b1cbdf03982dd1cb98b783b6b2ad14fd52b77a0c28856fe2ddc274e76bb60a1d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-197-harm-reduction-policy.md",
+      "bytes": 2534,
+      "sha256": "d4b2b65a182f9252807405f9dcef19b161659755f4b7ca79d7e022a68b613a5f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-198-criminal-justice-reform.md",
+      "bytes": 2225,
+      "sha256": "66d60b75b0a9fd960d31bb7cd80317b6e3a8af54e0fbe21645b870bdadafbfb2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-199-policy-evaluation.md",
+      "bytes": 2224,
+      "sha256": "633a141cc82648f202973dbbd112c5b20459f4f557bcf0fe437b9459f5248bbe"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-200-drug-research.md",
+      "bytes": 2507,
+      "sha256": "ea4bed53d733bc62f2f97488c36b505f75fb02b6c9d4774755bdfdd34d1ec472"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-201-pharmaceutical-development.md",
+      "bytes": 2500,
+      "sha256": "1ba77c696014f1af11ad3566dba353d363f5b0cd2eb09e74c50b14a174168faf"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-202-psychedelic-research.md",
+      "bytes": 2425,
+      "sha256": "56a89ef0d2761d08a6081f4cbfda151a508b89cab5eac7288ab954d2c14c8cbe"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-203-synthetic-drugs.md",
+      "bytes": 2380,
+      "sha256": "b2b10163e0947ac1f79a45b4b8ca040c8b71cfce025abc815e4623b7b411f5d2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-204-medical-marijuana-research.md",
+      "bytes": 2391,
+      "sha256": "abc6c94a59c751b062d39ae8675a4b4b2f50b6bd6db195bca6a69f40ad10bf2d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-205-addiction-neuroscience.md",
+      "bytes": 2033,
+      "sha256": "e1e89ddd0fae626170c678b2ea34c32a3fab27526e144984592e0263f20215db"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-III-THE-PROCESSES/PART-24-ETHICS-MORALITY/chapter-206-ethics-drug-trade.md",
+      "bytes": 2364,
+      "sha256": "f78cfd2eb547411b122a39a469de47a2ce54c8f6dea5bd785d33e3d57e996130"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-207-health-overview.md",
+      "bytes": 1903,
+      "sha256": "87ec5396996d554229827f2337299912be39f03ccdcae6c3fe1d5c475ec59d99"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-208-overdose.md",
+      "bytes": 2004,
+      "sha256": "e3a3dfc8ae2f675b46516efab47ec4ce36c8089356ca091c34d762acf5bd2150"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-209-addiction.md",
+      "bytes": 1944,
+      "sha256": "f3d8e9bb99dd9f4ea12da1a052f83a3f90d874a22bd2837d8a2c26df0e50927c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-210-mental-health.md",
+      "bytes": 1985,
+      "sha256": "162d9992b3849fa4fec0a1811ce2a65a1c7138f52670de9c1bbcd20c13085486"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-211-physical-health.md",
+      "bytes": 2182,
+      "sha256": "7908a700d17d99b0922bcbad4310f711ce3950a12009d54b582e1bde0e70741e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-212-infectious-disease.md",
+      "bytes": 2347,
+      "sha256": "26ece5540c76f956574bed49ca01e29099ecd3c775ee1600caacaaee699169bb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-213-reproductive-health.md",
+      "bytes": 2266,
+      "sha256": "7946dd311b933ad089162aa8a31ed5bb83c318f33969943844aa6838a7c98ce9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-214-cognitive-impairment.md",
+      "bytes": 2431,
+      "sha256": "de251afb964da8ceec1547539076158ac27b1a6fe63bb8e9b76665368dc92bc5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-215-dental-health.md",
+      "bytes": 2146,
+      "sha256": "9eb39732579e660a311c5c1bb078253c21b80b66a76242984f9f54ae8116e184"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-216-nutrition.md",
+      "bytes": 2396,
+      "sha256": "c2bea030f03891de118d9b420a95280816262fd60de7030f1ded01482bad6b4d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-217-aging.md",
+      "bytes": 2400,
+      "sha256": "df23c6c96e803617044393023d058b4df4eb8a68b1c1b6046d81077374d1880e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-218-secondhand-exposure.md",
+      "bytes": 2020,
+      "sha256": "2c4a2d7fa0b7aa53face870c3f9755e448e635b03dda7d209f0b665066e17de6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-219-healthcare-costs.md",
+      "bytes": 2214,
+      "sha256": "3692a34228a619dac49612df76ff072b43b6161c58fce02d13bd83acf4b3f7f7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-220-public-health-response.md",
+      "bytes": 2485,
+      "sha256": "82fedb653aaf1cd29087d3c21975b0bc1293f741edc96aec9ad145e8d34aa3a6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-221-family-impact.md",
+      "bytes": 2140,
+      "sha256": "3a5f75c974e79ba27d99b4d5f1695f8ec405b089de27cc67df97256182bdb96f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-222-community-impact.md",
+      "bytes": 2185,
+      "sha256": "f7cf399013780917d6ee53146f0ea52eb7b1ebd08fba271ed1af9a7107bd0a34"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-223-education-impact.md",
+      "bytes": 2543,
+      "sha256": "90d07318e749ed3fee2010617f0bf2dadcc380f57bb4c07b212434b0863f06ff"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-224-workplace-impact.md",
+      "bytes": 2350,
+      "sha256": "29003a84b818ab4b44ddf6b477c48e540c548f5565ee59c8d1bcb65d17a2cab3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-225-crime-impact.md",
+      "bytes": 1989,
+      "sha256": "737e4b3f6722b6352530bc98bf1570266f6d2a91558fbc3b1bc4b6aa2da4c32d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-226-economic-impact.md",
+      "bytes": 2332,
+      "sha256": "783b00e281a334812a508f10bd3aba74db3be08d8eb0ea3f5c1dcc4cf1eeb39c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-227-environmental-impact.md",
+      "bytes": 2574,
+      "sha256": "c503ad65c7ede8af1c0203c4cfe3e0d67179aac4da5f316f337142e89791f8ba"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-228-social-inequality.md",
+      "bytes": 2270,
+      "sha256": "9412819fb67529230eb25c695fd01f49bda0ecc833921d0958e8f8aceee6206a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-229-stigma.md",
+      "bytes": 2449,
+      "sha256": "5f87cfd97b33d888e575ec32ca170b6f83d33e7383bed2936466329be19aa730"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-230-social-cohesion.md",
+      "bytes": 2534,
+      "sha256": "47530bd1dfd5e89f4a449427d5045cbf0521b21e4d7b483832b061173f2375a5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-231-resilience-recovery.md",
+      "bytes": 2394,
+      "sha256": "5f3171bddbb94c37aa714a58c6519471fda2c727ee172057e5211eb0db587c0a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-41-THE-SHADOW-SYSTEM/chapter-321-shadow-system-overview.md",
+      "bytes": 1955,
+      "sha256": "373704eb8bd89baffc6f6b78eb27b094d9278e92068a36c010da3b7dab0383fb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-41-THE-SHADOW-SYSTEM/chapter-322-hidden-networks.md",
+      "bytes": 2204,
+      "sha256": "0443af3416101fa6bdd30058a5c8d64a3965f8676fd8cb823301c0a114b0ee70"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-41-THE-SHADOW-SYSTEM/chapter-323-compartmentalization.md",
+      "bytes": 2020,
+      "sha256": "af9222a419b41d9b8029d36342eb1eb1ae16b2fea6651ad30ae96be07759f938"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-41-THE-SHADOW-SYSTEM/chapter-324-covert-funding.md",
+      "bytes": 1812,
+      "sha256": "9b3e0c18b6bedd4d8fb1220876b0072eebf4b3aaba532e4acbb43a593370278e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-41-THE-SHADOW-SYSTEM/chapter-325-plausible-deniability.md",
+      "bytes": 1937,
+      "sha256": "005939c6bf252773d7a00fd1af02de84c6aaa02884cbbf3752c44ba61c322ecb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-41-THE-SHADOW-SYSTEM/chapter-326-shadow-governance.md",
+      "bytes": 1762,
+      "sha256": "5f5e7f049a9b191defc4c35118024dd53fac54093015fe3966680e96971a09f9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-42-THE-DRUG-CONNECTION/chapter-327-drug-trade-shadow.md",
+      "bytes": 1960,
+      "sha256": "87fad39a6d3c9dae200d1b8aa3645b223a5404c10cc56c3b606ffc3c3a3fbc15"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-42-THE-DRUG-CONNECTION/chapter-328-intelligence-drug-trade.md",
+      "bytes": 1934,
+      "sha256": "f581fe10555011e8a70e695186ebb128596dbf33626dd8458f88b9d6e8b8d2d3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-42-THE-DRUG-CONNECTION/chapter-329-banking-drug-money.md",
+      "bytes": 1848,
+      "sha256": "d3fcf321dd021ab65b1d99b45265d2664a4fd918f143c5894cbdeeb9968b4f53"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-42-THE-DRUG-CONNECTION/chapter-330-geopolitical-drug-trade.md",
+      "bytes": 2018,
+      "sha256": "ee0ff9f0751dcd4babe3efc044cfcde959a8ae5a27263a739bff95c86f10c4c5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-42-THE-DRUG-CONNECTION/chapter-331-war-on-drugs-shadow.md",
+      "bytes": 2036,
+      "sha256": "59fc08abeb663c419f709bcf282d09b53009e34b719521157bd113e8d2803f12"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-332-power-structure-overview.md",
+      "bytes": 1806,
+      "sha256": "4225b62808e6009d7fce95fa93f4b25c72778ead658374286346f585b62d111e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-333-hidden-elite.md",
+      "bytes": 1851,
+      "sha256": "4e3adc322ac041c95b632c5f22327adb815beb6332a9a24c6fe1183ccaebf27a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-334-financial-power.md",
+      "bytes": 1811,
+      "sha256": "426aff79433c62ae3989d9980405df890c816f85668233dbacb34189595867d7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-335-corporate-power.md",
+      "bytes": 1848,
+      "sha256": "fc401bd6a324907673d69878696aeeeb9714739b8933f4d70f4b9555daf4c266"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-336-intelligence-power.md",
+      "bytes": 1832,
+      "sha256": "b50ff8f313e523edfb0581c9ee06ba3d9ac03c5c3875e901791128beeb4cc88c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-337-media-power.md",
+      "bytes": 1872,
+      "sha256": "c05ef95353dc2dc89e47db20b2c6ce36d3633808be1ccb7e24429fcf0234c569"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-338-military-power.md",
+      "bytes": 1860,
+      "sha256": "85b7c3864d7fd26519102afee5ba30fec57927d64089fd2b8a7bbedc69009448"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-339-political-power.md",
+      "bytes": 1929,
+      "sha256": "cd5c6cf073766ebadc751cf186d5e192896c574ae3988c5da4d8b985571aa0e7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-43-THE-POWER-STRUCTURE/chapter-340-power-consolidation.md",
+      "bytes": 2320,
+      "sha256": "32220ae613eb1f4018f293b3cea84d92d134d8c4c93bb7d81242d789fb1a5e2e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-44-THE-CONTROL-SYSTEM/chapter-341-social-control.md",
+      "bytes": 1966,
+      "sha256": "9b118929f18729b7bdfb0f5b236b42841db0d5c817cc9351c74f6326bf7b543f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-44-THE-CONTROL-SYSTEM/chapter-342-information-control.md",
+      "bytes": 1960,
+      "sha256": "4774cb64185352bc2275683869937b1f2b0ba3d8edcdd80090d244860085d83d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-44-THE-CONTROL-SYSTEM/chapter-343-economic-control.md",
+      "bytes": 1792,
+      "sha256": "512d6a4614d488b19806db5f37d4ebd3762faee924f5fd8dacba4710e998e79e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-44-THE-CONTROL-SYSTEM/chapter-344-technological-control.md",
+      "bytes": 1898,
+      "sha256": "0fabaceb9499d489484c0ae61baf222ae1f606e504f424327d5b7a09ae0c4cec"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-44-THE-CONTROL-SYSTEM/chapter-345-educational-control.md",
+      "bytes": 2060,
+      "sha256": "ae4d6ff6f93dcd40fe4f564f8a83308a441d76337161a09c9232f57368170c04"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-IX-HIDDEN-ARCHITECTURE/PART-44-THE-CONTROL-SYSTEM/chapter-346-cultural-control.md",
+      "bytes": 1899,
+      "sha256": "f21b7a1ffab1924abb0145c95565376aeed3c06d2cbcdc9694bec6231f0d42bd"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-232-legalisation-overview.md",
+      "bytes": 2000,
+      "sha256": "349f43a2dccf4c9fa2611ef981527ed71b9c4e090daedcb8a8cc2063cfaa12c5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-233-cannabis-legalisation.md",
+      "bytes": 2294,
+      "sha256": "eb0e1637327bb533926f3927274f17cd64ffd782d32fac5a13d36a766ac45b9e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-234-other-substances-legalisation.md",
+      "bytes": 2158,
+      "sha256": "8689b4baf7aaa7dbc450807d8b0589c14700d00c05e85d8d8540c304f7bb4b58"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-235-regulation-models.md",
+      "bytes": 2414,
+      "sha256": "ac9d6b7b98c17f024852a9f260b04ebc54cea40408e7c17909e2311b7b4f7e58"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-236-taxation-revenue.md",
+      "bytes": 2065,
+      "sha256": "20f531d41ec35d4fff4c06cf8f0d354278092e1d743c179f5008f9448e28b7c9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-237-public-health-legalisation.md",
+      "bytes": 2428,
+      "sha256": "9e24a8b76bf108dbdd7396db27de78b4e3ca371ff90be80334876362d8030aff"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-238-corporate-influence.md",
+      "bytes": 2653,
+      "sha256": "b47e4a02b61b10782076646c355a64fbcfc068e0bac1d78437e389d0b82686b9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-239-international-legalisation.md",
+      "bytes": 2591,
+      "sha256": "5dc58a2b017fd41a2f3636fbaa6e7d2a982f1b3bbae707321022f54c4ac529bf"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-240-legalisation-evaluation.md",
+      "bytes": 2380,
+      "sha256": "d3abfab6637f5e843091c5e66b701f28ac8bc0d9b10f9c574bab9b08cf2e6633"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-241-decriminalisation-overview.md",
+      "bytes": 2292,
+      "sha256": "392ef3d2b1c63371e82a9be5339d5e0899611b8a78ef0b090b8c7978545c789c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-242-portugal-model.md",
+      "bytes": 2509,
+      "sha256": "40dfcba78e005c7afd04a5e9790a5f850ad245bdb26b4ae29acfc12dea52636d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-243-other-decriminalisation.md",
+      "bytes": 2493,
+      "sha256": "8a5e44be2a73fdce6deecdddc606f5c6034b8c5d8e3a927e6531ed9a964a9f1c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-244-decriminalisation-evaluation.md",
+      "bytes": 2175,
+      "sha256": "4b41265b445919695135e8bc5d20669a9326d2af6d09130021b6d1aba4441757"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-245-harm-reduction-alternatives.md",
+      "bytes": 2364,
+      "sha256": "3ca4fe757545f95ca800d04abdc74912afa4fa3a0d27f18515ea3ab106c0057d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-246-supervised-consumption-sites.md",
+      "bytes": 2401,
+      "sha256": "314d9bc5165313277fab32daa86fd952032c995211fe7e104ec5fa052b485143"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-247-drug-checking.md",
+      "bytes": 2314,
+      "sha256": "a661169a8d4a19d0ab9a59c56a7674927b68d2f8a3114226bb56e5af5a0a859f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-248-naloxone-access.md",
+      "bytes": 2562,
+      "sha256": "f87a2c72d2bebb9c1deeeadf30096448af5c7d4c6dec2865b7f8e45c81b91f70"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-249-syringe-exchange.md",
+      "bytes": 2395,
+      "sha256": "4d6a4582855dffdb14a13902443cb4e1d84e0aec1aae74ab63c066da66486590"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-250-safe-injection-facilities.md",
+      "bytes": 2339,
+      "sha256": "7873fd2cb49e88cb5896501fa59a614d1e0ed694bda523ea0be2e956750c5f58"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-251-harm-reduction-evaluation.md",
+      "bytes": 2445,
+      "sha256": "d0e88fed0e59328452100434882b7e72d6f73a6c3f11d4725d8422b97de3591c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-30-TREATMENT-ALTERNATIVES/chapter-252-treatment-expansion.md",
+      "bytes": 2416,
+      "sha256": "e553716ec068421e6ec7cac46cdde53728aac6ab0f4e940c35d70f548b978e4b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-30-TREATMENT-ALTERNATIVES/chapter-253-integrated-care.md",
+      "bytes": 2361,
+      "sha256": "a15e92a8e7602aaea65f538ac15db3f73c88eb33f8290c376435f32f04a235be"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-254-media-overview.md",
+      "bytes": 2030,
+      "sha256": "1a6a9ed37062ade9495eb0ebe9591539b3dd663600fa9aafce4e3b22d8e7639d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-255-news-media.md",
+      "bytes": 2194,
+      "sha256": "0b548feb32cd0afc20ac9e95ce027419544e82d26755d9f783cd69fb0f07def7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-256-entertainment-media.md",
+      "bytes": 2207,
+      "sha256": "a2da26f510e018528ded85a75c95a4941b2495b5ae1c4ab3d9652c07466b739b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-257-social-media.md",
+      "bytes": 2330,
+      "sha256": "2cd6f2c1bd2ec541b7bb45119183c8d81c8e0b16e330259d153b73027d12c5fe"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-258-documentary-media.md",
+      "bytes": 2388,
+      "sha256": "9d94bb3ac88820e0ae4e286a6bb0d12a81e39f7a1bb703e5955f8eaa401af093"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-259-advertising.md",
+      "bytes": 2721,
+      "sha256": "38cf415bc107162a8c4a697d46357c7e36af47c90d3f26ed7c698caa9bc3f6eb"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-260-media-literacy.md",
+      "bytes": 2580,
+      "sha256": "a6ac6583f7f1236bdfb89b6a740a69e82bd6ce3d1ae6ac6fc36058adbbf5f15d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-261-public-opinion-overview.md",
+      "bytes": 2411,
+      "sha256": "1ed00382d1972440d9d911b025865a0fdfcdfdf1957b103684fe02ae701d94aa"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-262-cannabis-opinion.md",
+      "bytes": 2235,
+      "sha256": "9d17b23371ea58a3c18db4cd43b11dcec5f68c5694a1bc0372074479a574ae3d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-263-other-drugs-opinion.md",
+      "bytes": 2053,
+      "sha256": "0d8871db119d7460aa44c9074234c2fbaf715b63241a60403c549ea60fbc78b5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-264-policy-opinion.md",
+      "bytes": 2144,
+      "sha256": "cd2d8675fe0469b65cfe89a4ea9097a480490c82d2d4bee2d9a4271e55bf05b5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-265-stigma-opinion.md",
+      "bytes": 2029,
+      "sha256": "585bf5e7742e2b4a9c267495e329528dd357c08ba4af3bf44ff0b99e9c1bd4e5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-266-opinion-polling.md",
+      "bytes": 2342,
+      "sha256": "96f62780f3aa4c1d66ded190fcc532fc594719c621a4cdd60e2dfe2ca2374b2b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-267-cultural-overview.md",
+      "bytes": 1930,
+      "sha256": "29621d092ee056490eab06305a862fbbdd9266efeee655be84834c5496d63736"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-268-music.md",
+      "bytes": 2116,
+      "sha256": "401c80468ad8a97c05eed94a508212c1d041f3059b0ca51e3712d8833771e84e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-269-literature.md",
+      "bytes": 1945,
+      "sha256": "6086c4ae82500b8f85e30e257ae6af467c3a012ab299bc444d5116d1db46f089"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-270-visual-arts.md",
+      "bytes": 2010,
+      "sha256": "e7cc97659686d3a2af770dc5f735a2fcfad3f53481597505c46a2bebc0f9a5a1"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-271-film.md",
+      "bytes": 2058,
+      "sha256": "b45cfe56febbb619bf66b374755e7d649504ab0397f96795c4db6cee261d51ed"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-272-counterculture.md",
+      "bytes": 2218,
+      "sha256": "c22a7d4dc84899a12f4ba03c43a1e46ee27d8a504c0afbc40a51b6e8dc990160"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-273-religion-spirituality.md",
+      "bytes": 2576,
+      "sha256": "b02f78bb5746c260f69d9c0580fe2f64c5b177e82e8649a8ba9576f94a449aa8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-274-fashion.md",
+      "bytes": 2329,
+      "sha256": "2d2a40efd8f6720272216cba0f44266a7b40d2dadd3fd78249e7758444be9aa5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-275-sports.md",
+      "bytes": 2172,
+      "sha256": "94719e1f3ae33861a0b502e0b5d36f6d26408f462ebf180b772bdfbf6f916303"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-276-cultural-evolution.md",
+      "bytes": 2235,
+      "sha256": "c191fe881e732621cba42b52c832b1e4603952f3a5df126bf9201d8f5c8b587f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-277-global-trade-overview.md",
+      "bytes": 2079,
+      "sha256": "ef89b7fdff66bb22e250d9c76a610a7ede8d6ff65357377af7663cfc38b4b1b3"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-278-producer-countries.md",
+      "bytes": 2307,
+      "sha256": "67e07126e94bfdda0da635ff8cd9958d6327483a9246558eff64c3cd0883178f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-279-transit-countries.md",
+      "bytes": 2342,
+      "sha256": "f2002ffbb1342722300fe67e582a94d936cf8111a2ac698c8314f2d950df5c01"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-280-consumer-countries.md",
+      "bytes": 1962,
+      "sha256": "edb5b73250dc6a0037689baa93d6b6f577db8efd05256bce603b1888a599fc9d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-281-trafficking-routes.md",
+      "bytes": 2432,
+      "sha256": "40e9edb75853f743f7601d03b2ef7fc87a3975c95b2d13aca7d92633468af86e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-282-international-cooperation.md",
+      "bytes": 2503,
+      "sha256": "47905c01bd8b70835ebb7c6d7abdf5fb91a65e6859b48a8a698068ec288146aa"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-283-latin-america.md",
+      "bytes": 2063,
+      "sha256": "bbdc0501ec72eda586cf978da37dd9327c199560840a3d01b02b1c59bc82de33"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-284-north-america.md",
+      "bytes": 1895,
+      "sha256": "6de443c84d096596565679d55939dd026679a3c2d909f8c2ad3285bde67347b1"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-285-europe.md",
+      "bytes": 2129,
+      "sha256": "cbecf01bdc2a690ffff980e520cb59797242cc448467014e68c362d92882535e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-286-asia.md",
+      "bytes": 2205,
+      "sha256": "c88542e2d7e50779a95e7675a58722a4ddcd134f768c80f0d219122a08b604bc"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-287-africa.md",
+      "bytes": 2179,
+      "sha256": "638a24b58a568324bac2c0f55ed2966e17c2005e116b0be9df5839f73dfa8c3a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-288-middle-east.md",
+      "bytes": 2086,
+      "sha256": "740e1b6b0290395a5b7718206f85e9c945e54475a8dfec72c874a9da63045453"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-289-oceania.md",
+      "bytes": 2208,
+      "sha256": "e44577f8c5d6221d39c3bebdb413567768724a377dd5ebf588368c9bc96c09c8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-290-international-policy-overview.md",
+      "bytes": 2019,
+      "sha256": "7765739cce9787ccc0562600a5a2cde1da9e04bc60bd3eb678f378a35af677f9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-291-un-conventions.md",
+      "bytes": 2227,
+      "sha256": "3d0d9f3982b3a505951af0b90bd53b961dcbbf6b44ff34b042fdf20e8a3b897d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-292-international-organizations.md",
+      "bytes": 2487,
+      "sha256": "c16cc64c5010c4169a698b14d33e4490661cb3a8a12b31f8b382e48c72bdaa34"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-293-international-reform.md",
+      "bytes": 2419,
+      "sha256": "ad01225ca18247d14202fa14092c82a48ea62ccf0548f72f08fc6c37fd2a3fc4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-294-development-drug-policy.md",
+      "bytes": 2163,
+      "sha256": "ac865639e5be58d1d80daaeb760921cb5dbf0e538cc5043e83e4f9149955b0f1"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-295-human-rights-drug-policy.md",
+      "bytes": 2189,
+      "sha256": "5083bde408fb1cb866d0523d91fbe7f6cab490bcd58302d0d641daffacb7b90a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-296-future-overview.md",
+      "bytes": 1951,
+      "sha256": "607202e8c8b5da7e2336c4d337c50bebca31e75b7b98d581eef5b5f060bf7d2e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-297-emerging-substances.md",
+      "bytes": 2494,
+      "sha256": "2873090051d21357c23f753cf19779731f325328559dd0b58989561158dd57f8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-298-technology-drugs.md",
+      "bytes": 2433,
+      "sha256": "ec5753a295324c8107d4dd3707cb5336196a1878181829312b07e21013bd7b5a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-299-future-policy.md",
+      "bytes": 2510,
+      "sha256": "101281032aa19fc567ae6d0e39778a1718b0a33d90007ad30ada607a7c9a95be"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-300-climate-change.md",
+      "bytes": 2600,
+      "sha256": "e82b7e5df1c2315db0ce27daafc17b90049fd474cd653671a799226ac2055f8c"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-301-psychedelic-renaissance.md",
+      "bytes": 2470,
+      "sha256": "48d093b39d6e97ed8aca696365c95b09fcdbef352f67a45891bfc6ee10961433"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-302-artificial-intelligence.md",
+      "bytes": 2072,
+      "sha256": "81b8e53cd11a3dfa785ee176764cf08a6ed69e8ef1791424209637d57fc81433"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-303-drugs-war-overview.md",
+      "bytes": 1817,
+      "sha256": "cee786175383acb6dc5f870514740fefe046718fd8d530beb2e75bdeee8ed39f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-304-drug-funded-conflicts.md",
+      "bytes": 2164,
+      "sha256": "e2e8c81041024964951b72a9bef58f3fdd2cc8d494d4dd557ac82209cd0b272d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-305-military-drug-use.md",
+      "bytes": 2229,
+      "sha256": "4bf7dfb30dd1dc538382ee22dd79b4814e63e450565efd2fbbb3c4e2f372f689"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-306-drug-terrorism.md",
+      "bytes": 1949,
+      "sha256": "66e81680f3577cc0afdd1db830efa83b22d8cd44f3823ac422a27895a7fb2359"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-307-post-conflict.md",
+      "bytes": 2375,
+      "sha256": "3c684c5ca48a34b37f507dc9c3af7afc4359cb1f90e222d5c7a3c8d868a7548e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-308-drug-war-history.md",
+      "bytes": 1973,
+      "sha256": "84e8d556a9a93d9fe7441b02c59f1ef248c5f53db29ba8e8961c2bedfbd7b608"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-309-religion-overview.md",
+      "bytes": 2109,
+      "sha256": "6129081574addd5b4bb4ff2a342f85b1ea757a81aff6887679744112c0c2267e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-310-indigenous-traditions.md",
+      "bytes": 2634,
+      "sha256": "7627d0ed2dc312d092b60fdc84c3721c406d39c44a6d64208be911e53aef4569"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-311-contemporary-religious-movements.md",
+      "bytes": 2318,
+      "sha256": "ba7d40416feb3af229a4aff8d69e1dce981159806d2cb65a19cee7023bbda392"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-312-religious-freedom.md",
+      "bytes": 2421,
+      "sha256": "4edc114264c11f6dcf1a977cb8858ce0d740b581f5921d9720b070bf68d04b89"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-313-dark-web-future.md",
+      "bytes": 2078,
+      "sha256": "4dde7dd70d64fc6fddbeeadd25364d265f991e9e20363f508471da5d11df5d59"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-314-cryptocurrency-drugs.md",
+      "bytes": 2006,
+      "sha256": "fd1e97e56034ff6cf1a28ed479810759df5ad246e15b05fb73da7ec0ef6a5313"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-315-online-drug-sales.md",
+      "bytes": 2179,
+      "sha256": "14248f2362682fe92a4c07a5c200eb3111e004e2b030eca2a493f37554bffe75"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-316-3d-printing-drugs.md",
+      "bytes": 1972,
+      "sha256": "3c1b215627c83ba9d84a957764a303ea398b28893078b43b06512ee37eb39e94"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-317-digital-therapeutics.md",
+      "bytes": 2358,
+      "sha256": "1f7e063119a99b6471eb8af571bbebbdec79ad719ed1326b17be008f2a88ff17"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-318-telemedicine-addiction.md",
+      "bytes": 2355,
+      "sha256": "f7807b597dbae60880bcbfc91937dc0bf4a880b0532d399163a8aa45ad5d9fa9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-319-wearable-technology.md",
+      "bytes": 2301,
+      "sha256": "eef5e8d57794c981938f683458d68c697ee9d3b2f2913abb8d63fd3d1e6cb823"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-320-technology-future.md",
+      "bytes": 2434,
+      "sha256": "4e43938ebf23ce6ed57080115864f9950fe155cd238d5067e5b9d13c90781438"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-347-awakening.md",
+      "bytes": 1871,
+      "sha256": "597036c5c7852cb5ebcedd5678c42a104012bd4314b52b9b8a08bf8fb9927a00"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-348-critical-thinking.md",
+      "bytes": 1950,
+      "sha256": "8503dbeed86e6e47e52e92cf7a5a1349192dcedb1106febcaea9580a239a9036"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-349-information-warfare.md",
+      "bytes": 1859,
+      "sha256": "b6b5ef3f2454d870cf8c9ce53e9d7490f4bfffabe8e496f27bc6ac21fb44c9d5"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-350-community-building.md",
+      "bytes": 1737,
+      "sha256": "4d5bceee130f930759f83f5ae29fb61f5ec7663d35f6e55f4f21abe41f746f44"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-351-personal-resilience.md",
+      "bytes": 1757,
+      "sha256": "6abe206c95d41a389b9429e83b82b07d3c7860d0cf66ba7f96eb6d57454d4b03"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-352-non-cooperation.md",
+      "bytes": 1990,
+      "sha256": "878df8acae7f0fc275b530acbf07e21046ef620d1b18125a4feb0e6f215c89e2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-353-alternative-systems.md",
+      "bytes": 2271,
+      "sha256": "0ac865262b24b06e4ec775ba6ffb4eba71fc7df64125bd93612d11bb0e430a76"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-354-decentralization.md",
+      "bytes": 1900,
+      "sha256": "7c1c1917090df0b2ea5193162c4cdc4ac01e63682fe362a13c20b507f4ea6857"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-355-strategic-communication.md",
+      "bytes": 2016,
+      "sha256": "528836bef467be6c71570b810ffe99330b0d205e29029bcd34d3a8b16b83e176"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-356-legal-strategies.md",
+      "bytes": 1916,
+      "sha256": "56e138ef79bb8dd5c723fee4972be12fcc103a6fdd786225d4b95c327c16f52f"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-357-digital-resistance.md",
+      "bytes": 1933,
+      "sha256": "37efc5c2271c577b6cc6fc540c32c49f9a4eb94ac7910745f42f923cb67a20ac"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-358-cultural-resistance.md",
+      "bytes": 1970,
+      "sha256": "0de9dce35eb0eae6fa36f001c1d1b174f7863abb4409c86228523a46cd33ec55"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-47-THE-FUTURE/chapter-359-transition.md",
+      "bytes": 1864,
+      "sha256": "1ae8f5df6d25f840a0e279789f095412f371f912717e1a91f7a2a58a217ca927"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-X-THE-RESISTANCE/PART-47-THE-FUTURE/chapter-360-new-paradigm.md",
+      "bytes": 2126,
+      "sha256": "33ecfc0b450295ad0ef41fc9bd553ac7dbf4fc38815c7d874e69a97db538c5dd"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-361-synthesis-overview.md",
+      "bytes": 1726,
+      "sha256": "bfd3341abfdf90fa35a6f4acac55f0065d0de384648372239e315e445cc6dacc"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-362-pattern-recognition.md",
+      "bytes": 2066,
+      "sha256": "c1e26cc6dc92f57acfa61c34637e31ca6eb3b8ffb67ebeafd61698dcc09d3283"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-363-systemic-understanding.md",
+      "bytes": 1930,
+      "sha256": "8564e530634a1cf44446f9a5557c62e03ecf9c723a2ceda6ef7e9a2a8b1b8136"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-364-interconnectedness.md",
+      "bytes": 2067,
+      "sha256": "e723ea1a238e8942633c3f5b54e5fdf25c65cad20481747397bae99a424f0da9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-365-holistic-perspective.md",
+      "bytes": 1957,
+      "sha256": "8e5e2336ce5d5f8cb162c3a128e2bf7166ad439a8d7f376781f4a258feb50095"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-366-wisdom-integration.md",
+      "bytes": 1838,
+      "sha256": "9b6f4a3a4c38e3fc7c61c6144ba9a945879c215c07d8639f94bf3909af83243a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-367-paradox-resolution.md",
+      "bytes": 2007,
+      "sha256": "4bde7a7400fb968a400bb231673e501521832199939f69d166a24c67ff37b95d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-368-integrated-action.md",
+      "bytes": 1884,
+      "sha256": "87bf101887dd1c7d6cf6e2af09e22a35b35b7bcf79084608c3bbb296a21868d7"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-369-collective-intelligence.md",
+      "bytes": 2091,
+      "sha256": "437043e5b99be8981ca30aab419d82c40027a9f057d1bdc6400643e8d3313023"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-370-evolutionary-perspective.md",
+      "bytes": 2082,
+      "sha256": "678d310afe2848c41812aa5f792c58cb65b753d55645757a9d8bbcccd2fb64e4"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-371-conclusion-overview.md",
+      "bytes": 1465,
+      "sha256": "9f198d45bbcae2765f5cf667049a78ee6fb97bcf7c6127e29e9354605f65d5ba"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-372-key-insights.md",
+      "bytes": 2588,
+      "sha256": "0c16347ee00eb83996299cc0fd177061a6335c4ee95da00775f4bfebf696795b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-373-current-situation.md",
+      "bytes": 2022,
+      "sha256": "e48e218ab6c1e918c9ae2a39b9114f9f4a662b7566e6448b87044883725462dc"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-374-future-scenarios.md",
+      "bytes": 2313,
+      "sha256": "0484576bb32ad38c703fdb9fa1c763b46265600b65adfc306b5501bb782d9f54"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-375-call-to-action.md",
+      "bytes": 1863,
+      "sha256": "e2cccf6cce2b157df0d7d6027da07744eb0f54fbace85ae873b5d03dda22f2bc"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-376-hope-and-responsibility.md",
+      "bytes": 2114,
+      "sha256": "25d6b70b2964c68424510e5b9a095681d03e0f8342cd841a190117de61dc660a"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-377-final-synthesis.md",
+      "bytes": 2142,
+      "sha256": "bb14f695c05aa5fe4829385fc9868e269aa67e2eb38fef3d850e0ec9c828a561"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-378-final-reflections.md",
+      "bytes": 1853,
+      "sha256": "f99045e7d110218aec27b9e1811ce505fb357950e9d8118af5b833bf56544de9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-379-closing-thoughts.md",
+      "bytes": 1923,
+      "sha256": "c891493bdf251527d1d369f2c31b270aff400bcab08f6ce33fc859e69563235d"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-380-final-words.md",
+      "bytes": 2033,
+      "sha256": "77ddb6f7e241b98238421b888a32c82deb9ee284b395db6f3d73c29817827f00"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-381-appendix-a-glossary.md",
+      "bytes": 2574,
+      "sha256": "628a6b065141f2434efec0db24ee6c42e161dbf9b43a86931e533d7f20fe0be8"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-382-appendix-b-timeline.md",
+      "bytes": 1843,
+      "sha256": "3dd681f13cf9e76f7368524ef93c7f7a967f023360e3d5a369a69806ce00fd02"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-383-appendix-c-statistics.md",
+      "bytes": 1789,
+      "sha256": "ad74034ca608a78b5396a89f5395d3b0352dc8c5a6af7b00703de3fa742d65c6"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-384-appendix-d-organizations.md",
+      "bytes": 1754,
+      "sha256": "02b10ec331b716e116c6a7ee5412442c22387fb0bc708dca38f181b10fc2e430"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-385-appendix-e-key-documents.md",
+      "bytes": 1532,
+      "sha256": "ea1a97bf1eef0bb3758330ae906756ce8fde07f6497fab284bb17fc398e4e79b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-386-appendix-f-further-reading.md",
+      "bytes": 1508,
+      "sha256": "5bedc380097b59ee27e4a6b6335bdf4d983e8a6a251d4a0cbcf31ba42b3165ff"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-387-appendix-g-references.md",
+      "bytes": 1214,
+      "sha256": "f572cdaca99c0166de48bcfc328e93f333fd75312710883ee9b12b72c660c3f9"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-388-appendix-h-index.md",
+      "bytes": 1333,
+      "sha256": "0d2495cd8e7ad79a18b71b352ab6b2b9f1e0eb1b6bc7067b32b5536153120e21"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-389-appendix-i-about-this-work.md",
+      "bytes": 1707,
+      "sha256": "60afbae37f523c0ff68be3546cd2351b43c0b03c338c4098e87882ff4a601864"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-390-appendix-j-acknowledgments.md",
+      "bytes": 1882,
+      "sha256": "0de9fbd88404f63d66641417d8356cfa7eee921871d66191a2d2fa09d5b68610"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIV-HIDDEN-MESSAGES/PART-51-ENCODED-MESSAGES/chapter-391-hidden-message-introduction.md",
+      "bytes": 1698,
+      "sha256": "a65d9302d6658a67ac1c253bc5c058d08edb72da0ad02bd95bbd6fa4370f627b"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIV-HIDDEN-MESSAGES/PART-51-ENCODED-MESSAGES/chapter-392-symbolic-messages.md",
+      "bytes": 1384,
+      "sha256": "6fe6cc9b695e89e2c70a427c6acc5797f8ccfb77644c3745ff8d7dfc2cdfab2e"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIV-HIDDEN-MESSAGES/PART-51-ENCODED-MESSAGES/chapter-393-pattern-messages.md",
+      "bytes": 1569,
+      "sha256": "9c4ad7231658ca4a3e35fcf7fe29a2756f404d3f3233885699c33080b8fa32ca"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIV-HIDDEN-MESSAGES/PART-51-ENCODED-MESSAGES/chapter-394-contextual-messages.md",
+      "bytes": 1629,
+      "sha256": "970a46ca60eef90a18c4f878441de91db06a20230a087604553a7e4974c11b92"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XIV-HIDDEN-MESSAGES/PART-51-ENCODED-MESSAGES/chapter-395-decoding-guide.md",
+      "bytes": 1859,
+      "sha256": "743be39560e4487258a0a35b3a687147981e5d03a0c3969577164bb96082ed27"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XV-ESOTERIC-KNOWLEDGE/PART-52-ESOTERIC-WISDOM/chapter-396-esoteric-overview.md",
+      "bytes": 2075,
+      "sha256": "d22c6e2949cd409bbf63e2c8e785c808f5d8e78287d124cbecac99c821e81d70"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XV-ESOTERIC-KNOWLEDGE/PART-52-ESOTERIC-WISDOM/chapter-397-symbolic-power.md",
+      "bytes": 1587,
+      "sha256": "43b8a4ae92028139d177676187b4364f3acc68b16632199c348f43302f82bb98"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XV-ESOTERIC-KNOWLEDGE/PART-52-ESOTERIC-WISDOM/chapter-398-ritual-and-power.md",
+      "bytes": 1587,
+      "sha256": "a4f72a9d5b4cd529847bae2dbb9714690a57afff7c73f587acbd1b5b30008b77"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XV-ESOTERIC-KNOWLEDGE/PART-52-ESOTERIC-WISDOM/chapter-399-spiritual-warfare.md",
+      "bytes": 2030,
+      "sha256": "f1b1e0f7095deee1ffc7ebb010673fb48366538268ed97e53f7bed2d5fd2a411"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XV-ESOTERIC-KNOWLEDGE/PART-52-ESOTERIC-WISDOM/chapter-400-esoteric-protection.md",
+      "bytes": 1902,
+      "sha256": "d177d50d2882cb72978dad91ee893cb49f0f4df1e2b372b0c049536410b2b1e0"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XVI-ADVANCED-TOPICS/PART-53-ADVANCED-ANALYSIS/chapter-401-advanced-systems-analysis.md",
+      "bytes": 1604,
+      "sha256": "32e36a86525048f33f5a6266ff65ae89b7f9e577cd6524668f2aac576ea36dd2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XVI-ADVANCED-TOPICS/PART-53-ADVANCED-ANALYSIS/chapter-402-advanced-strategic-analysis.md",
+      "bytes": 634,
+      "sha256": "94d616459a279e3b265e2fca24c9c2ebf525c3a5e2b0e499327ce6c5338f0fd2"
+    },
+    {
+      "path": "MASTER-EDITION/VOLUME-XVI-ADVANCED-TOPICS/PART-53-ADVANCED-ANALYSIS/chapter-403-final-integration.md",
+      "bytes": 2087,
+      "sha256": "8435892bcb07cdd38ac29ccebd1b65c5a392aa69f7ccbdb9e1e7cfc6c3297bc9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2243,
+      "sha256": "bcc03dcf07d9ab4fde49af2fabf45e095f39f22bdb91aa89a8439962e85dc839"
+    },
+    {
+      "path": "STUDENT-EDITION/README.md",
+      "bytes": 136,
+      "sha256": "d539f732c280f8147c9519581974331d1bb55cbaab1800d14b58caa38ad3ccd3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-01-what-is-the-drug-trade.md",
+      "bytes": 1407,
+      "sha256": "1924cb1b5c54597c393347e31aac560f35c4c9a8058c2710d643e3e7d904226d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-02-brief-history.md",
+      "bytes": 2493,
+      "sha256": "a1d9a7d91a200efabb7a9896cd6b004df3d12bbac5f682990a6f1f44a2dced84"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-03-global-scale.md",
+      "bytes": 1645,
+      "sha256": "137f05bf96556b0e3cba255d96fa46c7e5585adc185db92d923250c7a6d09832"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-04-war-on-drugs.md",
+      "bytes": 1793,
+      "sha256": "a73d3e582e8f1e98a1a16b2bdf41b0f4c36dedcbea298423755dc8ba8e151686"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-05-popular-culture.md",
+      "bytes": 1615,
+      "sha256": "86322879827bda23abe856d927182db8f289e724b55e9b850d43ebe57fef1ff6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-1-INTRODUCTION/chapter-06-language-drug-trade.md",
+      "bytes": 1644,
+      "sha256": "ff92832e6d4c41e619ad611f7e74be9dce7715639251f7c291db496cdfe95a7d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-07-science-of-drugs.md",
+      "bytes": 1560,
+      "sha256": "d638bd9978185430f1e14c060d806fcf7504126c3b2629763a309d884e7afde7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-08-natural-drugs.md",
+      "bytes": 2266,
+      "sha256": "1784174bb654055a5c4d3f95f4f6fe42e9917f7a522fde49786829cc1a6df200"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-09-synthetic-drugs.md",
+      "bytes": 2603,
+      "sha256": "8e3b7392ccae071f0afe021e001b2d5f38eb91a10e1ac27655c68d5b3dcab159"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-10-nps.md",
+      "bytes": 1880,
+      "sha256": "8e0cd929e6aa0590e36c0eb919041afd0f475ecd3e965be939b6a7d7ee228a7a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-11-future-drugs.md",
+      "bytes": 1840,
+      "sha256": "22d474be9469d778d338d5edc900af5d2e6d7c54fe3da2a6df0c2555f18f6a89"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-12-cutting-agents.md",
+      "bytes": 1416,
+      "sha256": "918dad786880a97ee625047c0728e2b7ffb213505d186a966db8e37caf8bc75e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-13-geography-cultivation.md",
+      "bytes": 3339,
+      "sha256": "76bbae85b88b713dc4e4c0bf3567bccb9d7be4d11d5eeb825217fa427c7712d4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-2-CHEMISTRY-OF-DRUGS/chapter-14-legal-byproducts.md",
+      "bytes": 2973,
+      "sha256": "576ce3d45ee8cf98797f781ab0c06e4bb4d9cea42d52282b181e2211eb8ed522"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-15-stimulants.md",
+      "bytes": 1351,
+      "sha256": "4d2be1a548aae36a65ae32a90060ff5aa5d07104fa2612600099d84173a49639"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-16-depressants.md",
+      "bytes": 1386,
+      "sha256": "2f5282e4eefd8e81fe4411acec49e5a1639d89fe46de6de35bc8906398a2e74c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-17-opioids.md",
+      "bytes": 1578,
+      "sha256": "5f4b3fcfe14e8d0c2375b5b86ccc6687fcc4750aae34e10f377e8ca30aef4478"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-18-hallucinogens.md",
+      "bytes": 1991,
+      "sha256": "093071fa4a177c2680b39a1ea1b9b86cac3bb9cee83892af5775618940f5bb55"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-19-dissociatives.md",
+      "bytes": 1503,
+      "sha256": "584239fcf2a1301d772c5823c2b801a982af2a3435c1675857e313360d38505d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-20-synthetic-cannabinoids.md",
+      "bytes": 1426,
+      "sha256": "6ed76f0fcada5f3782f8012ecabdf2c4cc0bde84a5a5d539b976222f11f0b90b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-21-pros-vs-cons.md",
+      "bytes": 1826,
+      "sha256": "f487d6564d9d5ef33414b60bb6f4dba6f37187cdaa29957f923d1299b2741742"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-22-quality-shelf-life.md",
+      "bytes": 2614,
+      "sha256": "865070e1217d6780f399da86133d5e3e391cb9f62e81250e5c53016b9fc0ab11"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-23-therapeutic-potential.md",
+      "bytes": 4379,
+      "sha256": "fb63bf5709b73c542590a9a326f06ddf6120017c633486735efa848eb73c53cb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-24-body-frequency-senses.md",
+      "bytes": 3672,
+      "sha256": "d01595253f7a10ac3a761e11b3a98781cbb6dc5a505a56355304331c05e8c920"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-25-chakras-kundalini.md",
+      "bytes": 4833,
+      "sha256": "988bbc141c2bd999d2c429d0fb20df820f664d704d2c9eb7f02270338f9ffbbe"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-I-THE-FOUNDATIONS/PART-3-EFFECTS-OF-DRUGS/chapter-26-gateway-experience.md",
+      "bytes": 4173,
+      "sha256": "3d83b866d6889be9f017593d9f0c7391a3f5b09e32df45184bf4af83440c3ba6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-77-addict-victim.md",
+      "bytes": 1729,
+      "sha256": "4abb9e0523c900f584c1c1144e417ec1857d16ee36b332f1a2ad13b62e9b57c7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-78-family-addict.md",
+      "bytes": 1788,
+      "sha256": "c302479694bd1a5eadffbeb8e3688f23996802f8f590bd368e84663fd4e50f57"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-79-child-addict.md",
+      "bytes": 1964,
+      "sha256": "78775d1bfa4665ed9989deb156935c3bcc7b3e387a908d2edb0db5619d131879"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-80-child-dealer.md",
+      "bytes": 1976,
+      "sha256": "aaf43718a9f87ded7558c0217453a9f7cd13f1b9d1863e8d240452c977e2adc3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-81-cuckooed-resident.md",
+      "bytes": 1812,
+      "sha256": "d0df1250f621db5632cfc994f632e66bdd5666a3583ff54a18667f1d2ee78dcb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-82-innocent-bystander.md",
+      "bytes": 1963,
+      "sha256": "3588bdb1a6f8748a20c9d756737814c5bdfeb7a56a5b0724a269115918295958"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-83-healthcare-worker.md",
+      "bytes": 1638,
+      "sha256": "dc7129e097cd68cca6009b95d61da99c966a38e87e59be9461f519c967cc8a9b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-84-police-officer-victim.md",
+      "bytes": 1792,
+      "sha256": "2d4a36c1b2bb2563fea67d6bf2a4b1b5e9d60c22d3c54f8b5077efbffafd7871"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-85-social-worker.md",
+      "bytes": 1621,
+      "sha256": "f9a5481807f498421bd60dd27a88f100987156ea41bde886caa3f3792c44670c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-86-community.md",
+      "bytes": 1898,
+      "sha256": "c5a1f689f4d3d9f41fdcfd39b475b8b667ae839e7607289883678627c4509620"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-10-THE-VICTIMS/chapter-87-human-rights-abuses.md",
+      "bytes": 2950,
+      "sha256": "106cae7acb31aee39030848ad2df9431517da7680fee2f86d1078a385666b781"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-88-corrupt-officer-detailed.md",
+      "bytes": 2667,
+      "sha256": "3c8d65ff07a151ce7b8775fe74391fd820af4232eb2d9c7cbdd7d9b9d9be52ca"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-89-corrupt-politician.md",
+      "bytes": 2261,
+      "sha256": "46ae14f6a9b5b0996e7e2f8eb8ea32412feb454c60204ec84ca56ff6d08b01fa"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-90-corrupt-judge.md",
+      "bytes": 2069,
+      "sha256": "69ab4bf4f9bdce33d62ec1343e4633d57cd234990ef3e3b309de455dfd738470"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-91-corrupt-banker.md",
+      "bytes": 2335,
+      "sha256": "7c95c2f07ed2adf9ce2436d40d4e4e2e9c67c3ed58f59c9a9467ac7cfd642848"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-92-corrupt-border-agent.md",
+      "bytes": 2286,
+      "sha256": "8588b2c9041e9a268a6833c847275b8a24eac582ee8a120338dc0fef9c3e4def"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-93-informant.md",
+      "bytes": 1976,
+      "sha256": "63d3372a3003a11a17650cd8cb44d443338f3e623bd01fedf0be0f532513caca"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-94-deep-state-actor.md",
+      "bytes": 2860,
+      "sha256": "42b7e3a0e4a9eaf9aa5a75048221415dd91901974d694eb5afbd1f77d370a155"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-11-CORRUPT-PLAYERS/chapter-95-organised-crime-player.md",
+      "bytes": 2404,
+      "sha256": "83ba0c562abd7ccd322e22e0679ee0895ceabfaa9ad05a2ec576897bee91c170"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-100-one-percenters.md",
+      "bytes": 2356,
+      "sha256": "4c98f84db6685260de5283bdacacbbcd8c981c52450a63fbe489c0a9ee284dc7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-101-interlocking-network.md",
+      "bytes": 2445,
+      "sha256": "2ec7538e6f9eb966c922b96c34c979c8651fa2e8d1accd4ffb2d564228aa2403"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-102-crime-terror-connection.md",
+      "bytes": 2373,
+      "sha256": "09b612e08419f5d0d75ac9233d2df78f421cca6504748f617708ed16c1cb9f28"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-103-narco-geopolitics.md",
+      "bytes": 2473,
+      "sha256": "ace3a730d6b7565d642fa296ab5bec6bbd0c37490673e8dd3aaea9382f62e37d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-104-shadow-government.md",
+      "bytes": 2898,
+      "sha256": "55ce0d5245fc2e34b80c24e854815b91f4a2ba037bd91df0d2bd808a4a704950"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-96-dynastic-families.md",
+      "bytes": 2287,
+      "sha256": "cd38f0943883ad3abd43c1e6d01197b1b231870019d1f9ad875825f8c79dcba1"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-97-sovereign-wealth-funds.md",
+      "bytes": 2308,
+      "sha256": "24c881e234c7c888b291aec9cfb058c9db2ebaba4f8609df745e54cf58e6d845"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-98-corporate-empires.md",
+      "bytes": 2532,
+      "sha256": "e83fdbaef4973bdc7df0bf82cf446de7a8ed9a9262528597bab63859ac6e7866"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-12-GLOBAL-POWER-PLAYERS/chapter-99-media-empires.md",
+      "bytes": 2647,
+      "sha256": "440df1a09ec28b12f1d80e6317ce041f1c6576cef14a96af17859febcd3166ed"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-27-profile-user.md",
+      "bytes": 1831,
+      "sha256": "a2a17023fd676dca5526ecec3b705ef6fd7a74078714f8f5872cff840997b1b4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-28-addict.md",
+      "bytes": 1697,
+      "sha256": "7599c0ef4328c7ce02fa1243687e0f9d77dadb83a588892e86581df699fb8829"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-29-recreational-user.md",
+      "bytes": 1912,
+      "sha256": "9c9ef45f31b1cc8075dda65f36929ad45894ce151e8bc980836f22ddfed4baf4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-30-functional-user.md",
+      "bytes": 2224,
+      "sha256": "ad1668910142014c9eb648cbb05c690551b977ee535d37a6e476a2c452d3bc22"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-31-self-medicating-user.md",
+      "bytes": 2527,
+      "sha256": "5c5c3c3c2903af4a4b802865b357b93a23a6362d892b954ead61fe2eec896b15"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-32-rich-user.md",
+      "bytes": 2342,
+      "sha256": "899b64e09faaa45f1e0308882cf07e6efd57ce22c5ecf1a1639ebece91186108"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-33-poor-user.md",
+      "bytes": 2264,
+      "sha256": "3ac85bbd7c923761261d03d397330d546069e3ae6d959a4b143bd46dba4033ad"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-4-USERS-AND-ADDICTS/chapter-34-overdose-victim.md",
+      "bytes": 3971,
+      "sha256": "1ed64acd18c6a89636e0444dad381b1ca43fbb504edd0031d774c3110175659c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-35-street-dealer.md",
+      "bytes": 3110,
+      "sha256": "9315538da86cdad0d34b4ea232521f8cf7bb22460a386746c36f92337790367c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-36-county-lines-dealer.md",
+      "bytes": 2944,
+      "sha256": "90e5d25ffe31cf2d835b1cdfcdcb74a0b1e6086e135b888fea58f5146b1cb189"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-37-wholesaler.md",
+      "bytes": 2856,
+      "sha256": "b3b4b5608e503efae7fa66ada940eaed31edd248332e71ead8e0097fa925f11b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-38-trafficker.md",
+      "bytes": 2471,
+      "sha256": "7566209d84b070d9a07d9d758f1615aae66768f45ccc8da309f84721e1354977"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-39-cartel-member.md",
+      "bytes": 2931,
+      "sha256": "86129a147e9463037ff33ae50d0abbf90c61d8576774682483a4f2f03cad57b2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-40-cooker.md",
+      "bytes": 2736,
+      "sha256": "c6fb42d414b3c5f24501d1bf9faaf09c421e4e14d8f2221c78c97bc8e036a680"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-41-money-launderer.md",
+      "bytes": 2960,
+      "sha256": "27c4636e123324168a01187746f75c0b61c9f58ac3505797ec7e8da5d0f621db"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-42-lawyer.md",
+      "bytes": 2491,
+      "sha256": "e47a91e1892ea793aa2f470cb450d6873bc192decdd0a8b89b9945fbe43457bd"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-5-DEALERS-AND-TRAFFICKERS/chapter-43-accountant.md",
+      "bytes": 2411,
+      "sha256": "2b7a0a2d31bd34b318809209ca8df3a9712e2b6cdcac09cca8c13f2bd6c4bebe"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-44-coca-farmer.md",
+      "bytes": 2665,
+      "sha256": "2298f11414e5eb15566372ce780021f66e4a554e690a9926a069effb2373fec9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-45-opium-farmer.md",
+      "bytes": 2516,
+      "sha256": "18663c28b9357e8fc4bc7ac1cb67498121d1ffff29f24fecfaf2efcb75124258"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-46-cannabis-grower.md",
+      "bytes": 2225,
+      "sha256": "0f9b4e7ade8c6a6d9bb55d7924483983c6ace3244484ad152be5b62667f4e844"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-47-synthetic-manufacturer.md",
+      "bytes": 2189,
+      "sha256": "68c4fc096464b761240395d3449908fb7d3c7dc3c596018b97c142b29f014504"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-48-pill-presser.md",
+      "bytes": 1790,
+      "sha256": "ef161841dcff490bb81291be42873ca4e246dbacac3cdf2324312d54ebd6d269"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-49-edible-producer.md",
+      "bytes": 2140,
+      "sha256": "c716bb7ffaa631d2dcff121a84ffebe245582bc72b6e3ce2035a65eeb647d0c9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-50-equipment-supplier.md",
+      "bytes": 2873,
+      "sha256": "d6d5b5ec663a5f5518fa1b70642ef38ecb8ed939c213f7ba89f4eaf21aa26402"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-51-equipment-manufacturer.md",
+      "bytes": 2361,
+      "sha256": "631c2248164347be30ab327e5ab138d7301e27faf1f9a9093d0d3f6f05347103"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-52-cannabis-cultivation.md",
+      "bytes": 2295,
+      "sha256": "2943302826adc1657f4324c12c3bcaf4189fd0e6ccb964fd8c6ac995d40f66dc"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-53-coca-cultivation.md",
+      "bytes": 1887,
+      "sha256": "c20831df49ce7a5446f520c9fd17a9baeddabb6f7b578bb3fd46db0f25e4b40d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-54-opium-cultivation.md",
+      "bytes": 2015,
+      "sha256": "93e8fbdb3049cb6f701978939226200af64acab3b59f885265113bab01afd558"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-6-PRODUCERS-MANUFACTURERS/chapter-55-synthetic-manufacturing.md",
+      "bytes": 3010,
+      "sha256": "3a7b776309e016b0da25c6e553baf2bbce5b33f8aab51efe0cf287d98578ea7e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-56-police-officer.md",
+      "bytes": 1793,
+      "sha256": "1bc6e40588f85bbe1152a499d83fbb5cd8891621bf52f1f41d877c972ed31275"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-57-border-control-agent.md",
+      "bytes": 1761,
+      "sha256": "fe7c94c7481cb73bf4a0907eceb7d9db5e4dfa60f7962df84064d4fbad2f4ab0"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-58-nca-investigator.md",
+      "bytes": 1739,
+      "sha256": "1e3334462d8532144774542451bad10f15f4d985b54a25a9f2c3720e58df2daa"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-59-dea-agent.md",
+      "bytes": 1740,
+      "sha256": "bec24236862250b9f5db6a9c5825b445e0b588eb3deb705f9dbff40cef1662c3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-60-interpol-officer.md",
+      "bytes": 1832,
+      "sha256": "244c26b29d38d9cdcf9ace6c2aab9213cbe8ec019660fd030f8da408f8c970cc"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-61-unodc-official.md",
+      "bytes": 1730,
+      "sha256": "340f9270769f71bd38e17be0a01909e7a537fe70c4ab0b5dfc92406cc4538f65"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-62-judge.md",
+      "bytes": 2064,
+      "sha256": "71c820c0530a9708ef6ebec2f19147bcf415bd15c2cf0a8032224118d945f191"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-7-ENFORCERS-REGULATORS/chapter-63-corrupt-officer.md",
+      "bytes": 2078,
+      "sha256": "1d50e07fb04efaa32101216dbbdcafd60860d862f322fcd78a5766d546e074f3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-64-national-politician.md",
+      "bytes": 2027,
+      "sha256": "d2277727549003cb0714600bd6a4495548699d5f9720cfc8009034b39cbb263e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-65-international-diplomat.md",
+      "bytes": 1917,
+      "sha256": "94fca59c1b4ecd087176fb2eb40afc23ec86954a0f13cdd52b398e0baea175e2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-66-lobbyist.md",
+      "bytes": 2047,
+      "sha256": "a60607f55575c8e319442f9b3062af7b8cc6c805f9040d9528d7054404550733"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-67-reformer.md",
+      "bytes": 2163,
+      "sha256": "83f24465950b655820cc4233eb3d1cbe0e7b13cdd4447368d62aafca23917780"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-68-conservative.md",
+      "bytes": 2199,
+      "sha256": "b5b278713f1a06d018b4e25904c0b04a0f88e151ffe0ce6ba7be99a031001029"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-8-POLITICIANS-POLICYMAKERS/chapter-69-media-mogul.md",
+      "bytes": 2089,
+      "sha256": "2f19a7017ffd1caf78065584091cd5116c46a37e3897433140141f8ce540212b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-70-bank.md",
+      "bytes": 2089,
+      "sha256": "587298cdd846632a7e37eb9022776d8b133fe3cc9c774029d401048449dbb967"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-71-accountant.md",
+      "bytes": 1716,
+      "sha256": "a123eb549e4d4063b3829fc87960ecdf2e960e6004b1245ee7fe42a90ba827ea"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-72-real-estate-agent.md",
+      "bytes": 1741,
+      "sha256": "3ddef8e3144e2947f692a6b9014e93627735601853f89fe87e2d103580d78729"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-73-cryptocurrency-exchange.md",
+      "bytes": 1815,
+      "sha256": "697e2ca0dcc8e54b04d920429d7f02b3a28198bef51a6af96f81dc2ae5b5af98"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-74-front-business.md",
+      "bytes": 1838,
+      "sha256": "da347b1045b728333cc9eca61a22e5bfd25d787da22c58e16ec41d36928928a7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-75-offshore-account.md",
+      "bytes": 2006,
+      "sha256": "f0e18d202a0e4dbed03fe65b7d84489a159b966d48263557e1428b9d1d937953"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-II-THE-PLAYERS/PART-9-FINANCIAL-ENABLERS/chapter-76-specialist-launderer.md",
+      "bytes": 2367,
+      "sha256": "576475b8dbecb52fc387c9671097cff91744a708010672af190cd3dfe678ecee"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-105-production-chain.md",
+      "bytes": 2036,
+      "sha256": "75de4829a13be662f8d5b999f090eecffbbf2757f9c39fdf679e2dd674a2c06d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-106-trafficking-routes.md",
+      "bytes": 2157,
+      "sha256": "16252c2b00e2b03a02cb386241f46860c550d56d2e9415d0636f4f77e3507b3d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-107-smuggling-methods.md",
+      "bytes": 2199,
+      "sha256": "a365118441986e5187d6d7852271b796de7e4230d493a678cef45b4470503f3b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-108-equipment.md",
+      "bytes": 2364,
+      "sha256": "ba1f947f51251fbf549c0613a4946787f878db06fd5a91a5b15529d024530785"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-109-cutting-dilution.md",
+      "bytes": 2392,
+      "sha256": "03532c5aa9375b9443ecef677851b3a5bf45412ddd27cc2d28510ecde7618e5d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-110-packaging.md",
+      "bytes": 2258,
+      "sha256": "59f389b0f044b32ab68542da32a57fea243f15bb086bc13851b0a24bb5f682e9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-111-logistics.md",
+      "bytes": 2247,
+      "sha256": "fadba4a8512f88fd378c0393dc6e36bc992040f9c561572a9784fa4c9969cee7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-112-drugs-in-prisons.md",
+      "bytes": 2240,
+      "sha256": "fa4b522339859837b7c3ab5e8a0945773f232fe0bd8747fad23ceb0ed1d567ac"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-113-drugs-workplace.md",
+      "bytes": 2398,
+      "sha256": "ece02355ec4375222a12a604003de266d8c0c0b1303a9a52782a6f804792fd5d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-114-drugs-carnivals-festivals.md",
+      "bytes": 2075,
+      "sha256": "6c8a5a7b3e81de1fa65f90fe575cb2f5cef5bde0fcc3ccf857e56bd1b884cbb9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-115-drugs-clubs-events.md",
+      "bytes": 2676,
+      "sha256": "cc7d022f911c075bcf4d10e452ed313700f1bf3942b2b30b2977c10947145360"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-13-SUPPLY-CHAIN/chapter-116-drugs-conflict-zones.md",
+      "bytes": 2424,
+      "sha256": "2c1b73741dcb27e2396e016c02137ed51ba0ee3fa380a24aa52624e728e70390"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-117-metric-system.md",
+      "bytes": 1584,
+      "sha256": "1e808642e376e25137e2943e43d663c3fc89551ebb2cad234765deefca795d52"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-118-imperial-system.md",
+      "bytes": 1641,
+      "sha256": "47d2f8ca1c7860442abdf32486c3b7e9bf34bba23c5f132d1e181f8b9a891021"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-119-street-slang.md",
+      "bytes": 1603,
+      "sha256": "c69d7d3604732f1405efcb803609c2d76ee1bc118e4232b9e829bb992d169b6a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-120-scales.md",
+      "bytes": 1963,
+      "sha256": "74594575841cea6228c43ca32bacccd4682c206398eb14a794a887cad68a1d22"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-121-purity-testing.md",
+      "bytes": 2085,
+      "sha256": "5bac6c4e91c43a10a5c60f7a5f50431a62f6015d4ee410888a0038e0491144d8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-122-cutting-agent-detection.md",
+      "bytes": 2171,
+      "sha256": "e86004ae834971aeec0fe7ca174f57ba2636de42a68c7d3cfc4a94e8ba094523"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-123-dosage-measurement.md",
+      "bytes": 2310,
+      "sha256": "69be2c525a5a87f5dae7ef80ab40161c936ba9cb338fdc402dbc20df95583832"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-124-quality-assessment.md",
+      "bytes": 2200,
+      "sha256": "069e4667880808bde0ca0ff370ea91d7b6d45403be0b09812e1dfae0d268281a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-125-pricing.md",
+      "bytes": 2034,
+      "sha256": "2c76120c431bb8efa3b5a00c5cb8ccd69580e404baa7b8f7d90e82052798aeb4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-14-WEIGHT-MEASUREMENT/chapter-126-legal-definitions.md",
+      "bytes": 2666,
+      "sha256": "d78e3e6de8ce0b3f5636ea421d431bbb15b1f68ce9d081f84025ecd50c114d76"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-127-money-laundering-overview.md",
+      "bytes": 2363,
+      "sha256": "fdbd692b232829f2dc7e5ac96f6835f16df36b2767a0ebb618171c4d4195e7e2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-128-placement.md",
+      "bytes": 2135,
+      "sha256": "a1e04d30d9a7eaabcf2d5f7af27e5ec235707b0ed9c640030588cbb05ce178d2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-129-layering.md",
+      "bytes": 2082,
+      "sha256": "707ee1c778fc962de0e27be7f59b5b25352b947efe73440e3aa91fd9e60ba663"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-130-integration.md",
+      "bytes": 2093,
+      "sha256": "e14a55a3a9b19db6e73a263307b3d72c1ab051af0352f7b29246b35d1cd7f11b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-131-trade-based-laundering.md",
+      "bytes": 2221,
+      "sha256": "9cdd863fa4352384ed83b983c18b37c5bff7922c73e1308da6d25324b101abc2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-132-shell-companies.md",
+      "bytes": 2086,
+      "sha256": "0e363b32098a3acd11890ec6d62400c5aaf42119053d4f4c19f84263b495cdd0"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-133-offshore-accounts.md",
+      "bytes": 2095,
+      "sha256": "5a7638a4b4171b7d9bc135dab7db8aa63bc94889a1b9af15c69df0b47395c8d7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-134-cryptocurrency.md",
+      "bytes": 2125,
+      "sha256": "476b2be21e351619afaef1696f15a03fba17860b5d6732f3794818e0bf5bf837"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-135-real-estate.md",
+      "bytes": 2059,
+      "sha256": "8a542ba3d43f43faef3b127fcfd887ab098d58c1e191ddcfd626102093a9f5ce"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-15-MONEY-LAUNDERING/chapter-136-detection-prevention.md",
+      "bytes": 2234,
+      "sha256": "1e31185c1a7de25629b8aefdbef480031eb79493ecccfed0d54e8937b731c614"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-137-dark-web-overview.md",
+      "bytes": 2082,
+      "sha256": "2a081c923e7569c502f5e636f8f9506d51de0b2920158c4b747bf9d2faca385a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-138-dark-web-markets.md",
+      "bytes": 2363,
+      "sha256": "710a6ecf4bab4676b78385790ec2132d2e393514795c1d0e9e10fe1bdfe1bd5c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-139-cryptocurrency-payments.md",
+      "bytes": 2236,
+      "sha256": "4eeb09203e019e7222b32054f0160a899fb55ae2066f222c08963af72a645106"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-140-vendor-operations.md",
+      "bytes": 1923,
+      "sha256": "b8fbb37554577fa4b546cc61e7b9ae41b935366cfe54c2e58979a7774e8a0139"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-141-shipping-methods.md",
+      "bytes": 1987,
+      "sha256": "414c3aee8f318f073b70cb6e4bd70c6718b9d58b1e9305ff0db33a4e84108bc1"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-142-reputation-systems.md",
+      "bytes": 2020,
+      "sha256": "52f6d409e558e2c1e98c02b26017f485b973949bdde607bd633d7eba9ac1fd0e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-143-law-enforcement.md",
+      "bytes": 2033,
+      "sha256": "c1f872ea387392ffd69426dff2b24b36f2d0bcbf419bd39c684fa5aa5ac72d7c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-144-risks-users.md",
+      "bytes": 1948,
+      "sha256": "8002c84a3da7935e2dfffee93a065dd505d7907fb54456c278787fd88adc2ad9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-145-impact-drug-trade.md",
+      "bytes": 2201,
+      "sha256": "03dc5d9c55977b0de181a714f968ee6c0e99f2d407dbbc2052a9cbd1226e78dd"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-16-DARK-WEB/chapter-146-future-dark-web.md",
+      "bytes": 2088,
+      "sha256": "ca3ddf73c2e62873550b3954f16d732bde59a67f699ee55f76deb30f9c9c0b9a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-147-communication-methods.md",
+      "bytes": 1827,
+      "sha256": "99ad47921e18b5d89ee0cbf4af432d91e498fa7c92b71e8165d7cafda11c9f4d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-148-encryption-overview.md",
+      "bytes": 2096,
+      "sha256": "82c6bb84beb085b69b15f9e4895a8e05d04abcd9b57db6838785c42bf21d6aeb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-149-pgp-encryption.md",
+      "bytes": 2217,
+      "sha256": "cf0f9d1d4d956a3d9906b07bf28954e385534a8050eec3822b806502cfa02e5b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-150-signal-whatsapp.md",
+      "bytes": 2300,
+      "sha256": "4d90c21366b57ae62e15aee8bfc9de5d8b800c3b676b8ffa9bf2c365090aab0e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-151-burner-phones.md",
+      "bytes": 2374,
+      "sha256": "c7d7fa1f0be15d350189aa2bdf6760ca52fdf459eda29dc1fa3b8b54728c8d89"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-152-dead-drops.md",
+      "bytes": 1965,
+      "sha256": "cb540045b4ef508c8e604f21bd66cbfb98c3efc05b4d9c63f71500474aad8feb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-153-codes-slang.md",
+      "bytes": 1902,
+      "sha256": "e616b4bd58ae7db9625ef0146b7fba77c2b9d9d70e556b8d7f59bbe2afd1623a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-154-operational-security.md",
+      "bytes": 2143,
+      "sha256": "421831da25a3c215ca624f32c5c53573952ca1846b5c4ab6bd2a2474be2c7b7f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-155-surveillance-countermeasures.md",
+      "bytes": 2320,
+      "sha256": "8a6f541fe5a5df08a33075d5cc3731345c263d430523b9f7698149e534571902"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-156-law-enforcement-interception.md",
+      "bytes": 2201,
+      "sha256": "886a1c218bb8d1877b6702b3eb1353113d1c8b9ee09cfdbb09cd2bdbf0eb3c3a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-17-COMMUNICATION-ENCRYPTION/chapter-157-future-communication.md",
+      "bytes": 2214,
+      "sha256": "08751372889d25086e4df1c72afd1ec90f66d2d8269fb196f636bdd3d65f8528"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-158-violence-overview.md",
+      "bytes": 1967,
+      "sha256": "aefdb1b482ab3e8853ccb3b72ef6ad4a33c38ca2c1cf1d6f44b47ae79e1da5e2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-159-cartel-violence.md",
+      "bytes": 1960,
+      "sha256": "c1c2eeb94256101d28128df84050a2c91c218bfd50943e78d7c8caf14b561cd4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-160-gang-violence.md",
+      "bytes": 1959,
+      "sha256": "23357c1a68b0304bb6154c89f40357676eb3d8f01972976d2db817114ca40f34"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-161-state-violence.md",
+      "bytes": 2063,
+      "sha256": "fea52b090c4812dec19e4f69c3f018ee168741da220dbd8f1fc6ac7957aa6466"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-162-intimidation.md",
+      "bytes": 1927,
+      "sha256": "215faf5949ac9fcfb50739086ed46688d7afa0b611c4daff83bdcf22a9c59913"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-163-corruption-violence.md",
+      "bytes": 2249,
+      "sha256": "cd6fd77a082bcf2a145e2cca05217ffafc7718756bf88878dc20aae23332a263"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-164-arms-trade.md",
+      "bytes": 1968,
+      "sha256": "b5399ebf2fe03528dfd14af654a56b5d2f66be741c911107add98878112d35a6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-165-hire-kill.md",
+      "bytes": 1854,
+      "sha256": "c2633b3e477c7b50dc69cecf4951c5e29ec35f1c5f13ae0876f55f50b60452f8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-166-torture.md",
+      "bytes": 1857,
+      "sha256": "01052d64de67ebd9a1929e954c75e0ebeebb1f5e726ea2f669eadda4f541e8ed"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-167-forced-displacement.md",
+      "bytes": 2067,
+      "sha256": "dc74f6a628fff1026172b7f4da2fff5f7b86e11e3c2c441246df2ed7e9b33549"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-168-child-soldiers.md",
+      "bytes": 1912,
+      "sha256": "f3243ba578c65147a648591da47dd71375e249960d4e55af8a4f8522d56453ca"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-18-VIOLENCE-ENFORCEMENT/chapter-169-violence-prevention.md",
+      "bytes": 2148,
+      "sha256": "8166087403848b280a0afb6dc5a8948c9b04d663fde1953a88aa4a4a612478b4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-170-enforcement-overview.md",
+      "bytes": 1983,
+      "sha256": "b3154e3df2c9708da39dcb626a376abebafbe6b048bce235802c9c1135c43aa8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-171-interdiction.md",
+      "bytes": 1993,
+      "sha256": "a853347b8ad64322e6f872e195002a48e90437c04ba251a40cc1a6b45af4a013"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-172-crop-eradication.md",
+      "bytes": 2007,
+      "sha256": "4927727e38c3d148ec4ac6218b4752d8f2569f33ab1fa21b151d0151bfd1e6cf"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-173-lab-destruction.md",
+      "bytes": 2064,
+      "sha256": "47f588bf40a3665558c1b4ca10c2a7e1e1b990c9627fa8acf87024bf6cf4afcb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-174-arrests-prosecutions.md",
+      "bytes": 2179,
+      "sha256": "7b5aade4fa71221a32518e70cee1e2bd445d89b28e79510275fee5f44bf80a2b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-175-asset-forfeiture.md",
+      "bytes": 1963,
+      "sha256": "ae88f9b7933c179ab16a0a84b63153f467fa53d1e11616360d5cae8fcb0714b2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-176-intelligence.md",
+      "bytes": 2117,
+      "sha256": "8071527212aa7790b5cb0c68d5220d22f87f6f966a10177a1549eab07716c80b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-177-international-cooperation.md",
+      "bytes": 2142,
+      "sha256": "fad600d45bfac46dd84cc4932dfb7b9977885cbf48f188d88d6d085e50791778"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-19-ENFORCEMENT-STRATEGIES/chapter-178-effectiveness.md",
+      "bytes": 2036,
+      "sha256": "d1ab33b15e5fa3cd3400f9f96cf106ef00aa1b8b83ae2558f37734d00f932b43"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-179-treatment-overview.md",
+      "bytes": 2037,
+      "sha256": "10f43320d3678b65acc97c8dbd2148217c615de35fc053cc4ce20e60dd85548d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-180-medication-assisted.md",
+      "bytes": 2275,
+      "sha256": "3b1183bafb152875669ef012346a654958d5304f5f345de25b8e0af4df796c33"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-181-behavioural-therapy.md",
+      "bytes": 2489,
+      "sha256": "a556cc0d87c550d9c0c6dc6b8f80086a3762fee37375a6f36f4dbd2d6fa7c33e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-182-support-groups.md",
+      "bytes": 2299,
+      "sha256": "5ef707366ab0caa2515008d314c9eaf2f6861610f980208be30551a3fc9241f2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-183-harm-reduction.md",
+      "bytes": 2523,
+      "sha256": "aac676b7bd7b1388a5c63e2c3ba0c5db4ce1a1aa36afe2001094e696a87ebedf"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-184-recovery-process.md",
+      "bytes": 2271,
+      "sha256": "5267f60f94f45f308c071155fec58c815e4d0026d3a9be2278dbfcea48304fb0"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-20-TREATMENT-RECOVERY/chapter-185-barriers-treatment.md",
+      "bytes": 2072,
+      "sha256": "370bd675807a0005093429972c49f8c9549f4e6d42729f581d6fff8cead668a4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-186-prevention-overview.md",
+      "bytes": 2210,
+      "sha256": "d6b11698bbfb60d824a2f156b8f908be01e2d8660c383c8af02891a7114c10eb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-187-school-programs.md",
+      "bytes": 2102,
+      "sha256": "24da2f08fb4f8b7c5bcdfbfbbddc2e6c1fbcf5a8c8df0e0487391ea0e5b1bab9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-188-family-prevention.md",
+      "bytes": 2150,
+      "sha256": "cc27719a995f1232f84bbf5eef7599e71ca69c26c7f42fe2382715310135e9bd"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-189-community-prevention.md",
+      "bytes": 2176,
+      "sha256": "6fb926ce51361f02e79d0c296d007c17a3903252f75c3a5e8c96467f861668d9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-21-PREVENTION-EDUCATION/chapter-190-media-campaigns.md",
+      "bytes": 2150,
+      "sha256": "185886ccc27e3c2d3ea2c003688ae8410845b0d55a66ea8023d55051940405f6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-191-international-drug-control.md",
+      "bytes": 2119,
+      "sha256": "c18bc8b51bc68639d66b965f751836b6e88e50fc4ae1a6ac03a166c8f50fe1c6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-192-national-drug-policy.md",
+      "bytes": 2400,
+      "sha256": "da30ffe5b8c5568b42d5c28352b242805efb964fdae8fc954ee3d686249ffc98"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-193-drug-scheduling.md",
+      "bytes": 2430,
+      "sha256": "a1170c0b112eb681e2dac298a61f1449aca8fd1ba3a7e96a8c2678bf4ca0d1ff"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-194-prescription-regulation.md",
+      "bytes": 2194,
+      "sha256": "9626a6670b399fed4a78a7cc5f959328a76349d8353eff07d34b3744af8062d3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-195-alcohol-tobacco-regulation.md",
+      "bytes": 2004,
+      "sha256": "740a3e995ab990f7a54173d3ec34ceb6e8fcc14459bb5c734d9365cc630b14d2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-196-cannabis-regulation.md",
+      "bytes": 2320,
+      "sha256": "b1cbdf03982dd1cb98b783b6b2ad14fd52b77a0c28856fe2ddc274e76bb60a1d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-197-harm-reduction-policy.md",
+      "bytes": 2534,
+      "sha256": "d4b2b65a182f9252807405f9dcef19b161659755f4b7ca79d7e022a68b613a5f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-198-criminal-justice-reform.md",
+      "bytes": 2225,
+      "sha256": "66d60b75b0a9fd960d31bb7cd80317b6e3a8af54e0fbe21645b870bdadafbfb2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-22-POLICY-REGULATION/chapter-199-policy-evaluation.md",
+      "bytes": 2224,
+      "sha256": "633a141cc82648f202973dbbd112c5b20459f4f557bcf0fe437b9459f5248bbe"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-200-drug-research.md",
+      "bytes": 2507,
+      "sha256": "ea4bed53d733bc62f2f97488c36b505f75fb02b6c9d4774755bdfdd34d1ec472"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-201-pharmaceutical-development.md",
+      "bytes": 2500,
+      "sha256": "1ba77c696014f1af11ad3566dba353d363f5b0cd2eb09e74c50b14a174168faf"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-202-psychedelic-research.md",
+      "bytes": 2425,
+      "sha256": "56a89ef0d2761d08a6081f4cbfda151a508b89cab5eac7288ab954d2c14c8cbe"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-203-synthetic-drugs.md",
+      "bytes": 2380,
+      "sha256": "b2b10163e0947ac1f79a45b4b8ca040c8b71cfce025abc815e4623b7b411f5d2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-204-medical-marijuana-research.md",
+      "bytes": 2391,
+      "sha256": "abc6c94a59c751b062d39ae8675a4b4b2f50b6bd6db195bca6a69f40ad10bf2d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-23-RESEARCH-DEVELOPMENT/chapter-205-addiction-neuroscience.md",
+      "bytes": 2033,
+      "sha256": "e1e89ddd0fae626170c678b2ea34c32a3fab27526e144984592e0263f20215db"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-III-THE-PROCESSES/PART-24-ETHICS-MORALITY/chapter-206-ethics-drug-trade.md",
+      "bytes": 2364,
+      "sha256": "f78cfd2eb547411b122a39a469de47a2ce54c8f6dea5bd785d33e3d57e996130"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-207-health-overview.md",
+      "bytes": 1903,
+      "sha256": "87ec5396996d554229827f2337299912be39f03ccdcae6c3fe1d5c475ec59d99"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-208-overdose.md",
+      "bytes": 2004,
+      "sha256": "e3a3dfc8ae2f675b46516efab47ec4ce36c8089356ca091c34d762acf5bd2150"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-209-addiction.md",
+      "bytes": 1944,
+      "sha256": "f3d8e9bb99dd9f4ea12da1a052f83a3f90d874a22bd2837d8a2c26df0e50927c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-210-mental-health.md",
+      "bytes": 1985,
+      "sha256": "162d9992b3849fa4fec0a1811ce2a65a1c7138f52670de9c1bbcd20c13085486"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-211-physical-health.md",
+      "bytes": 2182,
+      "sha256": "7908a700d17d99b0922bcbad4310f711ce3950a12009d54b582e1bde0e70741e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-212-infectious-disease.md",
+      "bytes": 2347,
+      "sha256": "26ece5540c76f956574bed49ca01e29099ecd3c775ee1600caacaaee699169bb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-213-reproductive-health.md",
+      "bytes": 2266,
+      "sha256": "7946dd311b933ad089162aa8a31ed5bb83c318f33969943844aa6838a7c98ce9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-214-cognitive-impairment.md",
+      "bytes": 2431,
+      "sha256": "de251afb964da8ceec1547539076158ac27b1a6fe63bb8e9b76665368dc92bc5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-215-dental-health.md",
+      "bytes": 2146,
+      "sha256": "9eb39732579e660a311c5c1bb078253c21b80b66a76242984f9f54ae8116e184"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-216-nutrition.md",
+      "bytes": 2396,
+      "sha256": "c2bea030f03891de118d9b420a95280816262fd60de7030f1ded01482bad6b4d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-217-aging.md",
+      "bytes": 2400,
+      "sha256": "df23c6c96e803617044393023d058b4df4eb8a68b1c1b6046d81077374d1880e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-218-secondhand-exposure.md",
+      "bytes": 2020,
+      "sha256": "2c4a2d7fa0b7aa53face870c3f9755e448e635b03dda7d209f0b665066e17de6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-219-healthcare-costs.md",
+      "bytes": 2214,
+      "sha256": "3692a34228a619dac49612df76ff072b43b6161c58fce02d13bd83acf4b3f7f7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-25-HEALTH-CONSEQUENCES/chapter-220-public-health-response.md",
+      "bytes": 2485,
+      "sha256": "82fedb653aaf1cd29087d3c21975b0bc1293f741edc96aec9ad145e8d34aa3a6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-221-family-impact.md",
+      "bytes": 2140,
+      "sha256": "3a5f75c974e79ba27d99b4d5f1695f8ec405b089de27cc67df97256182bdb96f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-222-community-impact.md",
+      "bytes": 2185,
+      "sha256": "f7cf399013780917d6ee53146f0ea52eb7b1ebd08fba271ed1af9a7107bd0a34"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-223-education-impact.md",
+      "bytes": 2543,
+      "sha256": "90d07318e749ed3fee2010617f0bf2dadcc380f57bb4c07b212434b0863f06ff"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-224-workplace-impact.md",
+      "bytes": 2350,
+      "sha256": "29003a84b818ab4b44ddf6b477c48e540c548f5565ee59c8d1bcb65d17a2cab3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-225-crime-impact.md",
+      "bytes": 1989,
+      "sha256": "737e4b3f6722b6352530bc98bf1570266f6d2a91558fbc3b1bc4b6aa2da4c32d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-226-economic-impact.md",
+      "bytes": 2332,
+      "sha256": "783b00e281a334812a508f10bd3aba74db3be08d8eb0ea3f5c1dcc4cf1eeb39c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-227-environmental-impact.md",
+      "bytes": 2574,
+      "sha256": "c503ad65c7ede8af1c0203c4cfe3e0d67179aac4da5f316f337142e89791f8ba"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-228-social-inequality.md",
+      "bytes": 2270,
+      "sha256": "9412819fb67529230eb25c695fd01f49bda0ecc833921d0958e8f8aceee6206a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-229-stigma.md",
+      "bytes": 2449,
+      "sha256": "5f87cfd97b33d888e575ec32ca170b6f83d33e7383bed2936466329be19aa730"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-230-social-cohesion.md",
+      "bytes": 2534,
+      "sha256": "47530bd1dfd5e89f4a449427d5045cbf0521b21e4d7b483832b061173f2375a5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-IV-THE-CONSEQUENCES/PART-26-SOCIAL-CONSEQUENCES/chapter-231-resilience-recovery.md",
+      "bytes": 2394,
+      "sha256": "5f3171bddbb94c37aa714a58c6519471fda2c727ee172057e5211eb0db587c0a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-232-legalisation-overview.md",
+      "bytes": 2000,
+      "sha256": "349f43a2dccf4c9fa2611ef981527ed71b9c4e090daedcb8a8cc2063cfaa12c5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-233-cannabis-legalisation.md",
+      "bytes": 2294,
+      "sha256": "eb0e1637327bb533926f3927274f17cd64ffd782d32fac5a13d36a766ac45b9e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-234-other-substances-legalisation.md",
+      "bytes": 2158,
+      "sha256": "8689b4baf7aaa7dbc450807d8b0589c14700d00c05e85d8d8540c304f7bb4b58"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-235-regulation-models.md",
+      "bytes": 2414,
+      "sha256": "ac9d6b7b98c17f024852a9f260b04ebc54cea40408e7c17909e2311b7b4f7e58"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-236-taxation-revenue.md",
+      "bytes": 2065,
+      "sha256": "20f531d41ec35d4fff4c06cf8f0d354278092e1d743c179f5008f9448e28b7c9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-237-public-health-legalisation.md",
+      "bytes": 2428,
+      "sha256": "9e24a8b76bf108dbdd7396db27de78b4e3ca371ff90be80334876362d8030aff"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-238-corporate-influence.md",
+      "bytes": 2653,
+      "sha256": "b47e4a02b61b10782076646c355a64fbcfc068e0bac1d78437e389d0b82686b9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-239-international-legalisation.md",
+      "bytes": 2591,
+      "sha256": "5dc58a2b017fd41a2f3636fbaa6e7d2a982f1b3bbae707321022f54c4ac529bf"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-27-LEGALISATION-REGULATION/chapter-240-legalisation-evaluation.md",
+      "bytes": 2380,
+      "sha256": "d3abfab6637f5e843091c5e66b701f28ac8bc0d9b10f9c574bab9b08cf2e6633"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-241-decriminalisation-overview.md",
+      "bytes": 2292,
+      "sha256": "392ef3d2b1c63371e82a9be5339d5e0899611b8a78ef0b090b8c7978545c789c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-242-portugal-model.md",
+      "bytes": 2509,
+      "sha256": "40dfcba78e005c7afd04a5e9790a5f850ad245bdb26b4ae29acfc12dea52636d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-243-other-decriminalisation.md",
+      "bytes": 2493,
+      "sha256": "8a5e44be2a73fdce6deecdddc606f5c6034b8c5d8e3a927e6531ed9a964a9f1c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-28-DECRIMINALISATION/chapter-244-decriminalisation-evaluation.md",
+      "bytes": 2175,
+      "sha256": "4b41265b445919695135e8bc5d20669a9326d2af6d09130021b6d1aba4441757"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-245-harm-reduction-alternatives.md",
+      "bytes": 2364,
+      "sha256": "3ca4fe757545f95ca800d04abdc74912afa4fa3a0d27f18515ea3ab106c0057d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-246-supervised-consumption-sites.md",
+      "bytes": 2401,
+      "sha256": "314d9bc5165313277fab32daa86fd952032c995211fe7e104ec5fa052b485143"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-247-drug-checking.md",
+      "bytes": 2314,
+      "sha256": "a661169a8d4a19d0ab9a59c56a7674927b68d2f8a3114226bb56e5af5a0a859f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-248-naloxone-access.md",
+      "bytes": 2562,
+      "sha256": "f87a2c72d2bebb9c1deeeadf30096448af5c7d4c6dec2865b7f8e45c81b91f70"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-249-syringe-exchange.md",
+      "bytes": 2395,
+      "sha256": "4d6a4582855dffdb14a13902443cb4e1d84e0aec1aae74ab63c066da66486590"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-250-safe-injection-facilities.md",
+      "bytes": 2339,
+      "sha256": "7873fd2cb49e88cb5896501fa59a614d1e0ed694bda523ea0be2e956750c5f58"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-29-HARM-REDUCTION-ALTERNATIVES/chapter-251-harm-reduction-evaluation.md",
+      "bytes": 2445,
+      "sha256": "d0e88fed0e59328452100434882b7e72d6f73a6c3f11d4725d8422b97de3591c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-30-TREATMENT-ALTERNATIVES/chapter-252-treatment-expansion.md",
+      "bytes": 2416,
+      "sha256": "e553716ec068421e6ec7cac46cdde53728aac6ab0f4e940c35d70f548b978e4b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-V-THE-ALTERNATIVES/PART-30-TREATMENT-ALTERNATIVES/chapter-253-integrated-care.md",
+      "bytes": 2361,
+      "sha256": "a15e92a8e7602aaea65f538ac15db3f73c88eb33f8290c376435f32f04a235be"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-254-media-overview.md",
+      "bytes": 2030,
+      "sha256": "1a6a9ed37062ade9495eb0ebe9591539b3dd663600fa9aafce4e3b22d8e7639d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-255-news-media.md",
+      "bytes": 2194,
+      "sha256": "0b548feb32cd0afc20ac9e95ce027419544e82d26755d9f783cd69fb0f07def7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-256-entertainment-media.md",
+      "bytes": 2207,
+      "sha256": "a2da26f510e018528ded85a75c95a4941b2495b5ae1c4ab3d9652c07466b739b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-257-social-media.md",
+      "bytes": 2330,
+      "sha256": "2cd6f2c1bd2ec541b7bb45119183c8d81c8e0b16e330259d153b73027d12c5fe"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-258-documentary-media.md",
+      "bytes": 2388,
+      "sha256": "9d94bb3ac88820e0ae4e286a6bb0d12a81e39f7a1bb703e5955f8eaa401af093"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-259-advertising.md",
+      "bytes": 2721,
+      "sha256": "38cf415bc107162a8c4a697d46357c7e36af47c90d3f26ed7c698caa9bc3f6eb"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-31-MEDIA-REPRESENTATION/chapter-260-media-literacy.md",
+      "bytes": 2580,
+      "sha256": "a6ac6583f7f1236bdfb89b6a740a69e82bd6ce3d1ae6ac6fc36058adbbf5f15d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-261-public-opinion-overview.md",
+      "bytes": 2411,
+      "sha256": "1ed00382d1972440d9d911b025865a0fdfcdfdf1957b103684fe02ae701d94aa"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-262-cannabis-opinion.md",
+      "bytes": 2235,
+      "sha256": "9d17b23371ea58a3c18db4cd43b11dcec5f68c5694a1bc0372074479a574ae3d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-263-other-drugs-opinion.md",
+      "bytes": 2053,
+      "sha256": "0d8871db119d7460aa44c9074234c2fbaf715b63241a60403c549ea60fbc78b5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-264-policy-opinion.md",
+      "bytes": 2144,
+      "sha256": "cd2d8675fe0469b65cfe89a4ea9097a480490c82d2d4bee2d9a4271e55bf05b5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-265-stigma-opinion.md",
+      "bytes": 2029,
+      "sha256": "585bf5e7742e2b4a9c267495e329528dd357c08ba4af3bf44ff0b99e9c1bd4e5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-32-PUBLIC-OPINION/chapter-266-opinion-polling.md",
+      "bytes": 2342,
+      "sha256": "96f62780f3aa4c1d66ded190fcc532fc594719c621a4cdd60e2dfe2ca2374b2b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-267-cultural-overview.md",
+      "bytes": 1930,
+      "sha256": "29621d092ee056490eab06305a862fbbdd9266efeee655be84834c5496d63736"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-268-music.md",
+      "bytes": 2116,
+      "sha256": "401c80468ad8a97c05eed94a508212c1d041f3059b0ca51e3712d8833771e84e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-269-literature.md",
+      "bytes": 1945,
+      "sha256": "6086c4ae82500b8f85e30e257ae6af467c3a012ab299bc444d5116d1db46f089"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-270-visual-arts.md",
+      "bytes": 2010,
+      "sha256": "e7cc97659686d3a2af770dc5f735a2fcfad3f53481597505c46a2bebc0f9a5a1"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-271-film.md",
+      "bytes": 2058,
+      "sha256": "b45cfe56febbb619bf66b374755e7d649504ab0397f96795c4db6cee261d51ed"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-272-counterculture.md",
+      "bytes": 2218,
+      "sha256": "c22a7d4dc84899a12f4ba03c43a1e46ee27d8a504c0afbc40a51b6e8dc990160"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-273-religion-spirituality.md",
+      "bytes": 2576,
+      "sha256": "b02f78bb5746c260f69d9c0580fe2f64c5b177e82e8649a8ba9576f94a449aa8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-274-fashion.md",
+      "bytes": 2329,
+      "sha256": "2d2a40efd8f6720272216cba0f44266a7b40d2dadd3fd78249e7758444be9aa5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-275-sports.md",
+      "bytes": 2172,
+      "sha256": "94719e1f3ae33861a0b502e0b5d36f6d26408f462ebf180b772bdfbf6f916303"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VI-PUBLIC-PERCEPTION/PART-33-CULTURAL-REPRESENTATION/chapter-276-cultural-evolution.md",
+      "bytes": 2235,
+      "sha256": "c191fe881e732621cba42b52c832b1e4603952f3a5df126bf9201d8f5c8b587f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-277-global-trade-overview.md",
+      "bytes": 2079,
+      "sha256": "ef89b7fdff66bb22e250d9c76a610a7ede8d6ff65357377af7663cfc38b4b1b3"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-278-producer-countries.md",
+      "bytes": 2307,
+      "sha256": "67e07126e94bfdda0da635ff8cd9958d6327483a9246558eff64c3cd0883178f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-279-transit-countries.md",
+      "bytes": 2342,
+      "sha256": "f2002ffbb1342722300fe67e582a94d936cf8111a2ac698c8314f2d950df5c01"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-280-consumer-countries.md",
+      "bytes": 1962,
+      "sha256": "edb5b73250dc6a0037689baa93d6b6f577db8efd05256bce603b1888a599fc9d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-281-trafficking-routes.md",
+      "bytes": 2432,
+      "sha256": "40e9edb75853f743f7601d03b2ef7fc87a3975c95b2d13aca7d92633468af86e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-34-INTERNATIONAL-DRUG-TRADE/chapter-282-international-cooperation.md",
+      "bytes": 2503,
+      "sha256": "47905c01bd8b70835ebb7c6d7abdf5fb91a65e6859b48a8a698068ec288146aa"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-283-latin-america.md",
+      "bytes": 2063,
+      "sha256": "bbdc0501ec72eda586cf978da37dd9327c199560840a3d01b02b1c59bc82de33"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-284-north-america.md",
+      "bytes": 1895,
+      "sha256": "6de443c84d096596565679d55939dd026679a3c2d909f8c2ad3285bde67347b1"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-285-europe.md",
+      "bytes": 2129,
+      "sha256": "cbecf01bdc2a690ffff980e520cb59797242cc448467014e68c362d92882535e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-286-asia.md",
+      "bytes": 2205,
+      "sha256": "c88542e2d7e50779a95e7675a58722a4ddcd134f768c80f0d219122a08b604bc"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-287-africa.md",
+      "bytes": 2179,
+      "sha256": "638a24b58a568324bac2c0f55ed2966e17c2005e116b0be9df5839f73dfa8c3a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-288-middle-east.md",
+      "bytes": 2086,
+      "sha256": "740e1b6b0290395a5b7718206f85e9c945e54475a8dfec72c874a9da63045453"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-35-REGIONAL-STUDIES/chapter-289-oceania.md",
+      "bytes": 2208,
+      "sha256": "e44577f8c5d6221d39c3bebdb413567768724a377dd5ebf588368c9bc96c09c8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-290-international-policy-overview.md",
+      "bytes": 2019,
+      "sha256": "7765739cce9787ccc0562600a5a2cde1da9e04bc60bd3eb678f378a35af677f9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-291-un-conventions.md",
+      "bytes": 2227,
+      "sha256": "3d0d9f3982b3a505951af0b90bd53b961dcbbf6b44ff34b042fdf20e8a3b897d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-292-international-organizations.md",
+      "bytes": 2487,
+      "sha256": "c16cc64c5010c4169a698b14d33e4490661cb3a8a12b31f8b382e48c72bdaa34"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-293-international-reform.md",
+      "bytes": 2419,
+      "sha256": "ad01225ca18247d14202fa14092c82a48ea62ccf0548f72f08fc6c37fd2a3fc4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-294-development-drug-policy.md",
+      "bytes": 2163,
+      "sha256": "ac865639e5be58d1d80daaeb760921cb5dbf0e538cc5043e83e4f9149955b0f1"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-36-INTERNATIONAL-POLICY/chapter-295-human-rights-drug-policy.md",
+      "bytes": 2189,
+      "sha256": "5083bde408fb1cb866d0523d91fbe7f6cab490bcd58302d0d641daffacb7b90a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-296-future-overview.md",
+      "bytes": 1951,
+      "sha256": "607202e8c8b5da7e2336c4d337c50bebca31e75b7b98d581eef5b5f060bf7d2e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-297-emerging-substances.md",
+      "bytes": 2494,
+      "sha256": "2873090051d21357c23f753cf19779731f325328559dd0b58989561158dd57f8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-298-technology-drugs.md",
+      "bytes": 2433,
+      "sha256": "ec5753a295324c8107d4dd3707cb5336196a1878181829312b07e21013bd7b5a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-299-future-policy.md",
+      "bytes": 2510,
+      "sha256": "101281032aa19fc567ae6d0e39778a1718b0a33d90007ad30ada607a7c9a95be"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-300-climate-change.md",
+      "bytes": 2600,
+      "sha256": "e82b7e5df1c2315db0ce27daafc17b90049fd474cd653671a799226ac2055f8c"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-301-psychedelic-renaissance.md",
+      "bytes": 2470,
+      "sha256": "48d093b39d6e97ed8aca696365c95b09fcdbef352f67a45891bfc6ee10961433"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VII-GLOBAL-PERSPECTIVES/PART-37-FUTURE-TRENDS/chapter-302-artificial-intelligence.md",
+      "bytes": 2072,
+      "sha256": "81b8e53cd11a3dfa785ee176764cf08a6ed69e8ef1791424209637d57fc81433"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-303-drugs-war-overview.md",
+      "bytes": 1817,
+      "sha256": "cee786175383acb6dc5f870514740fefe046718fd8d530beb2e75bdeee8ed39f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-304-drug-funded-conflicts.md",
+      "bytes": 2164,
+      "sha256": "e2e8c81041024964951b72a9bef58f3fdd2cc8d494d4dd557ac82209cd0b272d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-305-military-drug-use.md",
+      "bytes": 2229,
+      "sha256": "4bf7dfb30dd1dc538382ee22dd79b4814e63e450565efd2fbbb3c4e2f372f689"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-306-drug-terrorism.md",
+      "bytes": 1949,
+      "sha256": "66e81680f3577cc0afdd1db830efa83b22d8cd44f3823ac422a27895a7fb2359"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-307-post-conflict.md",
+      "bytes": 2375,
+      "sha256": "3c684c5ca48a34b37f507dc9c3af7afc4359cb1f90e222d5c7a3c8d868a7548e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-38-DRUGS-AND-WAR/chapter-308-drug-war-history.md",
+      "bytes": 1973,
+      "sha256": "84e8d556a9a93d9fe7441b02c59f1ef248c5f53db29ba8e8961c2bedfbd7b608"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-309-religion-overview.md",
+      "bytes": 2109,
+      "sha256": "6129081574addd5b4bb4ff2a342f85b1ea757a81aff6887679744112c0c2267e"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-310-indigenous-traditions.md",
+      "bytes": 2634,
+      "sha256": "7627d0ed2dc312d092b60fdc84c3721c406d39c44a6d64208be911e53aef4569"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-311-contemporary-religious-movements.md",
+      "bytes": 2318,
+      "sha256": "ba7d40416feb3af229a4aff8d69e1dce981159806d2cb65a19cee7023bbda392"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-39-DRUGS-AND-RELIGION/chapter-312-religious-freedom.md",
+      "bytes": 2421,
+      "sha256": "4edc114264c11f6dcf1a977cb8858ce0d740b581f5921d9720b070bf68d04b89"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-313-dark-web-future.md",
+      "bytes": 2078,
+      "sha256": "4dde7dd70d64fc6fddbeeadd25364d265f991e9e20363f508471da5d11df5d59"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-314-cryptocurrency-drugs.md",
+      "bytes": 2006,
+      "sha256": "fd1e97e56034ff6cf1a28ed479810759df5ad246e15b05fb73da7ec0ef6a5313"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-315-online-drug-sales.md",
+      "bytes": 2179,
+      "sha256": "14248f2362682fe92a4c07a5c200eb3111e004e2b030eca2a493f37554bffe75"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-316-3d-printing-drugs.md",
+      "bytes": 1972,
+      "sha256": "3c1b215627c83ba9d84a957764a303ea398b28893078b43b06512ee37eb39e94"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-317-digital-therapeutics.md",
+      "bytes": 2358,
+      "sha256": "1f7e063119a99b6471eb8af571bbebbdec79ad719ed1326b17be008f2a88ff17"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-318-telemedicine-addiction.md",
+      "bytes": 2355,
+      "sha256": "f7807b597dbae60880bcbfc91937dc0bf4a880b0532d399163a8aa45ad5d9fa9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-319-wearable-technology.md",
+      "bytes": 2301,
+      "sha256": "eef5e8d57794c981938f683458d68c697ee9d3b2f2913abb8d63fd3d1e6cb823"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-VIII-SPECIAL-TOPICS/PART-40-DRUGS-AND-TECHNOLOGY/chapter-320-technology-future.md",
+      "bytes": 2434,
+      "sha256": "4e43938ebf23ce6ed57080115864f9950fe155cd238d5067e5b9d13c90781438"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-347-awakening.md",
+      "bytes": 1871,
+      "sha256": "597036c5c7852cb5ebcedd5678c42a104012bd4314b52b9b8a08bf8fb9927a00"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-348-critical-thinking.md",
+      "bytes": 1950,
+      "sha256": "8503dbeed86e6e47e52e92cf7a5a1349192dcedb1106febcaea9580a239a9036"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-349-information-warfare.md",
+      "bytes": 1859,
+      "sha256": "b6b5ef3f2454d870cf8c9ce53e9d7490f4bfffabe8e496f27bc6ac21fb44c9d5"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-350-community-building.md",
+      "bytes": 1737,
+      "sha256": "4d5bceee130f930759f83f5ae29fb61f5ec7663d35f6e55f4f21abe41f746f44"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-45-AWAKENING/chapter-351-personal-resilience.md",
+      "bytes": 1757,
+      "sha256": "6abe206c95d41a389b9429e83b82b07d3c7860d0cf66ba7f96eb6d57454d4b03"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-352-non-cooperation.md",
+      "bytes": 1990,
+      "sha256": "878df8acae7f0fc275b530acbf07e21046ef620d1b18125a4feb0e6f215c89e2"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-353-alternative-systems.md",
+      "bytes": 2271,
+      "sha256": "0ac865262b24b06e4ec775ba6ffb4eba71fc7df64125bd93612d11bb0e430a76"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-354-decentralization.md",
+      "bytes": 1900,
+      "sha256": "7c1c1917090df0b2ea5193162c4cdc4ac01e63682fe362a13c20b507f4ea6857"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-355-strategic-communication.md",
+      "bytes": 2016,
+      "sha256": "528836bef467be6c71570b810ffe99330b0d205e29029bcd34d3a8b16b83e176"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-356-legal-strategies.md",
+      "bytes": 1916,
+      "sha256": "56e138ef79bb8dd5c723fee4972be12fcc103a6fdd786225d4b95c327c16f52f"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-357-digital-resistance.md",
+      "bytes": 1933,
+      "sha256": "37efc5c2271c577b6cc6fc540c32c49f9a4eb94ac7910745f42f923cb67a20ac"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-46-RESISTANCE-STRATEGIES/chapter-358-cultural-resistance.md",
+      "bytes": 1970,
+      "sha256": "0de9dce35eb0eae6fa36f001c1d1b174f7863abb4409c86228523a46cd33ec55"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-47-THE-FUTURE/chapter-359-transition.md",
+      "bytes": 1864,
+      "sha256": "1ae8f5df6d25f840a0e279789f095412f371f912717e1a91f7a2a58a217ca927"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-X-THE-RESISTANCE/PART-47-THE-FUTURE/chapter-360-new-paradigm.md",
+      "bytes": 2126,
+      "sha256": "33ecfc0b450295ad0ef41fc9bd553ac7dbf4fc38815c7d874e69a97db538c5dd"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-361-synthesis-overview.md",
+      "bytes": 1726,
+      "sha256": "bfd3341abfdf90fa35a6f4acac55f0065d0de384648372239e315e445cc6dacc"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-362-pattern-recognition.md",
+      "bytes": 2066,
+      "sha256": "c1e26cc6dc92f57acfa61c34637e31ca6eb3b8ffb67ebeafd61698dcc09d3283"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-363-systemic-understanding.md",
+      "bytes": 1930,
+      "sha256": "8564e530634a1cf44446f9a5557c62e03ecf9c723a2ceda6ef7e9a2a8b1b8136"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-364-interconnectedness.md",
+      "bytes": 2067,
+      "sha256": "e723ea1a238e8942633c3f5b54e5fdf25c65cad20481747397bae99a424f0da9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-365-holistic-perspective.md",
+      "bytes": 1957,
+      "sha256": "8e5e2336ce5d5f8cb162c3a128e2bf7166ad439a8d7f376781f4a258feb50095"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-366-wisdom-integration.md",
+      "bytes": 1838,
+      "sha256": "9b6f4a3a4c38e3fc7c61c6144ba9a945879c215c07d8639f94bf3909af83243a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-367-paradox-resolution.md",
+      "bytes": 2007,
+      "sha256": "4bde7a7400fb968a400bb231673e501521832199939f69d166a24c67ff37b95d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-368-integrated-action.md",
+      "bytes": 1884,
+      "sha256": "87bf101887dd1c7d6cf6e2af09e22a35b35b7bcf79084608c3bbb296a21868d7"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-369-collective-intelligence.md",
+      "bytes": 2091,
+      "sha256": "437043e5b99be8981ca30aab419d82c40027a9f057d1bdc6400643e8d3313023"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XI-SYNTHESIS-AND-INTEGRATION/PART-48-INTEGRATED-UNDERSTANDING/chapter-370-evolutionary-perspective.md",
+      "bytes": 2082,
+      "sha256": "678d310afe2848c41812aa5f792c58cb65b753d55645757a9d8bbcccd2fb64e4"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-371-conclusion-overview.md",
+      "bytes": 1465,
+      "sha256": "9f198d45bbcae2765f5cf667049a78ee6fb97bcf7c6127e29e9354605f65d5ba"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-372-key-insights.md",
+      "bytes": 2588,
+      "sha256": "0c16347ee00eb83996299cc0fd177061a6335c4ee95da00775f4bfebf696795b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-373-current-situation.md",
+      "bytes": 2022,
+      "sha256": "e48e218ab6c1e918c9ae2a39b9114f9f4a662b7566e6448b87044883725462dc"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-374-future-scenarios.md",
+      "bytes": 2313,
+      "sha256": "0484576bb32ad38c703fdb9fa1c763b46265600b65adfc306b5501bb782d9f54"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-375-call-to-action.md",
+      "bytes": 1863,
+      "sha256": "e2cccf6cce2b157df0d7d6027da07744eb0f54fbace85ae873b5d03dda22f2bc"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-376-hope-and-responsibility.md",
+      "bytes": 2114,
+      "sha256": "25d6b70b2964c68424510e5b9a095681d03e0f8342cd841a190117de61dc660a"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-377-final-synthesis.md",
+      "bytes": 2142,
+      "sha256": "bb14f695c05aa5fe4829385fc9868e269aa67e2eb38fef3d850e0ec9c828a561"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-378-final-reflections.md",
+      "bytes": 1853,
+      "sha256": "f99045e7d110218aec27b9e1811ce505fb357950e9d8118af5b833bf56544de9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-379-closing-thoughts.md",
+      "bytes": 1923,
+      "sha256": "c891493bdf251527d1d369f2c31b270aff400bcab08f6ce33fc859e69563235d"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XII-CONCLUSION-AND-INTEGRATION/PART-49-INTEGRATED-CONCLUSION/chapter-380-final-words.md",
+      "bytes": 2033,
+      "sha256": "77ddb6f7e241b98238421b888a32c82deb9ee284b395db6f3d73c29817827f00"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-381-appendix-a-glossary.md",
+      "bytes": 2574,
+      "sha256": "628a6b065141f2434efec0db24ee6c42e161dbf9b43a86931e533d7f20fe0be8"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-382-appendix-b-timeline.md",
+      "bytes": 1843,
+      "sha256": "3dd681f13cf9e76f7368524ef93c7f7a967f023360e3d5a369a69806ce00fd02"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-383-appendix-c-statistics.md",
+      "bytes": 1789,
+      "sha256": "ad74034ca608a78b5396a89f5395d3b0352dc8c5a6af7b00703de3fa742d65c6"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-384-appendix-d-organizations.md",
+      "bytes": 1754,
+      "sha256": "02b10ec331b716e116c6a7ee5412442c22387fb0bc708dca38f181b10fc2e430"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-385-appendix-e-key-documents.md",
+      "bytes": 1532,
+      "sha256": "ea1a97bf1eef0bb3758330ae906756ce8fde07f6497fab284bb17fc398e4e79b"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-386-appendix-f-further-reading.md",
+      "bytes": 1508,
+      "sha256": "5bedc380097b59ee27e4a6b6335bdf4d983e8a6a251d4a0cbcf31ba42b3165ff"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-387-appendix-g-references.md",
+      "bytes": 1214,
+      "sha256": "f572cdaca99c0166de48bcfc328e93f333fd75312710883ee9b12b72c660c3f9"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-388-appendix-h-index.md",
+      "bytes": 1333,
+      "sha256": "0d2495cd8e7ad79a18b71b352ab6b2b9f1e0eb1b6bc7067b32b5536153120e21"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-389-appendix-i-about-this-work.md",
+      "bytes": 1707,
+      "sha256": "60afbae37f523c0ff68be3546cd2351b43c0b03c338c4098e87882ff4a601864"
+    },
+    {
+      "path": "STUDENT-EDITION/VOLUME-XIII-APPENDICES-AND-REFERENCES/PART-50-APPENDICES/chapter-390-appendix-j-acknowledgments.md",
+      "bytes": 1882,
+      "sha256": "0de9fbd88404f63d66641417d8356cfa7eee921871d66191a2d2fa09d5b68610"
+    },
+    {
+      "path": "THE ARCHITECTURE OF SHADOWS.txt",
+      "bytes": 133451,
+      "sha256": "3dcb93e9e011f6a12bd09a216c80f04671c61fb74d8d7c151c1f929a893987fb"
+    },
+    {
+      "path": "THE-ARCHITECTURE-OF-SHADOWS-MASTER.epub",
+      "bytes": 600028,
+      "sha256": "dac73ff82ca7fc9466dd70458f111cf7d4a1f7c7ab3e67b5db4ff3c5e22b9df0"
+    },
+    {
+      "path": "THE-ARCHITECTURE-OF-SHADOWS-MASTER.pdf",
+      "bytes": 9022742,
+      "sha256": "35d0a0960a289561904c9b8fadcd329d948544bb4698b6d171a84d5bef10fa4c"
+    },
+    {
+      "path": "THE-ARCHITECTURE-OF-SHADOWS-STUDENT.epub",
+      "bytes": 530026,
+      "sha256": "b2f4994358eb72cb64db157b6fa24fb9e31bf9b516ad75cb467ae43461e66740"
+    },
+    {
+      "path": "THE-ARCHITECTURE-OF-SHADOWS-STUDENT.pdf",
+      "bytes": 7833682,
+      "sha256": "2304fd5941056dcfcbf02eadfc6869a1cefc997b09d75802e19ef366ec9eecb4"
+    },
+    {
+      "path": "WEB-VERSION/README.md",
+      "bytes": 1704,
+      "sha256": "dc9e570bbc5593bffcfcf3088889403800684953317388870c000cc78d4ec3e3"
+    },
+    {
+      "path": "WEB-VERSION/index.html",
+      "bytes": 1809,
+      "sha256": "bac458b7624d92769b2b4462a22f5e4c76cbcfb923778ed2ab8e4aaafb17d27d"
+    },
+    {
+      "path": "WEB-VERSION/script.js",
+      "bytes": 4884,
+      "sha256": "46304781ba634cc76e11a8ae36a1f93c164c2e88d79a5694b2d7ecea02f1d891"
+    },
+    {
+      "path": "WEB-VERSION/styles.css",
+      "bytes": 2445,
+      "sha256": "77a615d57d8abfdd71c91a83a2074ff1ec31183e08095cc197f132d63992b857"
+    },
+    {
+      "path": "build-book.py",
+      "bytes": 9558,
+      "sha256": "13fbe27733af82979832bac80500c3eb3f2e58fc5d79e7506d52473531a7e522"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 11808,
+      "sha256": "d93b70bde6815860d30ab87761d9b68c4ce6a0e1a2f3003854b04b32f0065d96"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1871,
+      "sha256": "34f1248e67b780a11580012e52ad8217120fbc909edd797831295692ccbce788"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "verify-book.py",
+      "bytes": 8582,
+      "sha256": "c8a0d6b771680d3645fa33946fdd485540608a5d8a9073aed01f64f05c281f9d"
+    }
+  ],
+  "note": "Safe tracked import into Aetherius-OS; excludes env/caches/secret-shaped content. Source licence terms retained."
+}

@@ -83,15 +83,12 @@ apps/Athena/
 apps/Decentralized Messaging App/
 apps/Food Wiki App/
 apps/IDE-Workspace/
-apps/LedgerLands/
 apps/Multi-Cross-Platform-Trading-Bot/
 apps/Poietek/
 apps/aetherion-engine/
 apps/aetherius-health-library/
-apps/football-card-game/
 apps/quantum-ai-assistant/
 apps/sovereign-financial-os/
-books/Architecture of Shadows Book/
 ecosystem/Niche_platform/
 ecosystem/Web-platform/
 ecosystem/aetherial-platform/
@@ -175,3 +172,11 @@ scripts/integrate_*.py
 scripts/extract_*.py
 sovereign_todos_output.txt
 graphify-out/
+
+# First-party apps/book safely absorbed into Aetherius-OS (tracked)
+!apps/LedgerLands/
+!apps/LedgerLands/**
+!apps/football-card-game/
+!apps/football-card-game/**
+!books/Architecture of Shadows Book/
+!books/Architecture of Shadows Book/**

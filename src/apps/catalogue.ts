@@ -86,7 +86,7 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "description": "Aetherius OS property-trading strategy and GameFi application. An npm-workspaces monorepo with a Fastify server-authoritative API, a React/Vite gameplay UI, a deterministic game engine, a double-entry ledger and a Prisma/PostgreSQL persistence schema.",
     "status": "VERIFIED",
     "lastVerified": "2026-10-20",
-    "hasSource": true,
+    "hasSource": false,
     "testFiles": 0,
     "testScript": "npm run test --workspaces --if-present"
   },

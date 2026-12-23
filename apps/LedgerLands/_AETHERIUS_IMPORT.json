@@ -1,0 +1,936 @@
+{
+  "repository": "jayprophit/LedgerLands",
+  "source_url": "https://github.com/jayprophit/LedgerLands",
+  "source_head_sha": "ffac1047cc8cc4780569849bc97afef904ae64cc",
+  "default_branch": "main",
+  "license": "NOASSERTION",
+  "language": "TypeScript",
+  "imported_at": "2026-12-23T08:45:14Z",
+  "target": "apps/LedgerLands",
+  "files_imported": 184,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 236,
+      "sha256": "b9f8d71b01abbb92587866d06d9f061f4b03ca1c414bf65d7634d28ab2098b72"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 303,
+      "sha256": "22a4c30ce10c82173a5bac62cde82ae47161b6403c6a987e8e47e28301ed896f"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 446,
+      "sha256": "4b8247e1085ddf60ce49dda5200aade05eee77b81ac1b6b56ed46497f993c42c"
+    },
+    {
+      "path": "AGENT.md",
+      "bytes": 1164,
+      "sha256": "475a6068078f086f648e394a9a2a5fba5a2c4b966295ab7d2e39825476540de7"
+    },
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "BUILD-TODO.md",
+      "bytes": 12971,
+      "sha256": "03c8559e0d0e6b5fcdde516a407994b62d5e1a36c344611b41d88076b7b90ba7"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 277,
+      "sha256": "4b93d1d650e8cdeaeb342d8a8ef5991c4bd4d39968dbdabdd8a34ba6dcb1a26c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2285,
+      "sha256": "54f6be4532ec849fe77b512d0c71a3840a075f98b3073b42198892e427f5bb33"
+    },
+    {
+      "path": "apps/api/Dockerfile",
+      "bytes": 655,
+      "sha256": "94bdd75bfe3eab58a169e4803b67992ec32e901666e2e7b64b7aa983f6549bbf"
+    },
+    {
+      "path": "apps/api/package.json",
+      "bytes": 948,
+      "sha256": "17b75a84662bcf0097eb09f5e3430df491de568b4a1386e193bcaf0d9549b4cb"
+    },
+    {
+      "path": "apps/api/src/ledger.ts",
+      "bytes": 1159,
+      "sha256": "b195f5fab072cc48d547116616eee0911b730575da2a88b453ac9c53b06122f5"
+    },
+    {
+      "path": "apps/api/src/prisma.ts",
+      "bytes": 1765,
+      "sha256": "e5761d59d8d24979ff38e6ffcc796e254785ca0c9b86a0839b4f99729197d001"
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "bytes": 28892,
+      "sha256": "4b2b8081584564121896d015f35b3a772a783341791f51c8f0a9d4364394dc66"
+    },
+    {
+      "path": "apps/api/test/api.test.ts",
+      "bytes": 17006,
+      "sha256": "88cc303d8b00539c9145081646ec22feb64d5c39af0f4f15b062c1323f990e0f"
+    },
+    {
+      "path": "apps/api/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "apps/web/Dockerfile",
+      "bytes": 442,
+      "sha256": "fed17a168f836a4ea1dabebfe3a79894e2bc7994d855f8281d6efa21c7ba0cb9"
+    },
+    {
+      "path": "apps/web/index.html",
+      "bytes": 365,
+      "sha256": "abc5e70b980187ad86c1c3ca7d607a14f7ebfbd4fa3a03838638064053dbf761"
+    },
+    {
+      "path": "apps/web/package.json",
+      "bytes": 573,
+      "sha256": "aea2685714c0b0df6d4b78595baa0aa2fe733ef550b2d15a3aa7f402d4ae91b7"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "bytes": 35237,
+      "sha256": "56efcde840545f50a24f9ef8b4ac2826cf44e25fd78c065b9bb9e86ad96e2d89"
+    },
+    {
+      "path": "apps/web/src/api.ts",
+      "bytes": 4823,
+      "sha256": "7335c7d2cb653d81669a8c707ad3878a79645242205166aed0e632a954f55392"
+    },
+    {
+      "path": "apps/web/src/game-data.ts",
+      "bytes": 3199,
+      "sha256": "1b6d4be7133b30d25d03c0db7fe88b8573e0b32f2af24cefc10f8060a582f5db"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "bytes": 236,
+      "sha256": "a6bcae9c4f04d6ff36406b2966379834342b41b08b83ba7bd0334712d6cf87f0"
+    },
+    {
+      "path": "apps/web/src/styles.css",
+      "bytes": 5270,
+      "sha256": "90842ef8c8d809ef3e455e3a065e7424143454aef13726580c21b4aeff8a233d"
+    },
+    {
+      "path": "apps/web/tsconfig.app.json",
+      "bytes": 226,
+      "sha256": "57d99284a265685d9b7d17b4833eb35324efc45ba8b58de00ceeba7e6976b865"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "bytes": 119,
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "apps/web/tsconfig.node.json",
+      "bytes": 206,
+      "sha256": "842b8864ee6adeba93a7b5310a07420d7b605d10992652619bf7c2160ab83da1"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "bytes": 179,
+      "sha256": "7f89e154a55d6c8dc96592f14004a5892b7584e336f9f2a278ff9bc7779c9bed"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 7372,
+      "sha256": "ee25c62f1389e5c93e1c9265b60ecfb5410a003d361849e7f93e96fbe85fb714"
+    },
+    {
+      "path": "docker-compose.yml",
+      "bytes": 984,
+      "sha256": "3869219a10c135382172365cb3f7d4f0e9669e42e195fc1dada4aaa07088f4b5"
+    },
+    {
+      "path": "docs/AETHERIUS-INTEGRATION.md",
+      "bytes": 2369,
+      "sha256": "89f3392ab5825765f26ea3e6bd26408b6197dad52383473558828f4ea62fe006"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 1721,
+      "sha256": "a1297c25aee905f8f916aac17a85e76da0c2ebb04371451de8d6df3407649261"
+    },
+    {
+      "path": "docs/AUTH.md",
+      "bytes": 4095,
+      "sha256": "fda2893da4376a80f38d702cd4cb702bfb69ec5365bb0ec2750cacbac4c5fea9"
+    },
+    {
+      "path": "docs/BUILD_STATUS.md",
+      "bytes": 14530,
+      "sha256": "1b87e001eeed08eba33180c672fd696390861a3a862f403c303f98f58d66f9f0"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/DECISIONS/0001-engine-and-ledger.md",
+      "bytes": 1406,
+      "sha256": "1888e2d32b73636ee4ab6787c71194fb7cf3af4cd33ddfa47f7fa9d1747733e6"
+    },
+    {
+      "path": "docs/DESIGN/TEAM_2V2.md",
+      "bytes": 6165,
+      "sha256": "64b33b30eb7bc25c8e3d02e771fb3b1505c6ff6f5b19432a255f77ac7879d9f2"
+    },
+    {
+      "path": "docs/ECONOMY.md",
+      "bytes": 1779,
+      "sha256": "8f0998b18567a00d363184eec80097b8583e7d4183b446b2ea7f99ac87d42d6f"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1809,
+      "sha256": "1b7857585f3aff928b49c6fe82b40280232b0377bf473024deccf0625361b110"
+    },
+    {
+      "path": "docs/GAME_RULES.md",
+      "bytes": 3155,
+      "sha256": "9d392c754aab5858b7986ca8ad90d4ba62111fce1624877263cdc8a72f420504"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/LEDGER.md",
+      "bytes": 1488,
+      "sha256": "2f2c59c3909a5240168696d4d5023654a2f2c0635e1e5da9d715b0717a2c26c0"
+    },
+    {
+      "path": "docs/MARKETPLACE.md",
+      "bytes": 4117,
+      "sha256": "3d23ca2da330af26feff98cd24e2cf5cbbbc4aeea07ab43af038e273687dcbbe"
+    },
+    {
+      "path": "docs/MATCHMAKING.md",
+      "bytes": 5785,
+      "sha256": "094a1234eecfbcb1c3e69f0025bf27f167121b6054a7cd647940455e77a5e971"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "docs/OPENCODE-CONTINUATION-PROMPT.md",
+      "bytes": 2216,
+      "sha256": "a2894be8d91f66e559e70700a0a454cb44f4d17f16dae381d6d972b92139b6dc"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "bytes": 8976,
+      "sha256": "78f2f6d693029335b1357e7d7f0d4b7eba79a45a85847fb7c437b44bdb6f311c"
+    },
+    {
+      "path": "docs/PERSISTENCE.md",
+      "bytes": 8070,
+      "sha256": "8004056108c5f74ca9c213df4485dcbe526601412acc93b398b0c610008dd069"
+    },
+    {
+      "path": "docs/REPLAY.md",
+      "bytes": 4724,
+      "sha256": "2ed5bd1713c27b72ab04655c560d88fab0ab3da78cb13cd3c715d99116029f4b"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 1355,
+      "sha256": "955b5d08dafd6e30decf2e60d25e594520ee60eb77534e49f2a6b9d08216ecbe"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "bytes": 1090,
+      "sha256": "5d025abca433cf3e09adfe1de233ec12b2f3be3538cace9fe226f7011ab899f4"
+    },
+    {
+      "path": "docs/TOURNAMENTS.md",
+      "bytes": 4766,
+      "sha256": "fd3ebd2d16886d2d358a18f3f46b5c46b7bf79178e116fcdb4789b431d9c21a6"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "bytes": 1597,
+      "sha256": "d2b078910a8d48d339a737da7983a3f1270d1356d457391f6e22986a403471eb"
+    },
+    {
+      "path": "docs/adr/ADR-001-determinism-oracle.md",
+      "bytes": 4101,
+      "sha256": "3851515cf8e66822631d6210c8696e625143e6337bcabd7fc79bc757eba1e097"
+    },
+    {
+      "path": "docs/adr/ADR-002-postgres-snapshot-off-by-one.md",
+      "bytes": 4051,
+      "sha256": "6cfdf1616408c06d4b9f0ac0c4725f9763134616a091be7c595b6445fdfccc85"
+    },
+    {
+      "path": "docs/analysis/TEAM_2V2_ECONOMY.json",
+      "bytes": 3948,
+      "sha256": "595be335a631cef156a56b4d22ebd02e69c3060bcbc4b91e6928e864f5e1e2ff"
+    },
+    {
+      "path": "docs/analysis/TEAM_2V2_ECONOMY.md",
+      "bytes": 6831,
+      "sha256": "ebaaddd01e8a4f2d34f9536975103c34e0e27c64c7de02c2dfed571063dc5643"
+    },
+    {
+      "path": "docs/audit/HANDOFF_LEDGERLANDS1_INGEST.md",
+      "bytes": 1443,
+      "sha256": "c2afcf639b6f0cc260df71a00116fb5e92d414c7af840079630caba41dc5ab57"
+    },
+    {
+      "path": "docs/audit/INITIAL_REPOSITORY_AUDIT.md",
+      "bytes": 9378,
+      "sha256": "da3bb6d65c7c839fb9c5e094ab78d5776fc822e5d8839611b1ccc92da027801a"
+    },
+    {
+      "path": "docs/audit/THIRD_PASS_CHECKPOINT.md",
+      "bytes": 1929,
+      "sha256": "86d475ded895909f095e4a3267c3f8dc0929e33f97bc11d50f4e8226b1a8404d"
+    },
+    {
+      "path": "docs/compliance/REAL_VALUE_READINESS.md",
+      "bytes": 2024,
+      "sha256": "51eb26943807e0cfd07c3032a3c8d6b27b8daf12705ef5cf379e199cec2aa851"
+    },
+    {
+      "path": "docs/security/ADVISORY_TRIAGE.md",
+      "bytes": 2325,
+      "sha256": "0d2b8721ad9a26a736ebe8f9cc5c3d959c47533712e0d41222b927028beac883"
+    },
+    {
+      "path": "docs/security/THREAT_MODEL.md",
+      "bytes": 2455,
+      "sha256": "4109809de05a1fb58fb8c2ba022ef5cbe6e56ceaa19c13229bca4d4204d13c1c"
+    },
+    {
+      "path": "docs/simulation/BASELINE_2V2.json",
+      "bytes": 1491,
+      "sha256": "96ab3010b6a1d474542e0d3cc9aa6b14a1caf2d221265a12e8c186bcabf376d8"
+    },
+    {
+      "path": "docs/simulation/TEAM_2V2_BASELINE.md",
+      "bytes": 4830,
+      "sha256": "3deb422d4a96b306408ec6e516290d3c377f221dbd0476bc650a2e8a797f0660"
+    },
+    {
+      "path": "integrations/aetherius/app.manifest.json",
+      "bytes": 1147,
+      "sha256": "d5005fb6212882238fed3627d8c16a0b4582a1c3f0aeb732ddc8e7c42a27a1f7"
+    },
+    {
+      "path": "integrations/aetherius/capabilities.json",
+      "bytes": 476,
+      "sha256": "1c3bf740efcca38cc52ea69fca1ec2b2b4421b512552cde580007dd8769f96ab"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 152811,
+      "sha256": "2b32007ef895f6a3d3eec546947943554c208e59c525a00127a797fb58decb50"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1423,
+      "sha256": "35067272e94e06b46766fcd6c807c624f8b47fb7077b9adacf731f9c51bbe5f9"
+    },
+    {
+      "path": "packages/aetherius-sdk/package.json",
+      "bytes": 333,
+      "sha256": "e9b7cc133a6c22984c84ef11e45459f027dc8d4c999a814011a4ea0cddcafbf1"
+    },
+    {
+      "path": "packages/aetherius-sdk/src/index.ts",
+      "bytes": 1374,
+      "sha256": "a02cb1c5a334f282aa726e636227f459de97cbc0d1346df11ad99f422c304b07"
+    },
+    {
+      "path": "packages/aetherius-sdk/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/auth/package.json",
+      "bytes": 352,
+      "sha256": "2120e7804982f4e930449b75720622ebf96d2843918d570c3fdbd888fcd4a05d"
+    },
+    {
+      "path": "packages/auth/src/core.ts",
+      "bytes": 4065,
+      "sha256": "4d54efabf3a73979468cf72504481690734509be9bc2d032797f47d5d723aa3b"
+    },
+    {
+      "path": "packages/auth/src/index.ts",
+      "bytes": 547,
+      "sha256": "89b444d536502a84821bfcb4cbf3cde2e10af6b37ffed7521735e1f7d9f90aec"
+    },
+    {
+      "path": "packages/auth/src/providers.ts",
+      "bytes": 4186,
+      "sha256": "3024e227e188c865b66fe12b451e2b6b1b9cb17922dd637224e5549165b024a4"
+    },
+    {
+      "path": "packages/auth/src/service.ts",
+      "bytes": 8584,
+      "sha256": "60935af53b6f02daf4d93fbe50e52f8f1f745f54def042347bfacb0a15413dbc"
+    },
+    {
+      "path": "packages/auth/test/auth.test.ts",
+      "bytes": 1849,
+      "sha256": "633692c04a5b42a573b51c4887eeacbe639dc67c7a4a31c7150a2d856afe068e"
+    },
+    {
+      "path": "packages/auth/test/service.test.ts",
+      "bytes": 7312,
+      "sha256": "16cbfcb0be231e52d9edba090e6ba4fb976909ccbb95e37eded3aef0953590e8"
+    },
+    {
+      "path": "packages/auth/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/blockchain/package.json",
+      "bytes": 358,
+      "sha256": "f1121e34c485d56bec6ea2d8b002084834e8ab248569f9e4d5d70be3bb2b3942"
+    },
+    {
+      "path": "packages/blockchain/src/index.ts",
+      "bytes": 3996,
+      "sha256": "d7ed9feed90c3f34084c1132f26e6a5f5f9f643aef52b1d52171cf7b0ad322c9"
+    },
+    {
+      "path": "packages/blockchain/test/flags.test.ts",
+      "bytes": 4833,
+      "sha256": "951f9053aaea73dbaf76edcf26066f000930b21da347e1a6380b8273255f3493"
+    },
+    {
+      "path": "packages/blockchain/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/game-ai/package.json",
+      "bytes": 462,
+      "sha256": "377172d38315af1c98c02346eb3f622542e0358ade75dcb8560e2728f09275e3"
+    },
+    {
+      "path": "packages/game-ai/src/auction.ts",
+      "bytes": 6608,
+      "sha256": "5f5095658dab5a1a2efb897e9dd7363d75a63ecac6850d8f456cf834a59349d3"
+    },
+    {
+      "path": "packages/game-ai/src/index.ts",
+      "bytes": 14039,
+      "sha256": "3695df02ed3c01109c47e1b3b1f310555a0d4f42186653b50c450cdb0da2d345"
+    },
+    {
+      "path": "packages/game-ai/src/trading.ts",
+      "bytes": 18089,
+      "sha256": "1a367d5b667d04278ad8893bc613fc445d8ffe08d54b884e7ebf13226761d78d"
+    },
+    {
+      "path": "packages/game-ai/src/valuation.ts",
+      "bytes": 17326,
+      "sha256": "a9783fb0e4b519ed9b5db5b45e11916079caafba93e96be3a8c5d54a61ffa2a1"
+    },
+    {
+      "path": "packages/game-ai/test/ai-test-support.ts",
+      "bytes": 707,
+      "sha256": "16b3950d7cda40dc1465283ba3f439a416373f2d93734524bf19f8541631a857"
+    },
+    {
+      "path": "packages/game-ai/test/ai.test.ts",
+      "bytes": 1214,
+      "sha256": "d3e3c0cfaa3ef4243f7602121906ec51fb2a1b5e80235846b36eaef605f621fe"
+    },
+    {
+      "path": "packages/game-ai/test/trading.test.ts",
+      "bytes": 30169,
+      "sha256": "e61b798e5b5831c2d4c80832e38986af6ca57db2448d0b8e5eea1ba4d9e4856d"
+    },
+    {
+      "path": "packages/game-ai/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/game-engine/package.json",
+      "bytes": 578,
+      "sha256": "a87e9f0bb9697276fce9c3559a12fa505c896448c3b1da83c4d129bdb032c95a"
+    },
+    {
+      "path": "packages/game-engine/src/board.ts",
+      "bytes": 4234,
+      "sha256": "ec36d72a51de7ee57aac6dfaaf00458f5008705ec490c9e1d2c5fd3632c27f4a"
+    },
+    {
+      "path": "packages/game-engine/src/cards.ts",
+      "bytes": 2060,
+      "sha256": "1919bd858deb42affad412ed7ea4eef4e3d183ac3d503f280c72e36e9ebe7c56"
+    },
+    {
+      "path": "packages/game-engine/src/clone.ts",
+      "bytes": 3001,
+      "sha256": "33ec926a08f2413d28fc49182e2148bd48f57b2ceb4f3cd59c166b026b6ed883"
+    },
+    {
+      "path": "packages/game-engine/src/engine.ts",
+      "bytes": 40999,
+      "sha256": "6db66cc983f6c502bcc4ee32093bd7ccc8c37afe0e55cb70fcfd8d273d897720"
+    },
+    {
+      "path": "packages/game-engine/src/index.ts",
+      "bytes": 195,
+      "sha256": "01cde80304b2cde5b23ec8afc04d194f52c01228d9314973d8268e9135a46d46"
+    },
+    {
+      "path": "packages/game-engine/src/rng.ts",
+      "bytes": 1929,
+      "sha256": "ec74da724ed96706e82b10fe58a574b27cd0f7add0447bd3aa0b2563938ebe6c"
+    },
+    {
+      "path": "packages/game-engine/src/rules.ts",
+      "bytes": 3468,
+      "sha256": "20c187fa00fc96ca3fefa860e9cbc69179c3305a0b40e02506ddd81ad0315487"
+    },
+    {
+      "path": "packages/game-engine/src/teams.ts",
+      "bytes": 7232,
+      "sha256": "45dd1f5210b9109726484fc2a0c68d213c734d8f41c3c1e781ca5144794d8395"
+    },
+    {
+      "path": "packages/game-engine/test/clone-equivalence.test.ts",
+      "bytes": 7782,
+      "sha256": "7f9ae9713fca22f4a8062db279b684a0515dc8def4527bb29b52646c48215e13"
+    },
+    {
+      "path": "packages/game-engine/test/engine.test.ts",
+      "bytes": 23581,
+      "sha256": "a05a616e918095302bae94ac462a2cd1d3752db51db225330fe640f1330b785b"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/canonical.ts",
+      "bytes": 4866,
+      "sha256": "0191130b6625a5258b8eea0af5a33234e44fd6e638267612e7dd0678dd12ec82"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/capture.test.ts",
+      "bytes": 3931,
+      "sha256": "151b61f60732ac89a925986a4e88c76060ee5d7f15fe4531c53e9267ee0d9f48"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/driver.ts",
+      "bytes": 14941,
+      "sha256": "5e90376e25e2a42d62a0905389d9d9a92aa67176f59e68ab7fe5f77c1e74c4ae"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/fixtures.ts",
+      "bytes": 12388,
+      "sha256": "bb06f4e10bc2c9fae61268e45174e4c86084a188b7951d089d4702ff55a63d6c"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/golden.json",
+      "bytes": 17425,
+      "sha256": "6de37fd0d30227fb3fc2a5eeeea40dde55ae18a835239015cf07e482cd164fac"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/invariants.ts",
+      "bytes": 10490,
+      "sha256": "bc934f177b12ae776123eb979732924f9da64d0d92cf5047440df8150a9ee260"
+    },
+    {
+      "path": "packages/game-engine/test/oracle/oracle.test.ts",
+      "bytes": 6568,
+      "sha256": "1e0c574d3156e01246f0ec9e971910a186d9f1586f55e7389716a72a6739f394"
+    },
+    {
+      "path": "packages/game-engine/test/teams.test.ts",
+      "bytes": 27059,
+      "sha256": "d6c036ecc1d8ac0af6a25a25e7ea1716ed31ae4565aa0dfd5c37135ca299e425"
+    },
+    {
+      "path": "packages/game-engine/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/ledger/package.json",
+      "bytes": 376,
+      "sha256": "8421db8918ec97242518bbcb92d3b9196fab54d3d6e17eea5c564fbb45b32bca"
+    },
+    {
+      "path": "packages/ledger/src/index.ts",
+      "bytes": 4235,
+      "sha256": "1224f3468563490791d4bbbf84a0d1fb70d9b19d87fdb2286dfe339e17df88f5"
+    },
+    {
+      "path": "packages/ledger/test/ledger.test.ts",
+      "bytes": 2020,
+      "sha256": "45a220192f6eca6027591bdf5ec21ba72e212a5d081353eb9ee1a6af2a22f0d7"
+    },
+    {
+      "path": "packages/ledger/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/marketplace/package.json",
+      "bytes": 419,
+      "sha256": "5c1e4126ecb4cb4add71964b9177d334d88a6969c5fff62909515c7e765aac5a"
+    },
+    {
+      "path": "packages/marketplace/src/extensions.ts",
+      "bytes": 20504,
+      "sha256": "6eec0c657a2aa753d659c3727e64fe8232e4a6bf0d5b1b4f16c2510c8700cf5e"
+    },
+    {
+      "path": "packages/marketplace/src/index.ts",
+      "bytes": 6866,
+      "sha256": "b787674d2e1a0fdab590057fa1b687293d97766ef7f5b6da194accf799e536dc"
+    },
+    {
+      "path": "packages/marketplace/test/extensions.test.ts",
+      "bytes": 12481,
+      "sha256": "759d06471dfd1e0419763340a61116f959f1f827bfc53829a0a5064321109560"
+    },
+    {
+      "path": "packages/marketplace/test/integration.test.ts",
+      "bytes": 5304,
+      "sha256": "9b721d7c52adadeb5da358ac983887ce01a52c8590f25e85a77be3e014d86110"
+    },
+    {
+      "path": "packages/marketplace/test/marketplace.test.ts",
+      "bytes": 3367,
+      "sha256": "202d4ec761fef3ec945185a7efcb6caf5107a71d3230d6d4c68b87700eda7ca8"
+    },
+    {
+      "path": "packages/marketplace/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/match-store/package.json",
+      "bytes": 541,
+      "sha256": "28f51740205546881fed2a53f73cd2dde9f6b2991e02f880bbbf91ac6224a7e3"
+    },
+    {
+      "path": "packages/match-store/src/disputes.ts",
+      "bytes": 7787,
+      "sha256": "5ecfad2e211603c43f695a888a8b39529c16145ae6619a11a6865671f798d72f"
+    },
+    {
+      "path": "packages/match-store/src/index.ts",
+      "bytes": 19958,
+      "sha256": "387f8a9d8409ecadd1d94b780b06834c462517f7a7e5bf144a71c5ab7910aa5e"
+    },
+    {
+      "path": "packages/match-store/src/postgres.ts",
+      "bytes": 13926,
+      "sha256": "b5239f65f68bf650836a24a43f46bef83116f8a2d13a015a04af6844821229b9"
+    },
+    {
+      "path": "packages/match-store/src/replay-manifest.ts",
+      "bytes": 10078,
+      "sha256": "500044983aba59a94db7b0b6702b722b76c0fb9d18de4d15f653d6e94e2a359c"
+    },
+    {
+      "path": "packages/match-store/src/storage.ts",
+      "bytes": 10504,
+      "sha256": "64882697a9aa6b777c475f3ec8375526b651755a2f21a44a98d03aaeae08a178"
+    },
+    {
+      "path": "packages/match-store/test/ddl.ts",
+      "bytes": 3820,
+      "sha256": "2aba3d74cda4a0fda4ce7c5721cb42ea85c11905ff79a08b0d1f02cbf809fa8f"
+    },
+    {
+      "path": "packages/match-store/test/pglite-client.ts",
+      "bytes": 10749,
+      "sha256": "d11184aa43c90d9994740fd3279e8a46ba6c20447bdac3f675c659aca973a805"
+    },
+    {
+      "path": "packages/match-store/test/postgres-pglite.test.ts",
+      "bytes": 12381,
+      "sha256": "d9a08390d939fa8314546bfcbc09ddb088c7f3738ff410a003e480c17521308b"
+    },
+    {
+      "path": "packages/match-store/test/postgres.test.ts",
+      "bytes": 11754,
+      "sha256": "270a17f98509ef61cd5e17cea95aaa93968c58d9450b62d79b673d4f3ed54422"
+    },
+    {
+      "path": "packages/match-store/test/replay-dispute.test.ts",
+      "bytes": 10175,
+      "sha256": "8e6b59a5f86c0b401cc497e49fac5d2d3a14a278f24b1fa67ea61b7cb37c1a8c"
+    },
+    {
+      "path": "packages/match-store/test/snapshot-boundary.test.ts",
+      "bytes": 17043,
+      "sha256": "78985343db4525827ee3faf79ce43b149ff64813397b71f58d6f36344aea5895"
+    },
+    {
+      "path": "packages/match-store/test/store.test.ts",
+      "bytes": 6413,
+      "sha256": "82205f5209e82e9a418ed8875af3f369c90c802adf5be4ba9807e2baac798c14"
+    },
+    {
+      "path": "packages/match-store/test/suffix.test.ts",
+      "bytes": 16162,
+      "sha256": "df1addc066ff4bbd8aa360cc3858d848a1899e8d5f2c972ed8a724a3b3624bf1"
+    },
+    {
+      "path": "packages/match-store/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/matchmaking/package.json",
+      "bytes": 359,
+      "sha256": "26b018a64b81c4f1b6889dfa9e9e1e5af3a0d88c0540d3a96a97e5b28f2a8b54"
+    },
+    {
+      "path": "packages/matchmaking/src/durable.ts",
+      "bytes": 8890,
+      "sha256": "de1c1b8d70c0e66061bf585b8b82ad2987bfef8ae62df2a665b31cfee01e8605"
+    },
+    {
+      "path": "packages/matchmaking/src/index.ts",
+      "bytes": 1121,
+      "sha256": "9607e875a47d17838053cf931d939e9b236c133d690b495b5031cd7920d9357a"
+    },
+    {
+      "path": "packages/matchmaking/src/service.ts",
+      "bytes": 5948,
+      "sha256": "80ebaf7ea2281d3c063d055169e3bbb4db1d2a58a4d6d335d4bb27e8bb55fcfc"
+    },
+    {
+      "path": "packages/matchmaking/src/store-types.ts",
+      "bytes": 1871,
+      "sha256": "ee0efeee24dfda94e03a603637512ee8f99ab5218d56237e5dfd80555a54ff5c"
+    },
+    {
+      "path": "packages/matchmaking/src/store.ts",
+      "bytes": 12370,
+      "sha256": "70245dc5eaa8f4159fda3c9570b6a851e21d6ea1c5dcdc9db057d95bbc38daed"
+    },
+    {
+      "path": "packages/matchmaking/test/durable.test.ts",
+      "bytes": 11549,
+      "sha256": "6af855d9ec0f6d6f24c31a5d51c9cf8bea946aee7fd146037a88d4f4ad6dc77d"
+    },
+    {
+      "path": "packages/matchmaking/test/matchmaking.test.ts",
+      "bytes": 2959,
+      "sha256": "22cc133fe7a59bfca9a0ffaef9360d2da6156e845423e88f9537aeedf41e7880"
+    },
+    {
+      "path": "packages/matchmaking/test/teams-2v2.test.ts",
+      "bytes": 8774,
+      "sha256": "f52962e098bf658105daf516aaaf8f875dc36d9d9bae5dcd19c5ca775f74aab1"
+    },
+    {
+      "path": "packages/matchmaking/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/ranked/package.json",
+      "bytes": 463,
+      "sha256": "fede075a3eaa99b3bbdc071647103b8836045716083b9be84256e89651b408ec"
+    },
+    {
+      "path": "packages/ranked/src/index.ts",
+      "bytes": 3063,
+      "sha256": "2b6c8d457fd6772c5bca242f9c280aabd608eba91eb2000edccf67191615159b"
+    },
+    {
+      "path": "packages/ranked/test/ranked.test.ts",
+      "bytes": 1703,
+      "sha256": "4b0f9d4113fd1ab052432f2ef64536cbac39dbc392d48fc60a396efe8d5746a1"
+    },
+    {
+      "path": "packages/ranked/test/team-results.test.ts",
+      "bytes": 6397,
+      "sha256": "665d0535dfc6e6e0e3fb126c5dba5b0650cdf3d29b0d6d348ee442cb8b349a7c"
+    },
+    {
+      "path": "packages/ranked/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/shared-types/package.json",
+      "bytes": 266,
+      "sha256": "49337e9f4a4f36b05220df0d9d801f9d36d3d849061101e0a4056557e9546e3e"
+    },
+    {
+      "path": "packages/shared-types/src/index.ts",
+      "bytes": 10595,
+      "sha256": "642008f893fd65b0d5885110bf292b54d301274e6eac8c76cdfa1763f4e0b5fc"
+    },
+    {
+      "path": "packages/shared-types/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "packages/tournaments/package.json",
+      "bytes": 419,
+      "sha256": "49472df15bc87a7e4dc6cc268a569cf75ab2359eac65be755f0fcb0c3fa5b9d9"
+    },
+    {
+      "path": "packages/tournaments/src/formats.ts",
+      "bytes": 11631,
+      "sha256": "93a967e770314a76a4d800755269c2b9c56e963409fa36f06998d6d7511fe545"
+    },
+    {
+      "path": "packages/tournaments/src/index.ts",
+      "bytes": 23379,
+      "sha256": "bb717ac6116078fb02903238a7ff86f1b69e83049c86e3ecac34aca0aff88222"
+    },
+    {
+      "path": "packages/tournaments/test/byes.test.ts",
+      "bytes": 4472,
+      "sha256": "c45633157d1a59ab221d20ae10608020cf37404592d02b104107fa5eae634f37"
+    },
+    {
+      "path": "packages/tournaments/test/double-elim.test.ts",
+      "bytes": 6392,
+      "sha256": "52ef897cff901a866294a3c186f9659ba6b5b9bac25281e1b0cdf5ea7ed555a6"
+    },
+    {
+      "path": "packages/tournaments/test/formats.test.ts",
+      "bytes": 10386,
+      "sha256": "0b3db6a09170bb919a08acb72973b6537d900db715ffbc32516cefa250e7bfc9"
+    },
+    {
+      "path": "packages/tournaments/test/tournaments.test.ts",
+      "bytes": 3587,
+      "sha256": "19e889fd3c5b5dd29bd2d6eab22915fea9229cb4248e15b8fa6786c14e6ae7cb"
+    },
+    {
+      "path": "packages/tournaments/tsconfig.json",
+      "bytes": 145,
+      "sha256": "8459bfd80ea6fdf439f11690df0623efdf5c2e3ce7adb211901b3f3af638ec2b"
+    },
+    {
+      "path": "playwright.config.ts",
+      "bytes": 997,
+      "sha256": "a008278e6760e2af42452e3fafd82043e8a24fd1c00ef703e235616f3e1ebfa9"
+    },
+    {
+      "path": "prisma.config.ts",
+      "bytes": 323,
+      "sha256": "c31beae4205d4e4c68f73fbc9cae520962f66c7325dbbe6f9f12d6232a5d30ef"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "bytes": 10496,
+      "sha256": "c156977a2d020525f5f2052de5f5d159297705152c94e3b4b4c9d6d76c5947f8"
+    },
+    {
+      "path": "scripts/bench-postgres.mjs",
+      "bytes": 3317,
+      "sha256": "020b254dada61648865d4a3268e42adab5a1a5b8bea33683f19bbcc2c4c4c498"
+    },
+    {
+      "path": "scripts/bench.mjs",
+      "bytes": 7965,
+      "sha256": "25864035554256a9dbff5f3cc32fc291ff18d11a7bee345d29d83448aa7d9a16"
+    },
+    {
+      "path": "scripts/engine-smoke.mjs",
+      "bytes": 1481,
+      "sha256": "f5d046dae729f41cada291eaee74ef35aa1e7c1cfbb76ebba25f2d51e7a1fabe"
+    },
+    {
+      "path": "scripts/lib/sim-driver.mjs",
+      "bytes": 15005,
+      "sha256": "5aff6c966c84b662b14254a642017ee8a31d8c70d27b87819e051f45d8ba0f6b"
+    },
+    {
+      "path": "scripts/profile-clone.mjs",
+      "bytes": 4690,
+      "sha256": "67e51d7c07eb9e11cc0559dcaebb6695d4dbc22323a685af79d3bcd6c09a1e0e"
+    },
+    {
+      "path": "scripts/profile-engine.mjs",
+      "bytes": 4829,
+      "sha256": "d732c055fe965ec76e7b5322e1644dfb00611f9c5e209965d98882f3a79a64be"
+    },
+    {
+      "path": "scripts/simulate-teams.mjs",
+      "bytes": 8680,
+      "sha256": "ba8acb7a34af3f344ae08ca9910704e730da08d9f79e4ef06dde35dc3400c006"
+    },
+    {
+      "path": "scripts/simulate.mjs",
+      "bytes": 3804,
+      "sha256": "de5bf261540cefcb25d3a49f5ea9b84b738122cc309e5186a694979033b45d6a"
+    },
+    {
+      "path": "scripts/smoke-api.mjs",
+      "bytes": 2776,
+      "sha256": "1473631ec4b454a79e0a3c758d9437ef8b0521a7f10f49d8577bd135f8457590"
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "bytes": 1051,
+      "sha256": "3318400a0563a78d75edf65d27944e7f4d4037cdad388fed9fa8c5b4d239a4d0"
+    },
+    {
+      "path": "scripts/team-economy.mjs",
+      "bytes": 5504,
+      "sha256": "e2462e12c2c22f947f08c6b7202d916d9337301422195c82d5587f44a4d12b26"
+    },
+    {
+      "path": "scripts/test-totals.mjs",
+      "bytes": 1056,
+      "sha256": "577c411a743855f6daaf9d9d95e0c24b25c0aff23aa4c74026d2d5c689532865"
+    },
+    {
+      "path": "tests/e2e/flows.spec.ts",
+      "bytes": 4532,
+      "sha256": "82f3d57efdca8cce57c06df113418a3bee35891458a4322b756fae9d235dfb46"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "bytes": 1356,
+      "sha256": "5d796c23df41e99182952a2c8e96281e9717fc8c58c9cdbd8d2f95e4d1502e5a"
+    }
+  ],
+  "note": "Safe tracked import into Aetherius-OS; excludes env/caches/secret-shaped content. Source licence terms retained."
+}

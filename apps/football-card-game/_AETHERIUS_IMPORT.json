@@ -1,0 +1,1166 @@
+{
+  "repository": "jayprophit/football-card-game",
+  "source_url": "https://github.com/jayprophit/football-card-game",
+  "source_head_sha": "088df3b99a3deb2197696a48d3abf5fc89db20fa",
+  "default_branch": "main",
+  "license": "MIT",
+  "language": "TypeScript",
+  "imported_at": "2026-12-23T08:45:14Z",
+  "target": "apps/football-card-game",
+  "files_imported": 230,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": ".babelrc",
+      "bytes": 111,
+      "sha256": "4531c3a000c3ca433fbeb2a929311d2c9606243fed3eacc48f7fd888d255122e"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 551,
+      "sha256": "5b74125a6765a48e85ea88c17de46dc36c372f0df28982533d74940d43555c0d"
+    },
+    {
+      "path": ".eslintrc.json",
+      "bytes": 393,
+      "sha256": "931981d5068d67175cc9fcdd171a028d1f0f43d80053eb793c114e34f8917510"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "bytes": 31,
+      "sha256": "fe2518bff6fdcd0691b0ab8bca93cb2de5a528fbd3221e24ef7610033821c1ef"
+    },
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1072,
+      "sha256": "f1d0dff840b936545ae5ef65b8b53f8ce2f9db1c1a523eb966c3412df3e2aba5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 537,
+      "sha256": "dd9dbb3f495509c2aafc0f67f4453f1b7ca40833771e41e7de079f03a653fa60"
+    },
+    {
+      "path": "ai-coaching-dashboard.tsx",
+      "bytes": 6160,
+      "sha256": "1535090c4fe1e4353dcd23404650e6cbde255b047f89741cf528f48549be0714"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 3036,
+      "sha256": "33f9262a71678571b6ec47e950e13bfae3a5aca4e2f8aa760343652e074e0d54"
+    },
+    {
+      "path": "database-schema.txt",
+      "bytes": 27009,
+      "sha256": "5ca7a8756adfd0e9f8716e8adf21da60f17f51b992d88baf05987df430328b3a"
+    },
+    {
+      "path": "docker/docker-compose.txt",
+      "bytes": 198,
+      "sha256": "4e325767c2151a38b1bcb46daed134688991b5b9cfee4e852fd0403a0f660827"
+    },
+    {
+      "path": "docker/dockerfile.txt",
+      "bytes": 245,
+      "sha256": "b1de6556b7b355ce23cf6e69bcefbafc7a8f985806b783b1ab5e07de1afc9aed"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1782,
+      "sha256": "abed6deea9418f694fb332ce104cdd1c5aa4e0ed5542f26c102ba249e4006f42"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "encrypted-messaging.txt",
+      "bytes": 44400,
+      "sha256": "fb164661b363f13a679e5c425d42dc3c10a054f0c32d8adceddf179c373f48b3"
+    },
+    {
+      "path": "env-example.txt",
+      "bytes": 1311,
+      "sha256": "538058efa28ce11f790fab38a4e28949ae4b6b21813e928976896231e2987b51"
+    },
+    {
+      "path": "env-file.txt",
+      "bytes": 287,
+      "sha256": "6ae189bd3f69b4895b104151143a4c965706f419abfbc8fefb912b1298a662d7"
+    },
+    {
+      "path": "football-chess-game.tsx",
+      "bytes": 21259,
+      "sha256": "9ac9687170d6021180a125ddd8a81e7499942e8c73d91913d88aac326b5d38a1"
+    },
+    {
+      "path": "football-chess-ui-screens.html",
+      "bytes": 48229,
+      "sha256": "4a8a100389da2496da78e39c3f4f3a681ff42fb5759709f6cfb8be79aaf7c073"
+    },
+    {
+      "path": "footchess-3d-ui.tsx",
+      "bytes": 175859,
+      "sha256": "6303b36f81c7bc10718cc0de0ae4c21991d3916c211e0399d492201a50de0f3a"
+    },
+    {
+      "path": "game-architecture.txt",
+      "bytes": 79275,
+      "sha256": "a8cb3cc9086c42ee1fb2c03cf4dbeab6adc090725cb2b1ea4582b4f003b74746"
+    },
+    {
+      "path": "launch-preparation.txt",
+      "bytes": 30302,
+      "sha256": "2c449265b6304529908949d21ba3655706fdfc3578806e34774ef6f9c8ab1ad1"
+    },
+    {
+      "path": "matchmaking-interface.tsx",
+      "bytes": 22044,
+      "sha256": "f68fc99adc87da5fed3abbc19d063502ac5844e8d8c937ae9bdb787ebe1ab3ca"
+    },
+    {
+      "path": "mobile-implementation.txt",
+      "bytes": 32501,
+      "sha256": "74f81c3d7018c2597c6edf5ee06ef7779897d375b6552c038c8e51b524172fa0"
+    },
+    {
+      "path": "other main files/footchess-3d-ui.tsx",
+      "bytes": 43902,
+      "sha256": "a402364fa511d8b7151240141c2845d95a5f6d3a23a2dc7d93b0b585869d223d"
+    },
+    {
+      "path": "other main files/tsconfig.json",
+      "bytes": 535,
+      "sha256": "cb9cee8200f8070c9e36ee74299938966d5a10718171bb671a95829b8a6b06a5"
+    },
+    {
+      "path": "package-json.json",
+      "bytes": 865,
+      "sha256": "82b45be317aec45b591152b780859e66db62ee58eb191043437e29b0c5502802"
+    },
+    {
+      "path": "package.json",
+      "bytes": 779,
+      "sha256": "bc4da271a64bbe65da7ec106f0cc1fd98446c6b5ef7ff26b9e2c1963afe04fe9"
+    },
+    {
+      "path": "payment-service.js",
+      "bytes": 36774,
+      "sha256": "9369c3781916c5a88e64365ada1b75c1fdf0e725637aa8cdc514e966bdbff96e"
+    },
+    {
+      "path": "player-card-editor.tsx",
+      "bytes": 20622,
+      "sha256": "b59bf288d6b8edb043ff38271b5e3159bd1c6c820336133991008540557d7eb9"
+    },
+    {
+      "path": "private/devTools/debug-console.js",
+      "bytes": 10957,
+      "sha256": "332a0d691454d4cc2971827bdd808a330bf61fb7236029a260ed09fcfe696258"
+    },
+    {
+      "path": "private/devTools/performance-monitor.js",
+      "bytes": 10985,
+      "sha256": "07d9d17231a5b55adb80601bce7b689abdc5152a9d260064dce4617ed8acfcc3"
+    },
+    {
+      "path": "private/testData/mock-matches.js",
+      "bytes": 4926,
+      "sha256": "6d569e26d57ea8ccaf3bc69feb447575718c6cb4323b42b13bd530975c0092e8"
+    },
+    {
+      "path": "private/testData/test-player-generator.js",
+      "bytes": 5180,
+      "sha256": "124f1ac65f77288386dbf7e8a84101b1be10b3267eb418201d42010a72c81154"
+    },
+    {
+      "path": "private/testData/test-team-generator.js",
+      "bytes": 4773,
+      "sha256": "aa850dd2fecbd7fe56b372ccab924c97e3bc750fd3d8156550322f62c3d4591b"
+    },
+    {
+      "path": "private/testing-access.js",
+      "bytes": 16541,
+      "sha256": "5eb85c489413919091840b34bda90f9e5708c48731caa1d4c5649f3a9059696d"
+    },
+    {
+      "path": "project-structure.sh",
+      "bytes": 2783,
+      "sha256": "d1f66b63d57bd386b3a32c1ccbd1ca3e8ba629889f24632bbe7f75251e047adb"
+    },
+    {
+      "path": "project-structure.txt",
+      "bytes": 2058,
+      "sha256": "ae4aba168a128826e93b2b59aa25b7542e9d388f0c18dee5bf22f98a7bab4ca5"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 672,
+      "sha256": "9a7085994b1f296539c9661ff3732d28f3a57c72cd07128f4550579e5d191025"
+    },
+    {
+      "path": "public/image/cards/card-template.svg",
+      "bytes": 1945,
+      "sha256": "1c1a1eb30e6b09b3d94b486f2846ef27026a1712d40e92746d1eadda6b21ec5e"
+    },
+    {
+      "path": "public/image/cards/default-avatar.svg",
+      "bytes": 1578,
+      "sha256": "6fe17e398b00c11ec33c1100679aafe583135c7a59a2675554ffa67b7edf7df8"
+    },
+    {
+      "path": "public/image/fields/field-lines.svg",
+      "bytes": 3035,
+      "sha256": "58eeaeab56f69706afcf73b816e256698d957a6da6f18e58ff8fb1014c056655"
+    },
+    {
+      "path": "public/image/fields/grass-texture.svg",
+      "bytes": 7776,
+      "sha256": "46f740af8ca4e5f236b361726a553c131bb15645949ee52d5ac49c3c69b3fdda"
+    },
+    {
+      "path": "public/image/ui/clock-icon.svg",
+      "bytes": 1335,
+      "sha256": "19c8e51bcfa343b1572153572622454376b764afc84816999fdc4cf27f8e0a80"
+    },
+    {
+      "path": "public/image/ui/coin-icon.svg",
+      "bytes": 999,
+      "sha256": "7b815d1188aff065a14efa7bd864187362cd83a6e0deb91b2230815bf4678caa"
+    },
+    {
+      "path": "public/image/ui/logo-svg.svg",
+      "bytes": 2129,
+      "sha256": "5bd4aa9bbd8cdb46e93504d7cf43becf0529cbf5908fc304aae20c38507a1022"
+    },
+    {
+      "path": "public/index-html.html",
+      "bytes": 819,
+      "sha256": "1a5047e0ac345e0856ecf88a435481c4182de51de7bb65322d94af0dac7e4cb8"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 272,
+      "sha256": "ece2d5095a01b20ff0c1eedbfcb2521b92a7264f97473aae4d0382be2ef49822"
+    },
+    {
+      "path": "public/manifest.json",
+      "bytes": 652,
+      "sha256": "20172fde04de7604e815d6d632cbeca83b9a55a1f658387b3cf92362a13939dc"
+    },
+    {
+      "path": "public/robots-txt.txt",
+      "bytes": 103,
+      "sha256": "24ab84441eb01dc206bf7a3d01cc1838e32b83d474b3062f0d698026a8fe71cc"
+    },
+    {
+      "path": "public/styles/game-styles.css",
+      "bytes": 4543,
+      "sha256": "6a992002a2c402023471fd6ab650ffc0f9979e4e2d05625f8d27840f4a3db953"
+    },
+    {
+      "path": "readme (1).txt",
+      "bytes": 3439,
+      "sha256": "31a92cc6789c1b34006ba33f27db2fc03b4c0d4f97410362f4cd493d4c12ad37"
+    },
+    {
+      "path": "server-architecture.txt",
+      "bytes": 129251,
+      "sha256": "5b04ab1e8009bf26a0f62bfbf9086c7f915e481ca0bafece435b719e24a91d50"
+    },
+    {
+      "path": "server/config/database-js.js",
+      "bytes": 1183,
+      "sha256": "14f58ec0210157e161234c0af53fbbeb62c36af10781737464a236858f027c14"
+    },
+    {
+      "path": "server/config/socket-js.js",
+      "bytes": 12662,
+      "sha256": "b0dadc402d1d66631803c363470a4ffe79a8af0c35e4e71cbdc02edc6f27c774"
+    },
+    {
+      "path": "server/models/match-model-js.js",
+      "bytes": 8263,
+      "sha256": "39cca82c428fb030db44367667659e15b7d3e247c59c60a010f1d414d5247851"
+    },
+    {
+      "path": "server/models/player-card-model-js.txt",
+      "bytes": 10143,
+      "sha256": "43c5f8d31da863ca01cdcbd736f5e7e57e88bd8822ec0850e8ff00bf67863cd3"
+    },
+    {
+      "path": "server/models/user-model-js.js",
+      "bytes": 4130,
+      "sha256": "8a1c2a622f6ab28b002502b2e37f8ea8faac8083dfe9853f56d980e6e7f52a0d"
+    },
+    {
+      "path": "server/server-js.txt",
+      "bytes": 2772,
+      "sha256": "43b74d3addb69b057a3edb318ec4acc1905d6baf72ad2426d5fdbd78f59bcede"
+    },
+    {
+      "path": "src/.vscode/settings.json",
+      "bytes": 1304,
+      "sha256": "9d63ef87b0336303605ee1fb98af6c778f4d02d656f145ec29b8a7384ec16411"
+    },
+    {
+      "path": "src/Dashboards/innovation-roadmap-dashboard.tsx",
+      "bytes": 6593,
+      "sha256": "245027309cdff4bb8c4dc1968ffe14c12b45b2ccf335047972c795b2bc46100e"
+    },
+    {
+      "path": "src/Dashboards/multiplayer-social-dashboard.tsx",
+      "bytes": 8747,
+      "sha256": "4175770c7615d166c001f26473f519b844adb3aaaf0bde36eac569e92b9b16b1"
+    },
+    {
+      "path": "src/Dashboards/quantum-computing-dashboard.tsx",
+      "bytes": 7134,
+      "sha256": "7b7f9b276c57306489c6214e68c10ba8a0422b2a4ffc7bbc600c5e213ae01cce"
+    },
+    {
+      "path": "src/Dashboards/security-dashboard.tsx",
+      "bytes": 7183,
+      "sha256": "1bbffab08084c5500e0ca7a4b5c276ffe43326ea0eda9f5589efe1c799d1e58d"
+    },
+    {
+      "path": "src/Diagrams/online-features-diagram.mermaid",
+      "bytes": 1621,
+      "sha256": "9f176eb2e9516def7262b6a8ad20ad11d69838fe5daa89347de4aa32d1cd654f"
+    },
+    {
+      "path": "src/LICENSE",
+      "bytes": 1072,
+      "sha256": "4a974ffc353557b4c114e45e44004ee8a0e728bcdd1fe0cebd1954b1f1f1a0b3"
+    },
+    {
+      "path": "src/Market/nft-card-marketplace.tsx",
+      "bytes": 5627,
+      "sha256": "460eb90807fb50c90efcb6fa12f63933939ac7f05159d44154c1dd764120605d"
+    },
+    {
+      "path": "src/README.md",
+      "bytes": 6412,
+      "sha256": "95f8d19e758c40272ea0294f49af5be7fd888ac01c947f8dd3d64ac9903cdcec"
+    },
+    {
+      "path": "src/app-component.ts",
+      "bytes": 3943,
+      "sha256": "f8a19bd307c2e0ec8668c79042c2bd5ec618aa978357a26d0ff055e9e8640593"
+    },
+    {
+      "path": "src/app-jsx.txt",
+      "bytes": 3846,
+      "sha256": "b6f3c0380eb1ad54cde3f3505ad9ca7a53f62c3d6647e26c343b76d5e5ec0829"
+    },
+    {
+      "path": "src/assets/app-store-assets.svg",
+      "bytes": 13267,
+      "sha256": "900e088d3a40f0c9aed745daa744846c2ed72f69b29c9f5dc500a67b64d90415"
+    },
+    {
+      "path": "src/assets/enhanced-game-board.svg",
+      "bytes": 18511,
+      "sha256": "448e8e68296b6cdd02a948bd619e8592b72ec94d29e7aa16dd5a8bdaa26264b6"
+    },
+    {
+      "path": "src/assets/enhanced-ui-design.svg",
+      "bytes": 9864,
+      "sha256": "b637f0906ab6322b9a0aeacdb79554b581b99b3567f0cf8ac2cdff921654e69b"
+    },
+    {
+      "path": "src/assets/enhanced-visuals.svg",
+      "bytes": 6287,
+      "sha256": "dbf9cf17b872e2b26dd98b47afaf4624f5aac95ad10b7ee0f36d4595782f1c4e"
+    },
+    {
+      "path": "src/assets/game-board-design.svg",
+      "bytes": 5983,
+      "sha256": "045e0525d4a6c3e98304200b4096b7cf51467d02a1ce5947710de366ab3012ee"
+    },
+    {
+      "path": "src/assets/holographic-3d-concept.svg",
+      "bytes": 16335,
+      "sha256": "4eac4ca6e8dc525bac34bba4794ca133a9ed1b6bf2f81f2b55b07bbfca846be2"
+    },
+    {
+      "path": "src/assets/monetization-design.svg",
+      "bytes": 10269,
+      "sha256": "f80d12002906ec72520730b5655af3faa666e9ea4bf5ffeaff92772cde829e38"
+    },
+    {
+      "path": "src/assets/online-matchmaking.svg",
+      "bytes": 10148,
+      "sha256": "9ded6352569317b2357d8aab9addcc82546dfef30c06fe87b54e9ae4ed7b4548"
+    },
+    {
+      "path": "src/assets/player-card-example.svg",
+      "bytes": 2908,
+      "sha256": "b70b0e8256fa4363841736ec11f4791af2f480b6f417f31ddbc872ed949b6787"
+    },
+    {
+      "path": "src/assets/web-implementation.js",
+      "bytes": 33278,
+      "sha256": "2033107bd5a84656fdfa21198374ea05697cfc2422e2924832db16f0e209e48a"
+    },
+    {
+      "path": "src/blockchain/footballchess-blockchain.js",
+      "bytes": 20028,
+      "sha256": "a9c3ed77e6acec352b1c86c17e48c6d961c46d3f1f85ed3c2ee3bbccb0cf20ad"
+    },
+    {
+      "path": "src/blockchain/smart-contract-system.txt",
+      "bytes": 57431,
+      "sha256": "9e2ead1508b2bf82e29ae672a1c2a874a9849d81d803fb696e69640533913780"
+    },
+    {
+      "path": "src/blockchain/web3-contracts.js",
+      "bytes": 24830,
+      "sha256": "e6f7aed97f59cb5a7fe50cf8bfe4ede3537309a979dc7d96d6378e6300569c62"
+    },
+    {
+      "path": "src/components/3d-game-interface.tsx",
+      "bytes": 6884,
+      "sha256": "41d80fc70fa36663978ea7b4c1f99611d58390a2468fd2262a2a53879b6f1ef2"
+    },
+    {
+      "path": "src/components/AIRecommendations.tsx",
+      "bytes": 1744,
+      "sha256": "eb22bd53a34a3bbc3fc39ff733829a674f402770cc1d466b98ca099effb6052c"
+    },
+    {
+      "path": "src/components/ComplianceManagementDashboard/compliance-management-dashboard.tsx",
+      "bytes": 6949,
+      "sha256": "d74f10e39cb4006f1e4995b055b72eeccf98885c2c630d85313ef1e65f05a348"
+    },
+    {
+      "path": "src/components/ControlPanel.js",
+      "bytes": 442,
+      "sha256": "dc53bb89fda6306dda91c9c202533d8c91f00c340278b17a1fb994706057aa57"
+    },
+    {
+      "path": "src/components/EcosystemIntegrationDashboard/ecosystem-integration-dashboard.tsx",
+      "bytes": 6543,
+      "sha256": "4c25a5e237950075152e95da18f6beb7a26d80ecc93f296558825ed09bacba37"
+    },
+    {
+      "path": "src/components/FootballChessGame.js",
+      "bytes": 431,
+      "sha256": "3e71c6479799c643369ddda163e32a0edc71f939fc2d3abe0965f18ebd273994"
+    },
+    {
+      "path": "src/components/GameBoard.js",
+      "bytes": 886,
+      "sha256": "7e83fdf39c08558733c205a1953712f497ece0896b2a993d4f86c7ce714d0b10"
+    },
+    {
+      "path": "src/components/GameBoard.tsx",
+      "bytes": 1245,
+      "sha256": "d3536080929e2cda0e30dfed172488ad136726052d27d72234eddae270afe2d2"
+    },
+    {
+      "path": "src/components/GameModeSelector/game-mode-selector.tsx",
+      "bytes": 8303,
+      "sha256": "38c27454ef163b8268d4722d4c45f2244762e60366e0a762059d0977437f8db1"
+    },
+    {
+      "path": "src/components/GameStateInfo.tsx",
+      "bytes": 455,
+      "sha256": "6799161248f6f4dbf18ee7520fe0491b1fa8fcf391ee056475c608e48ce63b65"
+    },
+    {
+      "path": "src/components/ModeSelectors.tsx",
+      "bytes": 1505,
+      "sha256": "1119288d0453c59ddc77820244aabbd19e4e0d8b9f23fad15713dc27c75d2b1e"
+    },
+    {
+      "path": "src/components/PlayerCard.js",
+      "bytes": 667,
+      "sha256": "6b54782a078f95fd69558d278bddbb008520dc7d300be420039e5b1cd7d4d737"
+    },
+    {
+      "path": "src/components/PlayerCreationComponent/player-creation-component.tsx",
+      "bytes": 9118,
+      "sha256": "11650fbdcc85ff51ac4185d2a13a23f08b53aaf5181b0be08fa7be9922f238c5"
+    },
+    {
+      "path": "src/components/QuantumResearchExplorer/ActiveResearchProjects.tsx",
+      "bytes": 958,
+      "sha256": "796b25b447bfbdf2999a0abb4c9cd836a6b548b1080e60b3fb58802e35b048ec"
+    },
+    {
+      "path": "src/components/QuantumResearchExplorer/QuantumResearchDomains.tsx",
+      "bytes": 1443,
+      "sha256": "ff37e4af5c119e7cd3401b12f25686af299a0459048c374c55a900683b22ddae"
+    },
+    {
+      "path": "src/components/QuantumResearchExplorer/QuantumResearchMetrics.tsx",
+      "bytes": 1765,
+      "sha256": "faf3a75f9489919813fbc740aa12d93a795ae8c0e16ce5f4576fbc8929fde53f"
+    },
+    {
+      "path": "src/components/QuantumResearchExplorer/QuantumResearchSimulation.tsx",
+      "bytes": 2105,
+      "sha256": "0d2c45a22f5711688cfcff30f2ee65919b4bfbdae3e2f95d383dee75c817a990"
+    },
+    {
+      "path": "src/components/QuantumResearchExplorer/quantum-research-explorer.tsx",
+      "bytes": 8614,
+      "sha256": "8f2d14408a7e4c6eb577478480013b0afebf3afd8efa091b65ad51958f00430f"
+    },
+    {
+      "path": "src/components/SkillBreakdown.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/components/Square.js",
+      "bytes": 254,
+      "sha256": "7d06aaddc8a3c4cb34a8c7bc3073085895b520a6e953444c86d8ee4ba9d7e457"
+    },
+    {
+      "path": "src/components/ThreeDRenderer.tsx",
+      "bytes": 2008,
+      "sha256": "281b36c4b906fd390ba7b8ea9095c2c9d6dd869e3b6bcddb2d39465e740cb142"
+    },
+    {
+      "path": "src/components/TrainingHistory.tsx",
+      "bytes": 1144,
+      "sha256": "f1475b184f3daae32c75c252b5a174276c628893103b5cf5a92c5a4a14e6ed5b"
+    },
+    {
+      "path": "src/components/architecture-visualization.tsx",
+      "bytes": 6747,
+      "sha256": "afe9a247323b8183ff5875586b7c4a24478d3d3dbe4c5f67621302d5108e9bf8"
+    },
+    {
+      "path": "src/components/camera-upload.ts",
+      "bytes": 4421,
+      "sha256": "95a835f61608e4764a0e3426a8fa3838323a09b5a67303f2691d7fc0a945f992"
+    },
+    {
+      "path": "src/components/chess-football-card-game-interface.tsx",
+      "bytes": 8152,
+      "sha256": "b3ef3dee0fb3600ee5532c882f3c6098822120a67c6850f9f28f4a19d57c80b5"
+    },
+    {
+      "path": "src/components/clash-game-board.ts",
+      "bytes": 36630,
+      "sha256": "9d4d3d2f1cef60291346b0f7396dbfd74b5b96953786134b3695baeed0fc2cd9"
+    },
+    {
+      "path": "src/components/clash-team-setup.ts",
+      "bytes": 12586,
+      "sha256": "eb5cc464b5665fe39ae29fe53af63a97ee5258ffd04b4362554251a0cb4d3767"
+    },
+    {
+      "path": "src/components/enhanced-game-interface.tsx",
+      "bytes": 6211,
+      "sha256": "edb99fa88be1bffd72fc348f0d2f9640849bb530af02be926df3c967d43be7c2"
+    },
+    {
+      "path": "src/components/football-card-game-board.tsx",
+      "bytes": 3853,
+      "sha256": "10dff820f152ec88fcfb7dcf90e306f1d2f07be895af22382d99a002ca602bfc"
+    },
+    {
+      "path": "src/components/football-game-interface.tsx",
+      "bytes": 6645,
+      "sha256": "9d8a1bc507220ee6e7eebd4cc1ea4d498bcc91b8c1730a63c273eefb16b56e4b"
+    },
+    {
+      "path": "src/components/footballchess-game.tsx",
+      "bytes": 20866,
+      "sha256": "2b865093b26a2dcf6a737c292320aa1e583d1449ab1b58845cfd84377f3a71e1"
+    },
+    {
+      "path": "src/components/game-board-3d.ts",
+      "bytes": 12124,
+      "sha256": "06ada6ad810123568852c13a4827dd647bea7afa46c49a067687ccb237794519"
+    },
+    {
+      "path": "src/components/game-board.ts",
+      "bytes": 5931,
+      "sha256": "0b2e99741736866a833672c361e88afe29de3ce8ae0f7d3b466628f953d28d28"
+    },
+    {
+      "path": "src/components/game-controls.ts",
+      "bytes": 942,
+      "sha256": "06f022fb810472e71cc2fcdf2b0eac98151d8b50589a0b4eb4807f267bbde673"
+    },
+    {
+      "path": "src/components/game-economy-dashboard.tsx",
+      "bytes": 7440,
+      "sha256": "f22d3b87f8cf0be95b10405fe02c9ef693f47058d809852b06682078e42957ed"
+    },
+    {
+      "path": "src/components/game-effects.ts",
+      "bytes": 18955,
+      "sha256": "5878a633035fd512bfdf7e9dc0badd472530440d328d0916ff1b3d38fcd45dae"
+    },
+    {
+      "path": "src/components/game-info.ts",
+      "bytes": 3560,
+      "sha256": "432fcf1659140e2de95e1046a329a4a84177e7a2cf9740d7786b5a672d6ba376"
+    },
+    {
+      "path": "src/components/game-mechanics-simulator.tsx",
+      "bytes": 9009,
+      "sha256": "c8f046348726bed8fb84f7240167d8460d037ebe718b2c18f17080c4a4fab7a5"
+    },
+    {
+      "path": "src/components/ground-effects.ts",
+      "bytes": 13465,
+      "sha256": "9fdcd35a7e22f400ce61bb7f7f1a6e662908042e6e90c46c153b44dfa3974dae"
+    },
+    {
+      "path": "src/components/navbar-jsx.txt",
+      "bytes": 10653,
+      "sha256": "6e4ea150331cfa07433b4df5926d6a07439d0626060294901dc5b3447d3862ed"
+    },
+    {
+      "path": "src/components/player-card-3d.ts",
+      "bytes": 7451,
+      "sha256": "d7f6b7de0b7e07aea5ca147c6f3dfe72890b656f0fb7ced43bce177948a9c32d"
+    },
+    {
+      "path": "src/components/player-card.ts",
+      "bytes": 2532,
+      "sha256": "cbbc9fda7c6a32033d3d486fd717801a1261768bf92fb70e953df9f2fcb4840a"
+    },
+    {
+      "path": "src/components/spectators-component.ts",
+      "bytes": 12038,
+      "sha256": "de8dd148024f344ea1f76910ae011e725aa606db763a6691273c02791a7b51ce"
+    },
+    {
+      "path": "src/components/styles.js",
+      "bytes": 222,
+      "sha256": "49c4b7a06b55225adc5667c6f1324a0e750f5d60839b3cc7a8fd0d1f5c5867be"
+    },
+    {
+      "path": "src/components/team-setup.ts",
+      "bytes": 4405,
+      "sha256": "5fa9125824138f3a928ab737d7b0ffabc13e874ac6561bf8e20ba46f8dfad40e"
+    },
+    {
+      "path": "src/componets2/3d-game-interface.tsx",
+      "bytes": 6884,
+      "sha256": "41d80fc70fa36663978ea7b4c1f99611d58390a2468fd2262a2a53879b6f1ef2"
+    },
+    {
+      "path": "src/componets2/quantum-research-explorer.tsx",
+      "bytes": 8614,
+      "sha256": "8f2d14408a7e4c6eb577478480013b0afebf3afd8efa091b65ad51958f00430f"
+    },
+    {
+      "path": "src/constants/cardTypes.ts",
+      "bytes": 2112,
+      "sha256": "6eed971ae62918f4e762f33a351316c85bf9ff2e41edaa63282849fed32f56cf"
+    },
+    {
+      "path": "src/constants/gameMode.ts",
+      "bytes": 234,
+      "sha256": "0347468987ec0fd54151f69e98dee4928d6f961c491754ec112a036253b0250f"
+    },
+    {
+      "path": "src/constants/renderingModes.ts",
+      "bytes": 242,
+      "sha256": "ea6cfd8411d510568f8dd64a9be471ed5278e9014be02baa8e175093bb05ec55"
+    },
+    {
+      "path": "src/data/card-packs-json.txt",
+      "bytes": 7903,
+      "sha256": "0e65c435cabdfb1f6552f0ef3f39bd14d0260ba92dc8a543962fd6300d1e47d9"
+    },
+    {
+      "path": "src/data/players-json.txt",
+      "bytes": 9019,
+      "sha256": "f8eb9abb373d2280e394b093aa6950837de20d0a894770e1ddc19898f67725c0"
+    },
+    {
+      "path": "src/data/teams-data.txt",
+      "bytes": 13708,
+      "sha256": "764e98cd32841e9a5e1236699e453a3a626e6292860a011bf2ab7c8b697edd1b"
+    },
+    {
+      "path": "src/data/teams-json.json",
+      "bytes": 8370,
+      "sha256": "d1e6751479c436f81ed52061909c7ae043840340745f5f60df80c8763f4e9592"
+    },
+    {
+      "path": "src/devops/footballchess-devops.json",
+      "bytes": 4685,
+      "sha256": "554ba6d62889b9ab560a79e308281fe6ec678c9ee0d7b78fde47ffbb790c5d6a"
+    },
+    {
+      "path": "src/docs/3d-graphics-design-document.md",
+      "bytes": 2520,
+      "sha256": "5e2294bb71b308ffed553a642691fc25aa3e98def2507aa52f038e4b02455d41"
+    },
+    {
+      "path": "src/docs/additional-gameplay-improvements.md",
+      "bytes": 11573,
+      "sha256": "4bc78689e125f94e73971840ec03cb1a47f055069fa63489037969169a3b9a85"
+    },
+    {
+      "path": "src/docs/advanced-game-mechanics.md",
+      "bytes": 4533,
+      "sha256": "a830ae649ea9d3a13f4f51d8ef9a3a577e1f8019484eb1f58824f8672e01aeef"
+    },
+    {
+      "path": "src/docs/advanced-security-compliance.md",
+      "bytes": 4612,
+      "sha256": "e98597e2b70a41b2c4aa6575ca130d483432b71dfeb07dee79370e63f0187c13"
+    },
+    {
+      "path": "src/docs/ai-ml-integration-framework.md",
+      "bytes": 4284,
+      "sha256": "870a76d63c2c557e7120d9ca4ccee0c168515d357f78b46a1ef9d03701248309"
+    },
+    {
+      "path": "src/docs/blockchain-football-game-ecosystem.md",
+      "bytes": 4072,
+      "sha256": "178b64df50137fed11bf40011178c856cc3fbf3e286056d04c92ebfe91831807"
+    },
+    {
+      "path": "src/docs/chess-football-card-game-advanced-design.md",
+      "bytes": 4560,
+      "sha256": "5522309355a7689e89699be8c6775a8c9f655307d8239410bf612fc742f9d538"
+    },
+    {
+      "path": "src/docs/comprehensive-cybersecurity-framework.md",
+      "bytes": 6004,
+      "sha256": "63c937160a5112c6abb0726f460d44d36b53f146dbb2865359af95085c1d5734"
+    },
+    {
+      "path": "src/docs/comprehensive-game-integration-plan.md",
+      "bytes": 3257,
+      "sha256": "8ef3a9776c7d3ef09954603c11c6d7ba931bef5a31d019de02e96c14533d9acc"
+    },
+    {
+      "path": "src/docs/cross-platform-infrastructure.md",
+      "bytes": 34152,
+      "sha256": "71e9f6a0663f05553d48c0ccc49a07976df439ece34969b7800f9b8f2905bc9d"
+    },
+    {
+      "path": "src/docs/deployment-preparation.md",
+      "bytes": 10544,
+      "sha256": "f7d8db9ce3a3f3439559c3bbc16078e2fdcd3a376e45f1d0d8da782410a24e81"
+    },
+    {
+      "path": "src/docs/design-ux.txt",
+      "bytes": 5841,
+      "sha256": "50eae45e44f8a2494c0bf045f2d46c228797ff6eef99f28bff0cb58905d477d4"
+    },
+    {
+      "path": "src/docs/ecosystem-integration-framework.md",
+      "bytes": 4961,
+      "sha256": "5b7b3832421b2a2e0605baa92b7f7ea3e72d7352a3ef52c0cdda131566a1d64e"
+    },
+    {
+      "path": "src/docs/ecosystem-integration-master-document.md",
+      "bytes": 3672,
+      "sha256": "eeedd9e97d9e22d22284971578f7e0ba6026908cab5fe2897c83d6ce113f632b"
+    },
+    {
+      "path": "src/docs/enhanced-3d-graphics.md",
+      "bytes": 19486,
+      "sha256": "dc494a68b1905ea6e35a2cf32622cf2f85b7e58b10119dcfd0f823677fa2fea6"
+    },
+    {
+      "path": "src/docs/football-card-game-design.md",
+      "bytes": 4476,
+      "sha256": "d16ccad43b4ed126647b7b1d3a928a0af1080fb00e31faf70f12c1b250888fb6"
+    },
+    {
+      "path": "src/docs/football-chess-game.md",
+      "bytes": 5360,
+      "sha256": "a965e41443f6b09578798b22c46a12ad60b70c0816ec65ff1e664f22a206b6e2"
+    },
+    {
+      "path": "src/docs/football-game-design-integration.md",
+      "bytes": 4674,
+      "sha256": "276e810ebbccd1ce79e755b16f853fb611b39eeeef8c4c9d0a49c5fc138983f0"
+    },
+    {
+      "path": "src/docs/footballchess-3d-components.txt",
+      "bytes": 18578,
+      "sha256": "c9433254f29ecb1f5bf1779324306695285022f60d0ee81da819f145b80e40ea"
+    },
+    {
+      "path": "src/docs/footballchess-auto-maintenance.txt",
+      "bytes": 84212,
+      "sha256": "5e225241d7dc45df836c3a4ecac3fa694731b848cb6a00bbe062ddbd69f79777"
+    },
+    {
+      "path": "src/docs/footballchess-cultural-events.txt",
+      "bytes": 44417,
+      "sha256": "351e669ef89749c5fd7aeb5b9edc5f53cf752a82b3d710d225eae698b3ebffa9"
+    },
+    {
+      "path": "src/docs/footballchess-deployment.md",
+      "bytes": 68543,
+      "sha256": "d43e566b9624bff4d33b0d5e46c031e9ebe4e1f226d56768c99706af692860b3"
+    },
+    {
+      "path": "src/docs/footballchess-design-document.md",
+      "bytes": 5809,
+      "sha256": "c46214a77c62e340865826acf6ec01c8416add8e9cca7cb8f218dd460be12136"
+    },
+    {
+      "path": "src/docs/footballchess-final-integration.md",
+      "bytes": 3292,
+      "sha256": "a6eef6e67fc65fb0d537eca403dd5ca7b64430a857742e875612552ef8076884"
+    },
+    {
+      "path": "src/docs/footballchess-game-design.md",
+      "bytes": 4706,
+      "sha256": "8ef19a3869a2968cb974b0ac713f19ca2e3ae9720732271554e125ac7bc79617"
+    },
+    {
+      "path": "src/docs/footballchess-gamification.txt",
+      "bytes": 108014,
+      "sha256": "ed94c95eb9f2aee1ab074856828477aef4c59dd5302a4178260edb880941490e"
+    },
+    {
+      "path": "src/docs/footballchess-implementation-strategy.md",
+      "bytes": 8343,
+      "sha256": "3aa36fde6d5066274b9e9e947ad42d60532b4bc16f28429d3178f3420c8bb0fe"
+    },
+    {
+      "path": "src/docs/footballchess-implementation.md",
+      "bytes": 13765,
+      "sha256": "22c9a9be9c1cf9b91971f1cf7180e4326b9ea88759d51ed7c9fb2ed484c7d014"
+    },
+    {
+      "path": "src/docs/footballchess-mobile.txt",
+      "bytes": 84,
+      "sha256": "9b3bfcf5411ee9155d64c757c625268b0ae127af61ec4795209901393451a49c"
+    },
+    {
+      "path": "src/docs/footballchess-rules.md",
+      "bytes": 3393,
+      "sha256": "f80da13acb6f3cd709189d02c0ebfe4a8661bc9a8577fc82329b96a28b14bf48"
+    },
+    {
+      "path": "src/docs/footballchess-technical-specification.md",
+      "bytes": 10616,
+      "sha256": "9daaaa24c3fbdba8f18b47d4501d09a8be496bd3a490cf52329246d96a6f030b"
+    },
+    {
+      "path": "src/docs/game-deployment-optimization-strategy.md",
+      "bytes": 3935,
+      "sha256": "317b3f17e05856cc64c71dffbb2dbe1c131ecdcd025e306cf3fd9f4388c0a442"
+    },
+    {
+      "path": "src/docs/game-design-doc.md",
+      "bytes": 4739,
+      "sha256": "77bb1bb95f26eeb89c39247f4d57dbbf81fbd56dd47fef07d041126b563db424"
+    },
+    {
+      "path": "src/docs/game-documentation.md",
+      "bytes": 9484,
+      "sha256": "b992b619cd813b7c815b5bcc84ed8dc2da4c0b2a937b8c8368df1818e1a99350"
+    },
+    {
+      "path": "src/docs/game-economy-framework.md",
+      "bytes": 3457,
+      "sha256": "563897aa1bec32d87cc201b22716328a89889d9b0505fee7dc6e137f029de6ea"
+    },
+    {
+      "path": "src/docs/game-engine.txt",
+      "bytes": 32448,
+      "sha256": "5977b3ddf8ec0708e208497038d890f0f9a585a6a915136a85559a6b47ed7c07"
+    },
+    {
+      "path": "src/docs/game-rendering-and-play-modes.md",
+      "bytes": 4254,
+      "sha256": "2d096a19baa13bff7c4579d6e36d617ed9376c1f187897d2dc84f00b4724e432"
+    },
+    {
+      "path": "src/docs/implementation-launch-strategy.md",
+      "bytes": 8351,
+      "sha256": "01a38a2d0e4d0d629da406098e3d9296e678c89ad5672b23d624a26ab3b2a6d4"
+    },
+    {
+      "path": "src/docs/implementation-strategy.md",
+      "bytes": 5060,
+      "sha256": "2d6824ae78bd6dc6609c39a7d3bd1f283d2fc303a2377095198559f5a94176c5"
+    },
+    {
+      "path": "src/docs/innovation-and-evolution-roadmap.md",
+      "bytes": 4773,
+      "sha256": "1f52d4740d1e6c4e3fbb1d742bc4621d1a39c83676623546586fa5dfb8a6b941"
+    },
+    {
+      "path": "src/docs/launch-strategy.md",
+      "bytes": 12024,
+      "sha256": "0cbafb114479d6e69a5ccacb9c32e466dd1c573a31af1450a56fcf09dd73d178"
+    },
+    {
+      "path": "src/docs/multiplayer-social-framework.md",
+      "bytes": 3824,
+      "sha256": "324c1e9a9a5d8e724c64b700df2e5d92d87246e67ad42d9d3eeb0ca3649a5979"
+    },
+    {
+      "path": "src/docs/player-creation-system.md",
+      "bytes": 3595,
+      "sha256": "b87fd252050bcd6c61eeef948280445965d33936a8164e3210e5e5d5a3ae36bf"
+    },
+    {
+      "path": "src/docs/quantum-computing-advanced-research.md",
+      "bytes": 3910,
+      "sha256": "7445547c9544cb85050046aee6b2a94b9f5402b42fde8ce85b56e49c9330fdf2"
+    },
+    {
+      "path": "src/docs/quantum-virtual-machine-framework.md",
+      "bytes": 4321,
+      "sha256": "ca77ee50592d734b57f786cfcc9e73c1d70280a7baf9dae1ffd1a16d504cb268"
+    },
+    {
+      "path": "src/docs/ready-for-deployment.md",
+      "bytes": 4229,
+      "sha256": "fc75da3c859a115b9e0b7b74a00a56651de05bfc474126cad3fb609b7e224a46"
+    },
+    {
+      "path": "src/docs/technical-implementation-details.md",
+      "bytes": 3292,
+      "sha256": "a6eef6e67fc65fb0d537eca403dd5ca7b64430a857742e875612552ef8076884"
+    },
+    {
+      "path": "src/docs/technical-implementation-plan.md",
+      "bytes": 8345,
+      "sha256": "cc2127c06e91207e9350f54ccf8e7847c4f89c3197c1540c937cd7bd56f06cc8"
+    },
+    {
+      "path": "src/docs/technical-implementation.md",
+      "bytes": 18422,
+      "sha256": "bdc82db9fe27711c1461070619abd75f314e8e7c2b8b34ca0ced761cc9e45898"
+    },
+    {
+      "path": "src/docs/ultimate-game-design-document.md",
+      "bytes": 4497,
+      "sha256": "bc9d66ee99366183757d5f0c8284e6ae22dd8ef49aa49de382044701d68918f5"
+    },
+    {
+      "path": "src/docs/visual-enhancements-document.md",
+      "bytes": 8160,
+      "sha256": "d9470b13e8683834754bfcca0502add1b3d1181826fe88cd395bebbeb5a28896"
+    },
+    {
+      "path": "src/docs2/design-ux.txt",
+      "bytes": 5834,
+      "sha256": "73616f70c293bd32e33aa8e4948dcb082366449ff7ec1f06d8151f01809812b1"
+    },
+    {
+      "path": "src/docs2/launch-strategy.md",
+      "bytes": 12024,
+      "sha256": "0cbafb114479d6e69a5ccacb9c32e466dd1c573a31af1450a56fcf09dd73d178"
+    },
+    {
+      "path": "src/helpers/helpers.js",
+      "bytes": 2948,
+      "sha256": "7e60feccccee77018884dc74898b8748a6a43fa7b7520b71c17c3183852a568a"
+    },
+    {
+      "path": "src/hooks/useQuantumResearch.ts",
+      "bytes": 1448,
+      "sha256": "4abf24dbc0384f13693c35a296e658e2e1fe1b4bc27de3b4c36bf64bf6be20e6"
+    },
+    {
+      "path": "src/hooks/useThreeDRenderer.ts",
+      "bytes": 1960,
+      "sha256": "4c4ba84e6e1bc1f765a430508591d7299198c2e7e44433eedbccd8d71f02c7e2"
+    },
+    {
+      "path": "src/index-file.ts",
+      "bytes": 227,
+      "sha256": "448d6d86e4e96b22609ab23a9053c54424c3a07707b87af38b129cb1508e66e0"
+    },
+    {
+      "path": "src/index.tsx",
+      "bytes": 197,
+      "sha256": "fac46e1db98a70897a77af756d27d3c415e00ee24d825412b869786d9a5f94ac"
+    },
+    {
+      "path": "src/logic/engine/game-logic.ts",
+      "bytes": 28080,
+      "sha256": "b3adfd9eee6f9e22be48dabdd1349654db6ab1a16a02bf452f5d0bc7fd449b16"
+    },
+    {
+      "path": "src/models/game-models.ts",
+      "bytes": 4981,
+      "sha256": "725c5d08e6138fcff4f2101904248efaa4e70878f3e7290b90595caabd2dc127"
+    },
+    {
+      "path": "src/readme-md.txt",
+      "bytes": 5315,
+      "sha256": "561331e2b5517a088a44c58d6dca67db4de021f151693b402fd93a95e9c13416"
+    },
+    {
+      "path": "src/state/gameState.js",
+      "bytes": 836,
+      "sha256": "4a0ede3bb6296cd73fe3169f1e037615194eeab28c97f33777852bce37778acc"
+    },
+    {
+      "path": "src/styles/QuantumResearchExplorer.css",
+      "bytes": 848,
+      "sha256": "ded5d78e4f20023f4ce7b8e91781a2ec04d838b068612e7d55c22ab4c73a6ccd"
+    },
+    {
+      "path": "src/styles/clash-animations.css",
+      "bytes": 8000,
+      "sha256": "31abe1d601021318640301542e0644e9d4381914504b4d9fe04b6636a3a36f4c"
+    },
+    {
+      "path": "src/styles/clash-style-css.css",
+      "bytes": 11119,
+      "sha256": "490c72ba84555146443ab577816019ab4b3cd2bc6b8ef17fe5a2dafe104a17a3"
+    },
+    {
+      "path": "src/styles/css-styles.css",
+      "bytes": 6871,
+      "sha256": "d456056a97234e85d04cd3c35b80fbf13a27eee93b5979a2cd4c87af3bd8b8a0"
+    },
+    {
+      "path": "src/styles/gameboard-css.css",
+      "bytes": 6744,
+      "sha256": "bdd56b400a1184113c7937d8184e0015bf5a64292d571442aaa9a6f90ad902a8"
+    },
+    {
+      "path": "src/styles/global-css.css",
+      "bytes": 5923,
+      "sha256": "9f35cd8d98309c4b4cda7ef3fef1c01d62e35e2da86c15e1016779941c5b8fa0"
+    },
+    {
+      "path": "src/styles/main.css",
+      "bytes": 1479,
+      "sha256": "de27cf426635c75e49aaac89381d1b7ad5b195f984039b7f143d406409c7882d"
+    },
+    {
+      "path": "src/styles/player-card-css.txt",
+      "bytes": 5366,
+      "sha256": "e203a1ddbdd0a4b5345dc9719aafd93f73374c4ace5aa429a7b183297fbcfa50"
+    },
+    {
+      "path": "src/styles/updated-global-css.css",
+      "bytes": 14695,
+      "sha256": "c89ee1e64c3fa6b8ecff372601389d5dae130fb83c9310c0a36d1d46f599a4fc"
+    },
+    {
+      "path": "src/styles2/global-css.css",
+      "bytes": 10090,
+      "sha256": "5bdfe102583437a5990ebe88215f93dc299e2b9a288b6114e0e5c591e9cd31d7"
+    },
+    {
+      "path": "src/technical/footballchess-technical.js",
+      "bytes": 26174,
+      "sha256": "a83f17bbbd19299006daa5df63b18f6204bb91b7974fd583693b08b4eae2d086"
+    },
+    {
+      "path": "src/updated-app-clash.ts",
+      "bytes": 10082,
+      "sha256": "63cf4d6f3b6616f81ad6ad14b3c6a08acfa2c929d2510e67f806565af6fdcb66"
+    },
+    {
+      "path": "src/updated-app.ts",
+      "bytes": 5365,
+      "sha256": "88ad0825fc8b01d8c8d85e20414ac1384313ff57ea06ba7a27830a5873610bb2"
+    },
+    {
+      "path": "src/utils/aiUtils.ts",
+      "bytes": 743,
+      "sha256": "7a61be2d2f54d539b2013b97909f8da9adde46d3772e0fc3ef92aed740f32fe3"
+    },
+    {
+      "path": "src/utils/game-logic-js.txt",
+      "bytes": 33501,
+      "sha256": "75397b829941d8c6ddd50400e1571d40b19d45bdd664a05f25a8f2d13d437d8f"
+    },
+    {
+      "path": "src/utils/movement-patterns-js.js",
+      "bytes": 7459,
+      "sha256": "3208e20ed78d77b4abecbacbfe858b4cd65ebeba42e8429b5ce06557209fdc9f"
+    },
+    {
+      "path": "src/utils/project-structure.js",
+      "bytes": 4333,
+      "sha256": "a491a85812a26eff27fd8eded99762f5c6c49a077d0515ee6b05416547857c15"
+    },
+    {
+      "path": "src/utils/simulateResearchProgress.ts",
+      "bytes": 1556,
+      "sha256": "ca6d37e37e9b1127d6a28db235709ac58567c19ede34ff31bd3add3724129ab0"
+    },
+    {
+      "path": "src/utils/updateGameState.ts",
+      "bytes": 529,
+      "sha256": "89325ec0895a138afd4f9e59871a2c13eb73504b3f19af4efd8503a3c72c774b"
+    },
+    {
+      "path": "src/utils/validateMove.ts",
+      "bytes": 712,
+      "sha256": "e2dcb65fb0cd27bfedda1f86acbcdfb60fd018a0575fc35e6494625db150131f"
+    },
+    {
+      "path": "store-interface.tsx",
+      "bytes": 20477,
+      "sha256": "148e199f18fd9e5dc3a3fad50312679e89112708ffe214d3c08a33e8e6ebb000"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 503,
+      "sha256": "2e8cd8bd43e3883eae3ca32dc1ea65a411126b09adc52a06ced9b309d98e7c7c"
+    },
+    {
+      "path": "ultimate-football-card-game.tsx",
+      "bytes": 9759,
+      "sha256": "f949fba36a4e782ceaebb668128ecf6ffd155ef095224ba7c46ac0b8362fd0d4"
+    },
+    {
+      "path": "updated-package-json.json",
+      "bytes": 1106,
+      "sha256": "8b7ca7c5cea8c8eca55ae777ea44145f459daf43459484c9576e360e6a39d63f"
+    },
+    {
+      "path": "updated-readme.txt",
+      "bytes": 4549,
+      "sha256": "a1d43bcb4998e3e60f32b947f4770ecc479ba88cb30e844d1b97ab6b7807f1b7"
+    }
+  ],
+  "note": "Safe tracked import into Aetherius-OS; excludes env/caches/secret-shaped content. Source licence terms retained."
+}
