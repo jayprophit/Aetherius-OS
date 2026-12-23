@@ -754,6 +754,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 - [Absorption deletion record](docs/ABSORPTION-DELETION-RECORD-2026-12-23.md) — 12 old repos absorbed, de-duplicated, and deleted after snapshots; LedgerLands + football-card-game tracked in `apps/`; Architecture of Shadows PDF book in `books/`.
 - [Aetherius Athena Athletics app](docs/audit/ATHENA-APP-INGEST-2026-12-23.md) — 20 coaching drills absorbed from Athena Project Requirements Batches 24–25 (throws/hurdles/steeplechase), safety/tracking data and practice logging; 4 tests passed in workflow `51306170029`.
+- [Ecosystem governance gates](docs/ECOSYSTEM-GOVERNANCE-GATES.md) — requirement evidence registry, canonical authority enforcement, separated completion metrics and fail-closed release gate (7 tests).
 - [Master Aetherius Architecture Registry](docs/MASTER-AETHERIUS-ARCHITECTURE-REGISTRY.md) — owner-supplied layered OS/ecosystem architecture baseline, proposed namespaces and ownership; targets only, reconciliation pending.
 - [LedgerLands + Football Card Game app slices](docs/APP-SLICES-LEDGERLANDS-FOOTBALL.md) — tracked product sources in `apps/` plus `@aetherius` integration slices; catalogue 150 dirs / 142 slices; workflow 51297297893 passed.
 - [Absorbed legacy repositories](docs/absorbed/INDEX.md) — 12 old repositories safely imported into `legacy-imports/` (6,767 files; secret/cache/log exclusions recorded) with per-repo absorption reports, dedupe report and licence notices.
