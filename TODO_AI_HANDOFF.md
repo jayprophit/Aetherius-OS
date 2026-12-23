@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Absorption deletions recorded: 12 legacy repos deleted after safe snapshots/reports verified (404); LedgerLands + football-card-game tracked in apps/ and Architecture of Shadows PDF/EPUB tracked in books/ (commit d076fb7011; catalogue test passed in workflow). See `docs/ABSORPTION-DELETION-RECORD-2026-12-23.md`.
 - [x] Legacy absorption snapshot: 12 old repositories safely imported to `legacy-imports/<repo>/` (6,767 files, 508 exact duplicate-content groups catalogued; env/cache/private/secret-shaped files excluded). Per-repo `docs/absorbed/<repo>/ABSORPTION-REPORT.md`, dedupe report, licence notices and QVA reference-only note added. Source commits/SHAs pinned; not wired into builds.
 - [x] Token refresh retry: all 12 previously token-blocked legacy repos received shared data/governance/onboarding/comms/mesh/smart-network/AI-protocol policies; Poietek and Universal-Bridge fork intake/provenance manifests pushed (11/11 target project repos synced). See `docs/LEGACY-REPO-POLICY-SYNC-2026-12-23.md` and `docs/FORK-INTAKE-SYNC-STATUS.md`.
 - [x] Per-project fork intake: all 353 forks assigned uniquely across 11 projects; `docs/FORK-INTAKE.md` + `docs/FORK-INTAKE.json` placed in each target project repository, plus `docs/FORK-INTAKE-INDEX.*` and `tools/verify_fork_intake.py` in Aetherius-OS. Routing only — no upstream code imported without licence/security verification.

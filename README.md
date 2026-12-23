@@ -752,6 +752,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 ## Estate maps and inspiration
 
+- [Absorption deletion record](docs/ABSORPTION-DELETION-RECORD-2026-12-23.md) — 12 old repos absorbed, de-duplicated, and deleted after snapshots; LedgerLands + football-card-game tracked in `apps/`; Architecture of Shadows PDF book in `books/`.
 - [Absorbed legacy repositories](docs/absorbed/INDEX.md) — 12 old repositories safely imported into `legacy-imports/` (6,767 files; secret/cache/log exclusions recorded) with per-repo absorption reports, dedupe report and licence notices.
 - [Legacy import licence notices](legacy-imports/LICENSE-NOTICES.md) — source licences retained; QVA-merged marked reference-only (no licence supplied).
 - [Fork Provenance Index](docs/FORK-PROVENANCE-INDEX.md) — live GitHub API provenance ingestion for all 353 forks (353 other-user upstreams): parent URL/owner, licence, head SHA, sizes; per-project `UPSTREAM-PROVENANCE.json`. Workflow: `.github/workflows/fork-provenance-ingest.yml` + `tools/fork_provenance_ingest.py`. **Provenance ingested; source code not vendored.**
