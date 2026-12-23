@@ -1,20 +1,31 @@
-# Fork intake sync status (2026-12-23)
+# Fork intake + provenance sync status (2026-12-23)
 
-All **353** forks are uniquely assigned across **11** projects in `FORK-INTAKE-INDEX.json`.
+**Live GitHub provenance ingestion:** 353 forks, 353 unique assignments, **353 other-user upstream parents**, 0 missing, 0 unassigned.
+Workflow run `51236748190` succeeded; workflow output commit `02dd088` and manifest refresh commit `cb4fc56`.
+Provenance manifests now include verified upstream URL/owner, fork head commit SHA, upstream licence and head metadata.
 
-Directly pushed into project repositories (9/11):
-- Aetherius-OS `16db042` (139 forks; plus index + verifier)
-- Genesis `64a0380` (51)
-- Genesis-Model `9637eac` (44)
-- Materials-Atlas-Table-Codex---MAT `4f3746d` (20)
-- Pi-Agent `d4989f2` (13)
-- IDE-Workspace `e9ef4fc` (11)
-- Agent-Bridge `4a35d26` (8)
-- hive-mind-rea-template `a014a7a` (6)
-- Aetherius_One `90d1d36` (1)
+## Directly pushed into project repositories (9/11)
 
-Pending direct push (2/11, token lacks contents-write on these repos; 403):
-- Poietek (36 forks) — manifest copies staged in `docs/project-fork-intake/Poietek/`
-- Universal-Bridge (24 forks) — manifest copies staged in `docs/project-fork-intake/Universal-Bridge/`
+| Project | Forks | Latest manifest/provenance commit |
+|---|---:|---|
+| Aetherius-OS | 139 | `cb4fc56` (plus workflow output `02dd088`) |
+| Genesis | 51 | `6e342d7` |
+| Genesis-Model | 44 | `5de3640` |
+| Materials-Atlas-Table-Codex---MAT | 20 | `053be8a` |
+| Pi-Agent | 13 | `6b6401e` |
+| IDE-Workspace | 11 | `c70c008` |
+| Agent-Bridge | 8 | `c59a162` |
+| hive-mind-rea-template | 6 | `151e7ef` |
+| Aetherius_One | 1 | `05981eb` |
 
-Routing/intake only: no upstream code imported. Owner must grant the app/GitHub token contents-write for those two repositories (or run the sync workflow) to place `docs/FORK-INTAKE.md` and `docs/FORK-INTAKE.json` there.
+Each updated repo has `docs/FORK-INTAKE.md`, `docs/FORK-INTAKE.json` and `docs/UPSTREAM-PROVENANCE.json`.
+
+## Pending direct push (2/11; Contents-write token scope required)
+
+- **Poietek** — 36 forks. Exact hash-verified copies in Aetherius-OS: `docs/project-fork-intake/Poietek/`.
+- **Universal-Bridge** — 24 forks. Exact hash-verified copies: `docs/project-fork-intake/Universal-Bridge/`.
+
+GitHub API returned `403 Resource not accessible by personal access token` for writes to these repositories.
+Once Contents read/write is granted for these two repositories, copy `FORK-INTAKE.md`, `FORK-INTAKE.json` and `UPSTREAM-PROVENANCE.json` into their `docs/`.
+
+**Scope:** routing + live provenance ingestion only. Upstream source code has **not** been vendored or copied; licence, security, upstream-purpose and tests still gate any code adoption.
