@@ -1,0 +1,42 @@
+schema_version: "1.0.0"
+generated: "2026-12-23"
+purpose: "Record template for every audit requirement; existing canonical IDs must be reused and never renumbered."
+required_fields:
+  requirement:
+    permanent_id: "existing canonical id or new audit-prefixed id; never overwrite existing ids"
+    name: string
+    category: "mechanism/module/capability/repository"
+    provenance:
+      conversation_id: null-or-string
+      conversation_title: null-or-string
+      message_id: null-or-string
+      original_date: null-or-string
+      original_source_hash: null-or-string
+    ownership:
+      canonical_repository: null-or-string
+      related_repositories: []
+      dependencies: []
+    status:
+      knowledge_capture: "missing|partially_captured|registered|unresolved"
+      specification: "missing|partial|specified|unresolved"
+      implementation: "missing|partial|implemented|unresolved"
+      testing: "missing|partial|tested|unresolved"
+      independent_verification: "missing|partial|independently_verified|unresolved"
+      integration: "missing|partial|integrated|unresolved"
+      deployment: "missing|partial|deployed|unresolved"
+    evidence:
+      source_files: []
+      commits: []
+      test_results: []
+      acceptance_criteria: []
+    history:
+      predecessor_ids: []
+      superseded_by: null-or-string
+      failed_attempts: []
+    remaining_work: []
+status_vocabulary: [Missing, Partially captured, Registered, Specified, Implemented, Tested, Independently verified, Superseded, Duplicate, Unresolved]
+rules:
+  - "Registered != implemented; implemented != tested != independently verified."
+  - "Research/speculative items must not be presented as functioning technologies."
+  - "Conversation data may contain secrets/PII: redact before any repository commit; keep provenance hashes, not raw secrets."
+  - "No implied patentability, licence clearance or compliance."

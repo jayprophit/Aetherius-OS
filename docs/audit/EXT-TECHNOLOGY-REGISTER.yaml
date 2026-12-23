@@ -1,0 +1,1086 @@
+schema_version: "1.0.0"
+generated: "2026-12-23"
+source: "Genesis technology gap and innovation expansion audit (owner-provided 2026-12-23)"
+scope: "200 candidate technologies as reported; maturity classification and implementation status remain UNVERIFIED until reconciled."
+status_policy: "Candidate presence is not implementation, approval or dependency-authorisation."
+categories:
+  - id: EXT-01
+    title: "Advanced neural architectures"
+    destination: "Genesis Model"
+    candidates:
+      - id: EXT-01-001
+        name: "State-space models \u2014 Mamba/S4"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-002
+        name: "RWKV recurrent architecture"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-003
+        name: "xLSTM and extended recurrent memory"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-004
+        name: "Transformer\u2013SSM hybrid architecture"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-005
+        name: "Mixture of Experts (MoE)"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-006
+        name: "Mixture of Depths"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-007
+        name: "Mixture of Attention Heads"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-008
+        name: "Hierarchical Reasoning Models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-009
+        name: "Tiny Recursive Models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-01-010
+        name: "Diffusion language models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-02
+    title: "Advanced model memory"
+    destination: "Genesis Model / Organism"
+    candidates:
+      - id: EXT-02-001
+        name: "Titans neural memory architecture"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-002
+        name: "MIRAS memory framework"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-003
+        name: "Test-time training (TTT)"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-004
+        name: "TTT-E2E"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-005
+        name: "Fast-weight external memory"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-006
+        name: "Nested Learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-007
+        name: "Complementary Learning Systems"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-008
+        name: "Memory reconsolidation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-009
+        name: "Learned memory eviction"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-02-010
+        name: "Temporal knowledge graphs"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-03
+    title: "Continual learning"
+    destination: "Genesis Organism"
+    candidates:
+      - id: EXT-03-001
+        name: "Elastic Weight Consolidation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-002
+        name: "Gradient Episodic Memory"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-003
+        name: "Experience replay buffers"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-004
+        name: "Progressive neural networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-005
+        name: "Dynamic network expansion"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-006
+        name: "Synaptic intelligence"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-007
+        name: "Learning without catastrophic forgetting"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-008
+        name: "Active learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-009
+        name: "Online curriculum generation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-03-010
+        name: "Shadow-model learning and rollback"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-04
+    title: "Low-bit and compression research"
+    destination: "Genesis Model"
+    candidates:
+      - id: EXT-04-001
+        name: "Leech lattice vector quantisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-002
+        name: "QuIP# lattice quantisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-003
+        name: "QTIP trellis quantisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-004
+        name: "Additive quantisation (AQLM)"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-005
+        name: "Hessian-aware quantisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-006
+        name: "Learned entropy coding"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-007
+        name: "Tensor-train decomposition"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-008
+        name: "Dynamic residual approximation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-009
+        name: "Hadamard weight transformations"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-04-010
+        name: "Rate\u2013distortion optimisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-05
+    title: "Efficient inference"
+    destination: "Genesis Model / Aetherius ONE"
+    candidates:
+      - id: EXT-05-001
+        name: "FlashAttention"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-002
+        name: "PagedAttention"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-003
+        name: "Multi-head latent attention"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-004
+        name: "KV-cache quantisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-005
+        name: "Prefix caching"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-006
+        name: "Speculative decoding"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-007
+        name: "EAGLE-style speculative decoding"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-008
+        name: "Continuous batching"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-009
+        name: "Disaggregated prefill and decode"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-05-010
+        name: "Early-exit neural networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-06
+    title: "Cognitive science and reasoning"
+    destination: "Genesis Organism"
+    candidates:
+      - id: EXT-06-001
+        name: "Global Workspace Theory"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-002
+        name: "Predictive processing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-003
+        name: "Active inference"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-004
+        name: "Free-energy principle"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-005
+        name: "ACT-R cognitive architecture"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-006
+        name: "Soar cognitive architecture"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-007
+        name: "Neuro-symbolic reasoning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-008
+        name: "Probabilistic programming"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-009
+        name: "Bayesian belief revision"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-06-010
+        name: "Theory-of-mind modelling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-07
+    title: "Agent intelligence and planning"
+    destination: "Genesis / Aetherius ONE"
+    candidates:
+      - id: EXT-07-001
+        name: "Monte Carlo tree search"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-002
+        name: "Hierarchical task networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-003
+        name: "PDDL automated planning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-004
+        name: "Partially observable decision processes"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-005
+        name: "Constraint satisfaction solvers"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-006
+        name: "SMT and SAT reasoning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-007
+        name: "Process reward models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-008
+        name: "Controller-aware language models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-009
+        name: "Belief-state-aware skill retrieval"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-07-010
+        name: "Calibrated uncertainty and abstention"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-08
+    title: "Training and alignment"
+    destination: "Genesis Model"
+    candidates:
+      - id: EXT-08-001
+        name: "Direct Preference Optimisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-002
+        name: "Group Relative Policy Optimisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-003
+        name: "Reinforcement learning with verifiable rewards"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-004
+        name: "Constitutional AI techniques"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-005
+        name: "Knowledge distillation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-006
+        name: "Self-distillation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-007
+        name: "Parameter-efficient LoRA adaptation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-008
+        name: "Model merging and task arithmetic"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-009
+        name: "Machine unlearning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-08-010
+        name: "Training-data contamination detection"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-09
+    title: "Digital organism mechanisms"
+    destination: "Genesis Organism"
+    candidates:
+      - id: EXT-09-001
+        name: "Artificial interoception"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-002
+        name: "Artificial proprioception"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-003
+        name: "Digital circadian regulation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-004
+        name: "Allostatic resource management"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-005
+        name: "Artificial developmental plasticity"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-006
+        name: "Intrinsic motivation modelling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-007
+        name: "Novelty and surprise detection"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-008
+        name: "Digital immune anomaly detection"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-009
+        name: "Adaptive behavioural inhibition"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-09-010
+        name: "Metabolic-style compute accounting"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-10
+    title: "World models and simulation"
+    destination: "Genesis World"
+    candidates:
+      - id: EXT-10-001
+        name: "JEPA predictive world models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-002
+        name: "V-JEPA video representations"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-003
+        name: "Dreamer reinforcement learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-004
+        name: "MuZero learned dynamics"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-005
+        name: "Gaussian splatting"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-006
+        name: "Neural radiance fields"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-007
+        name: "Persistent RGB-D spatial memory"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-008
+        name: "Differentiable physics"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-009
+        name: "Procedural environment generation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-10-010
+        name: "Counterfactual simulation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-11
+    title: "Robotics and embodiment"
+    destination: "Genesis Human / Agent Bridge"
+    candidates:
+      - id: EXT-11-001
+        name: "Vision-language-action models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-002
+        name: "Diffusion Policy"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-003
+        name: "ROS 2 middleware"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-004
+        name: "OpenUSD scene interchange"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-005
+        name: "Sim-to-real transfer"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-006
+        name: "Domain randomisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-007
+        name: "SLAM and spatial mapping"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-008
+        name: "Tactile sensor fusion"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-009
+        name: "Embodied affordance learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-11-010
+        name: "Real-time robotic safety controllers"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-12
+    title: "Neuromorphic and alternative compute"
+    destination: "Unified Compute Fabric"
+    candidates:
+      - id: EXT-12-001
+        name: "Spiking neural networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-002
+        name: "Event-driven computation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-003
+        name: "Event-based cameras"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-004
+        name: "Memristor crossbar computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-005
+        name: "Resistive RAM compute-in-memory"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-006
+        name: "Phase-change memory computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-007
+        name: "Spintronic computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-008
+        name: "Reservoir computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-009
+        name: "Physical neural networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-12-010
+        name: "Reversible computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-13
+    title: "Quantum and photonic computing"
+    destination: "Aetherius OS / MAT"
+    candidates:
+      - id: EXT-13-001
+        name: "Logical-qubit resource management"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-002
+        name: "Quantum error-correction decoders"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-003
+        name: "Surface-code simulation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-004
+        name: "Bosonic GKP error correction"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-005
+        name: "Quantum chiplet compilation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-006
+        name: "Hybrid quantum-classical scheduling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-007
+        name: "Photonic tensor accelerators"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-008
+        name: "Parallel photonic integration"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-009
+        name: "Optical processor calibration"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-13-010
+        name: "Quantum circuit intermediate representation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-14
+    title: "Hardware and systems infrastructure"
+    destination: "Aetherius OS"
+    candidates:
+      - id: EXT-14-001
+        name: "Compute Express Link memory pooling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-002
+        name: "UCIe chiplet interoperability"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-003
+        name: "RISC-V architecture support"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-004
+        name: "WebAssembly System Interface"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-005
+        name: "eBPF system instrumentation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-006
+        name: "MicroVM execution"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-007
+        name: "IOMMU device isolation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-008
+        name: "NUMA-aware scheduling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-009
+        name: "Heterogeneous accelerator scheduling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-14-010
+        name: "Memory-tiering mechanisms"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-15
+    title: "Distributed and sovereign intelligence"
+    destination: "Aetherius ONE / Agent Bridge"
+    candidates:
+      - id: EXT-15-001
+        name: "Federated learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-002
+        name: "Secure aggregation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-003
+        name: "Differential privacy"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-004
+        name: "Confidential computing enclaves"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-005
+        name: "Remote execution attestation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-006
+        name: "Content-addressable storage"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-007
+        name: "CRDT synchronisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-008
+        name: "Merkle-DAG knowledge storage"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-009
+        name: "Decentralised identity credentials"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-15-010
+        name: "Peer-to-peer inference scheduling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-16
+    title: "Security and AI assurance"
+    destination: "All repositories"
+    candidates:
+      - id: EXT-16-001
+        name: "Prompt-injection containment"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-002
+        name: "Information-flow control"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-003
+        name: "Capability-based security"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-004
+        name: "Taint tracking"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-005
+        name: "Software bills of materials"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-006
+        name: "SLSA build provenance"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-007
+        name: "Sigstore artifact signing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-008
+        name: "ML-KEM and ML-DSA cryptography"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-009
+        name: "Mechanistic interpretability"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-16-010
+        name: "Model behaviour regression monitoring"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-17
+    title: "Scientific discovery"
+    destination: "Genesis / MAT"
+    candidates:
+      - id: EXT-17-001
+        name: "Symbolic regression"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-002
+        name: "Automated theorem proving"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-003
+        name: "Bayesian experimental optimisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-004
+        name: "Causal discovery algorithms"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-005
+        name: "Physics-informed neural networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-006
+        name: "Neural operators"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-007
+        name: "Equivariant graph neural networks"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-008
+        name: "Generative materials discovery"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-009
+        name: "Autonomous laboratory interfaces"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-17-010
+        name: "Uncertainty-aware scientific simulation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-18
+    title: "Biological and unconventional computation"
+    destination: "Genesis research / MAT"
+    candidates:
+      - id: EXT-18-001
+        name: "Organoid intelligence"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-002
+        name: "Biological neural interfaces"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-003
+        name: "DNA computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-004
+        name: "Molecular computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-005
+        name: "Reaction\u2013diffusion computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-006
+        name: "Mechanical metamaterial computation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-007
+        name: "Acoustic computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-008
+        name: "Magnonic computing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-009
+        name: "Ising-machine optimisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-18-010
+        name: "Cellular automata computation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-19
+    title: "Multimodal intelligence"
+    destination: "Genesis Model / Human"
+    candidates:
+      - id: EXT-19-001
+        name: "Native audio tokenisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-002
+        name: "Streaming speech-to-speech models"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-003
+        name: "Full-duplex conversational audio"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-004
+        name: "Cross-modal contrastive learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-005
+        name: "Multimodal latent-space alignment"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-006
+        name: "Video temporal grounding"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-007
+        name: "Document layout understanding"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-008
+        name: "Spatial audio perception"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-009
+        name: "Multisensory uncertainty fusion"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-19-010
+        name: "Cross-modal predictive learning"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+  - id: EXT-20
+    title: "Sustainability and reliability"
+    destination: "Aetherius ecosystem"
+    candidates:
+      - id: EXT-20-001
+        name: "Energy-aware model routing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-002
+        name: "Carbon-aware job scheduling"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-003
+        name: "Thermal-aware computation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-004
+        name: "Energy-per-token benchmarking"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-005
+        name: "Adaptive power budgets"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-006
+        name: "Hardware lifetime optimisation"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-007
+        name: "Fault injection and chaos engineering"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-008
+        name: "Property-based testing"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-009
+        name: "Formal model checking"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false
+      - id: EXT-20-010
+        name: "Digital product lifecycle passports"
+        implementation_status: UNVERIFIED
+        independent_verification: false
+        approved_dependency: false

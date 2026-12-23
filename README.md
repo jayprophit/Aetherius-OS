@@ -766,3 +766,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 - [Service Activation & Ports](docs/SERVICE-ACTIVATION-AND-PORTS.md) — 24 services/ports, 5 plugin groups, simulation + live probes.
 - [Nostr, Blockchain & Onion Router](docs/NOSTR-BLOCKCHAIN-ONION-ROUTER.md) — BIP340/NIP-01, evidence ledger, read-only chain/relay probes, onion SIM_ONLY.
 - [Security Activation Audit](docs/SECURITY-ACTIVATION-AUDIT.md) — secret scan, loopback validation, cyber gates and honest limits.
+
+## Audit
+
+- [Master Conversation-to-Repository Audit](docs/audit/README.md) — recovered continuity gaps, BitNet/halving, Quantum OS, 405 GEN inventory summary, 200 EXT candidates, export blocker.
