@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Not built / next
+- [ ] Governance policy engine built (6 tests): restricted/standard/unrestricted + KYC/no-KYC + consensus + hard invariants; still TODO: real KYC provider, jurisdiction rule packs, on-chain governance contracts, legal review.
 - [ ] Implement decentralised data policy across every app: persistent data only chain or Nostr; private actions require NIP-44 encryption (currently blocked/not plaintext); local cache/outbox ephemeral only; no central app DB.
 - [ ] Cross-chain consensus end goal (ordos.io-inspired, improved): simulation prototype exists (4 tests), no live chains/contracts/wallets; audit ordos.io, specify BFT/bridge/finality/reorg, implement real attestations on testnet after security/legal gate.
 - [ ] Build UI + backend/API + persistence adapters for every app slice listed in `apps/TODO_APPS.md` (domain cores are not complete apps).
