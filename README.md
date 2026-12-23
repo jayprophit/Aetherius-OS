@@ -753,6 +753,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## Estate maps and inspiration
 
 - [Absorption deletion record](docs/ABSORPTION-DELETION-RECORD-2026-12-23.md) — 12 old repos absorbed, de-duplicated, and deleted after snapshots; LedgerLands + football-card-game tracked in `apps/`; Architecture of Shadows PDF book in `books/`.
+- [Kernel HAL preflight](docs/KERNEL-HAL-PREFLIGHT.md) — fail-closed hardware capability report, 4 tests, Ubuntu + arm64 kernel CI green at `4f8a71d`.
 - [LedgerLands + Football Card Game app slices](docs/APP-SLICES-LEDGERLANDS-FOOTBALL.md) — tracked product sources in `apps/` plus `@aetherius` integration slices; catalogue 150 dirs / 142 slices; workflow 51297297893 passed.
 - [Absorbed legacy repositories](docs/absorbed/INDEX.md) — 12 old repositories safely imported into `legacy-imports/` (6,767 files; secret/cache/log exclusions recorded) with per-repo absorption reports, dedupe report and licence notices.
 - [Legacy import licence notices](legacy-imports/LICENSE-NOTICES.md) — source licences retained; QVA-merged marked reference-only (no licence supplied).
