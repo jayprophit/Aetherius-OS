@@ -1,8 +1,8 @@
 # Agent Communication Bridge — Genesis / Hive Mind module
 
 **Status:** design + routing map · **Date:** 2026-12-23
-**Owner destination:** `Genesis-Model` (canonical Genesis repository)
-**Absorbed repo:** `jayprophit/hive-mind-rea-template` → merged into Genesis as the communication bridge; old repo becomes deletable after merge verification.
+**Shared owners:** `Genesis-Model`, `Aetherius-OS` and `Aetherius_One`
+**Absorbed repo:** `jayprophit/hive-mind-rea-template` → merged into Genesis as the communication bridge, then shared/integrated into Aetherius-OS and Aetherius One; old repo becomes deletable after all three integrations are verified.
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Let AI agents on the Aetherius estate talk to each other across **5+ agent commu
  transports: in-process · loopback · HTTP/WebSocket/gRPC · NATS · libp2p/Nostr · Tor/onion (opt-in)
 ```
 
-Genesis owns routing, translation and knowledge memory; **Agent-Bridge remains the sole authority** for permissions, approvals, tool execution and audit. The bridge never grants itself capabilities or executes privileged tools.
+Genesis owns the communication-bridge core, routing, translation and knowledge memory; **Aetherius-OS** embeds the runtime/host bridge, **Aetherius One** embeds the agent-level bridge, and **Agent-Bridge remains the sole authority** for permissions, approvals, tool execution and audit. The bridge never grants itself capabilities or executes privileged tools.
 
 ## Supported languages/protocols (adapter matrix)
 

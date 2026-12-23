@@ -757,6 +757,6 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 - [Inspiration Register](docs/INSPIRATION-REGISTER.md) — science, technology, inventions/patents, theories, fiction, film, anime, games, books, history and art (clearly labelled; inspiration only).
 - [Live Research Feed](docs/LIVE-RESEARCH-FEED-2026-12-22.md) — public web/HN/arXiv/Wikipedia/YouTube-RSS scan and live URL checks.
 - [Verification Snapshot](docs/VERIFICATION-SNAPSHOT-2026-12-22.md) — what was tested locally/CI, failures fixed and limits.
-- [Estate Structure](docs/ESTATE-STRUCTURE.md) — main projects, apps, book, Pi-Agent → Aetherius One, IDE → Aetherius One/OS, hive-mind → Genesis.
-- [Starred Repo Absorption Map](docs/STARRED-REPO-ABSORPTION-MAP.md) — the 28 starred repos + Athena app alias, actions, analysis and deletion gate.
+- [Estate Structure](docs/ESTATE-STRUCTURE.md) — main projects, apps, book; Pi-Agent foundation → Aetherius One; IDE → Aetherius OS + Aetherius One + standalone IDE; hive-mind → Genesis + Aetherius OS + Aetherius One.
+- [Starred Repo Absorption Map](docs/STARRED-REPO-ABSORPTION-MAP.md) — the 28 starred repos + Athena app alias, destinations, actions, analysis and deletion gate.
 - [Agent Communication Bridge](docs/AGENT-COMMUNICATION-BRIDGE.md) — Genesis/hive-mind agent language bridge (ATSM, MCP, A2A, FIPA-ACL/KQML, AgentSpeak/Jason, Gobble spec-gated).

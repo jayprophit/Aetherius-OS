@@ -127,12 +127,12 @@
   },
   {
    "name": "IDE-Workspace",
-   "role": "merge_then_delete",
-   "target": "Aetherius_One + Aetherius-OS",
-   "action": "MERGE_INTO_TWO_MAINS",
-   "status": "MIGRATION_REQUIRED",
+   "role": "standalone_ide_and_embedded",
+   "target": "Aetherius-OS + Aetherius_One + standalone IDE",
+   "action": "KEEP_AS_STANDALONE_IDE_AND_EMBED_IN_TWO_MAINS",
+   "status": "ACTIVE",
    "analysis": "Aetherius IDE UI/prototype, workspace app, bridge integration, references/prototypes.",
-   "migration": "1) Move reusable IDE UI into Aetherius_One workspace and Aetherius-OS shell integration; 2) verify pages/tests; 3) dedupe; 4) then delete old IDE-Workspace repo."
+   "migration": "Keep IDE-Workspace as the standalone IDE; also absorb/share its UI/workspace into Aetherius-OS and Aetherius_One. Do not delete the standalone IDE repository while it remains a standalone product."
   },
   {
    "name": "Genesis",
@@ -146,11 +146,11 @@
   {
    "name": "hive-mind-rea-template",
    "role": "merge_then_delete",
-   "target": "Genesis-Model",
-   "action": "MERGE_AS_COMMUNICATION_BRIDGE",
+   "target": "Genesis-Model + Aetherius-OS + Aetherius_One",
+   "action": "MERGE_AS_SHARED_COMMUNICATION_BRIDGE",
    "status": "MIGRATION_REQUIRED",
    "analysis": "REA template, local Hermes/Ollama/OpenClaw stack, Obsidian vault, Grafana, knowledge DB, scripts.",
-   "migration": "Absorb as Genesis communication-bridge module + knowledge/Obsidian/agent-message fixtures; implement 5+ language adapters; dedupe; verify; then delete old hive-mind repo."
+   "migration": "Absorb/shared into Genesis as the agent communication bridge, and integrate the bridge into Aetherius-OS and Aetherius_One; implement 5+ language adapters; dedupe; verify all three destinations; then delete old hive-mind repo."
   },
   {
    "name": "VirtualAssistant",
@@ -182,11 +182,11 @@
   {
    "name": "self-building-ai",
    "role": "absorb_then_delete",
-   "target": "Aetherius_One",
+   "target": "Aetherius-OS",
    "action": "ABSORB_AUTONOMOUS_BUILD_LOOP",
    "status": "MIGRATION_REQUIRED",
    "analysis": "34 files / 50KB Python: public/private scaffold, scripts, devcontainer, CI workflow.",
-   "migration": "Move reusable self-building/autonomy patterns into Aetherius_One harness/skills; preserve MIT notice; verify; then delete old repo."
+   "migration": "Absorb reusable self-building/autonomy patterns into Aetherius-OS; preserve MIT notice; verify; then delete old repo."
   },
   {
    "name": "aetherion-engine",
@@ -222,7 +222,7 @@
    "action": "VERIFY_EXISTING_ABSORPTION",
    "status": "CLAIMED_ABSORBED_VERIFY",
    "analysis": "1539 files / 14.8MB Python/MD; ABSORBED.md claims absorption by Aetherius OS and this repo kept for history.",
-   "migration": "Verify code/knowledge is in Aetherius-OS research/workspace; absorb remaining knowledge base references into hive-mind/Genesis docs or Aetherius-OS research; then delete old repo."
+   "migration": "Absorb/verify the ABSORBED.md material into Aetherius-OS research/workspace; rely on ABSORBED.md as a claim that must be validated; then delete old repo."
   },
   {
    "name": "Veyra",
@@ -240,7 +240,7 @@
    "action": "VERIFY_EXISTING_ABSORPTION",
    "status": "CLAIMED_ABSORBED_VERIFY",
    "analysis": "33 files / 136KB Python: quantum/ai/backend/frontend/blockchain seed; ABSORBED.md claims absorption by Aetherius OS.",
-   "migration": "Verify unique Python modules are in Aetherius-OS research/workspace; port anything missing; verify; then delete old repo."
+   "migration": "Absorb/verify ABSORBED.md modules into Aetherius-OS research/workspace; port anything missing; verify; then delete old repo."
   },
   {
    "name": "Quantum-OS",
@@ -249,7 +249,7 @@
    "action": "VERIFY_EXISTING_ABSORPTION",
    "status": "CLAIMED_ABSORBED_VERIFY",
    "analysis": "164 files / 624KB mostly SVG/PNG icons + README/build.yaml; ABSORBED.md claims absorption by Aetherius OS.",
-   "migration": "Verify icon assets/docs are in Aetherius-OS assets/research; port missing assets; verify; then delete old repo."
+   "migration": "Absorb/verify ABSORBED.md icon assets/docs into Aetherius-OS assets/research; port missing assets; verify; then delete old repo."
   },
   {
    "name": "Aetherial",

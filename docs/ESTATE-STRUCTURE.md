@@ -7,10 +7,10 @@
 
 | Project | Role | Absorbs / receives |
 |---|---|---|
-| **Aetherius-OS** | OS shell, apps platform, kernel, cloud/security layers; owns `apps/Athena` | web/platform/quantum/engine/old assistant/old platform repos |
-| **Aetherius_One** | Umbrella agent/OS identity | **Pi-Agent foundation (whole repo)**, IDE-Workspace integration, self-building-ai patterns |
+| **Aetherius-OS** | OS shell, apps platform, kernel, cloud/security layers; owns `apps/Athena` | Web-platform, aetherial-platform, Niche, self-building-ai, Veyra, Aetherial, aetherium, QVA-merged, Quantum-OS, VirtualAssistant, Crossplatform, aetherion-engine, GitHub-Markdown-Syntax; shared IDE and hive-mind bridge integration |
+| **Aetherius_One** | Umbrella agent/OS identity | **Pi-Agent foundation (whole repo)**, IDE-Workspace integration, shared hive-mind communication bridge |
 | **Agent-Bridge** | Execution/runtime, tool policy, approvals, identity authority | all communication adapter policy paths |
-| **Genesis-Model** | Canonical Genesis model/organism repository | duplicate `Genesis` repo, `hive-mind-rea-template` as agent communication bridge |
+| **Genesis-Model** | Canonical Genesis model/organism repository | duplicate `Genesis` repo, `hive-mind-rea-template` as shared agent communication bridge |
 | **Materials-Atlas-Table-Codex---MAT** | Scientific materials atlas and generated book | kept standalone |
 
 ## Apps (kept standalone)
@@ -20,6 +20,7 @@
 - **LedgerLands** — property-trading/practice-currency ledger app; absorbs CryptoMonopoly history.
 - **Athena** — app inside `Aetherius-OS/apps/Athena` (no separate repo).
 - **football-card-game** — football card game app.
+- **IDE-Workspace** — standalone IDE, also part of Aetherius-OS and Aetherius One.
 
 ## Book (kept standalone)
 
@@ -28,9 +29,11 @@
 ## Structural changes requested
 
 - **Pi-Agent → Aetherius One:** Pi-Agent is the foundation for Aetherius One; merge Pi-Agent into Aetherius_One, preserve provenance/CI/tests, then retire old Pi-Agent repo.
-- **IDE-Workspace → Aetherius One + Aetherius-OS:** IDE UI merges into Aetherius_One workspace; host integration merges into Aetherius-OS; retire old repo after both pass.
-- **hive-mind → Genesis:** merge into Genesis-Model as the **agent communication bridge** supporting 5+ agent communication languages/protocols, including Gobble (owner spec required), MCP, A2A, FIPA-ACL/KQML, AgentSpeak/Jason and ATSM. See `AGENT-COMMUNICATION-BRIDGE.md`.
+- **IDE-Workspace → Aetherius-OS + Aetherius One + standalone IDE:** IDE is part of Aetherius OS and Aetherius One, and remains a standalone IDE. Its UI/workspace is shared into both main projects; the standalone IDE repository is not deleted while it remains a standalone product.
+- **hive-mind → Genesis + Aetherius-OS + Aetherius One:** merge into Genesis-Model as the **agent communication bridge**, and make the same bridge a shared component in Aetherius-OS and Aetherius One; it supports 5+ agent communication languages/protocols, including Gobble (owner spec required), MCP, A2A, FIPA-ACL/KQML, AgentSpeak/Jason and ATSM. See `AGENT-COMMUNICATION-BRIDGE.md`.
 - **Genesis duplicate → Genesis-Model:** Genesis is an older subset; verify remote trees, then delete old Genesis repo.
+- **Web-platform, aetherial-platform, Niche, self-building-ai, Veyra, Aetherial:** all absorbed by **Aetherius-OS**.
+- **aetherium, QVA-merged, Quantum-OS:** their `ABSORBED.md` material is absorbed/verified into **Aetherius-OS**.
 - **All other starred repos:** see `STARRED-REPO-ABSORPTION-MAP.md`; copy unique content into destination, dedupe, test, then delete old repo in a final batch.
 
 ## Deletion gate
