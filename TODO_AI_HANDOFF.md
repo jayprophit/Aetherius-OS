@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] HarmonyOS ecosystem reference baseline (`tools/harmonyos_ecosystem_baseline.py`, 5 tests): 25 sections, 13 platform/technology entries, 10 learn-from patterns, 35 beyond-Harmony proposals, 11 research resources, 19 registry fields; mapped to layers/namespaces/owners with reference/partial/proposed statuses; L0 release-gate block.
 - [x] Google ChromeOS/Android/Google ecosystem reference baseline (`tools/google_ecosystem_baseline.py`, 5 tests): 47 sections, 22 platforms, 21 research sources, AOS-G-001–100 proposals; mapped to layers/namespaces/owners with reference/partial/proposed statuses; L0 release-gate block.
 - [x] Linux ecosystem reference baseline (`tools/linux_ecosystem_baseline.py`, 5 tests): 50 inventory sections mapped to layers/namespaces/owners, 19 distro categories, 12 architectural domains, 22 research registries, EXT-001–EXT-070; reference/partial/proposed statuses and L0 release-gate block.
 - [x] Microsoft ecosystem reference baseline (`tools/microsoft_ecosystem_baseline.py`, 5 tests): 40 inventory sections, 29 platforms, 50 beyond-Microsoft EXT proposals, 58 proposed prefixes; mapped to layers/namespaces/owners with reference/partial/proposed statuses; seeded governance test blocks release.
