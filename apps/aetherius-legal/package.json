@@ -1,0 +1,10 @@
+{
+  "name": "@aetherius/aetherius-legal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Contract drafting/clause management, compliance checklists, matters, deadlines and IP records with disclaimer (GMR-060).",
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}

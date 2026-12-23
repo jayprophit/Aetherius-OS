@@ -90,9 +90,43 @@ def main() -> int:
             problems.append(f"combined registry mismatch: {comb_n} vs {gmr}+{ext_n}")
         if len({x["id"] for x in cd.get("items", [])}) != comb_n:
             problems.append("duplicate combined GMR ids")
+    os_path = ROOT / "docs/audit/MASTER-REGISTRY-OS-073-126.json"
+    os_cats_n = os_innov_n = 0
+    if not os_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-OS-073-126.json")
+    else:
+        od = json.loads(os_path.read_text(encoding="utf-8"))
+        cats = od.get("os_categories_detail", [])
+        innov = od.get("innovations", [])
+        os_cats_n, os_innov_n = len(cats), len(innov)
+        if os_cats_n != 40:
+            problems.append(f"expected 40 OS categories, got {os_cats_n}")
+        if sum(c.get("feature_count", 0) for c in cats) != 1535:
+            problems.append("OS 073-112 feature counts do not sum to 1535")
+        if os_innov_n != 112:
+            problems.append(f"expected 112 OS innovations, got {os_innov_n}")
+        if len({x["id"] for x in innov}) != os_innov_n:
+            problems.append("duplicate OS innovation ids")
+        if any(x.get("reported_status") != "Proposed" for x in innov):
+            problems.append("OS innovations must remain Proposed until verified")
+    v12_path = ROOT / "docs/audit/MASTER-REGISTRY-v1.2.json"
+    v12_n = v12_declared = 0
+    if not v12_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-v1.2.json")
+    else:
+        v12 = json.loads(v12_path.read_text(encoding="utf-8"))
+        v12_n = len(v12.get("items", []))
+        v12_declared = v12.get("declared_total_entries", 0)
+        if v12_n != comb_n + os_innov_n:
+            problems.append(f"v1.2 explicit entries {v12_n} != {comb_n}+{os_innov_n}")
+        if v12_declared != v12_n + 1535:
+            problems.append("v1.2 declared total does not include 1535 pending OS details")
     print(json.dumps({"mode": "audit-registry", "ext_candidates": len(ids),
                       "gmr_entries": gmr, "platform_entries": ext_n,
-                      "combined_entries": comb_n, "problems": problems}, indent=1))
+                      "combined_v11_entries": comb_n,
+                      "os_categories": os_cats_n, "os_innovations": os_innov_n,
+                      "combined_v12_explicit": v12_n, "combined_v12_declared": v12_declared,
+                      "problems": problems}, indent=1))
     return 1 if problems else 0
 if __name__ == "__main__":
     raise SystemExit(main())

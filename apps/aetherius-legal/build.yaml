@@ -1,0 +1,55 @@
+schema_version: "1.0.0"
+project:
+  id: aetherius-legal
+  name: Aetherius Legal and Compliance
+  kind: application
+  domain: apps
+  description: Contract drafting/clause management, compliance checklists, matters, deadlines and IP records with disclaimer (GMR-060).
+  repository: false
+  languages: [typescript]
+toolchain:
+  build_system: node --test
+  package_manager: none
+  requirements:
+    - name: node
+      version: ">=24"
+      required: true
+commands:
+  - name: test
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+  - name: verify
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+dependencies:
+  projects: [aetherius-os, app-kit]
+  external: []
+status:
+  state: PARTIAL
+  last_verified: "2026-12-23"
+  summary: "Domain core implemented with local tests; UI/backend/API adapters pending."
+  evidence:
+    - "2026-12-23: authored domain core + node:test suite (CI validates)"
+known_issues:
+  - id: aetherius-legal-001
+    severity: high
+    summary: "Build legal document editor/comparison UI and e-signature integration"
+    status: OPEN
+  - id: aetherius-legal-002
+    severity: high
+    summary: "Connect real legal research/legislation providers only with approved licences"
+    status: OPEN
+  - id: aetherius-legal-003
+    severity: high
+    summary: "Add jurisdiction-specific clause libraries reviewed by counsel"
+    status: OPEN
+  - id: aetherius-legal-004
+    severity: high
+    summary: "Add secure privilege/confidentiality storage and audit"
+    status: OPEN
+  - id: aetherius-legal-005
+    severity: high
+    summary: "Never present generated output as legal advice; require professional review"
+    status: OPEN

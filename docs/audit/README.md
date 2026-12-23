@@ -127,3 +127,11 @@ The owner-provided **GENESIS & AETHERIUS UNIFIED MASTER REGISTRY v1.0** has been
 - Combined registry v1.1: **3022 unique entries** = 1187 (GMR-001–031) + 1835 (GMR-032–072).
 - Extension covers e-commerce, e-learning, social, employment, events, gaming, gamification, publishing/media, creative/Poietek, finance/trading, payments/DeFi, business/Polsia, productivity, communication, Aetherius Store, Craft Anything/builders, health, fitness, travel, maps, housing/construction, engineering/manufacturing, science/MAT, agriculture, energy, smart homes/IoT, government, legal, personal life/Genesis assistant, family/safeguarding, accessibility, decentralised/immersive web, OS apps, shared identity/data services, search/recommendations, advertising/creator economy, logistics, trust/safety, cross-device/ambient computing and emerging technologies.
 - **Implementation honesty:** this pass **registers** all 1835 features; it does **not** claim all 1835 are built. Building requires the per-platform vertical slices (requirements → architecture → frontend/backend/DB/API/security/privacy/tests/verification) listed in the supplied standards.
+
+## Universal OS registry extension GMR-073–GMR-126 captured (2026-12-23)
+
+- Files: `MASTER-REGISTRY-OS-073-126.yaml` / `.json`; combined `MASTER-REGISTRY-v1.2.json`.
+- 40 OS categories (GMR-073–112) with declared **1535 features** — individual feature names were not included in the paste and are marked pending, not invented.
+- 14 innovation categories (GMR-113–126) with **112 individual entries**, all `Proposed`.
+- Combined registry v1.2: **126 categories**, **3134 explicit rows**, **4669 declared total entries**.
+- `tools/audit_registry.py` validates everything -> 0 problems.

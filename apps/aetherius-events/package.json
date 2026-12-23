@@ -1,0 +1,10 @@
+{
+  "name": "@aetherius/aetherius-events",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Event creation, ticket tiers, capacity, idempotent purchase, QR-style ticket and check-in (GMR-036).",
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}

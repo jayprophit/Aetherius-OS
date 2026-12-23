@@ -1,0 +1,55 @@
+schema_version: "1.0.0"
+project:
+  id: aetherius-jobs
+  name: Aetherius Jobs and Recruitment
+  kind: application
+  domain: apps
+  description: Job listings, applications, skill matching, interviews and employer workflows (GMR-035).
+  repository: false
+  languages: [typescript]
+toolchain:
+  build_system: node --test
+  package_manager: none
+  requirements:
+    - name: node
+      version: ">=24"
+      required: true
+commands:
+  - name: test
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+  - name: verify
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+dependencies:
+  projects: [aetherius-os, app-kit]
+  external: []
+status:
+  state: PARTIAL
+  last_verified: "2026-12-23"
+  summary: "Domain core implemented with local tests; UI/backend/API adapters pending."
+  evidence:
+    - "2026-12-23: authored domain core + node:test suite (CI validates)"
+known_issues:
+  - id: aetherius-jobs-001
+    severity: high
+    summary: "Build UI pages for job search, employer dashboards and candidate profiles"
+    status: OPEN
+  - id: aetherius-jobs-002
+    severity: high
+    summary: "Add persistent database/API and authenticated tenant separation"
+    status: OPEN
+  - id: aetherius-jobs-003
+    severity: high
+    summary: "Connect external job feeds only with approved API credentials and terms"
+    status: OPEN
+  - id: aetherius-jobs-004
+    severity: high
+    summary: "Add accessibility and anti-discrimination/bias evaluation"
+    status: OPEN
+  - id: aetherius-jobs-005
+    severity: high
+    summary: "Add real interview calendar integration and notification adapters"
+    status: OPEN

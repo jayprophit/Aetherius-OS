@@ -1,0 +1,1138 @@
+{
+ "schema_version": "1.2.0",
+ "title": "AETHERIUS OS — Universal Operating System Feature Registry + Aetherius Innovations (GMR-073–GMR-126)",
+ "date": "2026-12-23",
+ "declared_entries": 1647,
+ "os_feature_entries_declared": 1535,
+ "os_categories": 40,
+ "innovation_entries": 112,
+ "innovation_categories": 14,
+ "source": "owner-pasted OS registry extension (2026-12-23)",
+ "status_policy": "individual feature statuses require repository verification; OS 073-112 individual rows were not included in the paste and are NOT fabricated.",
+ "os_categories_detail": [
+  {
+   "id": "073",
+   "title": "Installation, boot and initial configuration",
+   "feature_count": 35,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "074",
+   "title": "Kernel and system foundations",
+   "feature_count": 36,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "075",
+   "title": "Desktop, launcher and workspace",
+   "feature_count": 42,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "076",
+   "title": "Appearance and personalisation settings",
+   "feature_count": 33,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "077",
+   "title": "Display and graphics settings",
+   "feature_count": 32,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "078",
+   "title": "Sound, audio and vibration settings",
+   "feature_count": 31,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "079",
+   "title": "Input devices and interaction",
+   "feature_count": 36,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "080",
+   "title": "Network and connectivity settings",
+   "feature_count": 42,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "081",
+   "title": "Storage, filesystems and file management",
+   "feature_count": 51,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "082",
+   "title": "Accounts, users and identity settings",
+   "feature_count": 36,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "083",
+   "title": "Security and protection settings",
+   "feature_count": 43,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "084",
+   "title": "Privacy and data ownership settings",
+   "feature_count": 42,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "085",
+   "title": "Power, battery and thermal management",
+   "feature_count": 33,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "086",
+   "title": "Updates, backup and recovery",
+   "feature_count": 43,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "087",
+   "title": "System administration and diagnostics",
+   "feature_count": 41,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "088",
+   "title": "Application runtime and compatibility",
+   "feature_count": 37,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "089",
+   "title": "Package management and software distribution",
+   "feature_count": 36,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "090",
+   "title": "Plugins, extensions and modular system components",
+   "feature_count": 50,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "091",
+   "title": "Automation, shortcuts and intelligent actions",
+   "feature_count": 37,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "092",
+   "title": "Notifications, focus and digital wellbeing",
+   "feature_count": 35,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "093",
+   "title": "Accessibility and assistive technology",
+   "feature_count": 40,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "094",
+   "title": "Family, parental and organisational controls",
+   "feature_count": 35,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "095",
+   "title": "First-party everyday applications",
+   "feature_count": 53,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "096",
+   "title": "Professional and productivity applications",
+   "feature_count": 38,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "097",
+   "title": "Browser and internet infrastructure",
+   "feature_count": 41,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "098",
+   "title": "Media, graphics and creative frameworks",
+   "feature_count": 36,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "099",
+   "title": "Gaming and entertainment system services",
+   "feature_count": 37,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "100",
+   "title": "Developer environment and engineering tools",
+   "feature_count": 43,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "101",
+   "title": "Virtualisation, containers and isolated workspaces",
+   "feature_count": 32,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "102",
+   "title": "Hardware drivers and device support",
+   "feature_count": 52,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "103",
+   "title": "Cross-device continuity and synchronisation",
+   "feature_count": 36,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "104",
+   "title": "Cloud, local and decentralised system services",
+   "feature_count": 34,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "105",
+   "title": "Enterprise, server and infrastructure administration",
+   "feature_count": 41,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "106",
+   "title": "Mobile, wearable and ambient computing",
+   "feature_count": 35,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "107",
+   "title": "Television, automotive and spatial operating modes",
+   "feature_count": 32,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "108",
+   "title": "Advanced utilities and power-user tools",
+   "feature_count": 39,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "109",
+   "title": "AI-native operating-system capabilities",
+   "feature_count": 40,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "110",
+   "title": "Shared platform frameworks and APIs",
+   "feature_count": 45,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "111",
+   "title": "Internationalisation and regional settings",
+   "feature_count": 26,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "112",
+   "title": "Support, maintenance and system learning",
+   "feature_count": 29,
+   "implementation_status": "Unverified",
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  }
+ ],
+ "innovation_sections": [
+  {
+   "id": "113",
+   "title": "Persistent personal intelligence"
+  },
+  {
+   "id": "114",
+   "title": "Intelligent system configuration"
+  },
+  {
+   "id": "115",
+   "title": "Universal settings portability"
+  },
+  {
+   "id": "116",
+   "title": "Unified computational intelligence"
+  },
+  {
+   "id": "117",
+   "title": "AI-governed self-healing system"
+  },
+  {
+   "id": "118",
+   "title": "Unified personal data ownership"
+  },
+  {
+   "id": "119",
+   "title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "120",
+   "title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "121",
+   "title": "Integrated research operating environment"
+  },
+  {
+   "id": "122",
+   "title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "123",
+   "title": "Sustainable operating system"
+  },
+  {
+   "id": "124",
+   "title": "Continuous technology evolution"
+  },
+  {
+   "id": "125",
+   "title": "Universal device and tool bridge"
+  },
+  {
+   "id": "126",
+   "title": "System-wide evidence and transparency"
+  }
+ ],
+ "innovations": [
+  {
+   "id": "GMR-113-001",
+   "name": "One Genesis identity across all authorised devices",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-002",
+   "name": "Persistent autobiographical memory",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-003",
+   "name": "Continuous autonomous research",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-004",
+   "name": "Individual developmental learning",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-005",
+   "name": "Model-independent identity continuity",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-006",
+   "name": "Genesis Organism/Model/Human integration",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-007",
+   "name": "Persistent Genesis World",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-113-008",
+   "name": "Owner-controlled learning and personality evolution",
+   "reported_status": "Proposed",
+   "section": "113",
+   "section_title": "Persistent personal intelligence"
+  },
+  {
+   "id": "GMR-114-001",
+   "name": "Natural-language configuration with change previews",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-002",
+   "name": "Automatic settings dependency analysis",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-003",
+   "name": "Configuration conflict detection",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-004",
+   "name": "Explain why a setting exists",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-005",
+   "name": "Explain what changing a setting will affect",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-006",
+   "name": "Reversible AI-generated system changes",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-007",
+   "name": "Personalised system configuration recommendations",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-114-008",
+   "name": "Automatic configuration documentation",
+   "reported_status": "Proposed",
+   "section": "114",
+   "section_title": "Intelligent system configuration"
+  },
+  {
+   "id": "GMR-115-001",
+   "name": "Portable encrypted settings profiles",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-002",
+   "name": "Cross-device settings translation",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-003",
+   "name": "Cross-OS preference migration",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-004",
+   "name": "Declarative whole-system configuration",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-005",
+   "name": "Human-readable configuration manifests",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-006",
+   "name": "Complete configuration version history",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-007",
+   "name": "Individual setting rollback",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-115-008",
+   "name": "Shareable privacy-preserving configuration templates",
+   "reported_status": "Proposed",
+   "section": "115",
+   "section_title": "Universal settings portability"
+  },
+  {
+   "id": "GMR-116-001",
+   "name": "Binary/ternary/quantum execution abstraction",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-002",
+   "name": "Photonic accelerator adapters",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-003",
+   "name": "Neuromorphic accelerator adapters",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-004",
+   "name": "Virtual alternative computing architectures",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-005",
+   "name": "Precision-aware workload scheduling",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-006",
+   "name": "Energy-aware model selection",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-007",
+   "name": "Hardware-independent AI task descriptions",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-116-008",
+   "name": "Future computational hardware discovery",
+   "reported_status": "Proposed",
+   "section": "116",
+   "section_title": "Unified computational intelligence"
+  },
+  {
+   "id": "GMR-117-001",
+   "name": "Continuous system health evaluation",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-002",
+   "name": "Failure pattern recognition",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-003",
+   "name": "Automatic diagnostic experiment generation",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-004",
+   "name": "Isolated repair testing",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-005",
+   "name": "Verified repair proposals",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-006",
+   "name": "Authorised automatic repair",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-007",
+   "name": "Rollback on regression",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-117-008",
+   "name": "Permanent failure knowledge registry",
+   "reported_status": "Proposed",
+   "section": "117",
+   "section_title": "AI-governed self-healing system"
+  },
+  {
+   "id": "GMR-118-001",
+   "name": "Personal data broker",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-002",
+   "name": "Per-application data contracts",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-003",
+   "name": "Fine-grained data access receipts",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-004",
+   "name": "Data provenance inspection",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-005",
+   "name": "Cross-service consent dashboard",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-006",
+   "name": "User-owned portable knowledge graph",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-007",
+   "name": "Local-first personal intelligence vault",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-118-008",
+   "name": "Revocable agent data access",
+   "reported_status": "Proposed",
+   "section": "118",
+   "section_title": "Unified personal data ownership"
+  },
+  {
+   "id": "GMR-119-001",
+   "name": "Shared semantic application context",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-002",
+   "name": "Universal object references",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-003",
+   "name": "Cross-application workflow discovery",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-004",
+   "name": "AI-generated application interoperability",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-005",
+   "name": "Reusable skill composition",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-006",
+   "name": "Application capability negotiation",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-007",
+   "name": "Permission-aware contextual actions",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-119-008",
+   "name": "Workflow portability across devices",
+   "reported_status": "Proposed",
+   "section": "119",
+   "section_title": "Intelligent cross-application workflows"
+  },
+  {
+   "id": "GMR-120-001",
+   "name": "Unified simple/advanced/expert interface",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-002",
+   "name": "Device-aware layout generation",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-003",
+   "name": "User-controlled interface adaptation",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-004",
+   "name": "Context-sensitive workspace creation",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-005",
+   "name": "Task-oriented interface composition",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-006",
+   "name": "Accessibility-first dynamic layouts",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-007",
+   "name": "Reversible AI-generated interface customisation",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-120-008",
+   "name": "Portable workspace definitions",
+   "reported_status": "Proposed",
+   "section": "120",
+   "section_title": "Adaptive operating-system interfaces"
+  },
+  {
+   "id": "GMR-121-001",
+   "name": "Permanent scientific knowledge registry",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-002",
+   "name": "Native MAT integration",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-003",
+   "name": "Virtual research laboratories",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-004",
+   "name": "Research discovery engine",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-005",
+   "name": "Experimental workflow automation",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-006",
+   "name": "Evidence-aware scientific assistance",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-007",
+   "name": "Independent experiment verification",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-121-008",
+   "name": "Scientific instrument interoperability",
+   "reported_status": "Proposed",
+   "section": "121",
+   "section_title": "Integrated research operating environment"
+  },
+  {
+   "id": "GMR-122-001",
+   "name": "Shared commerce and education identity",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-002",
+   "name": "Unified marketplace services",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-003",
+   "name": "Shared payment infrastructure",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-004",
+   "name": "Agent-assisted authorised commerce",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-005",
+   "name": "Portable professional credentials",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-006",
+   "name": "Cross-platform achievements",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-007",
+   "name": "Integrated employment and learning pathways",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-122-008",
+   "name": "Creator-owned portable digital assets",
+   "reported_status": "Proposed",
+   "section": "122",
+   "section_title": "Integrated economic and application ecosystem"
+  },
+  {
+   "id": "GMR-123-001",
+   "name": "System-wide energy accounting",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-002",
+   "name": "Energy-per-task measurement",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-003",
+   "name": "Carbon-aware compute scheduling",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-004",
+   "name": "Hardware lifespan recommendations",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-005",
+   "name": "Repairability information",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-006",
+   "name": "Compute efficiency regression detection",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-007",
+   "name": "Adaptive local/cloud energy optimisation",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-123-008",
+   "name": "Device reuse and refurbishment support",
+   "reported_status": "Proposed",
+   "section": "123",
+   "section_title": "Sustainable operating system"
+  },
+  {
+   "id": "GMR-124-001",
+   "name": "Automatic technology discovery",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-002",
+   "name": "Research maturity classification",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-003",
+   "name": "Permanent technology provenance",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-004",
+   "name": "Duplicate research detection",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-005",
+   "name": "Reproducible technology benchmarking",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-006",
+   "name": "Experimental feature quarantine",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-007",
+   "name": "Independent improvement verification",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-124-008",
+   "name": "Approved technology integration pipeline",
+   "reported_status": "Proposed",
+   "section": "124",
+   "section_title": "Continuous technology evolution"
+  },
+  {
+   "id": "GMR-125-001",
+   "name": "Unified device capability descriptions",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-002",
+   "name": "Cross-protocol device interoperability",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-003",
+   "name": "AI-readable hardware interfaces",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-004",
+   "name": "Authorised robotic execution",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-005",
+   "name": "Secure remote worker discovery",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-006",
+   "name": "Cross-device task migration",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-007",
+   "name": "Hardware-independent tool contracts",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-125-008",
+   "name": "Physical and virtual device simulation",
+   "reported_status": "Proposed",
+   "section": "125",
+   "section_title": "Universal device and tool bridge"
+  },
+  {
+   "id": "GMR-126-001",
+   "name": "Every AI action linked to evidence",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-002",
+   "name": "Every configuration change attributable",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-003",
+   "name": "Permanent system decision history",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-004",
+   "name": "Explainable automation",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-005",
+   "name": "Inspectable model routing",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-006",
+   "name": "Transparent compute and financial costs",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-007",
+   "name": "User-verifiable application permissions",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  },
+  {
+   "id": "GMR-126-008",
+   "name": "Independent system integrity verification",
+   "reported_status": "Proposed",
+   "section": "126",
+   "section_title": "System-wide evidence and transparency"
+  }
+ ]
+}

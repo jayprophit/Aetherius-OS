@@ -770,3 +770,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## Audit
 
 - [Master Conversation-to-Repository Audit](docs/audit/README.md) — recovered continuity gaps, BitNet/halving, Quantum OS, 405 GEN inventory summary, 200 EXT candidates, export blocker.
+
+## TODO
+
+- [AI Handoff TODO](TODO_AI_HANDOFF.md) — remaining app/OS/platform build items and known gaps.

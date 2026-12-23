@@ -1,0 +1,55 @@
+schema_version: "1.0.0"
+project:
+  id: aetherius-property
+  name: Aetherius Housing and Construction
+  kind: application
+  domain: apps
+  description: Property listings, tenant applications, maintenance, inspections and construction task tracking (GMR-053).
+  repository: false
+  languages: [typescript]
+toolchain:
+  build_system: node --test
+  package_manager: none
+  requirements:
+    - name: node
+      version: ">=24"
+      required: true
+commands:
+  - name: test
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+  - name: verify
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+dependencies:
+  projects: [aetherius-os, app-kit]
+  external: []
+status:
+  state: PARTIAL
+  last_verified: "2026-12-23"
+  summary: "Domain core implemented with local tests; UI/backend/API adapters pending."
+  evidence:
+    - "2026-12-23: authored domain core + node:test suite (CI validates)"
+known_issues:
+  - id: aetherius-property-001
+    severity: high
+    summary: "Build property search/listing UI, tenant and landlord portals"
+    status: OPEN
+  - id: aetherius-property-002
+    severity: high
+    summary: "Add tenancy contracts, e-signature and compliance workflows"
+    status: OPEN
+  - id: aetherius-property-003
+    severity: high
+    summary: "Connect real property feeds only with approved APIs and licence checks"
+    status: OPEN
+  - id: aetherius-property-004
+    severity: high
+    summary: "Add BIM/IFC/OpenUSD import and construction scheduling"
+    status: OPEN
+  - id: aetherius-property-005
+    severity: high
+    summary: "Add accessibility data and fair-housing/bias review"
+    status: OPEN

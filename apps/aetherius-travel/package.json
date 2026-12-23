@@ -1,0 +1,10 @@
+{
+  "name": "@aetherius/aetherius-travel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Trip itineraries, bookings with idempotency, costs, multi-modal items, cancellation and carbon estimate (GMR-051).",
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}

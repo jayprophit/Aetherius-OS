@@ -1,0 +1,16 @@
+# Aetherius OS — AI handoff TODO list (2026-12-23)
+
+## Built and tested
+- 145+ app slices? See `apps/TODO_APPS.md`; 5 new slices on 2026-12-23: `aetherius-jobs`, `aetherius-events`, `aetherius-travel`, `aetherius-property`, `aetherius-legal` (domain core + tests; CI tests pending).
+- Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
+
+## Not built / next
+- [ ] Build UI + backend/API + persistence adapters for every app slice listed in `apps/TODO_APPS.md` (domain cores are not complete apps).
+- [ ] Implement vertical slices for all 1835 platform features (`docs/audit/MASTER-REGISTRY-EXT-032-072.*`) — currently registered, all Unverified.
+- [ ] Obtain missing individual feature names for OS categories GMR-073–112 (1535 declared, detail rows not supplied); implement OS features (boot/kernel/drivers/settings/security/accessibility etc.).
+- [ ] Build all 112 Aetherius OS innovation entries GMR-113–126 (currently Proposed).
+- [ ] Real local stack activation on Linux/VPS/Crabbox (Docker/Node unavailable on iPad): run `tools/estate_activation.py --live`.
+- [ ] Finish native OS architecture: bootable image, hybrid microkernel, binary/ternary/quantum compute fabric, drivers, filesystem, networking; currently architecture/simulations only.
+- [ ] Wire app slices to shared `platform_services` semantics and App Store distribution/update/signing.
+- [ ] CI currently runs typecheck/test/build/registers/kernel/secret scan; add `npm run test:apps`/`typecheck:apps` job with Node 24 and fix any failures.
+- [ ] Accessibility, security/privacy review, external providers only with approved credentials.
