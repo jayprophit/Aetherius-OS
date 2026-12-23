@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Athena athletics app slice: `apps/aetherius-athena-athletics` with 20 drills from Batches 24–25, safety/tracking fields, search/plan/log core and 4 tests; workflow run `51306170029` passed; images/audio not downloadable and Calisthenics/remaining batches remain uningested.
 - [x] Ingested owner-supplied **Master Aetherius Architecture & Requirements Registry** baseline: layers, deployment profiles, proposed canonical owners, 29 proposed requirement namespaces, lifecycle/evidence fields and owner decisions pending. No numeric IDs allocated; 620/620 remains target, not verified progress.
 - [x] Aetherius app slices for LedgerLands + football-card-game: `apps/aetherius-ledgerlands` (3 tests) and `apps/aetherius-football-card-game` (4 tests); full product source already tracked in `apps/LedgerLands` / `apps/football-card-game`; catalogue 150 directories/142 slices; workflow `51297297893` green.
 - [x] Absorption deletions recorded: 12 legacy repos deleted after safe snapshots/reports verified (404); LedgerLands + football-card-game tracked in apps/ and Architecture of Shadows PDF/EPUB tracked in books/ (commit 410d1a400e49; catalogue + build/todo reports regenerated; workflow 51290553949 passed). See `docs/ABSORPTION-DELETION-RECORD-2026-12-23.md`.
