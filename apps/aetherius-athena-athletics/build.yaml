@@ -1,0 +1,43 @@
+schema_version: "1.0.0"
+project:
+  id: aetherius-athena-athletics
+  name: Aetherius Athena Athletics
+  kind: application
+  domain: apps
+  description: Coaching library and practice logging app slice for Athletics throwing events, hurdles and steeplechase, seeded from Athena Project Requirements Batches 24–25.
+  repository: false
+  languages: [typescript]
+toolchain:
+  build_system: node --test
+  package_manager: none
+  requirements:
+    - name: node
+      version: ">=24"
+      required: true
+commands:
+  - name: test
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+dependencies:
+  projects: [aetherius-os, athena, aetherius-athena-health]
+  external: []
+status:
+  state: PARTIAL
+  last_verified: "2026-12-23"
+  summary: "Domain core implemented and tested with 20 absorbed coaching resources; UI, media playback, sync and further chat batches pending."
+  evidence:
+    - "2026-12-23: node:test suite added; CI validates"
+known_issues:
+  - id: aetherius-athena-athletics-001
+    severity: high
+    summary: "Add UI, audio playback and image loading for the absorbed resource manifest"
+    status: OPEN
+  - id: aetherius-athena-athletics-002
+    severity: high
+    summary: "Absorb remaining batches and Calisthenics conversation once accessible; do not invent missing content"
+    status: OPEN
+  - id: aetherius-athena-athletics-003
+    severity: high
+    summary: "Coach/physio review and qualification workflows; this is not medical advice or a substitute for supervision"
+    status: OPEN

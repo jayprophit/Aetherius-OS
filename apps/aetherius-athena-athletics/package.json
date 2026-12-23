@@ -1,0 +1,10 @@
+{
+  "name": "@aetherius/aetherius-athena-athletics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Athena Athletics coaching app slice: drilling library and safety-aware practice logging absorbed from Athena Project Requirements Batches 24–25.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}
