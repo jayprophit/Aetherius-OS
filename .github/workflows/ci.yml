@@ -82,7 +82,32 @@ jobs:
       - name: Install numpy and pytest
         run: python -m pip install --upgrade pip numpy pytest
 
+      - name: HAL platform preflight (no phantom hardware)
+        working-directory: kernel/compute
+        run: python -m aetherius_kernel.hal
+
       - name: Run kernel compute tests
+        working-directory: kernel/compute
+        run: python -m pytest tests -q
+
+  kernel-arm64-tests:
+    name: kernel tests (arm64)
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install numpy and pytest
+        run: python -m pip install --upgrade pip numpy pytest
+
+      - name: HAL platform preflight (arm64)
+        working-directory: kernel/compute
+        run: python -m aetherius_kernel.hal
+
+      - name: Run kernel compute tests (arm64)
         working-directory: kernel/compute
         run: python -m pytest tests -q
 

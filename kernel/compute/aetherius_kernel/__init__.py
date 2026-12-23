@@ -2,6 +2,7 @@
 
 from .binary import bin_dot, bin_linear, pack_bits, to_pm1
 from .capabilities import capability_report
+from .hal import platform_preflight
 from .dispatch import BinaryKernel, ComputeKernel, QuantumKernel, TernaryKernel
 from .quantum import (
     MAX_SIMULATED_QUBITS,
@@ -29,6 +30,7 @@ __all__ = [
     "bin_linear",
     "capability_report",
     "pack_bits",
+    "platform_preflight",
     "pack_ternary",
     "probs_of",
     "ter_dot",
