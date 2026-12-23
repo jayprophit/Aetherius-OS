@@ -24,14 +24,18 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Regenerate app catalogue
         run: node scripts/generate-app-catalogue.mjs
-      - name: Verify catalogue test
-        run: npx vitest run src/apps/catalogue.test.ts
-      - name: Commit absorbed apps, book and catalogue
+      - name: Regenerate derived build and todo reports
+        run: |
+          REGENERATE_BUILD_REPORT=1 npx vitest run src/programme/buildReport.test.ts
+          REGENERATE_TODO_REPORT=1 npx vitest run src/programme/todoReport.test.ts
+      - name: Verify catalogue, build report and todo report tests
+        run: npx vitest run src/apps/catalogue.test.ts src/programme/buildReport.test.ts src/programme/todoReport.test.ts
+      - name: Commit absorbed apps, book, catalogue and derived reports
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/LedgerLands apps/football-card-game "books/Architecture of Shadows Book" .gitignore src/apps/catalogue.ts
+          git add apps/LedgerLands apps/football-card-game "books/Architecture of Shadows Book" .gitignore src/apps/catalogue.ts docs/BUILD-MANIFEST-REGISTRY.md docs/PROJECT-TODOS.md
           if git diff --cached --quiet; then
             echo "No absorption changes"
             exit 0
