@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-      - name: Import LedgerLands, football-card-game, aetherion-engine and Architecture of Shadows book
+      - name: Import LedgerLands, football-card-game and Architecture of Shadows book
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/import_apps_and_book.py
@@ -31,10 +31,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/LedgerLands apps/football-card-game apps/aetherion-engine "books/Architecture of Shadows Book" .gitignore src/apps/catalogue.ts
+          git add apps/LedgerLands apps/football-card-game "books/Architecture of Shadows Book" .gitignore src/apps/catalogue.ts
           if git diff --cached --quiet; then
             echo "No absorption changes"
             exit 0
           fi
-          git commit -m "feat(absorb): track LedgerLands, football-card-game, aetherion-engine and Architecture of Shadows PDF book"
+          git commit -m "feat(absorb): track LedgerLands, football-card-game and Architecture of Shadows PDF book"
           git push

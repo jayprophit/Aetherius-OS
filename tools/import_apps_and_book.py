@@ -33,7 +33,6 @@ API = "https://api.github.com"
 TARGETS = {
     "LedgerLands": "apps/LedgerLands",
     "football-card-game": "apps/football-card-game",
-    "aetherion-engine": "apps/aetherion-engine",
     "THE-ARCHITECTURE-OF-SHADOWS": "books/Architecture of Shadows Book",
 }
 EXCLUDE_DIRS = {"__pycache__", ".next", "node_modules", "coverage", ".pytest_cache", ".git", ".mypy_cache", ".ruff_cache", "target", "dist"}
