@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 11,
+  "version": 12,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1652,6 +1652,97 @@
         "AC-21"
       ],
       "scope_notes": "Only later portion of chat loaded; Chapters 7–9 + Codex guidance + 73-section handoff reproduced in full; corrections preserved (graph XYZ, CAS off-chain, integer amounts, fiat adapters, no pyramid, one consensus interface); early Python prototypes not production-ready; proposals only."
+    },
+    {
+      "id": "AC-23",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — Brain-inspired AI Architecture (VM / VA / MAIA / QC)",
+      "chat_title": "Brain-inspired AI Architecture",
+      "url": "https://chatgpt.com/g/g-6a99a5861f508191a4d132d9372577e3-genesis/c/67934390-cc94-8006-a585-41b2b0d2407b",
+      "date": "no date stamp shown (absorbed 2026-12-23)",
+      "conversation_doc": "docs/GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_CONVERSATION_2026-12-23.md",
+      "handoff_doc": "docs/GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_CONVERSATION_2026-12-23.md (pointer in other repos)",
+      "aetherius_os_commit": "5503d2b859f9887b64d47c31bfd6f0604696fcee",
+      "genesis_commit": "e326d64396534bf89cf0d49e7e18514b179ad5df",
+      "aetherius_os_handoff_commit": "1ec38737f967b117a5b494bb1f4a50b85737816a",
+      "genesis_handoff_commit": "79f0c438112c42bc8151340e565a780aa90a07f9",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "original brain-scanning/remodelling question",
+        "brain-inspired computing vs neuromorphic computing",
+        "neuromorphic abstraction→software simulator→optional hardware adapter",
+        "WBE pipeline/components and RESEARCH/EXPERIMENTAL classification (not current capability)",
+        "neural reconstruction pipeline/representations",
+        "connectomics data model (Neuron/Axon/Dendrite/Synapse/NeuralPopulation/BrainRegion/Structural+Functional connectivity/TemporalActivity)",
+        "synthetic cognition pipeline vs consciousness claims",
+        "original VM concept + central isolated cognitive runtime diagram",
+        "packet-based communication list + transport abstraction (HTTP…satellite/optical/acoustic/future)",
+        "cross-platform objective + device roles (full node/thin client/interface/sensor/actuator/storage/compute/gateway)",
+        "quantum computing original 20-item list + abstraction layer (simulator first → QPU adapters)",
+        "quantum states/coherence/decoherence/entanglement(no signalling)/uncertainty vs classical probability/tunnelling",
+        "photons/electrons/electromagnetism/QFT/photonics research",
+        "quantum consciousness theoretical/research",
+        "virtual nanomachine technology/entities/responsibilities/clusters/swarm",
+        "controlled virtual nanomachine self-repair pipeline + safeguards (no code rewriting)",
+        "biological nanomachine inspiration (ATP synthase; bio-inspired computing)",
+        "nanomachine simulation adapters (LAMMPS/GROMACS/COMSOL/MATLAB optional)",
+        "neuromorphic+nanomachine interaction",
+        "quantum+nanomachine interaction (legit monitoring/analysis/scheduling, not preventing decoherence)",
+        "distributed computation (swarm decomposition across compute classes)",
+        "separated learning/adaptation/config optimization/architecture search/code modification/deployment",
+        "safe self-improvement pipeline",
+        "original 7-phase roadmap",
+        "framework/tool references (non-mandatory)",
+        "security chain + requirements/zero trust",
+        "Genesis as one unified system (integration mapping)",
+        "possible source tree (conceptual)",
+        "Codex integration workflow (audit→map→design→small change→test→review diff→document→commit)",
+        "Codex audit-before-implementing checklist",
+        "AGENTS.md hierarchy",
+        "scientific classification PRODUCTION/EXPERIMENTAL/RESEARCH/SIMULATION/THEORETICAL/FUTURE-HARDWARE",
+        "today-hardware→adapters→future-hardware principle",
+        "high-level cognitive stack",
+        "modular replaceable interfaces (ICognitiveEngine etc.)",
+        "testing requirements",
+        "documentation requirements",
+        "core user intent",
+        "do-not-lose-long-term-concepts pipeline",
+        "current next action (newer explicit Genesis decision precedence)",
+        "instruction to receiving chat",
+        "staged VM/VA/MAIA/QC integration prompt (operating rules, new domain, classification, first audit task)"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-19",
+        "AC-16",
+        "AC-21",
+        "AC-11",
+        "AC-03",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-20",
+        "AC-12",
+        "AC-17"
+      ],
+      "scope_notes": "Only later portion of chat loaded; staged Codex prompt + 46-section handoff reproduced in full; WBE/quantum consciousness not claimed; classification labels mandatory; referenced project chat not opened; newer explicit Genesis decisions override; proposals only."
     }
   ],
   "mapping_matrix": {
@@ -1673,7 +1764,8 @@
       "AC-19",
       "AC-20",
       "AC-21",
-      "AC-22"
+      "AC-22",
+      "AC-23"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1685,7 +1777,8 @@
       "AC-17",
       "AC-18",
       "AC-21",
-      "AC-22"
+      "AC-22",
+      "AC-23"
     ],
     "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
       "AC-03",
@@ -1703,7 +1796,8 @@
       "AC-19",
       "AC-20",
       "AC-21",
-      "AC-22"
+      "AC-22",
+      "AC-23"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1719,7 +1813,8 @@
       "AC-19",
       "AC-20",
       "AC-21",
-      "AC-22"
+      "AC-22",
+      "AC-23"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1750,11 +1845,14 @@
     ],
     "GENESIS_3D_BLOCKCHAIN_HANDOFF": [
       "AC-22"
+    ],
+    "GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_HANDOFF": [
+      "AC-23"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
