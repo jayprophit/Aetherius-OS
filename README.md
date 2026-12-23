@@ -795,6 +795,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 - `tools/estate_protocols.py` — BIP340/NIP-01, evidence ledger, simulated onion (4 tests)
 - `tools/private_nostr_envelope.py` — secp256k1 ECDH + ChaCha20 + HMAC envelope, not certified NIP-44 (4 tests)
+- `tools/private_message_service.py` — E2E callback-encrypted DM envelopes, simulated relay queue, inbox/read/thread/delete, no plaintext stored (5 tests)
 - `tools/cross_chain_consensus_sim.py` — quorum bridge simulation (4 tests)
 - `tools/resource_fabric.py` — unified resource allocator/accounting (5 tests)
 - `tools/os_kernel_sim.py` — microkernel simulation (5 tests)

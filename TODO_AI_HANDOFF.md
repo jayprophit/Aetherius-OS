@@ -9,6 +9,7 @@
 - [x] Unified Resource Fabric simulation (`tools/resource_fabric.py`, 5 tests): compute/memory/storage/energy/time/budget allocation, capability/permission gates, priority, rollback/accounting.
 - [x] Microkernel/OS mechanism simulation (`tools/os_kernel_sim.py`, 5 tests): capability syscalls, paged memory, IPC, filesystem, scheduler, checkpoint/tamper rejection.
 - [x] Metacognition in Genesis-Model (`metacognition.py`, 5 tests): calibration, abstention, active learning, contradiction detection, reflection/adversarial review.
+- [x] Encrypted private-message service (`tools/private_message_service.py`, 5 tests): ciphertext-only envelopes via injected cipher, simulated relay delivery, inbox/read/thread/delete, no plaintext stored, live=false.
 - [x] Governance/KYC/no-KYC/unrestricted policy engine (6 tests); onboarding payment-only Network ID (5 tests); chain/Nostr router (6 tests); cross-chain consensus sim (4 tests).
 
 ## Not built / next
