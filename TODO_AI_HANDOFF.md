@@ -5,6 +5,8 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Ingested owner-pasted Athena build context: `docs/audit/UNIFIED-ECOSYSTEM-GAP-REGISTER.md/.json` (11 prioritized gaps, canonical owners, engineering order) and `docs/audit/ATHENA-CONVERSATION-INGEST-2026-12-23.md`.
+- [ ] Pinned ChatGPT “Architecture of Shadows Book” chat not retrievable through browser (rows absent from AX snapshot); owner export/open needed for text/images.
 - [x] Kernel HAL preflight (`kernel/compute/aetherius_kernel/hal.py`, 4 tests) with fail-closed no-phantom hardware claims; arm64 CI job `ubuntu-24.04-arm` and Ubuntu kernel/typecheck/build/Pages all green at `4f8a71d`.
 - [x] Four SIMULATED toy simulators in Genesis-Model (8 tests; total 77 foundation tests; CI green at `882abc6`): LIF connectome, STDP, GPE-inspired field, virtual nano swarm.
 - [x] Poietek CI path/CMake/Tauri dependency fixes in progress (see Poietek repo).

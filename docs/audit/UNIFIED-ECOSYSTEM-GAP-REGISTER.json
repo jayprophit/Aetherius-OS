@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-23",
+  "source": "Owner-supplied senior engineering audit conversation (Athena project) + established estate records",
+  "status_note": "Working gap register synthesized from owner-pasted audit; claims are proposals/known gaps, not independent certification. Historical metrics (19/620 mapped, 379 passing tests) are unverified current-state figures and kept as historical only.",
+  "historical_metrics_unverified": {
+    "requirements_mapped": "19/620 (3.06%)",
+    "tests_reported": "379",
+    "verified_completion": "0/620 independently verified"
+  },
+  "canonical_owners": {
+    "os_and_apps": "Aetherius-OS",
+    "orchestration": "Aetherius-One",
+    "transitional_harness": "Pi-Agent",
+    "identity_organism": "Genesis (Organism)",
+    "model": "Genesis-Model",
+    "personality_embodiment": "Genesis-Human",
+    "external_actions_permissions": "Agent-Bridge",
+    "agent_communication": "Hive Mind shared component",
+    "development_interface": "IDE-Workspace",
+    "scientific_materials": "MAT",
+    "music_hardware": "Universal-Bridge",
+    "distribution": "Aetherius-Store"
+  },
+  "engineering_order": [
+    "Recover/reconcile estate inventory and provenance",
+    "Complete Agent-Bridge execution boundary",
+    "Consolidate Pi-Agent into Aetherius One",
+    "Complete browser-accessible IDE",
+    "Integrate Genesis Organism/Model/Human with shared comms",
+    "Demonstrate first integrated authorised release",
+    "Shared application infrastructure",
+    "Expand OS applications",
+    "Native OS distribution and device certification",
+    "Independent research programmes"
+  ],
+  "items": [
+    {
+      "id": "GAP-C1",
+      "severity": "critical",
+      "title": "Overlapping execution/governance authority",
+      "area": "architecture",
+      "recommended_owner": "Agent-Bridge",
+      "status": "open",
+      "action": "Define versioned authority contracts; Agent-Bridge sole execution/approval boundary; Pi-Agent/Aetherius One/Genesis call through it."
+    },
+    {
+      "id": "GAP-C2",
+      "severity": "critical",
+      "title": "No demonstrated complete integrated ecosystem release",
+      "area": "integration",
+      "recommended_owner": "Aetherius-One",
+      "status": "open",
+      "action": "Prove one authorised end-to-end task through OS/ONE/Genesis/Bridge with evidence, verification and recovery."
+    },
+    {
+      "id": "GAP-C3",
+      "severity": "critical",
+      "title": "Requirements completion ambiguity (spec vs code vs tested vs verified)",
+      "area": "evidence",
+      "recommended_owner": "Aetherius-OS",
+      "status": "open",
+      "action": "Maintain per-requirement fields: source ID, acceptance criteria, owner, files, commit SHA, tests, independent verification, integration evidence, limitations."
+    },
+    {
+      "id": "GAP-H1",
+      "severity": "high",
+      "title": "Repository consolidation/absorption incomplete",
+      "area": "estate",
+      "recommended_owner": "Aetherius-OS",
+      "status": "partially_addressed",
+      "action": "Continue absorption with provenance; 12 old repos snapshotted/deleted and 353 forks routed/provenance-ingested; Genesis/Pi-Agent/IDE/hive consolidation remains."
+    },
+    {
+      "id": "GAP-H2",
+      "severity": "high",
+      "title": "Historical Genesis architecture conflict",
+      "area": "genesis",
+      "recommended_owner": "Genesis-Model",
+      "status": "open",
+      "action": "Reconcile canonical Genesis Organism/Model/Human roles and legacy Genesis repo without discarding unique code/research."
+    },
+    {
+      "id": "GAP-H3",
+      "severity": "high",
+      "title": "Mobile-first deployment gap",
+      "area": "platform",
+      "recommended_owner": "Aetherius-OS",
+      "status": "open",
+      "action": "Replace Windows/PowerShell-only setup paths with browser/iPad/Android/desktop parity and test on device."
+    },
+    {
+      "id": "GAP-H4",
+      "severity": "high",
+      "title": "Licensing/dependency compatibility exposure",
+      "area": "legal",
+      "recommended_owner": "Aetherius-OS",
+      "status": "open",
+      "action": "Component-level licence inventory (AGPL/MIT/GPL/CC/proprietary); preserve legacy notices; no blind upstream code vendoring."
+    },
+    {
+      "id": "GAP-H5",
+      "severity": "high",
+      "title": "Security verification gaps (isolation, secrets, devices)",
+      "area": "security",
+      "recommended_owner": "Agent-Bridge",
+      "status": "open",
+      "action": "Threat model, secret scan, sandbox/worker isolation tests, permission tests and independent assessment."
+    },
+    {
+      "id": "GAP-H6",
+      "severity": "high",
+      "title": "Product breadth exceeds functional depth",
+      "area": "apps",
+      "recommended_owner": "Aetherius-OS",
+      "status": "open",
+      "action": "Define acceptance criteria per app; distinguish domain-core tests from UI/backend/persistence/device integration."
+    },
+    {
+      "id": "GAP-M1",
+      "severity": "medium",
+      "title": "Historical conversation/research traceability",
+      "area": "research",
+      "recommended_owner": "Aetherius-OS",
+      "status": "open",
+      "action": "Ingest owner-pasted conversation text/images with provenance; await ChatGPT export for exhaustive coverage."
+    },
+    {
+      "id": "GAP-M2",
+      "severity": "medium",
+      "title": "Owner-gated infrastructure",
+      "area": "operations",
+      "recommended_owner": "owner",
+      "status": "blocked_owner_input",
+      "action": "GPU/CUDA, Supabase/Firebase, KMS/KYC, app signing and live chain/Nostr require owner credentials/approval."
+    }
+  ]
+}
