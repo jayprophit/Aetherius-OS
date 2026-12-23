@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Map and Test Estate workflow `51311191087` success: 17 stdlib test files/90 cases, registry/fork/research validators, kernel pytest, npm typecheck, root Vitest, all app-slice tests; generated `docs/architecture-map/ESTATE-ARCHITECTURE-MAP.md/.json` at commit `14f3f03` (145 apps/63 tools/12 imports/6 registries; 9 unpopulated layers explicit).
 - [x] Estate architecture mapper + full test workflow: scans apps/tools/tests/imports/kernel/registries to 17 layers, writes docs/architecture-map, runs Python stdlib tests, registry/fork/research validation, kernel pytest, typecheck, root Vitest and all app-slice tests. Structural mapping only; uncovered layers explicit.
 - [x] Executable architecture registry crosswalk (`tools/architecture_registry.py`, 5 tests): 17 layers, 9 profiles, 29 proposed namespaces, requirement coverage per namespace/layer and uncovered namespace gating (no phantom completion).
 - [x] Ecosystem governance gates (`tools/ecosystem_governance.py`, 7 tests): L0–L7 requirement records with evidence-required validation, separate completion metrics, canonical single-owner authority registry and fail-closed release gate. Oversight machinery only; not 620/620 implementation.
