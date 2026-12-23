@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-23T03:21:36Z",
+  "project": "Aetherius_One",
+  "fork_count": 1,
+  "provenance_status": "PROVENANCE_INGESTED_NOT_VENDORED",
+  "entries": [
+    {
+      "name": "hello-world-1",
+      "project": "Aetherius_One",
+      "layer": "REFERENCE_AND_LEARNING",
+      "use": "purpose not safe to infer from repository name; upstream verification required",
+      "how": "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination.",
+      "mode": "VERIFY_BEFORE_USE",
+      "fork_url": "https://github.com/jayprophit/hello-world-1",
+      "fork_default_branch": "master",
+      "fork_head_sha": "4ef8da6f810b44d23a126e8e9288ca82fe614d24",
+      "fork_license": null,
+      "parent_full_name": "G1ne/hello-world",
+      "parent_url": "https://github.com/G1ne/hello-world",
+      "parent_owner": "G1ne",
+      "parent_default_branch": "master",
+      "parent_license": null,
+      "parent_archived": false,
+      "source_full_name": "G1ne/hello-world",
+      "source_url": "https://github.com/G1ne/hello-world",
+      "language": null,
+      "size_kb": 2,
+      "fork_pushed_at": "2018-03-15T11:33:21Z",
+      "fork_created_at": "2018-03-15T11:32:48Z",
+      "parent_pushed_at": "2018-03-15T11:35:25Z",
+      "archived": true,
+      "provenance_status": "PROVENANCE_INGESTED_NOT_VENDORED",
+      "upstream_code_imported": false
+    }
+  ]
+}
