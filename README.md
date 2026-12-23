@@ -752,6 +752,8 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 ## Estate maps and inspiration
 
+- [Absorbed legacy repositories](docs/absorbed/INDEX.md) — 12 old repositories safely imported into `legacy-imports/` (6,767 files; secret/cache/log exclusions recorded) with per-repo absorption reports, dedupe report and licence notices.
+- [Legacy import licence notices](legacy-imports/LICENSE-NOTICES.md) — source licences retained; QVA-merged marked reference-only (no licence supplied).
 - [Fork Provenance Index](docs/FORK-PROVENANCE-INDEX.md) — live GitHub API provenance ingestion for all 353 forks (353 other-user upstreams): parent URL/owner, licence, head SHA, sizes; per-project `UPSTREAM-PROVENANCE.json`. Workflow: `.github/workflows/fork-provenance-ingest.yml` + `tools/fork_provenance_ingest.py`. **Provenance ingested; source code not vendored.**
 - [Fork Absorption Map](docs/FORK-ABSORPTION-MAP.md) — every forked repository routed to one project and one layer.
 - [Fork Intake Index](docs/FORK-INTAKE-INDEX.md) — per-project intake manifests (`docs/FORK-INTAKE.md` / `.json`) now live in each of the 11 target project repositories; verified by `tools/verify_fork_intake.py`. See [sync status](docs/FORK-INTAKE-SYNC-STATUS.md): 11/11 direct-pushed (Poietek and Universal-Bridge retried successfully after token scope refresh).

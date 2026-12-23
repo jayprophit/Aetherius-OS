@@ -1,16 +1,15 @@
 {
   "source_repo": "jayprophit/aetherion-engine",
-  "source_commit": "66f4584b67bc34c7cd4a91b6c451fe3a7fd01323",
+  "source_commit": "e9a084afdad3f1d5ef5508efc5003389eabcfde8",
   "source_url": "https://github.com/jayprophit/aetherion-engine",
   "license": "AGPL-3.0",
   "language": null,
   "absorbed_at": "2026-12-23",
   "absorbed_into": "Aetherius-OS",
-  "files": [
-    "AI_ASSISTANCE.md",
-    "DESIGN_SEED.md",
-    "LICENSE",
-    "README.md",
-    "build.yaml"
-  ]
+  "source_snapshot": "legacy-imports/aetherion-engine",
+  "snapshot_manifest": "legacy-imports/aetherion-engine/_ABSORPTION.json",
+  "files_imported": 12,
+  "files_excluded": 0,
+  "bytes_imported": 74290,
+  "status": "ABSORBED_SNAPSHOT_NOT_BUILD_WIRED"
 }

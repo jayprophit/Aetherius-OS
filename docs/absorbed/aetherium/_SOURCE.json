@@ -6,10 +6,10 @@
   "language": "Python",
   "absorbed_at": "2026-12-23",
   "absorbed_into": "Aetherius-OS",
-  "status": "CLAIMED_ABSORBED_VERIFY \u2014 ABSORBED.md + README + LICENSE copied; full code absorption still requires verification",
-  "files": [
-    "ABSORBED.md",
-    "README.md",
-    "LICENSE"
-  ]
+  "source_snapshot": "legacy-imports/aetherium",
+  "snapshot_manifest": "legacy-imports/aetherium/_ABSORPTION.json",
+  "files_imported": 1460,
+  "files_excluded": 79,
+  "bytes_imported": 14200784,
+  "status": "ABSORBED_SNAPSHOT_NOT_BUILD_WIRED"
 }

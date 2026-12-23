@@ -6,10 +6,10 @@
   "language": null,
   "absorbed_at": "2026-12-23",
   "absorbed_into": "Aetherius-OS",
-  "status": "CLAIMED_ABSORBED_VERIFY \u2014 ABSORBED.md + README + LICENSE copied; full code absorption still requires verification",
-  "files": [
-    "ABSORBED.md",
-    "README.md",
-    "LICENSE"
-  ]
+  "source_snapshot": "legacy-imports/Quantum-OS",
+  "snapshot_manifest": "legacy-imports/Quantum-OS/_ABSORPTION.json",
+  "files_imported": 164,
+  "files_excluded": 0,
+  "bytes_imported": 624172,
+  "status": "ABSORBED_SNAPSHOT_NOT_BUILD_WIRED"
 }
