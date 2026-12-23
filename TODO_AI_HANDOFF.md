@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Linux ecosystem reference baseline (`tools/linux_ecosystem_baseline.py`, 5 tests): 50 inventory sections mapped to layers/namespaces/owners, 19 distro categories, 12 architectural domains, 22 research registries, EXT-001–EXT-070; reference/partial/proposed statuses and L0 release-gate block.
 - [x] Microsoft ecosystem reference baseline (`tools/microsoft_ecosystem_baseline.py`, 5 tests): 40 inventory sections, 29 platforms, 50 beyond-Microsoft EXT proposals, 58 proposed prefixes; mapped to layers/namespaces/owners with reference/partial/proposed statuses; seeded governance test blocks release.
 - [x] Apple ecosystem reference baseline (`tools/apple_ecosystem_baseline.py`, 5 tests): 29 inventory sections, 11 platforms, 147 source app rows across 7 groups mapped to architecture layers/namespaces/owners; seeded governance test blocks release; explicitly baseline only, no parity claim.
 - [x] Map and Test Estate workflow `51311191087` success: 17 stdlib test files/90 cases, registry/fork/research validators, kernel pytest, npm typecheck, root Vitest, all app-slice tests; generated `docs/architecture-map/ESTATE-ARCHITECTURE-MAP.md/.json` at commit `14f3f03` (145 apps/63 tools/12 imports/6 registries; 9 unpopulated layers explicit).
