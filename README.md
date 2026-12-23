@@ -778,3 +778,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## Blockchain end goal
 
 - [Cross-Chain Consensus End Goal](docs/CROSS_CHAIN_CONSENSUS_GOAL.md) — owner ordos.io-inspired end goal; simulation built, live chains remain owner-gated.
+
+## Data policy
+
+- [Decentralised Data Policy](docs/DECENTRALISED_DATA_POLICY.md) — all persistent data is on-chain or on Nostr (encrypted for private); no central app DB.
