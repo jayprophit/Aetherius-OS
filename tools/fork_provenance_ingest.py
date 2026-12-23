@@ -8,6 +8,7 @@ GitHub API and the existing canonical assignment map.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import os
 import time
@@ -63,11 +64,22 @@ def api_get(path: str, retries: int = 3) -> Any:
 def main() -> int:
     assignment = json.loads((DOCS / "FORK-ABSORPTION-MAP.json").read_text())
     by_name = {f["name"]: f for f in assignment["forks"]}
+    def fetch_one(name: str) -> tuple[str, dict[str, Any] | None, dict[str, Any] | None]:
+        detail = api_get(f"/repos/jayprophit/{name}")
+        if not detail or not detail.get("fork"):
+            return name, None, None
+        branch = detail.get("default_branch") or "main"
+        commit = api_get(f"/repos/jayprophit/{name}/commits/{branch}")
+        return name, detail, commit
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = list(pool.map(fetch_one, sorted(by_name)))
+
     entries: list[dict[str, Any]] = []
     missing_live: list[str] = []
+    new_live: list[str] = []
     live_forks: dict[str, dict[str, Any]] = {}
-    for name in sorted(by_name):
-        detail = api_get(f"/repos/jayprophit/{name}")
+    for name, detail, commit in fetched:
         if not detail or not detail.get("fork"):
             missing_live.append(name)
             continue
@@ -76,7 +88,6 @@ def main() -> int:
         parent = detail.get("parent") or {}
         source = detail.get("source") or parent
         branch = detail.get("default_branch") or base.get("default_branch") or "main"
-        commit = api_get(f"/repos/jayprophit/{name}/commits/{branch}")
         sha = (commit or {}).get("sha")
         maprow = by_name.get(name, {})
         entries.append({
