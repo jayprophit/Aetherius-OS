@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Aetherius app slices for LedgerLands + football-card-game: `apps/aetherius-ledgerlands` (3 tests) and `apps/aetherius-football-card-game` (4 tests); full product source already tracked in `apps/LedgerLands` / `apps/football-card-game`; catalogue 150 directories/142 slices; workflow `51297297893` green.
 - [x] Absorption deletions recorded: 12 legacy repos deleted after safe snapshots/reports verified (404); LedgerLands + football-card-game tracked in apps/ and Architecture of Shadows PDF/EPUB tracked in books/ (commit 410d1a400e49; catalogue + build/todo reports regenerated; workflow 51290553949 passed). See `docs/ABSORPTION-DELETION-RECORD-2026-12-23.md`.
 - [x] Legacy absorption snapshot: 12 old repositories safely imported to `legacy-imports/<repo>/` (6,767 files, 508 exact duplicate-content groups catalogued; env/cache/private/secret-shaped files excluded). Per-repo `docs/absorbed/<repo>/ABSORPTION-REPORT.md`, dedupe report, licence notices and QVA reference-only note added. Source commits/SHAs pinned; not wired into builds.
 - [x] Token refresh retry: all 12 previously token-blocked legacy repos received shared data/governance/onboarding/comms/mesh/smart-network/AI-protocol policies; Poietek and Universal-Bridge fork intake/provenance manifests pushed (11/11 target project repos synced). See `docs/LEGACY-REPO-POLICY-SYNC-2026-12-23.md` and `docs/FORK-INTAKE-SYNC-STATUS.md`.
