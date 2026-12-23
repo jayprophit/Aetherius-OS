@@ -95,3 +95,9 @@ Verification: **84/84 staged files** across all 21 active first-party repositori
 - Built: hash-chained persistent identity versions/migration/tamper detection/personality drift; SQLite L0–L7 memory with gated promotions/bitemporal/conflict resolution/user delete; lossless binary/ternary/4-bit/pattern codecs with measured overhead (ternary base-3 1.6028 b/w incl. header; pattern codec 2.288 b/w on random synthetic, <1.5 on repetitive), organism homeostasis/circadian/immune simulation, specialist auction/consensus/deadlock/arbitration, persistent 2D world checkpoint/replay/counterfactual, ATSM multi-language bridge.
 - Docs: Genesis-Model docs/FOUNDATION-MODULES.md maps each module to GMR audit entries and explicitly lists what is still not built.
 - Not claimed: production model weights/CUDA, native audio/speech/video, vector/GraphRAG memory, real quantum/neuromorphic/photonic execution, 3D world physics, autonomous workforce, complete 1187-entry implementation.
+## Application/platform registry extension + shared services (2026-12-23)
+
+- Registered **1835 platform features** in 41 categories (GMR-032-001..GMR-072-035), combined with base registry: **3022 unique entries**. All extension entries retain reported `Unverified`; no platform claimed complete.
+- `tools/audit_registry.py` validates 200 EXT + 1187 base + 1835 platform + 3022 combined, unique IDs/contiguous sections/status enums → **0 problems**.
+- Built `Genesis-Model/genesis_model/platform_services.py` shared substrate (permissions, tenant storage, events, search, practice double-entry payments, consent notifications, scheduling, marketplace checkout) — **7 local tests passed**; total foundation suite **45 tests passed**.
+- Still not built: full 1835 per-platform feature implementations, real payments/trading, production frontend/backend/DB/API per platform, external integrations and independent verification.

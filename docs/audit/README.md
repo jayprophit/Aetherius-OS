@@ -118,3 +118,12 @@ The owner-provided **GENESIS & AETHERIUS UNIFIED MASTER REGISTRY v1.0** has been
 - Report-status counts: **New candidate 651 · Unverified 196 · Partial 132 · Research 116 · Implemented 64 · Missing 28**.
 - Every entry keeps `reported_status` as **audit-reported**, not independently verified; section owner preserved.
 - These GMR IDs are a new unified audit registry; existing canonical Aetherius ONE IDs remain untouched/not replaced.
+
+## Application & platform registry extension GMR-032–GMR-072 captured (2026-12-23)
+
+- Files: `MASTER-REGISTRY-EXT-032-072.yaml` / `.json`; combined `MASTER-REGISTRY-v1.1.json`.
+- **1835 unique feature entries** across **41 platform categories** (`GMR-032-001` … `GMR-072-035`), contiguous sections with no gaps/duplicates.
+- All 1835 extension entries retain `reported_status: Unverified` from the supplied audit; platform-level status is also preserved.
+- Combined registry v1.1: **3022 unique entries** = 1187 (GMR-001–031) + 1835 (GMR-032–072).
+- Extension covers e-commerce, e-learning, social, employment, events, gaming, gamification, publishing/media, creative/Poietek, finance/trading, payments/DeFi, business/Polsia, productivity, communication, Aetherius Store, Craft Anything/builders, health, fitness, travel, maps, housing/construction, engineering/manufacturing, science/MAT, agriculture, energy, smart homes/IoT, government, legal, personal life/Genesis assistant, family/safeguarding, accessibility, decentralised/immersive web, OS apps, shared identity/data services, search/recommendations, advertising/creator economy, logistics, trust/safety, cross-device/ambient computing and emerging technologies.
+- **Implementation honesty:** this pass **registers** all 1835 features; it does **not** claim all 1835 are built. Building requires the per-platform vertical slices (requirements → architecture → frontend/backend/DB/API/security/privacy/tests/verification) listed in the supplied standards.

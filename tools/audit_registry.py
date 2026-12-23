@@ -55,8 +55,44 @@ def main() -> int:
         for sec, nums in sections.items():
             if sorted(nums) != list(range(1, max(nums) + 1)):
                 problems.append(f"GMR section {sec} has gaps/duplicates")
+    ext_path = ROOT / "docs/audit/MASTER-REGISTRY-EXT-032-072.json"
+    ext_n = 0
+    if not ext_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-EXT-032-072.json")
+    else:
+        ed = json.loads(ext_path.read_text(encoding="utf-8"))
+        eitems = ed.get("items", [])
+        ext_n = len(eitems)
+        if ext_n != 1835 or ed.get("entries") != 1835:
+            problems.append(f"expected 1835 extension entries, got {ext_n}")
+        if len({x["id"] for x in eitems}) != ext_n:
+            problems.append("duplicate extension GMR ids")
+        esecs = collections.defaultdict(list)
+        for x in eitems:
+            if x.get("reported_status") not in allowed:
+                problems.append("unknown extension status for " + x.get("id", "?"))
+            if not x.get("id", "").startswith("GMR-0"):
+                problems.append("bad extension id " + x.get("id", "?"))
+            esecs[x["section"]].append(int(x["id"].rsplit("-", 1)[1]))
+        if len(esecs) != 41:
+            problems.append(f"expected 41 extension sections, got {len(esecs)}")
+        for sec, nums in esecs.items():
+            if sorted(nums) != list(range(1, max(nums) + 1)):
+                problems.append(f"extension section {sec} has gaps/duplicates")
+    comb_path = ROOT / "docs/audit/MASTER-REGISTRY-v1.1.json"
+    comb_n = 0
+    if not comb_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-v1.1.json")
+    else:
+        cd = json.loads(comb_path.read_text(encoding="utf-8"))
+        comb_n = len(cd.get("items", []))
+        if comb_n != gmr + ext_n or cd.get("entries") != comb_n:
+            problems.append(f"combined registry mismatch: {comb_n} vs {gmr}+{ext_n}")
+        if len({x["id"] for x in cd.get("items", [])}) != comb_n:
+            problems.append("duplicate combined GMR ids")
     print(json.dumps({"mode": "audit-registry", "ext_candidates": len(ids),
-                      "gmr_entries": gmr, "problems": problems}, indent=1))
+                      "gmr_entries": gmr, "platform_entries": ext_n,
+                      "combined_entries": comb_n, "problems": problems}, indent=1))
     return 1 if problems else 0
 if __name__ == "__main__":
     raise SystemExit(main())
