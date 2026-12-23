@@ -793,6 +793,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 ## Implemented tools
 
+- `tools/communication_service.py` — E2E-encrypted messaging, attachments, groups, call signalling and media frames over simulated WiFi/Bluetooth/cellular/satellite/internet-relay/mesh transports with offline queue/fallback (8 tests; transports simulated, crypto local not audited, not certified NIP-44)
 - `tools/estate_protocols.py` — BIP340/NIP-01, evidence ledger, simulated onion (4 tests)
 - `tools/private_nostr_envelope.py` — secp256k1 ECDH + ChaCha20 + HMAC envelope, not certified NIP-44 (4 tests)
 - `tools/private_message_service.py` — E2E callback-encrypted DM envelopes, simulated relay queue, inbox/read/thread/delete, no plaintext stored (5 tests)

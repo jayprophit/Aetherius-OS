@@ -73,6 +73,25 @@ def _shared_x(priv_a: int, priv_b: int) -> bytes:
     return pt[0].to_bytes(32, "big")
 
 
+def public_key(private_key: int) -> tuple[int, int]:
+    """Return the secp256k1 public point for a private key (in-memory tuple)."""
+    if not 1 <= private_key < N:
+        raise ValueError("private key out of range")
+    pt = _pt_mul(private_key)
+    if pt is None:
+        raise ValueError("invalid public key")
+    return pt
+
+
+def _shared_x_with_public(priv: int, pub: tuple[int, int]) -> bytes:
+    if not isinstance(pub, tuple) or len(pub) != 2 or not all(isinstance(c, int) for c in pub):
+        raise ValueError("invalid public key point")
+    pt = _pt_mul(priv, pub)
+    if pt is None:
+        raise ValueError("invalid shared point")
+    return pt[0].to_bytes(32, "big")
+
+
 def _derive_keys(shared: bytes, nonce: bytes) -> tuple[bytes, bytes]:
     material = hashlib.sha256(VERSION.encode() + b"|" + shared + b"|" + nonce).digest()
     enc = hashlib.sha256(material + b"|enc").digest()
@@ -82,10 +101,18 @@ def _derive_keys(shared: bytes, nonce: bytes) -> tuple[bytes, bytes]:
 
 def encrypt(private_key: int, recipient_private_key: int, plaintext: bytes, nonce: bytes | None = None) -> str:
     """Local test helper: both private keys supplied by caller; neither is stored."""
+    return encrypt_to_public(private_key, public_key(recipient_private_key), plaintext, nonce)
+
+
+def encrypt_to_public(private_key: int, recipient_public_key: tuple[int, int], plaintext: bytes,
+                      nonce: bytes | None = None) -> str:
+    """Encrypt to a recipient public key; only ciphertext + nonce + MAC leave this call."""
     nonce = nonce or os.urandom(12)
     if len(nonce) != 12:
         raise ValueError("nonce must be 12 bytes")
-    shared = _shared_x(private_key, recipient_private_key)
+    if not 1 <= private_key < N:
+        raise ValueError("private key out of range")
+    shared = _shared_x_with_public(private_key, recipient_public_key)
     enc_key, mac_key = _derive_keys(shared, nonce)
     ct = chacha20_xor(enc_key, nonce, plaintext)
     tag = hmac.new(mac_key, VERSION.encode() + b"|" + nonce + ct, hashlib.sha256).digest()
@@ -94,6 +121,11 @@ def encrypt(private_key: int, recipient_private_key: int, plaintext: bytes, nonc
 
 
 def decrypt(private_key: int, sender_private_key: int, envelope: str) -> bytes:
+    """Local test helper mirroring encrypt()."""
+    return decrypt_from_public(private_key, public_key(sender_private_key), envelope)
+
+
+def decrypt_from_public(private_key: int, sender_public_key: tuple[int, int], envelope: str) -> bytes:
     raw = base64.b64decode(envelope.encode("ascii"), validate=True)
     prefix = VERSION.encode() + b"|"
     if not raw.startswith(prefix) or len(raw) < len(prefix) + 12 + 32:
@@ -101,7 +133,9 @@ def decrypt(private_key: int, sender_private_key: int, envelope: str) -> bytes:
     rest = raw[len(prefix):]
     nonce, ct_tag = rest[:12], rest[12:]
     ct, tag = ct_tag[:-32], ct_tag[-32:]
-    shared = _shared_x(private_key, sender_private_key)
+    if not 1 <= private_key < N:
+        raise ValueError("private key out of range")
+    shared = _shared_x_with_public(private_key, sender_public_key)
     enc_key, mac_key = _derive_keys(shared, nonce)
     expected = hmac.new(mac_key, VERSION.encode() + b"|" + nonce + ct, hashlib.sha256).digest()
     if not hmac.compare_digest(tag, expected):
@@ -117,4 +151,5 @@ def decrypt_json(private_key: int, sender_private_key: int, envelope: str) -> di
     return json.loads(decrypt(private_key, sender_private_key, envelope).decode())
 
 
-__all__ = ["NIP44_COMPATIBLE", "VERSION", "chacha20_xor", "encrypt", "decrypt", "encrypt_json", "decrypt_json"]
+__all__ = ["NIP44_COMPATIBLE", "VERSION", "chacha20_xor", "public_key", "encrypt_to_public", "decrypt_from_public",
+           "encrypt", "decrypt", "encrypt_json", "decrypt_json"]
