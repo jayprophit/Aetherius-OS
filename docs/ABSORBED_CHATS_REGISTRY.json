@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 6,
+  "version": 7,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1175,6 +1175,131 @@
         "AC-15"
       ],
       "scope_notes": "Only later portion of chat loaded; compiled handoff §1–68 + protocol sections 81–100 reproduced in full; most acronyms are proposed labels not standards; verification pass is the required next step; proposals only."
+    },
+    {
+      "id": "AC-18",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — Universal Search Engine + AI Research Assistant (Blockchain/ZKP research)",
+      "chat_title": "Custom Search Engine Guide",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/6782835b-50d0-8006-9ce8-2c357fbf996a",
+      "date": "2025-01-24 (overview); handoff date not shown",
+      "conversation_doc": "docs/GENESIS_UNIVERSAL_SEARCH_ENGINE_CONVERSATION_2025-01-24.md",
+      "handoff_doc": "docs/GENESIS_UNIVERSAL_SEARCH_ENGINE_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_UNIVERSAL_SEARCH_ENGINE_CONVERSATION_2025-01-24.md (pointer in other repos)",
+      "aetherius_os_commit": "5e97722cf5b019f4f917be0c7e6839a15fedccf5",
+      "genesis_commit": "f77bff04448c065c2bdd0a3bebd09ae244a8cd9e",
+      "aetherius_os_handoff_commit": "bac9788f457922b7f2becd2e97205ea2c14df169",
+      "genesis_handoff_commit": "6c67c543d19e188025e0b8c5d52f3a8de3ae5adf",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "universal search engine + AI research assistant",
+        "federated + metasearch + independent-index hybrid",
+        "provenance retention per result (source, original database, content type, confidence, evidence type)",
+        "extensible result types (docs, books, papers, patents, code, CAD formats, media, maps, government/archaeology)",
+        "legitimate access research for major engines (API/RSS/licence/no-scraping assumptions)",
+        "SearXNG/YaCy/MetaGer reference architectures",
+        "decentralised search + reward design separate from relevance",
+        "privacy modes + user history control",
+        "academic/scientific connectors (PubMed, Crossref, OpenAlex, Semantic Scholar, arXiv, DOAJ, CORE, Europe PMC, NASA ADS, etc.)",
+        "books/libraries respecting copyright",
+        "patent search (family/prior-art graphs; patent ≠ proof)",
+        "code/software search (licences, filters)",
+        "CAD/3D/engineering search (formats, filters, 3D preview)",
+        "blueprints/schematics (conceptual vs certified)",
+        "media search + licences",
+        "biology/medical search with evidence levels",
+        "chemistry/materials properties",
+        "food/nutrition taxonomy (FoodData Central)",
+        "alkaline-food correction (pH/PRAL vs claims)",
+        "fitness/exercise database",
+        "natural vs synthetic comparison engine",
+        "species/life taxonomy",
+        "prehistory",
+        "ancient history",
+        "archaeology",
+        "historical/modern maps + layers",
+        "geospatial search (privacy respect)",
+        "Arctic/North Pole",
+        "Antarctica/South Pole (primary records + modern science)",
+        "Hollow Earth/Agartha & beyond-the-ice-wall evidence classification",
+        "cryptozoology (claims vs zoological evidence)",
+        "government archives fields (agency/document/date/classification etc.)",
+        "redacted document cataloguing + Redaction Evolution (detect not defeat)",
+        "declassified search filters",
+        "deep web legitimate content",
+        "isolated Tor gateway pipeline",
+        "configurable web layers L0–L8+ (not folklore as fact)",
+        "legal torrents only",
+        "AI assistant tool integration + query router pipeline",
+        "search modes navigation",
+        "universal Result schema",
+        "duplicate detection (canonical URL, SHA-256, SimHash, MinHash, embeddings, fingerprints)",
+        "multi-factor ranking (reliability separate from popularity)",
+        "evidence graph",
+        "epistemic labels (FACT…CONSPIRACY CLAIM/FICTION/AI INFERENCE)",
+        "pros/cons comparison engine",
+        "provenance card",
+        "optional blockchain layer (off-chain bulk; on-chain hashes/checkpoints/attestations/rewards/governance)",
+        "Bitcoin reference architecture (no clone-and-rename)",
+        "proposed search opcodes",
+        "consensus research + maturity caveats",
+        "layered search-network consensus direction benchmarked vs existing chains",
+        "real ZKP systems (SNARK/STARK/Bulletproofs/Plonk/Halo)",
+        "modern encryption choices + no hard-coded keys",
+        "private query router (queries not on public chain)",
+        "security program + Tor/deep-web isolation",
+        "storage stack (PostgreSQL/OpenSearch/Redis/S3/pgvector/Neo4j/IPFS)",
+        "modular crawler connectors interface",
+        "API endpoint list",
+        "universal_search tool schema",
+        "frontend (React/Next.js/TS/PWA) interfaces",
+        "result UX example",
+        "AI research mode pipeline",
+        "personal search separated",
+        "offline search",
+        "distributed specialist nodes",
+        "reward contributions not query volume",
+        "quality metadata per source",
+        "content rights taxonomy",
+        "future capabilities extension points",
+        "natural-language multi-source query",
+        "multimodal search",
+        "knowledge graph entities/relationships",
+        "historical versioning",
+        "Past/Present/Future categories",
+        "corrections §76",
+        "development phases 1–10",
+        "monorepo structure universal-search/",
+        "final vision & central principle",
+        "next-chat instruction (§80)"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-11",
+        "AC-17",
+        "AC-08",
+        "AC-03",
+        "AC-13",
+        "AC-14",
+        "AC-15"
+      ],
+      "scope_notes": "Only later portion of chat loaded; earlier 'Zero knowledge' phrasing interpreted correctly as ZKPs; corrections §76 preserved (AES≠ZKP, bulk data off-chain, don't defeat legitimate redactions, deep≠dark web, patent≠proof, Proof-of-X maturity); proposals only."
     }
   ],
   "mapping_matrix": {
@@ -1191,7 +1316,8 @@
       "AC-14",
       "AC-15",
       "AC-16",
-      "AC-17"
+      "AC-17",
+      "AC-18"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1200,7 +1326,8 @@
       "AC-12",
       "AC-13",
       "AC-16",
-      "AC-17"
+      "AC-17",
+      "AC-18"
     ],
     "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
       "AC-03",
@@ -1213,7 +1340,8 @@
       "AC-14",
       "AC-15",
       "AC-16",
-      "AC-17"
+      "AC-17",
+      "AC-18"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1224,7 +1352,8 @@
       "AC-14",
       "AC-15",
       "AC-16",
-      "AC-17"
+      "AC-17",
+      "AC-18"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1240,11 +1369,14 @@
     ],
     "GENESIS_AI_PROTOCOL_ECOSYSTEM_HANDOFF": [
       "AC-17"
+    ],
+    "GENESIS_UNIVERSAL_SEARCH_ENGINE_HANDOFF": [
+      "AC-18"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
