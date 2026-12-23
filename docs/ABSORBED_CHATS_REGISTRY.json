@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 9,
+  "version": 10,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1426,6 +1426,113 @@
         "AC-14"
       ],
       "scope_notes": "Only later portion of chat loaded; compiled 13-section handoff and both prompts reproduced in full; Asimov laws are fictional literary concepts; overlaps AC-15/AC-12 to reconcile; proposals only."
+    },
+    {
+      "id": "AC-21",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — Virtual Machine Components Design / Genesis Virtual Computational Fabric",
+      "chat_title": "Virtual machine components design",
+      "url": "https://chatgpt.com/g/g-6a99a5861f508191a4d132d9372577e3-genesis/c/6918b395-6d64-832a-a85f-4381840b01d6",
+      "date": "2026-09-17 (handoff date)",
+      "conversation_doc": "docs/GENESIS_VIRTUAL_COMPUTATIONAL_FABRIC_CONVERSATION_2026-09-17.md",
+      "handoff_doc": "docs/GENESIS_VIRTUAL_COMPUTATIONAL_FABRIC_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_VIRTUAL_COMPUTATIONAL_FABRIC_CONVERSATION_2026-09-17.md (pointer in other repos)",
+      "aetherius_os_commit": "58c0e4f7cbe1ef0f52041bb439704b6796c97edf",
+      "genesis_commit": "049f9ba8151a8984736fd70fa29ecfad3a1da72e",
+      "aetherius_os_handoff_commit": "ac39bf5b94c614cb9c652632620b448e57265d2d",
+      "genesis_handoff_commit": "e640dd90a5241d5a9ae68634c3ffceb4647c2dfa",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "Genesis Virtual Computational Fabric (GVCF)",
+        "initial ZKP/quantum-encryption note (corrected elsewhere: post-quantum vs quantum cryptography; ZKP where appropriate)",
+        "Codex local workspace guidance + AGENTS.md + sandbox/approval controls",
+        "10-phase Codex instruction (repo discovery → GVCF → hybrid computation → nested → AI orchestration → local/edge/cloud → hardware bridge → security → operations → output/Phase 1 only)",
+        "virtual computer from interchangeable components (CPU/GPU/RAM/storage/network/binary/ternary/quantum/AI accelerators/NPUs/TPUs/experimental/time-crystal/nanocomputing/security/blockchain/I/O/sensor/robotics)",
+        "visual drag/drop 2D→3D frontend over machine-readable compute graph (typed ports/slots/compatibility; component registry fields)",
+        "abstraction types (ComponentDefinition/Instance/Version/Port/Capability/Constraint/Connection/Asset/Telemetry/Benchmark/Backend; ComputeGraph; Workload; Scheduler; ExecutionPlan; Telemetry; DigitalTwin; Simulator; Emulator; PhysicalBackend; RemoteBackend)",
+        "hardware information discovery from legitimate public sources with provenance",
+        "digital twin vs simulator vs emulator vs software vs physical vs remote backends (simulated GPU/QPU ≠ physical capability)",
+        "binary/ternary/quantum computational systems + accelerator fabric",
+        "compute orchestrator + workload router criteria",
+        "device adaptation (desktop → wearables → future)",
+        "local/edge/cloud hierarchy (baby AI ↔ mother AI)",
+        "offline-first + synchronisation requirements",
+        "portable personal AI on removable storage + personal AI roles/control",
+        "identity model (User ID/AI ID/System OS ID → Genesis Network Identity via crypto)",
+        "KYC via encrypted vault/verified credential/commitment; no raw ID/biometrics on public chain",
+        "user data ownership",
+        "blockchain (off-chain bulk; on-chain hashes/Merkle roots/commitments/signatures/checkpoints/provenance refs)",
+        "recovery architecture",
+        "ZKP term correction",
+        "post-quantum vs quantum cryptography",
+        "zero-trust security layers",
+        "nested technology/quotas/depth limits/lifecycle/isolation/accounting/permissions",
+        "central AI orchestrator diagram",
+        "hive mind + individual minds (agent roles, virtual employees)",
+        "self-managing Genesis lifecycle pipeline",
+        "self-awareness terminology vs consciousness claims",
+        "operations (DevOps/MLOps/AIOps/CodeOps/observability/CI-CD/rollback)",
+        "virtual nanotechnology/nanobrain research-only",
+        "virtual time crystals research-only",
+        "game/simulation engine (original/licensed, subsystems)",
+        "infinite/procedural worlds",
+        "real↔virtual research loop with validation",
+        "CAD/creative environment",
+        "natural design input",
+        "AI generative design",
+        "design→manufacturing pipeline",
+        "robotic arm/fabrication safety",
+        "hardware bridge adapters",
+        "universal platform adapters",
+        "Basic/Advanced UI modes",
+        "global accessibility",
+        "education",
+        "job platform",
+        "professional assistance",
+        "e-commerce",
+        "research sources + evidence classification (VERIFIED…UNVERIFIED)",
+        "AI+internet",
+        "training data tracking fields",
+        "internal-first architecture",
+        "dependency hygiene",
+        "MVP principle scope list",
+        "AI development workforce + review gates",
+        "existing Genesis repo workflow",
+        "Codex repo-scoped + reconnaissance-first rule",
+        "feature status system (EXISTS/PARTIAL/MISSING/REFACTOR/EXPERIMENTAL/RESEARCH/FUTURE)",
+        "GVCF proposed name",
+        "high-level architecture layer diagram",
+        "architectural principles to preserve",
+        "next-chat instruction (one integrated project; formal specs; MVP; controlled Codex prompts; simulation/speculation distinguished)"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-16",
+        "AC-11",
+        "AC-08",
+        "AC-03",
+        "AC-13",
+        "AC-14",
+        "AC-19",
+        "AC-20"
+      ],
+      "scope_notes": "Only later portion of chat loaded; 65-section inheritance handoff + 10-phase Codex instruction reproduced in full; simulation/twin/emulation not physical capability; no raw IDs on public chain; proposal only."
     }
   ],
   "mapping_matrix": {
@@ -1445,7 +1552,8 @@
       "AC-17",
       "AC-18",
       "AC-19",
-      "AC-20"
+      "AC-20",
+      "AC-21"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1455,7 +1563,8 @@
       "AC-13",
       "AC-16",
       "AC-17",
-      "AC-18"
+      "AC-18",
+      "AC-21"
     ],
     "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
       "AC-03",
@@ -1471,7 +1580,8 @@
       "AC-17",
       "AC-18",
       "AC-19",
-      "AC-20"
+      "AC-20",
+      "AC-21"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1485,7 +1595,8 @@
       "AC-17",
       "AC-18",
       "AC-19",
-      "AC-20"
+      "AC-20",
+      "AC-21"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1510,11 +1621,14 @@
     ],
     "GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_HANDOFF": [
       "AC-20"
+    ],
+    "GENESIS_VIRTUAL_COMPUTATIONAL_FABRIC_HANDOFF": [
+      "AC-21"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
