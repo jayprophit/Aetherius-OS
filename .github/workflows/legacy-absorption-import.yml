@@ -1,0 +1,30 @@
+name: Legacy Repo Absorption Import
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Safely import legacy repositories into Aetherius-OS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/import_legacy_repos.py
+      - name: Commit legacy-imports snapshots and manifests
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add legacy-imports
+          if git diff --cached --quiet; then
+            echo "No legacy import changes"
+            exit 0
+          fi
+          git commit -m "chore(absorb): safely import 12 legacy repositories for absorption"
+          git push
