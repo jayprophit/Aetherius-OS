@@ -1,0 +1,2062 @@
+{
+  "generated_at": "2026-12-23T10:38:27Z",
+  "scope": "STRUCTURAL_MAPPING_ONLY_NOT_FEATURE_COMPLETION",
+  "totals": {
+    "apps": 145,
+    "tools": 63,
+    "legacy_imports": 12,
+    "python_test_files": 17,
+    "python_test_cases": 90,
+    "kernel_test_files": 5,
+    "kernel_test_cases": 32,
+    "registries": 6
+  },
+  "layers": {
+    "physical_and_virtual_hardware": {
+      "components": 12,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "firmware_boot_installation": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "kernel": {
+      "components": 9,
+      "test_files": 6,
+      "test_cases": 37
+    },
+    "hardware_abstraction": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "virtualisation_compatibility": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "universal_runtime": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "system_services": {
+      "components": 49,
+      "test_files": 7,
+      "test_cases": 51
+    },
+    "data_and_storage": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "networking_and_distributed_computing": {
+      "components": 6,
+      "test_files": 6,
+      "test_cases": 30
+    },
+    "security_privacy_sovereignty": {
+      "components": 9,
+      "test_files": 6,
+      "test_cases": 30
+    },
+    "aetherius_one_ai_intelligence": {
+      "components": 2,
+      "test_files": 2,
+      "test_cases": 11
+    },
+    "genesis_persistent_intelligence": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "agent_bridge_interoperability": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "ui_ux": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "store_and_application_ecosystem": {
+      "components": 135,
+      "test_files": 188,
+      "test_cases": 578
+    },
+    "development_environment": {
+      "components": 0,
+      "test_files": 0,
+      "test_cases": 0
+    },
+    "scientific_engineering_stack": {
+      "components": 6,
+      "test_files": 6,
+      "test_cases": 28
+    }
+  },
+  "uncovered_layers": [
+    "firmware_boot_installation",
+    "hardware_abstraction",
+    "virtualisation_compatibility",
+    "universal_runtime",
+    "data_and_storage",
+    "genesis_persistent_intelligence",
+    "agent_bridge_interoperability",
+    "ui_ux",
+    "development_environment"
+  ],
+  "deployment_profiles": [
+    "bare_metal",
+    "vm_guest",
+    "host_application",
+    "browser_pwa",
+    "mobile",
+    "embedded_iot_robotics",
+    "cloud",
+    "edge_server",
+    "offline"
+  ],
+  "namespaces": [
+    "INF",
+    "KRN",
+    "HW",
+    "BOOT",
+    "SYS",
+    "RUN",
+    "VIRT",
+    "NET",
+    "SEC",
+    "PRIV",
+    "DATA",
+    "DIST",
+    "UI",
+    "ACC",
+    "AI",
+    "GEN",
+    "BRG",
+    "IDE",
+    "APP",
+    "STORE",
+    "SCI",
+    "ENG",
+    "ROB",
+    "QNT",
+    "TER",
+    "SUS",
+    "GOV",
+    "QA",
+    "REL"
+  ],
+  "apps": [
+    {
+      "id": "Athena",
+      "package": "@aetherius/athena",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/Athena/tests/athena.test.ts"
+      ],
+      "test_cases": 11
+    },
+    {
+      "id": "Decentralized Messaging App",
+      "package": "@aetherius/messaging",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/Decentralized Messaging App/tests/messaging.test.ts"
+      ],
+      "test_cases": 16
+    },
+    {
+      "id": "LedgerLands",
+      "package": "ledgerlands",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [],
+      "test_cases": 0
+    },
+    {
+      "id": "accessibility",
+      "package": "@aetherius/accessibility",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/accessibility/tests/accessibility.test.ts",
+        "apps/accessibility/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-access",
+      "package": "@aetherius/aetherius-access",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-access/tests/access.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-accessible",
+      "package": "@aetherius/aetherius-accessible",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-accessible/tests/accessible.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-accounts",
+      "package": "@aetherius/aetherius-accounts",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-accounts/tests/accounts.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-analytics",
+      "package": "@aetherius/aetherius-analytics",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-analytics/tests/analytics.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-api-lab",
+      "package": "@aetherius/aetherius-api-lab",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-api-lab/tests/api-lab.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-app-suite",
+      "package": "@aetherius/app-suite",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-app-suite/tests/appSuite.test.ts",
+        "apps/aetherius-app-suite/tests/appSuite2.test.ts",
+        "apps/aetherius-app-suite/tests/audio.test.ts",
+        "apps/aetherius-app-suite/tests/canvas.test.ts",
+        "apps/aetherius-app-suite/tests/interop.test.ts",
+        "apps/aetherius-app-suite/tests/journal.test.ts",
+        "apps/aetherius-app-suite/tests/recorder.test.ts",
+        "apps/aetherius-app-suite/tests/sheets.test.ts",
+        "apps/aetherius-app-suite/tests/slides.test.ts",
+        "apps/aetherius-app-suite/tests/wav-codec.test.ts",
+        "apps/aetherius-app-suite/tests/writer.test.ts"
+      ],
+      "test_cases": 52
+    },
+    {
+      "id": "aetherius-archive",
+      "package": "@aetherius/aetherius-archive",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-archive/tests/archive.test.ts",
+        "apps/aetherius-archive/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-athena-athletics",
+      "package": "@aetherius/aetherius-athena-athletics",
+      "layer": "scientific_engineering_stack",
+      "test_files": [
+        "apps/aetherius-athena-athletics/tests/athletics.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-athena-health",
+      "package": "@aetherius/athena-health",
+      "layer": "scientific_engineering_stack",
+      "test_files": [
+        "apps/aetherius-athena-health/tests/athenaHealth.test.ts"
+      ],
+      "test_cases": 12
+    },
+    {
+      "id": "aetherius-backup",
+      "package": "@aetherius/aetherius-backup",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-backup/tests/backup.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-bio-lab",
+      "package": "@aetherius/aetherius-bio-lab",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-bio-lab/tests/bio-lab.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-broadcast",
+      "package": "@aetherius/aetherius-broadcast",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-broadcast/tests/broadcast.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-browser",
+      "package": "@aetherius/aetherius-browser",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-browser/tests/browser.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-business",
+      "package": "@aetherius/aetherius-business",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-business/tests/business.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-calculator",
+      "package": "@aetherius/aetherius-calculator",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-calculator/tests/calculator.test.ts",
+        "apps/aetherius-calculator/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-calendar",
+      "package": "@aetherius/aetherius-calendar",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-calendar/tests/calendar.test.ts",
+        "apps/aetherius-calendar/tests/index.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-camera",
+      "package": "@aetherius/aetherius-camera",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-camera/tests/camera.test.ts",
+        "apps/aetherius-camera/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-campaigns",
+      "package": "@aetherius/aetherius-campaigns",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-campaigns/tests/campaigns.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-canvas",
+      "package": "@aetherius/aetherius-canvas",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-canvas/tests/canvas.test.ts"
+      ],
+      "test_cases": 10
+    },
+    {
+      "id": "aetherius-clipboard",
+      "package": "@aetherius/aetherius-clipboard",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-clipboard/tests/clipboard.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-clock",
+      "package": "@aetherius/aetherius-clock",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-clock/tests/clock.test.ts",
+        "apps/aetherius-clock/tests/index.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-cloud",
+      "package": "@aetherius/aetherius-cloud",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-cloud/tests/cloud.test.ts",
+        "apps/aetherius-cloud/tests/control-plane.test.ts",
+        "apps/aetherius-cloud/tests/health-monitor.test.ts",
+        "apps/aetherius-cloud/tests/providers.test.ts",
+        "apps/aetherius-cloud/tests/services.test.ts",
+        "apps/aetherius-cloud/tests/sync-stress.test.ts",
+        "apps/aetherius-cloud/tests/sync-worker.test.ts"
+      ],
+      "test_cases": 35
+    },
+    {
+      "id": "aetherius-commerce",
+      "package": "@aetherius/aetherius-commerce",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-commerce/tests/commerce.test.ts"
+      ],
+      "test_cases": 6
+    },
+    {
+      "id": "aetherius-community",
+      "package": "@aetherius/community",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-community/tests/community.test.ts"
+      ],
+      "test_cases": 10
+    },
+    {
+      "id": "aetherius-companion",
+      "package": "@aetherius/aetherius-companion",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-companion/tests/companion.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-compute",
+      "package": "@aetherius/aetherius-compute",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-compute/tests/compute.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-compute-notebook",
+      "package": "@aetherius/aetherius-compute-notebook",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-compute-notebook/tests/compute-notebook.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-contacts",
+      "package": "@aetherius/aetherius-contacts",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-contacts/tests/contacts.test.ts",
+        "apps/aetherius-contacts/tests/index.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-course-author",
+      "package": "@aetherius/aetherius-course-author",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-course-author/tests/course-author.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-crm",
+      "package": "@aetherius/aetherius-crm",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-crm/tests/crm.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-crossplatform",
+      "package": "@aetherius/crossplatform",
+      "layer": "system_services",
+      "test_files": [
+        "apps/aetherius-crossplatform/tests/bridge.test.ts",
+        "apps/aetherius-crossplatform/tests/crossplatform.test.ts"
+      ],
+      "test_cases": 32
+    },
+    {
+      "id": "aetherius-data-flows",
+      "package": "@aetherius/aetherius-data-flows",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-data-flows/tests/data-flows.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-database",
+      "package": "@aetherius/aetherius-database",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-database/tests/database.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-design",
+      "package": "@aetherius/aetherius-design",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-design/tests/design.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-desktop",
+      "package": "@aetherius/desktop",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-desktop/tests/desktop.test.ts"
+      ],
+      "test_cases": 13
+    },
+    {
+      "id": "aetherius-devices",
+      "package": "@aetherius/aetherius-devices",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-devices/tests/devices.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-diagnostics",
+      "package": "@aetherius/aetherius-diagnostics",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-diagnostics/tests/diagnostics.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-diskUtility",
+      "package": "@aetherius/aetherius-diskUtility",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-diskUtility/tests/disk.test.ts",
+        "apps/aetherius-diskUtility/tests/index.test.ts"
+      ],
+      "test_cases": 5
+    },
+    {
+      "id": "aetherius-documents",
+      "package": "@aetherius/aetherius-documents",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-documents/tests/documents.test.ts",
+        "apps/aetherius-documents/tests/index.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-drive",
+      "package": "@aetherius/aetherius-drive",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-drive/tests/drive.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-earth-lab",
+      "package": "@aetherius/aetherius-earth-lab",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-earth-lab/tests/earth-lab.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-editor",
+      "package": "@aetherius/aetherius-editor",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-editor/tests/editor.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-energy",
+      "package": "@aetherius/aetherius-energy",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-energy/tests/energy.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-engine",
+      "package": "@aetherius/aetherius-engine",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-engine/tests/engine.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-engineering",
+      "package": "@aetherius/aetherius-engineering",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-engineering/tests/engineering.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-engineering-studio",
+      "package": "aetherius-engineering-studio",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-engineering-studio/tests/studio.test.ts"
+      ],
+      "test_cases": 14
+    },
+    {
+      "id": "aetherius-events",
+      "package": "@aetherius/aetherius-events",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-events/tests/events.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-family",
+      "package": "@aetherius/aetherius-family",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-family/tests/family.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-files",
+      "package": "@aetherius/aetherius-files",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-files/tests/files.test.ts",
+        "apps/aetherius-files/tests/index.test.ts",
+        "apps/aetherius-files/tests/quota-error.test.ts"
+      ],
+      "test_cases": 7
+    },
+    {
+      "id": "aetherius-finance",
+      "package": "@aetherius/aetherius-finance",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-finance/tests/finance.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-focus",
+      "package": "@aetherius/aetherius-focus",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-focus/tests/focus.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-food-wiki",
+      "package": "@aetherius/food-wiki",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-food-wiki/tests/atlas.test.ts",
+        "apps/aetherius-food-wiki/tests/foodWiki.test.ts"
+      ],
+      "test_cases": 22
+    },
+    {
+      "id": "aetherius-football-card-game",
+      "package": "@aetherius/aetherius-football-card-game",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-football-card-game/tests/game.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-forms",
+      "package": "@aetherius/aetherius-forms",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-forms/tests/forms.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-games",
+      "package": "@aetherius/aetherius-games",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-games/tests/games.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-guide",
+      "package": "@aetherius/aetherius-guide",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-guide/tests/guide.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-health",
+      "package": "@aetherius/aetherius-health",
+      "layer": "scientific_engineering_stack",
+      "test_files": [
+        "apps/aetherius-health/tests/health.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-health-library",
+      "package": "@aetherius/health-library",
+      "layer": "scientific_engineering_stack",
+      "test_files": [
+        "apps/aetherius-health-library/tests/healthLibrary.test.ts"
+      ],
+      "test_cases": 8
+    },
+    {
+      "id": "aetherius-ide",
+      "package": "@aetherius/aetherius-ide",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-ide/tests/ide.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-industrial",
+      "package": "@aetherius/aetherius-industrial",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-industrial/tests/industrial.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-innovation",
+      "package": "@aetherius/aetherius-innovation",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-innovation/tests/innovation.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-input",
+      "package": "@aetherius/aetherius-input",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-input/tests/input.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-jobs",
+      "package": "@aetherius/aetherius-jobs",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-jobs/tests/jobs.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-knowledge",
+      "package": "@aetherius/aetherius-knowledge",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-knowledge/tests/knowledge.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-language",
+      "package": "@aetherius/aetherius-language",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-language/tests/language.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-layout",
+      "package": "@aetherius/aetherius-layout",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-layout/tests/layout.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-learning",
+      "package": "@aetherius/learning",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-learning/tests/learning.test.ts"
+      ],
+      "test_cases": 6
+    },
+    {
+      "id": "aetherius-ledgerlands",
+      "package": "@aetherius/aetherius-ledgerlands",
+      "layer": "system_services",
+      "test_files": [
+        "apps/aetherius-ledgerlands/tests/ledger.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-legal",
+      "package": "@aetherius/aetherius-legal",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-legal/tests/legal.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-mail",
+      "package": "@aetherius/aetherius-mail",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-mail/tests/index.test.ts",
+        "apps/aetherius-mail/tests/mail.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-maps",
+      "package": "@aetherius/aetherius-maps",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-maps/tests/index.test.ts",
+        "apps/aetherius-maps/tests/maps.test.ts"
+      ],
+      "test_cases": 6
+    },
+    {
+      "id": "aetherius-mediaPlayer",
+      "package": "@aetherius/aetherius-mediaPlayer",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-mediaPlayer/tests/index.test.ts",
+        "apps/aetherius-mediaPlayer/tests/media.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-medical-research",
+      "package": "@aetherius/aetherius-medical-research",
+      "layer": "scientific_engineering_stack",
+      "test_files": [
+        "apps/aetherius-medical-research/tests/medical-research.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-meet",
+      "package": "@aetherius/aetherius-meet",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-meet/tests/meet.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-messages",
+      "package": "@aetherius/aetherius-messages",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-messages/tests/index.test.ts",
+        "apps/aetherius-messages/tests/messages.test.ts"
+      ],
+      "test_cases": 5
+    },
+    {
+      "id": "aetherius-ml-ops",
+      "package": "@aetherius/aetherius-ml-ops",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-ml-ops/tests/ml-ops.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-model-lab",
+      "package": "@aetherius/aetherius-model-lab",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-model-lab/tests/model-lab.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-monitor",
+      "package": "@aetherius/aetherius-monitor",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-monitor/tests/monitor.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-music",
+      "package": "@aetherius/aetherius-music",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-music/tests/index.test.ts",
+        "apps/aetherius-music/tests/music.test.ts"
+      ],
+      "test_cases": 5
+    },
+    {
+      "id": "aetherius-nearby",
+      "package": "@aetherius/aetherius-nearby",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-nearby/tests/nearby.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-network",
+      "package": "@aetherius/aetherius-network",
+      "layer": "networking_and_distributed_computing",
+      "test_files": [
+        "apps/aetherius-network/tests/network.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-news",
+      "package": "@aetherius/aetherius-news",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-news/tests/news.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-node-graph",
+      "package": "@aetherius/aetherius-node-graph",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-node-graph/tests/node-graph.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-notes",
+      "package": "@aetherius/aetherius-notes",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-notes/tests/index.test.ts",
+        "apps/aetherius-notes/tests/notes.test.ts"
+      ],
+      "test_cases": 7
+    },
+    {
+      "id": "aetherius-operations",
+      "package": "@aetherius/aetherius-operations",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-operations/tests/operations.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-pdf",
+      "package": "@aetherius/aetherius-pdf",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-pdf/tests/index.test.ts",
+        "apps/aetherius-pdf/tests/pdf.test.ts"
+      ],
+      "test_cases": 5
+    },
+    {
+      "id": "aetherius-people",
+      "package": "@aetherius/aetherius-people",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-people/tests/people.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-photos",
+      "package": "@aetherius/aetherius-photos",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-photos/tests/index.test.ts",
+        "apps/aetherius-photos/tests/photos.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-pipelines",
+      "package": "@aetherius/aetherius-pipelines",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-pipelines/tests/pipelines.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-preview",
+      "package": "@aetherius/aetherius-preview",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-preview/tests/preview.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-print",
+      "package": "@aetherius/aetherius-print",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-print/tests/print.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-property",
+      "package": "@aetherius/aetherius-property",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-property/tests/property.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-reader",
+      "package": "@aetherius/aetherius-reader",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-reader/tests/reader.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-recorder",
+      "package": "@aetherius/aetherius-recorder",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-recorder/tests/recorder-compat.test.ts",
+        "apps/aetherius-recorder/tests/recorder.test.ts"
+      ],
+      "test_cases": 13
+    },
+    {
+      "id": "aetherius-reminders",
+      "package": "@aetherius/aetherius-reminders",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-reminders/tests/index.test.ts",
+        "apps/aetherius-reminders/tests/reminders.test.ts"
+      ],
+      "test_cases": 6
+    },
+    {
+      "id": "aetherius-remote",
+      "package": "@aetherius/aetherius-remote",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-remote/tests/remote.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-renderer",
+      "package": "@aetherius/aetherius-renderer",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-renderer/tests/renderer.test.ts"
+      ],
+      "test_cases": 18
+    },
+    {
+      "id": "aetherius-research",
+      "package": "@aetherius/aetherius-research",
+      "layer": "scientific_engineering_stack",
+      "test_files": [
+        "apps/aetherius-research/tests/research.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-safety",
+      "package": "@aetherius/aetherius-safety",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-safety/tests/safety.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-scan",
+      "package": "@aetherius/aetherius-scan",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-scan/tests/scan.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-scientific-visuals",
+      "package": "@aetherius/aetherius-scientific-visuals",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-scientific-visuals/tests/scientific-visuals.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-screenshot",
+      "package": "@aetherius/aetherius-screenshot",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-screenshot/tests/index.test.ts",
+        "apps/aetherius-screenshot/tests/screenshot.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-search",
+      "package": "@aetherius/aetherius-search",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-search/tests/search.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-security",
+      "package": "@aetherius/aetherius-security",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-security/tests/security.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-service",
+      "package": "@aetherius/aetherius-service",
+      "layer": "system_services",
+      "test_files": [
+        "apps/aetherius-service/tests/service.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-settings",
+      "package": "@aetherius/aetherius-settings",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-settings/tests/index.test.ts",
+        "apps/aetherius-settings/tests/settings.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-sheets",
+      "package": "@aetherius/aetherius-sheets",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-sheets/tests/sheets.test.ts"
+      ],
+      "test_cases": 15
+    },
+    {
+      "id": "aetherius-slides",
+      "package": "@aetherius/aetherius-slides",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-slides/tests/slides.test.ts"
+      ],
+      "test_cases": 12
+    },
+    {
+      "id": "aetherius-source",
+      "package": "@aetherius/aetherius-source",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-source/tests/source.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-spatial",
+      "package": "@aetherius/aetherius-spatial",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-spatial/tests/spatial.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-store",
+      "package": "@aetherius/aetherius-store",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-store/tests/store.test.ts"
+      ],
+      "test_cases": 11
+    },
+    {
+      "id": "aetherius-sync",
+      "package": "@aetherius/aetherius-sync",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-sync/tests/sync.test.ts"
+      ],
+      "test_cases": 13
+    },
+    {
+      "id": "aetherius-taskManager",
+      "package": "@aetherius/aetherius-taskManager",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-taskManager/tests/index.test.ts",
+        "apps/aetherius-taskManager/tests/tasks.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-tasks",
+      "package": "@aetherius/aetherius-tasks",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-tasks/tests/tasks.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-terminal",
+      "package": "@aetherius/aetherius-terminal",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-terminal/tests/index.test.ts",
+        "apps/aetherius-terminal/tests/terminal.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-textEditor",
+      "package": "@aetherius/aetherius-textEditor",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-textEditor/tests/editor.test.ts",
+        "apps/aetherius-textEditor/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-travel",
+      "package": "@aetherius/aetherius-travel",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-travel/tests/travel.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-updates",
+      "package": "@aetherius/aetherius-updates",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-updates/tests/updates.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-vault",
+      "package": "@aetherius/aetherius-vault",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-vault/tests/vault.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-video",
+      "package": "@aetherius/aetherius-video",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-video/tests/video.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-virtual-stage",
+      "package": "@aetherius/aetherius-virtual-stage",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-virtual-stage/tests/virtual-stage.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-vpn",
+      "package": "@aetherius/aetherius-vpn",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-vpn/tests/vpn.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "aetherius-wallet",
+      "package": "@aetherius/aetherius-wallet",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-wallet/tests/wallet.test.ts"
+      ],
+      "test_cases": 2
+    },
+    {
+      "id": "aetherius-wear",
+      "package": "@aetherius/aetherius-wear",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-wear/tests/wear.test.ts"
+      ],
+      "test_cases": 1
+    },
+    {
+      "id": "aetherius-weather",
+      "package": "@aetherius/aetherius-weather",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-weather/tests/index.test.ts",
+        "apps/aetherius-weather/tests/weather.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "aetherius-writer",
+      "package": "@aetherius/aetherius-writer",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/aetherius-writer/tests/writer.test.ts"
+      ],
+      "test_cases": 8
+    },
+    {
+      "id": "app-kit",
+      "package": "@aetherius/app-kit",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/app-kit/tests/core.test.ts",
+        "apps/app-kit/tests/services.test.ts"
+      ],
+      "test_cases": 8
+    },
+    {
+      "id": "app-launcher",
+      "package": "@aetherius/app-launcher",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/app-launcher/tests/index.test.ts",
+        "apps/app-launcher/tests/launcher.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "backup-restore",
+      "package": "@aetherius/backup-restore",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/backup-restore/tests/backup.test.ts",
+        "apps/backup-restore/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "font-viewer",
+      "package": "@aetherius/font-viewer",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/font-viewer/tests/fonts.test.ts",
+        "apps/font-viewer/tests/index.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "football-card-game",
+      "package": "football-card-game",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [],
+      "test_cases": 0
+    },
+    {
+      "id": "help-support",
+      "package": "@aetherius/help-support",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/help-support/tests/help.test.ts",
+        "apps/help-support/tests/index.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "on-screen-keyboard",
+      "package": "@aetherius/on-screen-keyboard",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/on-screen-keyboard/tests/index.test.ts",
+        "apps/on-screen-keyboard/tests/keyboard.test.ts"
+      ],
+      "test_cases": 5
+    },
+    {
+      "id": "openclaw-models",
+      "package": "@aetherius/openclaw-models",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/openclaw-models/tests/catalog.test.ts"
+      ],
+      "test_cases": 11
+    },
+    {
+      "id": "print-manager",
+      "package": "@aetherius/print-manager",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/print-manager/tests/index.test.ts",
+        "apps/print-manager/tests/print.test.ts"
+      ],
+      "test_cases": 4
+    },
+    {
+      "id": "quantum-ai-assistant",
+      "package": "@aetherius/quantum-assistant",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/quantum-ai-assistant/tests/quantumAssistant.test.ts"
+      ],
+      "test_cases": 10
+    },
+    {
+      "id": "screen-recorder",
+      "package": "@aetherius/screen-recorder",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/screen-recorder/tests/index.test.ts",
+        "apps/screen-recorder/tests/recorder.test.ts"
+      ],
+      "test_cases": 3
+    },
+    {
+      "id": "security-center",
+      "package": "@aetherius/security-center",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/security-center/tests/index.test.ts",
+        "apps/security-center/tests/security.test.ts"
+      ],
+      "test_cases": 6
+    },
+    {
+      "id": "sovereign-financial-os",
+      "package": "@aetherius/sovereign-finance",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/sovereign-financial-os/tests/finance.test.ts"
+      ],
+      "test_cases": 14
+    },
+    {
+      "id": "update-manager",
+      "package": "@aetherius/update-manager",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/update-manager/tests/index.test.ts",
+        "apps/update-manager/tests/updates.test.ts"
+      ],
+      "test_cases": 7
+    },
+    {
+      "id": "voice-assistant",
+      "package": "@aetherius/voice-assistant",
+      "layer": "store_and_application_ecosystem",
+      "test_files": [
+        "apps/voice-assistant/tests/index.test.ts",
+        "apps/voice-assistant/tests/voice.test.ts"
+      ],
+      "test_cases": 4
+    }
+  ],
+  "tools": [
+    {
+      "id": "abstract_chatgpt_genesis",
+      "file": "tools/abstract_chatgpt_genesis.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "abstract_conversations",
+      "file": "tools/abstract_conversations.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "ai_model_registry",
+      "file": "tools/ai_model_registry.py",
+      "layer": "aetherius_one_ai_intelligence",
+      "test_file": "tests/test_ai_model_registry.py",
+      "test_cases": 5
+    },
+    {
+      "id": "analyse_github_repos",
+      "file": "tools/analyse_github_repos.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "app_chain_nostr_integration",
+      "file": "tools/app_chain_nostr_integration.py",
+      "layer": "system_services",
+      "test_file": "tests/test_app_chain_nostr_integration.py",
+      "test_cases": 6
+    },
+    {
+      "id": "architecture_registry",
+      "file": "tools/architecture_registry.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": "tests/test_architecture_registry.py",
+      "test_cases": 5
+    },
+    {
+      "id": "assess_predecessor",
+      "file": "tools/assess_predecessor.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "assess_projects",
+      "file": "tools/assess_projects.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "audit_registry",
+      "file": "tools/audit_registry.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_branch_matrix",
+      "file": "tools/build_branch_matrix.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_credential_exposure_report",
+      "file": "tools/build_credential_exposure_report.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_fork_routing",
+      "file": "tools/build_fork_routing.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_obsolescence_register",
+      "file": "tools/build_obsolescence_register.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_predecessor_capability_matrix",
+      "file": "tools/build_predecessor_capability_matrix.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_predecessor_register",
+      "file": "tools/build_predecessor_register.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "build_workforce_lanes",
+      "file": "tools/build_workforce_lanes.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "capture_ide_live_state",
+      "file": "tools/capture_ide_live_state.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "capture_predecessor",
+      "file": "tools/capture_predecessor.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "catalogue_programme",
+      "file": "tools/catalogue_programme.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "communication_service",
+      "file": "tools/communication_service.py",
+      "layer": "networking_and_distributed_computing",
+      "test_file": "tests/test_communication_service.py",
+      "test_cases": 8
+    },
+    {
+      "id": "cross_chain_consensus_sim",
+      "file": "tools/cross_chain_consensus_sim.py",
+      "layer": "networking_and_distributed_computing",
+      "test_file": "tests/test_cross_chain_consensus_sim.py",
+      "test_cases": 4
+    },
+    {
+      "id": "ecosystem_governance",
+      "file": "tools/ecosystem_governance.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": "tests/test_ecosystem_governance.py",
+      "test_cases": 7
+    },
+    {
+      "id": "estate_activation",
+      "file": "tools/estate_activation.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "estate_architecture_mapper",
+      "file": "tools/estate_architecture_mapper.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": "tests/test_estate_architecture_mapper.py",
+      "test_cases": 3
+    },
+    {
+      "id": "estate_protocols",
+      "file": "tools/estate_protocols.py",
+      "layer": "system_services",
+      "test_file": "tests/test_estate_protocols.py",
+      "test_cases": 4
+    },
+    {
+      "id": "extract_codex_history",
+      "file": "tools/extract_codex_history.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "fork_provenance_ingest",
+      "file": "tools/fork_provenance_ingest.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "generate_application_registry",
+      "file": "tools/generate_application_registry.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "generate_gap_registry",
+      "file": "tools/generate_gap_registry.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "generate_programme_registers",
+      "file": "tools/generate_programme_registers.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "generate_repo_registry",
+      "file": "tools/generate_repo_registry.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "generate_source_registry",
+      "file": "tools/generate_source_registry.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "generative_protocols",
+      "file": "tools/generative_protocols.py",
+      "layer": "aetherius_one_ai_intelligence",
+      "test_file": "tests/test_generative_protocols.py",
+      "test_cases": 6
+    },
+    {
+      "id": "governance_policy",
+      "file": "tools/governance_policy.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": "tests/test_governance_policy.py",
+      "test_cases": 6
+    },
+    {
+      "id": "import_apps_and_book",
+      "file": "tools/import_apps_and_book.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "import_legacy_repos",
+      "file": "tools/import_legacy_repos.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "ingest_conversation_corpus",
+      "file": "tools/ingest_conversation_corpus.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "ingest_external_chats",
+      "file": "tools/ingest_external_chats.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "ingest_owner_material",
+      "file": "tools/ingest_owner_material.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "mesh_network",
+      "file": "tools/mesh_network.py",
+      "layer": "networking_and_distributed_computing",
+      "test_file": "tests/test_mesh_network.py",
+      "test_cases": 6
+    },
+    {
+      "id": "mine_product_concepts",
+      "file": "tools/mine_product_concepts.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "onboarding_network_id",
+      "file": "tools/onboarding_network_id.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": "tests/test_onboarding_network_id.py",
+      "test_cases": 5
+    },
+    {
+      "id": "os_kernel_sim",
+      "file": "tools/os_kernel_sim.py",
+      "layer": "kernel",
+      "test_file": "tests/test_os_kernel_sim.py",
+      "test_cases": 5
+    },
+    {
+      "id": "private_message_service",
+      "file": "tools/private_message_service.py",
+      "layer": "networking_and_distributed_computing",
+      "test_file": "tests/test_private_message_service.py",
+      "test_cases": 5
+    },
+    {
+      "id": "private_nostr_envelope",
+      "file": "tools/private_nostr_envelope.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": "tests/test_private_nostr_envelope.py",
+      "test_cases": 4
+    },
+    {
+      "id": "programme_capabilities",
+      "file": "tools/programme_capabilities.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "programme_projects",
+      "file": "tools/programme_projects.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "promote_reconciliation_projects",
+      "file": "tools/promote_reconciliation_projects.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "prove_genesis_vertical_slice",
+      "file": "tools/prove_genesis_vertical_slice.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "prove_headless_supervision",
+      "file": "tools/prove_headless_supervision.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "prove_ide_owner_walkthrough",
+      "file": "tools/prove_ide_owner_walkthrough.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "prove_ide_task",
+      "file": "tools/prove_ide_task.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "publish_first_party_repos",
+      "file": "tools/publish_first_party_repos.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "read_conversations_about",
+      "file": "tools/read_conversations_about.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "resource_fabric",
+      "file": "tools/resource_fabric.py",
+      "layer": "system_services",
+      "test_file": "tests/test_resource_fabric.py",
+      "test_cases": 5
+    },
+    {
+      "id": "restructure_workspace",
+      "file": "tools/restructure_workspace.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "scan_for_secrets",
+      "file": "tools/scan_for_secrets.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "scan_private_repos",
+      "file": "tools/scan_private_repos.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "scan_source_documents",
+      "file": "tools/scan_source_documents.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "scan_text_documents",
+      "file": "tools/scan_text_documents.py",
+      "layer": "system_services",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "smart_network",
+      "file": "tools/smart_network.py",
+      "layer": "networking_and_distributed_computing",
+      "test_file": "tests/test_smart_network.py",
+      "test_cases": 6
+    },
+    {
+      "id": "verify_fork_intake",
+      "file": "tools/verify_fork_intake.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": null,
+      "test_cases": 0
+    },
+    {
+      "id": "verify_research_registers",
+      "file": "tools/verify_research_registers.py",
+      "layer": "security_privacy_sovereignty",
+      "test_file": null,
+      "test_cases": 0
+    }
+  ],
+  "legacy_imports": [
+    {
+      "id": "Aetherial",
+      "files": 1621,
+      "license": "GPL-3.0",
+      "layer": "system_services"
+    },
+    {
+      "id": "Crossplatform---multiplatform",
+      "files": 11,
+      "license": "CC0-1.0",
+      "layer": "system_services"
+    },
+    {
+      "id": "Niche_platform",
+      "files": 271,
+      "license": "AGPL-3.0",
+      "layer": "system_services"
+    },
+    {
+      "id": "QVA-merged",
+      "files": 33,
+      "license": null,
+      "layer": "system_services"
+    },
+    {
+      "id": "Quantum-OS",
+      "files": 164,
+      "license": "MIT",
+      "layer": "system_services"
+    },
+    {
+      "id": "Veyra",
+      "files": 1749,
+      "license": "MIT",
+      "layer": "system_services"
+    },
+    {
+      "id": "VirtualAssistant",
+      "files": 12,
+      "license": "MIT",
+      "layer": "system_services"
+    },
+    {
+      "id": "Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai",
+      "files": 141,
+      "license": "AGPL-3.0",
+      "layer": "system_services"
+    },
+    {
+      "id": "aetherial-platform",
+      "files": 1255,
+      "license": "MIT",
+      "layer": "system_services"
+    },
+    {
+      "id": "aetherion-engine",
+      "files": 12,
+      "license": "AGPL-3.0",
+      "layer": "system_services"
+    },
+    {
+      "id": "aetherium",
+      "files": 1460,
+      "license": "MIT",
+      "layer": "system_services"
+    },
+    {
+      "id": "self-building-ai",
+      "files": 38,
+      "license": "MIT",
+      "layer": "system_services"
+    }
+  ],
+  "registries": [
+    {
+      "file": "docs/audit/MASTER-REGISTRY-v1.0.json",
+      "bytes": 267771,
+      "layer": "security_privacy_sovereignty"
+    },
+    {
+      "file": "docs/audit/MASTER-REGISTRY-EXT-032-072.json",
+      "bytes": 429360,
+      "layer": "security_privacy_sovereignty"
+    },
+    {
+      "file": "docs/audit/MASTER-REGISTRY-OS-073-126.json",
+      "bytes": 30943,
+      "layer": "security_privacy_sovereignty"
+    },
+    {
+      "file": "docs/audit/MASTER-REGISTRY-EXT-127-400.json",
+      "bytes": 66959,
+      "layer": "security_privacy_sovereignty"
+    },
+    {
+      "file": "docs/audit/GENESIS-INSPIRATION-REGISTRY-401-425.json",
+      "bytes": 45447,
+      "layer": "security_privacy_sovereignty"
+    },
+    {
+      "file": "docs/audit/MASTER-REGISTRY-v1.4.json",
+      "bytes": 786447,
+      "layer": "security_privacy_sovereignty"
+    }
+  ]
+}
