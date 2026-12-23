@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -242,17 +242,40 @@
       "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY", "COMMUNICATION_OS_ARCHITECTURE_INVENTORY"],
       "related": ["AC-03", "AC-04", "AC-05", "AC-06"],
       "scope_notes": "Only loaded portion loaded; ChatGPT handoff request errored ('Something went wrong') then usage limit; derived handoff supplied."
+    },
+    {
+      "id": "AC-13",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — AI Procurement, Supply Chain, Inventory, Logistics & Robotics",
+      "chat_title": "AI Supply Chain Management",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/67351cd2-8010-8006-8724-d32222a36a16",
+      "date": "2025-01-24 (handoff request Sep 17)",
+      "conversation_doc": "docs/GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_CONVERSATION_2025-01-24.md",
+      "handoff_doc": "docs/GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_CONVERSATION_2025-01-24.md (pointer in other repos)",
+      "aetherius_os_commit": "3f9aea0cc897aff17d227d5a509d05ad77dc444b",
+      "genesis_commit": "a704dfbd5d3ba0c79d0ad0dac4f3872c15ab510a",
+      "aetherius_os_handoff_commit": "a64e8189faedaa40f01a6afeef1a600e8f95b997",
+      "genesis_handoff_commit": "110045af8d4f1040ccbfe692cd0b3b192de84045",
+      "repos_full_copy": ["Aetherius-OS", "Genesis"],
+      "repos_pointer": ["Genesis-Model", "Genesis-World", "Aetherius_One", "Agent-Bridge", "IDE-Workspace", "Pi-Agent"],
+      "topics": ["cross-industry AI procurement programme", "location-first supplier discovery", "total landed cost", "quality/spec matching (exact/compatible/approved substitute/possible substitute/incompatible)", "requirements extraction (BOM/BOQ/CAD/BIM/PDF/ERP)", "supplier connectors and normalized entities", "procurement agent roster", "reverse auctions/RFQ", "AI negotiation"],
+      "more_topics": ["inventory fields and restock modes (manual/recommendation/approval/limited auto/full policy-based)", "predictive inventory", "logistics and route optimization", "user controls", "AI/ML + self-improving pipeline (CI/CD, MLOps, canary, flags, rollback)", "data architecture and event types", "digital twins", "IoT and edge", "robotics/ROS 2/perception/locomotion/underwater/teleop/fleet/swarm/predictive maintenance", "protocol abstraction and adaptive communication", "blockchain where justified", "advanced cryptography", "zero-trust security", "human safety layers", "sustainability and circular economy", "UX, conversational procurement, explainability", "quantum and future tech behind interfaces", "IP provenance/FTO classification (corrects 'all patents')", "regulatory modules", "modular/API-first/event-driven/resilient/observable/tested architecture", "Genesis integration decision and Codex audit-first workflow", "proposed docs/procurement file set", "approval/policy engine", "payments and fraud", "market intelligence", "industry plugins", "construction and hobbyist examples", "future marketplace", "technology maturity labels", "core and development principles", "long-term economic/resource coordination vision"],
+      "mapped_inventories": ["AI_OS_ARCHITECTURE_INVENTORY", "COMMUNICATION_OS_ARCHITECTURE_INVENTORY", "ENCRYPTED_OS_ARCHITECTURE_INVENTORY", "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"],
+      "related": ["AC-04", "AC-08", "AC-10", "AC-12"],
+      "scope_notes": "Only later portion of chat loaded; ChatGPT compiled 79-section handoff reproduced in full in conversation doc; existing Genesis repo is authoritative; proposals only."
     }
   ],
   "mapping_matrix": {
-    "AI_OS_ARCHITECTURE_INVENTORY": ["AC-01", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12"],
-    "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": ["AC-02", "AC-08", "AC-10", "AC-12"],
-    "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": ["AC-03", "AC-06", "AC-07", "AC-08", "AC-10", "AC-12"],
-    "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": ["AC-04", "AC-05", "AC-08", "AC-11"]
+    "AI_OS_ARCHITECTURE_INVENTORY": ["AC-01", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13"],
+    "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": ["AC-02", "AC-08", "AC-10", "AC-12", "AC-13"],
+    "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": ["AC-03", "AC-06", "AC-07", "AC-08", "AC-10", "AC-12", "AC-13"],
+    "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": ["AC-04", "AC-05", "AC-08", "AC-11", "AC-13"],
+    "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": ["AC-13"]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
