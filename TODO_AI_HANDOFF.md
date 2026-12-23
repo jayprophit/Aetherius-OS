@@ -4,6 +4,13 @@
 - 145+ app slices? See `apps/TODO_APPS.md`; 5 new slices on 2026-12-23: `aetherius-jobs`, `aetherius-events`, `aetherius-travel`, `aetherius-property`, `aetherius-legal` (domain core + tests; CI tests pending).
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
+## Built in latest pass (2026-12-23)
+- [x] Private Nostr-style envelope: secp256k1 ECDH + ChaCha20 + HMAC-SHA256 (`tools/private_nostr_envelope.py`, 4 tests) — real local encryption; **not certified NIP-44 v2 byte-compatible**; no keys stored/published.
+- [x] Unified Resource Fabric simulation (`tools/resource_fabric.py`, 5 tests): compute/memory/storage/energy/time/budget allocation, capability/permission gates, priority, rollback/accounting.
+- [x] Microkernel/OS mechanism simulation (`tools/os_kernel_sim.py`, 5 tests): capability syscalls, paged memory, IPC, filesystem, scheduler, checkpoint/tamper rejection.
+- [x] Metacognition in Genesis-Model (`metacognition.py`, 5 tests): calibration, abstention, active learning, contradiction detection, reflection/adversarial review.
+- [x] Governance/KYC/no-KYC/unrestricted policy engine (6 tests); onboarding payment-only Network ID (5 tests); chain/Nostr router (6 tests); cross-chain consensus sim (4 tests).
+
 ## Not built / next
 - [ ] Onboarding/Network ID simulation built (5 tests): unique AI permit + username + OS binding + gov-ID commitment -> payment-only Network ID; TODO real device attestation, onboarding UI, authorised KYC provider/government-ID integration, encrypted permit registry, legal review.
 - [ ] Governance policy engine built (6 tests): restricted/standard/unrestricted + KYC/no-KYC + consensus + hard invariants; still TODO: real KYC provider, jurisdiction rule packs, on-chain governance contracts, legal review.

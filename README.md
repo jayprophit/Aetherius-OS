@@ -790,3 +790,14 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## Onboarding
 
 - [Onboarding & Network ID](docs/ONBOARDING_AND_NETWORK_ID.md) — unique AI permit at username, OS + government-ID commitment, payment-only Network ID; browser/everyday no Network ID.
+
+## Implemented tools
+
+- `tools/estate_protocols.py` — BIP340/NIP-01, evidence ledger, simulated onion (4 tests)
+- `tools/private_nostr_envelope.py` — secp256k1 ECDH + ChaCha20 + HMAC envelope, not certified NIP-44 (4 tests)
+- `tools/cross_chain_consensus_sim.py` — quorum bridge simulation (4 tests)
+- `tools/resource_fabric.py` — unified resource allocator/accounting (5 tests)
+- `tools/os_kernel_sim.py` — microkernel simulation (5 tests)
+- `tools/governance_policy.py` — modes/KYC/consensus (6 tests)
+- `tools/onboarding_network_id.py` — payment-only Network ID (5 tests)
+- `tools/app_chain_nostr_integration.py` — chain/Nostr routing (6 tests)
