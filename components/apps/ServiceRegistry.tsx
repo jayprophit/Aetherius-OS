@@ -10,30 +10,30 @@ interface ServiceNode {
     name: string;
     port: number;
     protocol: 'TCP' | 'UDP';
-    status: 'Active' | 'Inactive' | 'Listen';
+    status: 'Configured' | 'Active' | 'Listen';
     type: 'Core' | 'User' | 'System';
     latency: number;
 }
 
+// Configured loopback services from registry/estate-services.json.
+// Status here is CONFIGURED, not a live health claim; run tools/estate_activation.py --live to observe ports.
 const initialServices: ServiceNode[] = [
-    { id: 'svc-80', name: 'HTTP Server (Nginx)', port: 80, protocol: 'TCP', status: 'Active', type: 'System', latency: 12 },
-    { id: 'svc-443', name: 'HTTPS / SSL Layer', port: 443, protocol: 'TCP', status: 'Active', type: 'System', latency: 15 },
-    { id: 'svc-3000', name: 'React Hydration Port', port: 3000, protocol: 'TCP', status: 'Listen', type: 'User', latency: 5 },
-    { id: 'svc-5432', name: 'PostgreSQL Cluster', port: 5432, protocol: 'TCP', status: 'Active', type: 'Core', latency: 45 },
-    { id: 'svc-6379', name: 'Redis Cache', port: 6379, protocol: 'TCP', status: 'Active', type: 'Core', latency: 2 },
-    { id: 'svc-22', name: 'SSH Daemon', port: 22, protocol: 'TCP', status: 'Listen', type: 'System', latency: 0 },
-    { id: 'svc-8080', name: 'API Gateway', port: 8080, protocol: 'TCP', status: 'Active', type: 'Core', latency: 24 },
-    { id: 'svc-9090', name: 'Prometheus Metrics', port: 9090, protocol: 'TCP', status: 'Active', type: 'System', latency: 8 },
+    { id: 'svc-8471', name: 'Agent-Bridge', port: 8471, protocol: 'TCP', status: 'Configured', type: 'Core', latency: 0 },
+    { id: 'svc-8472', name: 'MAT Query Service', port: 8472, protocol: 'TCP', status: 'Configured', type: 'Core', latency: 0 },
+    { id: 'svc-8473', name: 'Protocol Bridge (ATSM/Nostr/Ledger)', port: 8473, protocol: 'TCP', status: 'Configured', type: 'Core', latency: 0 },
+    { id: 'svc-11434', name: 'Ollama Local Inference', port: 11434, protocol: 'TCP', status: 'Configured', type: 'User', latency: 0 },
+    { id: 'svc-5199', name: 'IDE Workspace Dev', port: 5199, protocol: 'TCP', status: 'Configured', type: 'User', latency: 0 },
+    { id: 'svc-5432', name: 'PostgreSQL Self-Host', port: 5432, protocol: 'TCP', status: 'Configured', type: 'Core', latency: 0 },
+    { id: 'svc-6379', name: 'Valkey Cache', port: 6379, protocol: 'TCP', status: 'Configured', type: 'Core', latency: 0 },
+    { id: 'svc-9090', name: 'Prometheus Metrics', port: 9090, protocol: 'TCP', status: 'Configured', type: 'System', latency: 0 },
 ];
 
 export const ServiceRegistry: React.FC = () => {
     const [services, setServices] = useState<ServiceNode[]>(initialServices);
     
     const refresh = () => {
-        setServices(prev => prev.map(s => ({
-            ...s,
-            latency: Math.max(0, s.latency + (Math.random() - 0.5) * 10)
-        })));
+        // No fabricated latency probe here; live observation is done by tools/estate_activation.py --live.
+        setServices(prev => prev.map(s => ({ ...s })));
     };
 
     return (
@@ -43,7 +43,7 @@ export const ServiceRegistry: React.FC = () => {
                     <h1 className="text-2xl font-bold flex items-center gap-3 text-cyan-400">
                         <GlobeAltIcon className="w-8 h-8" /> Network Admin
                     </h1>
-                    <p className="text-sm text-gray-400 mt-1 font-mono">Port Allocation & Microservice Registry</p>
+                    <p className="text-sm text-gray-400 mt-1 font-mono">Configured Loopback Ports & Microservice Registry (not a live probe)</p>
                 </div>
                 <button onClick={refresh} className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors">
                     <ArrowPathIcon className="w-5 h-5 text-cyan-500" />
@@ -54,8 +54,8 @@ export const ServiceRegistry: React.FC = () => {
                 {/* Service List */}
                 <div className="lg:col-span-2 bg-gray-800 rounded-xl border border-gray-700 flex flex-col overflow-hidden">
                     <div className="p-4 bg-gray-800/50 border-b border-gray-700 flex justify-between items-center">
-                        <h3 className="font-bold text-sm uppercase tracking-wider text-gray-400">Active Ports</h3>
-                        <span className="text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded border border-green-500/30">FIREWALL ACTIVE</span>
+                        <h3 className="font-bold text-sm uppercase tracking-wider text-gray-400">Configured Ports</h3>
+                        <span className="text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded border border-green-500/30">LOOPBACK CONFIGURED — LIVE PROBE REQUIRED</span>
                     </div>
                     <div className="flex-1 overflow-y-auto">
                         <table className="w-full text-left text-sm">
@@ -93,6 +93,8 @@ export const ServiceRegistry: React.FC = () => {
                                         <td className="p-3 text-right">
                                             {svc.status === 'Active' ? (
                                                 <span className="text-green-400 flex items-center justify-end gap-1"><CheckCircleIcon className="w-3 h-3"/> ON</span>
+                                            ) : svc.status === 'Configured' ? (
+                                                <span className="text-cyan-400 flex items-center justify-end gap-1"><BoltIcon className="w-3 h-3"/> CFG</span>
                                             ) : (
                                                 <span className="text-yellow-400 flex items-center justify-end gap-1"><BoltIcon className="w-3 h-3"/> LSTN</span>
                                             )}
@@ -108,36 +110,31 @@ export const ServiceRegistry: React.FC = () => {
                 <div className="space-y-6">
                      <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                         <h3 className="font-bold text-gray-200 mb-4 flex items-center gap-2">
-                            <ShieldCheckIcon className="w-5 h-5 text-green-500"/> Security Gateway
+                            <ShieldCheckIcon className="w-5 h-5 text-green-500"/> Security Posture
                         </h3>
                         <div className="space-y-3">
                             <div className="flex justify-between items-center p-2 bg-gray-900/50 rounded border border-gray-600">
-                                <span className="text-xs text-gray-400">Inbound Traffic</span>
-                                <span className="text-xs text-green-400 font-mono">ALLOWED (443, 80)</span>
+                                <span className="text-xs text-gray-400">Bind Policy</span>
+                                <span className="text-xs text-cyan-400 font-mono">127.0.0.1 LOOPBACK</span>
                             </div>
-                             <div className="flex justify-between items-center p-2 bg-gray-900/50 rounded border border-gray-600">
-                                <span className="text-xs text-gray-400">DDoS Shield</span>
-                                <span className="text-xs text-blue-400 font-mono">ACTIVE (Cloudflare)</span>
+                            <div className="flex justify-between items-center p-2 bg-gray-900/50 rounded border border-gray-600">
+                                <span className="text-xs text-gray-400">Exposure</span>
+                                <span className="text-xs text-yellow-400 font-mono">OWNER PROXY + TLS ONLY</span>
                             </div>
-                             <div className="flex justify-between items-center p-2 bg-gray-900/50 rounded border border-gray-600">
-                                <span className="text-xs text-gray-400">SSH Access</span>
-                                <span className="text-xs text-yellow-400 font-mono">RESTRICTED (IP)</span>
+                            <div className="flex justify-between items-center p-2 bg-gray-900/50 rounded border border-gray-600">
+                                <span className="text-xs text-gray-400">Authority</span>
+                                <span className="text-xs text-blue-400 font-mono">AGENT-BRIDGE APPROVALS</span>
                             </div>
                         </div>
                      </div>
 
                      <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 flex-1">
                         <h3 className="font-bold text-gray-200 mb-4 flex items-center gap-2">
-                            <LockClosedIcon className="w-5 h-5 text-red-400"/> Blocked Attempts
+                            <LockClosedIcon className="w-5 h-5 text-red-400"/> Honest Status
                         </h3>
-                         <div className="space-y-2 overflow-hidden">
-                            {[1,2,3,4,5].map(i => (
-                                <div key={i} className="flex items-center gap-2 text-[10px] font-mono text-gray-400">
-                                    <span className="text-red-500">{new Date().toLocaleTimeString()}</span>
-                                    <span>Blocked IP 192.168.0.{100+i} (Port 22)</span>
-                                </div>
-                            ))}
-                        </div>
+                        <p className="text-xs text-gray-400 font-mono leading-relaxed">
+                            Static registry view from registry/estate-services.json. No fabricated latency, firewall or blocked-attempt feed is shown. Run estate_activation.py --live on the host to observe real ports.
+                        </p>
                      </div>
                 </div>
             </div>
