@@ -9,6 +9,8 @@
 - [x] Unified Resource Fabric simulation (`tools/resource_fabric.py`, 5 tests): compute/memory/storage/energy/time/budget allocation, capability/permission gates, priority, rollback/accounting.
 - [x] Microkernel/OS mechanism simulation (`tools/os_kernel_sim.py`, 5 tests): capability syscalls, paged memory, IPC, filesystem, scheduler, checkpoint/tamper rejection.
 - [x] Metacognition in Genesis-Model (`metacognition.py`, 5 tests): calibration, abstention, active learning, contradiction detection, reflection/adversarial review.
+- [x] Mesh network simulation (`tools/mesh_network.py`, 6 tests): multi-hop opaque relay, fragmentation/reassembly, alternate quality routes, duplicate/TTL protection, store-and-forward offline buffer flush, E2E envelope test. Simulated only.
+- [x] Smart network controller (`tools/smart_network.py`, 6 tests): scored profiles balanced/realtime/bulk/emergency/low_power/private, trust/payload/eligibility gates, circuit breaker/failover, offline queue flush, dynamic metrics. Simulated only.
 - [x] Multi-transport encrypted communication service (`tools/communication_service.py`, 8 tests): E2E public-key messaging/attachments/groups, call signalling and per-frame encrypted call media, simulated WiFi/BT/cellular/satellite/internet/mesh routing with fallback and offline queue. Transports simulated; envelope not audited/NIP44-certified.
 - [x] Encrypted private-message service (`tools/private_message_service.py`, 5 tests): ciphertext-only envelopes via injected cipher, simulated relay delivery, inbox/read/thread/delete, no plaintext stored, live=false.
 - [x] Governance/KYC/no-KYC/unrestricted policy engine (6 tests); onboarding payment-only Network ID (5 tests); chain/Nostr router (6 tests); cross-chain consensus sim (4 tests).

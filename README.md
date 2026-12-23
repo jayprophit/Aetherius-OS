@@ -793,6 +793,8 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 ## Implemented tools
 
+- `tools/mesh_network.py` — multi-hop mesh simulation: fragmentation/reassembly, quality/balanced routing, dedupe, TTL, store-and-forward; opaque ciphertext relays (6 tests)
+- `tools/smart_network.py` — smart network selection: profiles (realtime/bulk/emergency/low_power/private), metric scoring, eligibility, circuit breaker/failover/offline flush (6 tests)
 - `tools/communication_service.py` — E2E-encrypted messaging, attachments, groups, call signalling and media frames over simulated WiFi/Bluetooth/cellular/satellite/internet-relay/mesh transports with offline queue/fallback (8 tests; transports simulated, crypto local not audited, not certified NIP-44)
 - `tools/estate_protocols.py` — BIP340/NIP-01, evidence ledger, simulated onion (4 tests)
 - `tools/private_nostr_envelope.py` — secp256k1 ECDH + ChaCha20 + HMAC envelope, not certified NIP-44 (4 tests)
