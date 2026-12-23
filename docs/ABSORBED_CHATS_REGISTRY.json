@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 12,
+  "version": 13,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1743,6 +1743,80 @@
         "AC-17"
       ],
       "scope_notes": "Only later portion of chat loaded; staged Codex prompt + 46-section handoff reproduced in full; WBE/quantum consciousness not claimed; classification labels mandatory; referenced project chat not opened; newer explicit Genesis decisions override; proposals only."
+    },
+    {
+      "id": "AC-24",
+      "kind": "absorbed_chat_conversation",
+      "title": "CryptoConnect — Decentralized Messaging App Design / Project Overview and Development Guide",
+      "chat_title": "Decentralized Messaging App Design",
+      "url": "https://chatgpt.com/g/g-6a99a5861f508191a4d132d9372577e3-genesis/c/671a8b44-3fd8-8006-a04a-f293eb87235a",
+      "date": "2025-01-25/27",
+      "conversation_doc": "docs/GENESIS_CRYPTOCONNECT_DECENTRALIZED_MESSAGING_PROJECT_OVERVIEW_CONVERSATION_2025-01-27.md",
+      "handoff_doc": "docs/GENESIS_CRYPTOCONNECT_PROJECT_OVERVIEW_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_CRYPTOCONNECT_DECENTRALIZED_MESSAGING_PROJECT_OVERVIEW_CONVERSATION_2025-01-27.md (pointer in other repos)",
+      "aetherius_os_commit": "71185a7622751cf9912e7ec44a5e9d3081a21b86",
+      "genesis_commit": "83362926747ddb29d70c3b8f482c1c47313de145",
+      "aetherius_os_handoff_commit": "f199ef0697232735f975921a257783e19eea04c7",
+      "genesis_handoff_commit": "67a34fbc3fee46cda715bcefc65390747d47a8f5",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "CryptoConnect development prompt",
+        "decentralized messaging & financial platform",
+        "E2E encrypted text/voice/video messaging",
+        "VoIP, satellite, mesh offline support",
+        "IPFS/Arweave decentralized storage",
+        "group chats, channels, social-style interactions with token rewards",
+        "multi-currency crypto wallet + universal swap (Uniswap/1inch)",
+        "fiat on/off-ramps (Ramp Network/MoonPay)",
+        "capital gains tax tools + transaction history",
+        "staking, mining, yield farming",
+        "PoW/PoS/PoA/ZKP mechanisms",
+        "DAO on-chain governance + governance-token voting",
+        "GamiPress-like interaction rewards (likes/shares/comments/hashtags/emojis)",
+        "ZKP privacy, post-quantum cryptography, P2P messaging, decentralized identity",
+        "satellite/mesh disaster recovery, AI-driven monitoring/self-maintenance, NFT marketplace",
+        "virtual assistant AI (voice/tone + facial recognition, scheduling/transcription, email/project org, CAD, GitHub iterative self-improvement, quantum integration, smart contracts, auto-sequencing/sync)",
+        "game concept (Clash-like mechanics, Proof-of-Playtime, Bitcoin smart contracts, Uniswap/Web3, fiat+wallet, multi-Proof, DAO, Docker/devcontainers)",
+        "workshops/manufacturing (woodworking, mechatronics, glassmaking, blacksmithing, metal heating)",
+        "milestones 1–5",
+        "future enhancements (quantum-resistant, AI scalability, patents)",
+        "resources/tools (Ethereum, Solana, Cosmos, Signal, WebRTC, IPFS, GitHub, Docker, devcontainers, Ramp Network, MoonPay, Uniswap)",
+        "appendices placeholders",
+        "Project Overview and Development Guide 9-section Markdown",
+        "failed Python file-write tool call"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-02",
+        "AC-22",
+        "AC-03",
+        "AC-08",
+        "AC-16",
+        "AC-19",
+        "AC-21",
+        "AC-23",
+        "AC-15",
+        "AC-20",
+        "AC-13",
+        "AC-14"
+      ],
+      "scope_notes": "Only later portion of chat loaded; CryptoConnect prompt and 9-section Markdown reproduced; Jan-2025 claims/products need re-verification; corrections (anti-Sybil, regulated fiat, no pyramid, PQC/ZKP, controlled self-improvement, quantum as research) carried in derived handoff; no ChatGPT handoff produced; proposals only."
     }
   ],
   "mapping_matrix": {
@@ -1765,7 +1839,8 @@
       "AC-20",
       "AC-21",
       "AC-22",
-      "AC-23"
+      "AC-23",
+      "AC-24"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1778,7 +1853,8 @@
       "AC-18",
       "AC-21",
       "AC-22",
-      "AC-23"
+      "AC-23",
+      "AC-24"
     ],
     "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
       "AC-03",
@@ -1797,7 +1873,8 @@
       "AC-20",
       "AC-21",
       "AC-22",
-      "AC-23"
+      "AC-23",
+      "AC-24"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1814,7 +1891,8 @@
       "AC-20",
       "AC-21",
       "AC-22",
-      "AC-23"
+      "AC-23",
+      "AC-24"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1848,11 +1926,14 @@
     ],
     "GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_HANDOFF": [
       "AC-23"
+    ],
+    "GENESIS_CRYPTOCONNECT_PROJECT_OVERVIEW_HANDOFF": [
+      "AC-24"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
