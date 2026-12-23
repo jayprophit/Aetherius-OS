@@ -753,6 +753,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## Estate maps and inspiration
 
 - [Fork Absorption Map](docs/FORK-ABSORPTION-MAP.md) — every forked repository routed to one project and one layer.
+- [Fork Intake Index](docs/FORK-INTAKE-INDEX.md) — per-project intake manifests (`docs/FORK-INTAKE.md` / `.json`) now live in each of the 11 target project repositories; verified by `tools/verify_fork_intake.py`.
 - [Platform Layers](docs/PLATFORM-LAYERS.md) — containers, Docker containers, front end, back end, full stack, database, network, blockchain, Nostr/onion router.
 - [Inspiration Register](docs/INSPIRATION-REGISTER.md) — science, technology, inventions/patents, theories, fiction, film, anime, games, books, history and art (clearly labelled; inspiration only).
 - [Live Research Feed](docs/LIVE-RESEARCH-FEED-2026-12-22.md) — public web/HN/arXiv/Wikipedia/YouTube-RSS scan and live URL checks.

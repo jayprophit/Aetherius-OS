@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Per-project fork intake: all 353 forks assigned uniquely across 11 projects; `docs/FORK-INTAKE.md` + `docs/FORK-INTAKE.json` placed in each target project repository, plus `docs/FORK-INTAKE-INDEX.*` and `tools/verify_fork_intake.py` in Aetherius-OS. Routing only — no upstream code imported without licence/security verification.
 - [x] Private Nostr-style envelope: secp256k1 ECDH + ChaCha20 + HMAC-SHA256 (`tools/private_nostr_envelope.py`, 4 tests) — real local encryption; **not certified NIP-44 v2 byte-compatible**; no keys stored/published.
 - [x] Unified Resource Fabric simulation (`tools/resource_fabric.py`, 5 tests): compute/memory/storage/energy/time/budget allocation, capability/permission gates, priority, rollback/accounting.
 - [x] Microkernel/OS mechanism simulation (`tools/os_kernel_sim.py`, 5 tests): capability syscalls, paged memory, IPC, filesystem, scheduler, checkpoint/tamper rejection.
