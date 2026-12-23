@@ -786,3 +786,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 ## Governance
 
 - [Governance, Compliance, KYC & Modes](docs/GOVERNANCE_AND_COMPLIANCE.md) — restricted/standard/unrestricted + KYC/no-KYC, consensus, hard invariants.
+
+## Onboarding
+
+- [Onboarding & Network ID](docs/ONBOARDING_AND_NETWORK_ID.md) — unique AI permit at username, OS + government-ID commitment, payment-only Network ID; browser/everyday no Network ID.
