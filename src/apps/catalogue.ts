@@ -777,6 +777,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "testScript": null
   },
   {
+    "directory": "aetherius-events",
+    "packageName": "@aetherius/aetherius-events",
+    "aetheriusSlice": true,
+    "id": "aetherius-events",
+    "name": "Aetherius Events",
+    "kind": "application",
+    "description": "Event creation, ticket tiers, capacity, idempotent purchase, QR-style ticket and check-in (GMR-036).",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
     "directory": "aetherius-family",
     "packageName": "@aetherius/aetherius-family",
     "aetheriusSlice": true,
@@ -973,6 +987,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "testScript": "node --test tests/*.test.ts"
   },
   {
+    "directory": "aetherius-jobs",
+    "packageName": "@aetherius/aetherius-jobs",
+    "aetheriusSlice": true,
+    "id": "aetherius-jobs",
+    "name": "Aetherius Jobs",
+    "kind": "application",
+    "description": "Job listings, applications, skill matching, interviews and employer workflows (GMR-035).",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
     "directory": "aetherius-knowledge",
     "packageName": "@aetherius/aetherius-knowledge",
     "aetheriusSlice": true,
@@ -1024,6 +1052,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "description": "The Aetherius OS Learning application: the learner and educator views, the courses and lessons, the assessment, and the groups. An integrated application domain of the one Aetherius ecosystem, not a platform of its own.",
     "status": "PARTIAL",
     "lastVerified": "2026-10-25",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
+    "directory": "aetherius-legal",
+    "packageName": "@aetherius/aetherius-legal",
+    "aetheriusSlice": true,
+    "id": "aetherius-legal",
+    "name": "Aetherius Legal",
+    "kind": "application",
+    "description": "Contract drafting/clause management, compliance checklists, matters, deadlines and IP records with disclaimer (GMR-060).",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
     "hasSource": true,
     "testFiles": 1,
     "testScript": "node --test \"tests/*.test.ts\""
@@ -1335,6 +1377,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "hasSource": true,
     "testFiles": 1,
     "testScript": "node --test tests/*.test.ts"
+  },
+  {
+    "directory": "aetherius-property",
+    "packageName": "@aetherius/aetherius-property",
+    "aetheriusSlice": true,
+    "id": "aetherius-property",
+    "name": "Aetherius Property",
+    "kind": "application",
+    "description": "Property listings, tenant applications, maintenance, inspections and construction task tracking (GMR-053).",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
   },
   {
     "directory": "aetherius-reader",
@@ -1670,6 +1726,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "lastVerified": "2026-11-07",
     "hasSource": true,
     "testFiles": 2,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
+    "directory": "aetherius-travel",
+    "packageName": "@aetherius/aetherius-travel",
+    "aetheriusSlice": true,
+    "id": "aetherius-travel",
+    "name": "Aetherius Travel",
+    "kind": "application",
+    "description": "Trip itineraries, bookings with idempotency, costs, multi-modal items, cancellation and carbon estimate (GMR-051).",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
+    "hasSource": true,
+    "testFiles": 1,
     "testScript": "node --test \"tests/*.test.ts\""
   },
   {

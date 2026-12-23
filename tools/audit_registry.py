@@ -121,11 +121,43 @@ def main() -> int:
             problems.append(f"v1.2 explicit entries {v12_n} != {comb_n}+{os_innov_n}")
         if v12_declared != v12_n + 1535:
             problems.append("v1.2 declared total does not include 1535 pending OS details")
+    add_path = ROOT / "docs/audit/MASTER-REGISTRY-EXT-127-400.json"
+    add_n = 0
+    if not add_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-EXT-127-400.json")
+    else:
+        ad = json.loads(add_path.read_text(encoding="utf-8"))
+        aitems = ad.get("entries_detail", [])
+        add_n = len(aitems)
+        if add_n != 274 or ad.get("entries") != 274:
+            problems.append(f"expected 274 additional entries GMR-127..400, got {add_n}")
+        expected_ids = {f"GMR-{i}" for i in range(127, 401)}
+        got_ids = {x.get("id") for x in aitems}
+        if got_ids != expected_ids:
+            problems.append(f"GMR-127..400 id mismatch: missing {sorted(expected_ids-got_ids)[:5]} extra {sorted(got_ids-expected_ids)[:5]}")
+        if any(x.get("implementation_status") != "Unverified" for x in aitems):
+            problems.append("additional entries must remain Unverified")
+    v13_path = ROOT / "docs/audit/MASTER-REGISTRY-v1.3.json"
+    v13_n = v13_declared = 0
+    if not v13_path.exists():
+        problems.append("missing docs/audit/MASTER-REGISTRY-v1.3.json")
+    else:
+        v13 = json.loads(v13_path.read_text(encoding="utf-8"))
+        v13_n = len(v13.get("items", []))
+        v13_declared = v13.get("declared_total_entries", 0)
+        if v13_n != v12_n + add_n:
+            problems.append(f"v1.3 explicit entries {v13_n} != {v12_n}+{add_n}")
+        if v13_declared != v13_n + 1535:
+            problems.append("v1.3 declared total mismatch")
+        if v13.get("categories") != 400:
+            problems.append("v1.3 should record 400 numbered entries")
     print(json.dumps({"mode": "audit-registry", "ext_candidates": len(ids),
                       "gmr_entries": gmr, "platform_entries": ext_n,
                       "combined_v11_entries": comb_n,
                       "os_categories": os_cats_n, "os_innovations": os_innov_n,
                       "combined_v12_explicit": v12_n, "combined_v12_declared": v12_declared,
+                      "additional_entries_127_400": add_n,
+                      "combined_v13_explicit": v13_n, "combined_v13_declared": v13_declared,
                       "problems": problems}, indent=1))
     return 1 if problems else 0
 if __name__ == "__main__":

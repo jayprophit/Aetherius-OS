@@ -135,3 +135,11 @@ The owner-provided **GENESIS & AETHERIUS UNIFIED MASTER REGISTRY v1.0** has been
 - 14 innovation categories (GMR-113–126) with **112 individual entries**, all `Proposed`.
 - Combined registry v1.2: **126 categories**, **3134 explicit rows**, **4669 declared total entries**.
 - `tools/audit_registry.py` validates everything -> 0 problems.
+
+## Additional capabilities registry GMR-127–GMR-400 captured (2026-12-23)
+
+- Files: `MASTER-REGISTRY-EXT-127-400.yaml` / `.json`; combined `MASTER-REGISTRY-v1.3.json`.
+- **274 entries**: advanced OS architecture, compute-in-memory/chiplets/optical/quantum interfaces, memory/filesystems, next-gen Genesis intelligence, inference optimisation, security/privacy, resilience/self-repair, networking, HCI, GMR-303 97-utility registry (detail names not supplied), physical-world/robotics, public platforms, 38 interoperability standards and 24 proposed engines.
+- All remain `New candidate` / `implementation_status: Unverified`.
+- Combined v1.3: 400 numbered entries; **3408 explicit rows**; **4943 declared total** including pending OS feature details.
+- `tools/audit_registry.py` validates all -> 0 problems.

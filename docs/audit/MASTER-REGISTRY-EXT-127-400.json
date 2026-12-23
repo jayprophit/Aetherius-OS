@@ -1,0 +1,2238 @@
+{
+ "schema_version": "1.3.0",
+ "title": "AETHERIUS OS — Additional Missing Capabilities and Innovations (GMR-127–GMR-400)",
+ "date": "2026-12-23",
+ "entries": 274,
+ "source": "owner-pasted additional registry (2026-12-23)",
+ "status_policy": "Candidate additions/reported 2026-12-23; implementation status Unverified; overlaps with prior registry require canonical reconciliation.",
+ "entries_detail": [
+  {
+   "id": "GMR-127",
+   "name": "Distributed operating system",
+   "description": "Multiple authorised computers cooperating as one logical system",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-128",
+   "name": "Single system image",
+   "description": "Unified view of distributed computing resources",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-129",
+   "name": "Unikernel execution",
+   "description": "Lightweight, specialised application environments",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-130",
+   "name": "Library operating systems",
+   "description": "Applications using isolated, application-specific OS services",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-131",
+   "name": "Exokernel architecture research",
+   "description": "Greater application control over hardware resources",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-132",
+   "name": "Capability-based operating system",
+   "description": "Fine-grained access without excessive privileges",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-133",
+   "name": "Memory-safe system components",
+   "description": "Reduced memory corruption vulnerabilities",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-134",
+   "name": "Formally verified system components",
+   "description": "Mathematical assurance of critical system behaviour",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-135",
+   "name": "Hot-swappable system services",
+   "description": "Replace selected services without restarting the OS",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-136",
+   "name": "Distributed process migration",
+   "description": "Move supported running workloads between machines",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-137",
+   "name": "Persistent application execution",
+   "description": "Restore application execution state where technically supported",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-138",
+   "name": "Deterministic execution and replay",
+   "description": "Reproduce software failures and execution histories",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-139",
+   "name": "Self-describing system architecture",
+   "description": "Machine-readable descriptions of system components",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-140",
+   "name": "System dependency intelligence",
+   "description": "Understand dependencies before changing components",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-141",
+   "name": "System-wide transactional configuration",
+   "description": "Apply or reverse groups of system changes safely",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-142",
+   "name": "Compute-in-memory",
+   "description": "Reduce data movement between processors and memory",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-143",
+   "name": "Processing-near-memory",
+   "description": "Improve memory-intensive workloads",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-144",
+   "name": "CXL memory pooling",
+   "description": "Share compatible memory resources across hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-145",
+   "name": "Disaggregated computing",
+   "description": "Allocate processors, memory and storage independently",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-146",
+   "name": "Chiplet-aware scheduling",
+   "description": "Optimise workloads for modular processor architectures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-147",
+   "name": "RISC-V native support",
+   "description": "Support open instruction-set hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-148",
+   "name": "FPGA dynamic reconfiguration",
+   "description": "Adapt supported hardware to different workloads",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-149",
+   "name": "Reversible computing research",
+   "description": "Investigate lower-energy computational mechanisms",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-150",
+   "name": "Approximate computing",
+   "description": "Trade controlled numerical precision for efficiency",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-151",
+   "name": "Stochastic computing",
+   "description": "Investigate probability-based computation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-152",
+   "name": "Analog computing integration",
+   "description": "Accelerate suitable mathematical operations",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-153",
+   "name": "Reservoir computing",
+   "description": "Alternative approaches to temporal information processing",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-154",
+   "name": "Memristive computing",
+   "description": "Investigate memory and computation integration",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-155",
+   "name": "Spintronic computing",
+   "description": "Explore alternative electronic architectures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-156",
+   "name": "DNA computing research",
+   "description": "Investigate specialised molecular computation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-157",
+   "name": "Biological computing research",
+   "description": "Explore experimental biological information processing",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-158",
+   "name": "Optical neural networks",
+   "description": "Investigate photonic AI acceleration",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-159",
+   "name": "Quantum error-correction interfaces",
+   "description": "Support future fault-tolerant quantum resources",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-160",
+   "name": "Quantum-classical workload orchestration",
+   "description": "Coordinate conventional and quantum workloads",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-161",
+   "name": "Computational architecture discovery",
+   "description": "Identify and register newly supported compute hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-162",
+   "name": "Distributed shared memory",
+   "description": "Coordinate memory resources across compatible systems",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-163",
+   "name": "Intelligent memory tiering",
+   "description": "Allocate data between cache, RAM and storage",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-164",
+   "name": "Persistent memory integration",
+   "description": "Preserve selected data across power cycles",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-165",
+   "name": "Semantic memory compression",
+   "description": "Reduce redundant information while retaining meaning",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-166",
+   "name": "Semantic filesystem",
+   "description": "Organise information by meaning and relationships",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-167",
+   "name": "Temporal filesystem",
+   "description": "Explore previous versions of files and system state",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-168",
+   "name": "Knowledge-aware filesystem",
+   "description": "Connect documents, projects, people and concepts",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-169",
+   "name": "Content-addressable filesystem",
+   "description": "Identify information through cryptographic hashes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-170",
+   "name": "Automatic data lineage",
+   "description": "Track where information originated and how it changed",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-171",
+   "name": "Conflict-free replicated data types",
+   "description": "Improve offline collaboration and synchronisation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-172",
+   "name": "Information lifecycle management",
+   "description": "Manage creation, retention, archiving and deletion",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-173",
+   "name": "Erasure coding",
+   "description": "Improve distributed storage resilience",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-174",
+   "name": "Automatic data integrity repair",
+   "description": "Recover corrupted information from verified redundancy",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-175",
+   "name": "Long-term digital preservation",
+   "description": "Protect information against obsolete formats",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-176",
+   "name": "Personal digital archive",
+   "description": "Maintain an owner-controlled lifetime information collection",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-177",
+   "name": "World models",
+   "description": "Understand and predict environmental changes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-178",
+   "name": "Neuro-symbolic reasoning",
+   "description": "Combine neural networks with structured logic",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-179",
+   "name": "Causal reasoning",
+   "description": "Investigate cause-and-effect relationships",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-180",
+   "name": "Counterfactual reasoning",
+   "description": "Evaluate alternative outcomes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-181",
+   "name": "Metacognition",
+   "description": "Evaluate its own reasoning processes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-182",
+   "name": "Uncertainty calibration",
+   "description": "Identify when conclusions are unreliable",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-183",
+   "name": "Active learning",
+   "description": "Identify which information would improve knowledge",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-184",
+   "name": "Continual learning",
+   "description": "Learn without unnecessarily discarding previous knowledge",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-185",
+   "name": "Curriculum learning",
+   "description": "Progress through increasingly complex knowledge",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-186",
+   "name": "Test-time adaptation",
+   "description": "Adapt processing to individual tasks",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-187",
+   "name": "Test-time compute allocation",
+   "description": "Allocate additional reasoning resources when justified",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-188",
+   "name": "Mixture-of-experts architecture",
+   "description": "Activate relevant specialist neural components",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-189",
+   "name": "Mixture-of-agents architecture",
+   "description": "Coordinate independent specialist agents",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-190",
+   "name": "State-space model research",
+   "description": "Evaluate alternatives to transformer architectures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-191",
+   "name": "Hybrid neural architectures",
+   "description": "Combine transformers, recurrent networks and state-space models",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-192",
+   "name": "Differentiable memory",
+   "description": "Investigate trainable memory mechanisms",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-193",
+   "name": "Knowledge distillation",
+   "description": "Transfer capabilities into smaller models",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-194",
+   "name": "Federated learning",
+   "description": "Learn across authorised devices without centralising raw data",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-195",
+   "name": "Synthetic training environments",
+   "description": "Generate controlled training experiences",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-196",
+   "name": "Automated curriculum generation",
+   "description": "Identify and address knowledge deficiencies",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-197",
+   "name": "Adversarial self-evaluation",
+   "description": "Challenge conclusions and identify weaknesses",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-198",
+   "name": "Automated theorem proving",
+   "description": "Verify mathematical reasoning",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-199",
+   "name": "Mechanistic interpretability",
+   "description": "Investigate internal model behaviour",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-200",
+   "name": "AI capability regression monitoring",
+   "description": "Detect lost capabilities after model changes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-201",
+   "name": "Knowledge contradiction resolution",
+   "description": "Preserve and investigate conflicting evidence",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-202",
+   "name": "Model-independent cognitive architecture",
+   "description": "Preserve Genesis identity when models change",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-203",
+   "name": "Speculative decoding",
+   "description": "Accelerate language-model inference",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-204",
+   "name": "Continuous batching",
+   "description": "Improve concurrent AI workload efficiency",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-205",
+   "name": "Prefix caching",
+   "description": "Reuse common model context",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-206",
+   "name": "KV-cache compression",
+   "description": "Reduce inference memory requirements",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-207",
+   "name": "Model layer offloading",
+   "description": "Distribute model layers across available hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-208",
+   "name": "Tensor parallelism",
+   "description": "Divide model operations between processors",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-209",
+   "name": "Pipeline parallelism",
+   "description": "Distribute model execution stages",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-210",
+   "name": "Expert parallelism",
+   "description": "Distribute specialist model components",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-211",
+   "name": "Dynamic neural network pruning",
+   "description": "Reduce unnecessary computation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-212",
+   "name": "Early-exit neural networks",
+   "description": "Complete simpler tasks with less computation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-213",
+   "name": "Dynamic precision allocation",
+   "description": "Select numerical precision according to workload",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-214",
+   "name": "Sparse attention",
+   "description": "Improve long-context processing efficiency",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-215",
+   "name": "Adaptive context compression",
+   "description": "Reduce unnecessary context consumption",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-216",
+   "name": "Model merging",
+   "description": "Evaluate combining compatible trained models",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-217",
+   "name": "Hot-swappable model adapters",
+   "description": "Change specialist capabilities without replacing whole models",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-218",
+   "name": "AI compiler optimisation",
+   "description": "Optimise models for available hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-219",
+   "name": "Distributed inference marketplace",
+   "description": "Discover authorised external compute resources",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-220",
+   "name": "AI workload checkpointing",
+   "description": "Recover interrupted inference and training workloads",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-221",
+   "name": "Capability-per-watt benchmarking",
+   "description": "Compare intelligence against energy consumption",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-222",
+   "name": "Capability-per-cost benchmarking",
+   "description": "Select cost-effective execution strategies",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-223",
+   "name": "Zero-trust architecture",
+   "description": "Continuously verify access to protected resources",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-224",
+   "name": "Confidential computing",
+   "description": "Protect data during processing",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-225",
+   "name": "Trusted execution environments",
+   "description": "Isolate sensitive workloads in supported hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-226",
+   "name": "Remote attestation",
+   "description": "Verify remote execution environments",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-227",
+   "name": "Homomorphic encryption research",
+   "description": "Perform supported computations on encrypted data",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-228",
+   "name": "Secure multiparty computation",
+   "description": "Collaborate without revealing all private inputs",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-229",
+   "name": "Differential privacy",
+   "description": "Reduce information leakage from statistical outputs",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-230",
+   "name": "Zero-knowledge proofs",
+   "description": "Verify selected claims without exposing underlying data",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-231",
+   "name": "Cryptographic agility",
+   "description": "Replace cryptographic algorithms as threats evolve",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-232",
+   "name": "Hardware-rooted identity",
+   "description": "Bind selected credentials to trusted hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-233",
+   "name": "Passwordless infrastructure",
+   "description": "Reduce password-related vulnerabilities",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-234",
+   "name": "Temporary credentials",
+   "description": "Limit credential exposure duration",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-235",
+   "name": "Secret rotation",
+   "description": "Replace sensitive credentials automatically",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-236",
+   "name": "Software supply-chain attestation",
+   "description": "Verify build and dependency provenance",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-237",
+   "name": "Dependency confusion protection",
+   "description": "Reduce malicious package substitution",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-238",
+   "name": "Reproducible security builds",
+   "description": "Independently verify software binaries",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-239",
+   "name": "Security transparency logs",
+   "description": "Detect unauthorised changes to published software",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-240",
+   "name": "Moving-target defence research",
+   "description": "Reduce predictable attack surfaces",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-241",
+   "name": "Canary credentials",
+   "description": "Detect unauthorised access attempts",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-242",
+   "name": "Runtime behaviour monitoring",
+   "description": "Identify suspicious application activity",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-243",
+   "name": "AI prompt-injection protection",
+   "description": "Protect Genesis from malicious external instructions",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-244",
+   "name": "AI model poisoning detection",
+   "description": "Identify potentially compromised training data or models",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-245",
+   "name": "AI memory poisoning protection",
+   "description": "Protect persistent knowledge",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-246",
+   "name": "Tool output trust classification",
+   "description": "Distinguish trusted evidence from external content",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-247",
+   "name": "Agent privilege escalation prevention",
+   "description": "Prevent agents granting themselves additional authority",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-248",
+   "name": "Automated threat modelling",
+   "description": "Identify security risks during development",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-249",
+   "name": "Digital immune system",
+   "description": "Detect, contain and recover from system failures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-250",
+   "name": "Fault-tolerant distributed execution",
+   "description": "Continue operating through component failures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-251",
+   "name": "Self-stabilising system research",
+   "description": "Recover from inconsistent distributed states",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-252",
+   "name": "Automatic service failover",
+   "description": "Replace failed services",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-253",
+   "name": "Circuit breakers",
+   "description": "Prevent cascading failures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-254",
+   "name": "Bulkhead isolation",
+   "description": "Contain failures within individual components",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-255",
+   "name": "Chaos engineering",
+   "description": "Test resilience through controlled failures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-256",
+   "name": "Fault injection testing",
+   "description": "Evaluate recovery mechanisms",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-257",
+   "name": "Predictive failure detection",
+   "description": "Identify potential hardware and software problems",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-258",
+   "name": "Graceful degradation",
+   "description": "Maintain essential services when resources are limited",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-259",
+   "name": "Offline emergency operating mode",
+   "description": "Preserve critical local functionality",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-260",
+   "name": "Independent recovery partition",
+   "description": "Recover a damaged primary OS",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-261",
+   "name": "Immutable recovery images",
+   "description": "Protect trusted recovery environments",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-262",
+   "name": "Disaster recovery simulation",
+   "description": "Validate recovery procedures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-263",
+   "name": "Application-level time travel",
+   "description": "Restore supported application states",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-264",
+   "name": "Automated regression isolation",
+   "description": "Identify which changes caused failures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-265",
+   "name": "System digital twin",
+   "description": "Test changes against a virtual representation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-266",
+   "name": "Verified self-repair pipeline",
+   "description": "Test and authorise repairs before application",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-267",
+   "name": "Software-defined networking",
+   "description": "Programmable network infrastructure",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-268",
+   "name": "Information-centric networking",
+   "description": "Discover information independently of its host",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-269",
+   "name": "Delay-tolerant networking",
+   "description": "Operate through intermittent connections",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-270",
+   "name": "Opportunistic networking",
+   "description": "Exchange information through available authorised connections",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-271",
+   "name": "Offline-first mesh networking",
+   "description": "Maintain communication without central internet access",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-272",
+   "name": "Satellite connectivity integration",
+   "description": "Support compatible remote connectivity services",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-273",
+   "name": "Multi-path networking",
+   "description": "Use multiple network connections",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-274",
+   "name": "Seamless network handover",
+   "description": "Reduce interruption when changing networks",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-275",
+   "name": "Network quality prediction",
+   "description": "Select appropriate communication routes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-276",
+   "name": "Edge service discovery",
+   "description": "Discover nearby computational services",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-277",
+   "name": "Peer-to-peer compute sharing",
+   "description": "Share authorised computing resources",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-278",
+   "name": "Decentralised naming research",
+   "description": "Explore alternatives to centralised service discovery",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-279",
+   "name": "Distributed service registries",
+   "description": "Discover services across independent infrastructure",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-280",
+   "name": "Private information retrieval research",
+   "description": "Reduce disclosure of information queries",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-281",
+   "name": "Privacy-preserving network routing",
+   "description": "Reduce unnecessary tracking",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-282",
+   "name": "Network digital twins",
+   "description": "Simulate network changes and performance",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-283",
+   "name": "Semantic communication research",
+   "description": "Investigate transmitting meaning rather than redundant raw data",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-284",
+   "name": "Quantum networking interfaces",
+   "description": "Prepare for compatible future quantum networks",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-285",
+   "name": "Natural-language operating interface",
+   "description": "Control the OS conversationally",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-286",
+   "name": "Intent-based computing",
+   "description": "Describe objectives rather than individual commands",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-287",
+   "name": "Task-oriented workspaces",
+   "description": "Automatically assemble relevant applications and information",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-288",
+   "name": "Application-independent interfaces",
+   "description": "Complete tasks across compatible applications",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-289",
+   "name": "Generative user interfaces",
+   "description": "Construct task-specific interfaces",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-290",
+   "name": "Semantic clipboard",
+   "description": "Transfer structured meaning alongside copied content",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-291",
+   "name": "Universal contextual actions",
+   "description": "Perform relevant actions on selected objects",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-292",
+   "name": "Multimodal interaction fusion",
+   "description": "Combine speech, touch, gesture and vision",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-293",
+   "name": "Gaze-assisted interaction",
+   "description": "Use supported eye-tracking devices",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-294",
+   "name": "Brain–computer interface research",
+   "description": "Investigate accessible neural input",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-295",
+   "name": "Electromyography interfaces",
+   "description": "Interpret compatible muscle-based input",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-296",
+   "name": "Haptic communication",
+   "description": "Communicate through tactile feedback",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-297",
+   "name": "Spatial interface persistence",
+   "description": "Preserve spatial application arrangements",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-298",
+   "name": "Personal holographic interface research",
+   "description": "Investigate emerging display technologies",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-299",
+   "name": "Cognitive load adaptation",
+   "description": "Simplify interfaces when appropriate",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-300",
+   "name": "Universal interface translation",
+   "description": "Adapt compatible interfaces between device types",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-301",
+   "name": "Personal interaction vocabulary",
+   "description": "Allow users to define their own commands and gestures",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-302",
+   "name": "Explainable interface adaptation",
+   "description": "Show why an interface changed and allow reversal",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-303",
+   "name": "Additional application registry",
+   "description": "Additional system applications and utilities registry",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "registry_category",
+   "declared_utilities": 97,
+   "subcategories": [
+    {
+     "category": "File and data utilities",
+     "count": 14
+    },
+    {
+     "category": "Communication utilities",
+     "count": 11
+    },
+    {
+     "category": "Scientific and mathematical tools",
+     "count": 12
+    },
+    {
+     "category": "Hardware utilities",
+     "count": 12
+    },
+    {
+     "category": "Creative utilities",
+     "count": 14
+    },
+    {
+     "category": "Personal and household applications",
+     "count": 12
+    },
+    {
+     "category": "System configuration utilities",
+     "count": 10
+    },
+    {
+     "category": "Professional utilities",
+     "count": 12
+    }
+   ],
+   "detail_rows": "NOT_SUPPLIED_IN_PASTE"
+  },
+  {
+   "id": "GMR-304",
+   "name": "Universal robotics operating interface",
+   "description": "Coordinate compatible robotic systems",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-305",
+   "name": "Embodied AI",
+   "description": "Connect intelligence to physical sensors and actuators",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-306",
+   "name": "Sim-to-real learning",
+   "description": "Transfer validated simulation experience to hardware",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-307",
+   "name": "Real-to-sim modelling",
+   "description": "Reconstruct physical environments digitally",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-308",
+   "name": "Hardware-in-the-loop simulation",
+   "description": "Test software against real components",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-309",
+   "name": "Software-in-the-loop simulation",
+   "description": "Validate control systems virtually",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-310",
+   "name": "Digital twin marketplace",
+   "description": "Distribute reusable simulation models",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-311",
+   "name": "Universal sensor fusion",
+   "description": "Combine measurements from multiple sensors",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-312",
+   "name": "Environmental awareness engine",
+   "description": "Understand authorised physical surroundings",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-313",
+   "name": "Spatial mapping engine",
+   "description": "Build maps of physical environments",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-314",
+   "name": "Universal machine capability registry",
+   "description": "Describe what connected machines can perform",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-315",
+   "name": "Robot skill marketplace",
+   "description": "Distribute validated robotic capabilities",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-316",
+   "name": "Physical action safety supervisor",
+   "description": "Enforce limits on machine actions",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-317",
+   "name": "Industrial automation interoperability",
+   "description": "Connect compatible industrial systems",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-318",
+   "name": "Automated scientific laboratory integration",
+   "description": "Coordinate authorised experiments",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-319",
+   "name": "Digital fabrication orchestration",
+   "description": "Coordinate printers, CNC and manufacturing tools",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-320",
+   "name": "Physical resource accounting",
+   "description": "Track energy, materials and equipment usage",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-321",
+   "name": "Autonomous maintenance research",
+   "description": "Investigate intelligent machine maintenance",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-322",
+   "name": "Crowdfunding",
+   "description": "Project funding, donations, milestones, supporter management",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-323",
+   "name": "Charitable services",
+   "description": "Donations, volunteering, impact tracking",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-324",
+   "name": "Cooperative marketplace",
+   "description": "Shared ownership, member management, governance",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-325",
+   "name": "Insurance services",
+   "description": "Policy management, claims, regulated provider integration",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-326",
+   "name": "Rental and sharing economy",
+   "description": "Equipment, vehicles, property and resource sharing",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-327",
+   "name": "Research funding marketplace",
+   "description": "Grants, research proposals, collaboration",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-328",
+   "name": "Intellectual property marketplace",
+   "description": "Licensing, patents, inventions and ownership records",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-329",
+   "name": "Open-source contribution platform",
+   "description": "Issues, contributions, sponsorship and maintainer support",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-330",
+   "name": "Citizen science",
+   "description": "Community experiments and distributed observations",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-331",
+   "name": "Disaster response platform",
+   "description": "Emergency information and authorised resource coordination",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-332",
+   "name": "Community resource exchange",
+   "description": "Tool libraries, material exchange and shared facilities",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-333",
+   "name": "Digital heritage platform",
+   "description": "Historical records, archaeology and cultural preservation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-334",
+   "name": "Translation marketplace",
+   "description": "Language services and professional verification",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-335",
+   "name": "Professional mentorship",
+   "description": "Mentor matching and career development",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-336",
+   "name": "Distributed manufacturing marketplace",
+   "description": "Connect designs with compatible manufacturing providers",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-337",
+   "name": "Repair and right-to-repair platform",
+   "description": "Manuals, spare parts, diagnostics and repair services",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-338",
+   "name": "Digital legacy services",
+   "description": "Owner-directed management of digital assets and records",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-339",
+   "name": "MCP",
+   "description": "AI tool and resource interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-340",
+   "name": "A2A",
+   "description": "Agent-to-agent interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-341",
+   "name": "AG-UI",
+   "description": "Agent and user-interface communication",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-342",
+   "name": "OpenAPI",
+   "description": "Service interface descriptions",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-343",
+   "name": "AsyncAPI",
+   "description": "Event-driven service interfaces",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-344",
+   "name": "CloudEvents",
+   "description": "Standardised event representation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-345",
+   "name": "OpenTelemetry",
+   "description": "Distributed system observability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-346",
+   "name": "WebAssembly Component Model",
+   "description": "Portable modular software",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-347",
+   "name": "WASI",
+   "description": "Portable system interfaces",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-348",
+   "name": "OCI",
+   "description": "Container interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-349",
+   "name": "OpenUSD",
+   "description": "Interoperable 3D scenes",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-350",
+   "name": "OpenXR",
+   "description": "Spatial computing interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-351",
+   "name": "glTF",
+   "description": "Portable 3D assets",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-352",
+   "name": "WebGPU",
+   "description": "Cross-platform graphics and computation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-353",
+   "name": "WebNN",
+   "description": "Web-based neural-network acceleration",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-354",
+   "name": "ONNX",
+   "description": "Machine-learning model interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-355",
+   "name": "MLIR",
+   "description": "Multi-level compiler infrastructure",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-356",
+   "name": "ROS 2",
+   "description": "Robotics interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-357",
+   "name": "OPC UA",
+   "description": "Industrial interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-358",
+   "name": "Matter",
+   "description": "Smart-device interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-359",
+   "name": "Thread",
+   "description": "Low-power mesh connectivity",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-360",
+   "name": "ActivityPub",
+   "description": "Federated social services",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-361",
+   "name": "Nostr",
+   "description": "Decentralised communication research",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-362",
+   "name": "Matrix",
+   "description": "Federated messaging",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-363",
+   "name": "Solid",
+   "description": "User-controlled personal data stores",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-364",
+   "name": "W3C Verifiable Credentials",
+   "description": "Portable digital credentials",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-365",
+   "name": "Decentralised identifiers",
+   "description": "Interoperable digital identity",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-366",
+   "name": "C2PA",
+   "description": "Digital content provenance",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-367",
+   "name": "SPDX",
+   "description": "Software licence and component information",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-368",
+   "name": "CycloneDX",
+   "description": "Software bills of materials",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-369",
+   "name": "SLSA",
+   "description": "Software supply-chain integrity",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-370",
+   "name": "FIDO2 / WebAuthn",
+   "description": "Strong authentication",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-371",
+   "name": "FHIR",
+   "description": "Healthcare information interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-372",
+   "name": "DICOM",
+   "description": "Medical imaging interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-373",
+   "name": "IFC",
+   "description": "Building information modelling",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-374",
+   "name": "STEP",
+   "description": "Engineering model interoperability",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-375",
+   "name": "OpenQASM",
+   "description": "Quantum circuit representation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-376",
+   "name": "QIR",
+   "description": "Quantum intermediate representation",
+   "kind": "capability",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified"
+  },
+  {
+   "id": "GMR-377",
+   "name": "Universal Capability Engine",
+   "description": "Discovers what applications, agents, devices and services can actually do.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-378",
+   "name": "Intent Resolution Engine",
+   "description": "Converts user objectives into structured, authorised execution plans.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-379",
+   "name": "Universal Context Engine",
+   "description": "Shares relevant context between approved components without exposing unnecessary private data.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-380",
+   "name": "Dependency Intelligence Engine",
+   "description": "Maps technical, scientific and operational dependencies.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-381",
+   "name": "Digital Immune Engine",
+   "description": "Detects, isolates and coordinates recovery from failures and threats.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-382",
+   "name": "Universal Resource Engine",
+   "description": "Manages compute, memory, storage, bandwidth, energy and financial budgets.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-383",
+   "name": "Technology Evolution Engine",
+   "description": "Discovers, evaluates and benchmarks emerging technologies.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-384",
+   "name": "Scientific Discovery Engine",
+   "description": "Connects research across disciplines and proposes reproducible experiments.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-385",
+   "name": "Evidence and Truth Assessment Engine",
+   "description": "Tracks provenance, uncertainty, contradictions and supporting evidence.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-386",
+   "name": "Universal Simulation Engine",
+   "description": "Coordinates physical, digital, biological and computational simulations.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-387",
+   "name": "Digital Twin Engine",
+   "description": "Maintains virtual representations of systems, devices and environments.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-388",
+   "name": "Knowledge Correlation Engine",
+   "description": "Discovers meaningful relationships across otherwise disconnected information.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-389",
+   "name": "Universal Compatibility Engine",
+   "description": "Selects appropriate runtimes, translation layers and interoperability adapters.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-390",
+   "name": "Adaptive Interface Engine",
+   "description": "Produces appropriate interfaces for different devices, tasks and accessibility requirements.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-391",
+   "name": "Continuous Learning Engine",
+   "description": "Coordinates approved learning across Genesis and specialist agents.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-392",
+   "name": "Independent Verification Engine",
+   "description": "Checks functional claims, experiments and implementation evidence.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-393",
+   "name": "Sustainability Engine",
+   "description": "Measures and optimises resource consumption and environmental impact.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-394",
+   "name": "Personal Data Sovereignty Engine",
+   "description": "Controls ownership, access, consent and portability of personal information.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-395",
+   "name": "System Evolution Engine",
+   "description": "Coordinates tested and authorised improvements to the operating system.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-396",
+   "name": "Universal Policy Engine",
+   "description": "Enforces consistent permissions, safety, privacy and operational constraints.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-397",
+   "name": "Temporal State Engine",
+   "description": "Manages historical states, checkpoints and recovery.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-398",
+   "name": "Universal Workflow Engine",
+   "description": "Coordinates reusable workflows across applications, devices and agents.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-399",
+   "name": "Economic Resource Engine",
+   "description": "Coordinates authorised payments, budgets, marketplace services and resource allocation.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  },
+  {
+   "id": "GMR-400",
+   "name": "Universal Interoperability Engine",
+   "description": "Coordinates protocol adapters, data transformations and capability negotiation.",
+   "reported_status": "New candidate",
+   "implementation_status": "Unverified",
+   "kind": "proposed_engine"
+  }
+ ]
+}
