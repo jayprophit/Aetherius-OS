@@ -861,6 +861,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "testScript": "node --test \"tests/*.test.ts\""
   },
   {
+    "directory": "aetherius-football-card-game",
+    "packageName": "@aetherius/aetherius-football-card-game",
+    "aetheriusSlice": true,
+    "id": "aetherius-football-card-game",
+    "name": "Aetherius Football Card Game",
+    "kind": "application",
+    "description": "First-party Aetherius OS integration slice for the absorbed football-card-game product; deterministic card-match core and snapshot tests.",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
     "directory": "aetherius-forms",
     "packageName": "@aetherius/aetherius-forms",
     "aetheriusSlice": true,
@@ -1052,6 +1066,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "description": "The Aetherius OS Learning application: the learner and educator views, the courses and lessons, the assessment, and the groups. An integrated application domain of the one Aetherius ecosystem, not a platform of its own.",
     "status": "PARTIAL",
     "lastVerified": "2026-10-25",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
+    "directory": "aetherius-ledgerlands",
+    "packageName": "@aetherius/aetherius-ledgerlands",
+    "aetheriusSlice": true,
+    "id": "aetherius-ledgerlands",
+    "name": "Aetherius LedgerLands",
+    "kind": "application",
+    "description": "First-party Aetherius OS LedgerLands slice wrapping the absorbed product source with a practice double-entry property ledger and ownership transfer tests.",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
     "hasSource": true,
     "testFiles": 1,
     "testScript": "node --test \"tests/*.test.ts\""
