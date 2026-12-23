@@ -1,0 +1,10 @@
+{
+  "name": "@aetherius/aetherius-football-card-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Aetherius OS football card game integration slice: deterministic turn-based card match core with snapshots.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}

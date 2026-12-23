@@ -1,0 +1,46 @@
+name: Add Project App Slices
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install root dependencies
+        run: npm ci --ignore-scripts
+      - name: Test LedgerLands app slice
+        run: npm test
+        working-directory: apps/aetherius-ledgerlands
+      - name: Test football-card-game app slice
+        run: npm test
+        working-directory: apps/aetherius-football-card-game
+      - name: Regenerate app catalogue
+        run: node scripts/generate-app-catalogue.mjs
+      - name: Regenerate derived build and todo reports
+        run: |
+          REGENERATE_BUILD_REPORT=1 npx vitest run src/programme/buildReport.test.ts
+          REGENERATE_TODO_REPORT=1 npx vitest run src/programme/todoReport.test.ts
+      - name: Verify catalogue and report gates
+        run: npx vitest run src/apps/catalogue.test.ts src/programme/buildReport.test.ts src/programme/todoReport.test.ts
+      - name: Commit Aetherius app slices and updated catalogue/reports
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/aetherius-ledgerlands apps/aetherius-football-card-game src/apps/catalogue.ts docs/BUILD-MANIFEST-REGISTRY.md docs/PROJECT-TODOS.md
+          if git diff --cached --quiet; then
+            echo "No slice changes"
+            exit 0
+          fi
+          git commit -m "feat(apps): add tracked LedgerLands and football-card-game Aetherius app slices"
+          git push

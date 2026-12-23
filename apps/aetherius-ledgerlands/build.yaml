@@ -1,0 +1,43 @@
+schema_version: "1.0.0"
+project:
+  id: aetherius-ledgerlands
+  name: Aetherius LedgerLands
+  kind: application
+  domain: apps
+  description: First-party Aetherius OS LedgerLands slice wrapping the absorbed product source with a practice double-entry property ledger and ownership transfer tests.
+  repository: false
+  languages: [typescript]
+toolchain:
+  build_system: node --test
+  package_manager: none
+  requirements:
+    - name: node
+      version: ">=24"
+      required: true
+commands:
+  - name: test
+    command: node --test "tests/*.test.ts"
+    working_directory: .
+    timeout_minutes: 5
+dependencies:
+  projects: [aetherius-os, ledgerlands]
+  external: []
+status:
+  state: PARTIAL
+  last_verified: "2026-12-23"
+  summary: "Domain integration slice implemented and tested; full LedgerLands product source is tracked at apps/LedgerLands; UI/backend/database adapters pending."
+  evidence:
+    - "2026-12-23: node:test suite added; CI validates"
+known_issues:
+  - id: aetherius-ledgerlands-001
+    severity: high
+    summary: "Wire the full LedgerLands Fastify/Prisma product runtime to the Aetherius OS slice with DB migrations"
+    status: OPEN
+  - id: aetherius-ledgerlands-002
+    severity: high
+    summary: "Build responsive property-trading UI and connect to app shell"
+    status: OPEN
+  - id: aetherius-ledgerlands-003
+    severity: medium
+    summary: "Keep practice ledger only; any real-value/GameFi work requires owner/legal/security approval"
+    status: OPEN
