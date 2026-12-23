@@ -28,8 +28,8 @@
 
 ## Tracked first-party apps/book absorbed separately (not deleted)
 
-- `LedgerLands` → `apps/LedgerLands/` (184 files, commit `d076fb7011`; catalogue regenerated and test passed in workflow `51289822284`).
-- `football-card-game` → `apps/football-card-game/` (230 files, same commit).
+- `LedgerLands` → `apps/LedgerLands/` (184 files, commit `410d1a400e49`; catalogue regenerated and test passed in workflow `51289822284`).
+- `football-card-game` → `apps/football-card-game/` (230 files; same workflow passed).
 - `THE-ARCHITECTURE-OF-SHADOWS` → `books/Architecture of Shadows Book/` including MASTER/STUDENT PDF + EPUB editions (same commit).
 - `apps/aetherion-engine/` was not separately re-created because the source repo was already deleted after safe snapshot in `legacy-imports/aetherion-engine/`.
 
