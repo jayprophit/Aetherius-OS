@@ -1,0 +1,83 @@
+# Master Aetherius Architecture & Requirements Registry (owner-supplied baseline)
+
+**Date:** 2026-12-23
+**Status:** `OWNER_SUPPLIED_PROPOSED_ARCHITECTURE_BASELINE` — not an independent completion audit and not yet a reconciled per-requirement crosswalk.
+**Source:** Owner-pasted **Aetherius OS — Advanced Universal Operating System Architecture** document.
+
+> This baseline records the target architecture and requirement domains. It does not claim that every listed technology is installed, tested or production ready. Every new requirement must be reconciled against existing permanent IDs before adoption.
+
+## 1. Master layered architecture
+
+| Layer | Scope |
+|---|---|
+| Physical & virtual hardware | CPU/GPU/NPU/FPGA/QPU, memory, storage, networking, sensors, embedded devices, VMs |
+| Firmware, boot & installation | UEFI/BIOS/ARM boot, bootloader, secure/measured boot, TPM, installer, partitioning, atomic updates, recovery, ISO/VM/OEM images, network boot |
+| Kernel | Process/scheduling, virtual memory, interrupts, syscalls, IPC, drivers, VFS, networking, isolation, virtualisation, power, resource governance, reliability, observability, real-time |
+| Hardware abstraction | CPU/GPU/accelerator discovery, capability negotiation, graphics/compute APIs, device and driver isolation, sensors, power profiles, remote hardware |
+| Virtualisation & compatibility | KVM, QEMU, Xen/Apple virtualisation, Firecracker, Wine/Proton, Box64/FEX, Waydroid, WebAssembly/WASI/Wasmtime, OCI/Podman/containerd, Kubernetes/K3s, gVisor/Kata |
+| Universal runtime | Native, managed and portable language runtimes, SDKs, package/dependency resolution, lifecycle, permissions, cross-compilation |
+| System services | Service/process/user/identity/session/settings/notification/event/task/package/application/permission/device/clipboard/search/accessibility/localisation/time/printing/media/diagnostics/backup/recovery/licence/automation/resource/policy engines |
+| Data & storage | ext4/Btrfs/ZFS/F2FS/NTFS/exFAT, FUSE, SQLite/PostgreSQL/DuckDB/Arrow/Parquet/RocksDB, vector/semantic stores, RDF/SPARQL, S3-compatible, IPFS, CRDT/Syncthing; provenance, lineage, encryption, retention, portability |
+| Networking & distributed computing | TCP/IPv6, HTTP/2/3/QUIC, WebRTC, gRPC/GraphQL, NATS/MQTT/Kafka, WireGuard/TLS/mTLS, libp2p, mDNS, Matter/Thread, Kubernetes/Ray, Raft, OPC UA/Modbus, RTP/VoIP/RDP/VNC |
+| Security, privacy & sovereignty | TPM/secure elements, secure/measured boot, kernel isolation, sandboxing, passkeys/MFA, firewall/VPN, encryption, secrets vault, AI prompt-injection/tool gates, supply-chain signing/SBOM, RBAC/ABAC/OIDC/SAML, PQC migration, audit, child/financial protections |
+| AI-native OS intelligence (Aetherius ONE) | Model registry/routing, local/remote inference, multimodal agents, memory, knowledge/RAG, planning, reasoning, research, coding, personalisation, simulation, evaluation, safety, budgets, voice/gesture interfaces |
+| Persistent intelligence (Genesis) | Organism, Model and Human cooperating via shared identity/memory/governance/evidence, with Agent Bridge as external action boundary |
+| Agent Bridge | Controlled adapters for models, OS, apps, web, files, dev, databases, hardware, robotics, IoT, cloud, finance, enterprise, science, remote workers; every action traceable and permissioned |
+| UI / UX | Adaptive desktop, tablet, mobile and spatial environments; window/compositor/launcher/taskbar/dock/widgets/workspaces/accessibility; shared design system |
+| Store & application ecosystem | Apps, games, models, agents, skills, plugins, drivers, themes, workflows, datasets, templates, courses, assets, APIs, VMs, containers, scientific tools, manufacturing; signing, reviews, licences, billing, refunds, rollback |
+| Development environment (IDE) | Editor, LSP/DAP, terminals, Git, build/test/security, AI agents, notebooks, visual/electronic/3D/hardware design, cloud/remote workspaces, requirements, CI/CD |
+| Scientific & engineering stack | Maths/HPC/data/ML, physics/chemistry/materials/biology, CAD/BIM/CFD/FEA, electronics/FPGA, robotics/simulation, geospatial/astronomy, quantum, graphics, manufacturing, energy, optimisation |
+
+## 2. Deployment profiles
+
+Bare metal · VM guest · host application · browser/PWA · Android/iOS clients · embedded/IoT/robotics · cloud · edge/server · offline. All share identity, APIs, runtime, AI, permissions and sync where supported. Universal compatibility means a common architecture with platform-specific implementations, not one binary for all hardware.
+
+## 3. Canonical ownership — proposed
+
+| Project | Proposed responsibility |
+|---|---|
+| Aetherius-OS | Core OS, kernel integration, system services, UX, applications, compatibility, store infrastructure |
+| Aetherius-ONE | AI orchestration, model routing, agents, multimodal and resource governance |
+| Genesis | Persistent intelligence: Organism, Model, Human, shared identity/memory/governance |
+| Genesis-Model | First-party models, data/tokenisation, training, inference, benchmarks |
+| Agent-Bridge | Secure execution, permissions, approvals, adapters, isolation, audit |
+| IDE-Workspace | Universal development environment and web workspace |
+| Pi-Agent | Transitional runtime/harness foundation, progressively consolidated into Aetherius-ONE |
+| Hive Mind | Shared agent communication/collaboration fabric |
+| MAT | Materials science, chemistry and scientific knowledge |
+| Codex | Structured knowledge, documentation and research infrastructure |
+| Craft Anything | Design, creation, engineering and manufacturing reference |
+| Genesis World | Simulation and virtual-world infrastructure |
+
+These ownership assignments are proposals and require versioned interface contracts before enforcement.
+
+## 4. Requirement namespaces (proposed; reconciliation required before permanent use)
+
+`INF` (existing 620 infrastructure), `KRN`, `HW`, `BOOT`, `SYS`, `RUN`, `VIRT`, `NET`, `SEC`, `PRIV`, `DATA`, `DIST`, `UI`, `ACC`, `AI`, `GEN`, `BRG`, `IDE`, `APP`, `STORE`, `SCI`, `ENG`, `ROB`, `QNT`, `TER`, `SUS`, `GOV`, `QA`, `REL`.
+
+No numeric IDs are allocated here; existing permanent IDs must be preserved and overlaps cross-referenced rather than double-counted.
+
+## 5. Lifecycle and evidence fields
+
+Requirement lifecycle: discovered/registered → specified with acceptance criteria → designed/implemented → functionally tested/integrated → security/regression verified → independently verified → published/operationally accepted.
+
+Every requirement record must carry: permanent ID, source, description, acceptance criteria, owner, dependencies, implementation files, commit SHA, test evidence, independent verification, integration evidence, release status and known limitations.
+
+The existing **620/620 evidence mapping** and **620/620 independent functional acceptance** targets remain targets, not current verified progress. L0–L7 maturity classification remains in force.
+
+## 6. Decisions requiring owner confirmation
+
+- Linux as initial production kernel plus independent experimental kernel programme.
+- Shared portable runtime and common platform contract across projects.
+- Reconciliation of proposed namespaces with existing GMR/INF registries.
+- Repo boundary/naming changes; no new repositories are created by this document.
+
+## 7. Known gaps / related records
+
+- `docs/audit/UNIFIED-ECOSYSTEM-GAP-REGISTER.md` — prioritized critical/high gaps and engineering order.
+- `docs/audit/ATHENA-CONVERSATION-INGEST-2026-12-23.md` — conversation ingestion and image limitations.
+- `docs/KERNEL-HAL-PREFLIGHT.md` — fail-closed HAL and arm64 CI.
+- `docs/APP-SLICES-LEDGERLANDS-FOOTBALL.md` — absorbed app products/slices.
+- `docs/ABSORPTION-DELETION-RECORD-2026-12-23.md` — old-repo snapshots and deletions.
+
+**Completion status:** architecture baseline recorded only; full 620/620 verification, independent audit and implementation across the listed domains remain open.

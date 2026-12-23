@@ -5,11 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
-- [x] Ingested owner-pasted Athena build context: `docs/audit/UNIFIED-ECOSYSTEM-GAP-REGISTER.md/.json` (11 prioritized gaps, canonical owners, engineering order) and `docs/audit/ATHENA-CONVERSATION-INGEST-2026-12-23.md`.
-- [ ] Pinned ChatGPT “Architecture of Shadows Book” chat not retrievable through browser (rows absent from AX snapshot); owner export/open needed for text/images.
-- [x] Kernel HAL preflight (`kernel/compute/aetherius_kernel/hal.py`, 4 tests) with fail-closed no-phantom hardware claims; arm64 CI job `ubuntu-24.04-arm` and Ubuntu kernel/typecheck/build/Pages all green at `4f8a71d`.
-- [x] Four SIMULATED toy simulators in Genesis-Model (8 tests; total 77 foundation tests; CI green at `882abc6`): LIF connectome, STDP, GPE-inspired field, virtual nano swarm.
-- [x] Poietek CI path/CMake/Tauri dependency fixes in progress (see Poietek repo).
+- [x] Ingested owner-supplied **Master Aetherius Architecture & Requirements Registry** baseline: layers, deployment profiles, proposed canonical owners, 29 proposed requirement namespaces, lifecycle/evidence fields and owner decisions pending. No numeric IDs allocated; 620/620 remains target, not verified progress.
 - [x] Aetherius app slices for LedgerLands + football-card-game: `apps/aetherius-ledgerlands` (3 tests) and `apps/aetherius-football-card-game` (4 tests); full product source already tracked in `apps/LedgerLands` / `apps/football-card-game`; catalogue 150 directories/142 slices; workflow `51297297893` green.
 - [x] Absorption deletions recorded: 12 legacy repos deleted after safe snapshots/reports verified (404); LedgerLands + football-card-game tracked in apps/ and Architecture of Shadows PDF/EPUB tracked in books/ (commit 410d1a400e49; catalogue + build/todo reports regenerated; workflow 51290553949 passed). See `docs/ABSORPTION-DELETION-RECORD-2026-12-23.md`.
 - [x] Legacy absorption snapshot: 12 old repositories safely imported to `legacy-imports/<repo>/` (6,767 files, 508 exact duplicate-content groups catalogued; env/cache/private/secret-shaped files excluded). Per-repo `docs/absorbed/<repo>/ABSORPTION-REPORT.md`, dedupe report, licence notices and QVA reference-only note added. Source commits/SHAs pinned; not wired into builds.

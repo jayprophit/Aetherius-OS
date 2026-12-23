@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-23",
+  "title": "Master Aetherius Architecture & Requirements Registry (owner-supplied baseline)",
+  "status": "OWNER_SUPPLIED_PROPOSED_ARCHITECTURE_BASELINE",
+  "source": "Owner-pasted Aetherius OS — Advanced Universal Operating System Architecture",
+  "completion_claim": false,
+  "targets": {
+    "evidence_mapping": "620/620 target, not verified progress",
+    "independent_functional_acceptance": "620/620 target, not verified progress",
+    "maturity_levels": "L0 proposed -> L7 operational"
+  },
+  "layers": [
+    "physical_and_virtual_hardware",
+    "firmware_boot_installation",
+    "kernel",
+    "hardware_abstraction",
+    "virtualisation_compatibility",
+    "universal_runtime",
+    "system_services",
+    "data_and_storage",
+    "networking_and_distributed_computing",
+    "security_privacy_sovereignty",
+    "aetherius_one_ai_intelligence",
+    "genesis_persistent_intelligence",
+    "agent_bridge_interoperability",
+    "ui_ux",
+    "store_and_application_ecosystem",
+    "development_environment",
+    "scientific_engineering_stack"
+  ],
+  "deployment_profiles": [
+    "bare_metal", "vm_guest", "host_application", "browser_pwa", "android_ios_clients",
+    "embedded_iot_robotics", "cloud", "edge_server", "offline"
+  ],
+  "canonical_owners_proposed": {
+    "Aetherius-OS": ["kernel_integration", "system_services", "ux", "applications", "compatibility", "store_infrastructure"],
+    "Aetherius-ONE": ["ai_orchestration", "model_routing", "agents", "multimodal", "resource_governance"],
+    "Genesis": ["persistent_identity", "organism", "model_coordination", "human", "memories", "governance"],
+    "Genesis-Model": ["models", "datasets", "tokenisation", "training", "inference", "benchmarks"],
+    "Agent-Bridge": ["secure_execution", "permissions", "approvals", "adapters", "isolation", "audit"],
+    "IDE-Workspace": ["development_environment", "web_workspace", "lsp_dap", "terminal", "build_test", "ci_cd"],
+    "Pi-Agent": ["transitional_harness", "agent_runtime_foundation"],
+    "Hive Mind": ["agent_communication", "collaboration"],
+    "MAT": ["materials_science", "chemistry", "scientific_knowledge"],
+    "Codex": ["structured_knowledge", "documentation", "research_infrastructure"],
+    "Craft Anything": ["design", "creation", "engineering", "manufacturing_reference"],
+    "Genesis World": ["simulation", "virtual_worlds"]
+  },
+  "requirement_namespaces_proposed": [
+    {"id": "INF", "scope": "existing canonical infrastructure requirements", "status": "existing"},
+    {"id": "KRN", "scope": "kernel", "status": "proposed_reconcile"},
+    {"id": "HW", "scope": "hardware and drivers", "status": "proposed_reconcile"},
+    {"id": "BOOT", "scope": "firmware, boot and installation", "status": "proposed_reconcile"},
+    {"id": "SYS", "scope": "system services", "status": "proposed_reconcile"},
+    {"id": "RUN", "scope": "runtime and compatibility", "status": "proposed_reconcile"},
+    {"id": "VIRT", "scope": "virtualisation", "status": "proposed_reconcile"},
+    {"id": "NET", "scope": "networking", "status": "proposed_reconcile"},
+    {"id": "SEC", "scope": "security", "status": "proposed_reconcile"},
+    {"id": "PRIV", "scope": "privacy", "status": "proposed_reconcile"},
+    {"id": "DATA", "scope": "storage and data", "status": "proposed_reconcile"},
+    {"id": "DIST", "scope": "distributed computing", "status": "proposed_reconcile"},
+    {"id": "UI", "scope": "user experience", "status": "proposed_reconcile"},
+    {"id": "ACC", "scope": "accessibility", "status": "proposed_reconcile"},
+    {"id": "AI", "scope": "artificial intelligence", "status": "proposed_reconcile"},
+    {"id": "GEN", "scope": "Genesis", "status": "proposed_reconcile"},
+    {"id": "BRG", "scope": "Agent Bridge", "status": "proposed_reconcile"},
+    {"id": "IDE", "scope": "development environment", "status": "proposed_reconcile"},
+    {"id": "APP", "scope": "applications", "status": "proposed_reconcile"},
+    {"id": "STORE", "scope": "application marketplace", "status": "proposed_reconcile"},
+    {"id": "SCI", "scope": "scientific computing", "status": "proposed_reconcile"},
+    {"id": "ENG", "scope": "engineering", "status": "proposed_reconcile"},
+    {"id": "ROB", "scope": "robotics", "status": "proposed_reconcile"},
+    {"id": "QNT", "scope": "quantum computing", "status": "proposed_reconcile"},
+    {"id": "TER", "scope": "ternary computing", "status": "proposed_reconcile"},
+    {"id": "SUS", "scope": "sustainability", "status": "proposed_reconcile"},
+    {"id": "GOV", "scope": "governance", "status": "proposed_reconcile"},
+    {"id": "QA", "scope": "testing and verification", "status": "proposed_reconcile"},
+    {"id": "REL", "scope": "releases and deployment", "status": "proposed_reconcile"}
+  ],
+  "requirement_record_fields": [
+    "permanent_id", "source", "description", "acceptance_criteria", "owner", "dependencies",
+    "implementation_files", "commit_sha", "test_evidence", "independent_verification",
+    "integration_evidence", "release_status", "known_limitations"
+  ],
+  "owner_decisions_pending": [
+    "Linux as initial production kernel plus separate experimental kernel programme",
+    "shared portable runtime and common platform contract across projects",
+    "reconciliation of proposed namespaces with existing GMR/INF registries",
+    "repository boundary and naming changes (none created by this document)"
+  ],
+  "linked_records": [
+    "docs/audit/UNIFIED-ECOSYSTEM-GAP-REGISTER.md",
+    "docs/audit/ATHENA-CONVERSATION-INGEST-2026-12-23.md",
+    "docs/KERNEL-HAL-PREFLIGHT.md",
+    "docs/APP-SLICES-LEDGERLANDS-FOOTBALL.md",
+    "docs/ABSORPTION-DELETION-RECORD-2026-12-23.md"
+  ]
+}
