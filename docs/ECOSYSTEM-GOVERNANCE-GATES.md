@@ -63,3 +63,7 @@ Overlapping ownership raises `GovernanceError`; non-owner authorization is denie
 - It does not prove any existing module is L4+ unless real independent evidence is entered.
 - Historical audit figures (19/620 mapped, 379 reported tests) remain historical and are not re-verified here.
 - Remaining critical/high gaps and engineering order remain in `docs/audit/UNIFIED-ECOSYSTEM-GAP-REGISTER.md` and `docs/MASTER-AETHERIUS-ARCHITECTURE-REGISTRY.md`.
+
+## Architecture crosswalk module
+
+`tools/architecture_registry.py` (tests `tests/test_architecture_registry.py`, 5 passed) encodes the 17 architecture layers, 9 deployment profiles and 29 proposed requirement namespaces; maps requirement IDs to layers; reports per-namespace/per-layer counts separately; and lists uncovered namespaces without claiming absent work elsewhere. Crosswalk rows flag owners not present in the canonical authority map.
