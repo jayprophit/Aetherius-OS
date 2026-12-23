@@ -754,6 +754,7 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 - [Absorption deletion record](docs/ABSORPTION-DELETION-RECORD-2026-12-23.md) — 12 old repos absorbed, de-duplicated, and deleted after snapshots; LedgerLands + football-card-game tracked in `apps/`; Architecture of Shadows PDF book in `books/`.
 - [Aetherius Athena Athletics app](docs/audit/ATHENA-APP-INGEST-2026-12-23.md) — 20 coaching drills absorbed from Athena Project Requirements Batches 24–25 (throws/hurdles/steeplechase), safety/tracking data and practice logging; 4 tests passed in workflow `51306170029`.
+- `tools/estate_architecture_mapper.py` — structural map of apps/tools/tests/imports to 17 layers with explicit uncovered layers (3 tests)
 - `tools/architecture_registry.py` — validates 17 layers / 9 profiles / 29 namespaces, requirement-to-layer crosswalk and explicit uncovered namespace report (5 tests)
 - [Ecosystem governance gates](docs/ECOSYSTEM-GOVERNANCE-GATES.md) — requirement evidence registry, canonical authority enforcement, separated completion metrics and fail-closed release gate (7 tests).
 - [Master Aetherius Architecture Registry](docs/MASTER-AETHERIUS-ARCHITECTURE-REGISTRY.md) — owner-supplied layered OS/ecosystem architecture baseline, proposed namespaces and ownership; targets only, reconciliation pending.

@@ -5,6 +5,7 @@
 - Shared service registry/ports, `ServiceRegistry` truthful UI, runtime protocol layer, secret scans, static Pages, registries.
 
 ## Built in latest pass (2026-12-23)
+- [x] Estate architecture mapper + full test workflow: scans apps/tools/tests/imports/kernel/registries to 17 layers, writes docs/architecture-map, runs Python stdlib tests, registry/fork/research validation, kernel pytest, typecheck, root Vitest and all app-slice tests. Structural mapping only; uncovered layers explicit.
 - [x] Executable architecture registry crosswalk (`tools/architecture_registry.py`, 5 tests): 17 layers, 9 profiles, 29 proposed namespaces, requirement coverage per namespace/layer and uncovered namespace gating (no phantom completion).
 - [x] Ecosystem governance gates (`tools/ecosystem_governance.py`, 7 tests): L0–L7 requirement records with evidence-required validation, separate completion metrics, canonical single-owner authority registry and fail-closed release gate. Oversight machinery only; not 620/620 implementation.
 - [x] Athena athletics app slice: `apps/aetherius-athena-athletics` with 20 drills from Batches 24–25, safety/tracking fields, search/plan/log core and 4 tests; workflow run `51306170029` passed; images/audio not downloadable and Calisthenics/remaining batches remain uningested.
