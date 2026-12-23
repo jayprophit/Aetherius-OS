@@ -144,19 +144,19 @@ starred_repos:
   - name: "VirtualAssistant"
     role: absorb_then_delete
     target: "Aetherius-OS"
-    action: ABSORB_REFERENCE_SEED
-    status: READY_FOR_COPY_THEN_DELETE
+    action: ABSORBED_TO_AETHERIUS_OS
+    status: ABSORBED_COPY_COMPLETE_DELETE_READY
     analysis: "5 files / 8.5KB: README, build.yaml, licence, disclosure; seed/placeholder."
     migration: "Copy README/build intent into Aetherius-OS docs or apps/assistant notes; verify; then delete old repo."
-    delete_ready: true
+    delete_ready: false
   - name: "Crossplatform---multiplatform"
     role: absorb_then_delete
     target: "Aetherius-OS"
-    action: ABSORB_REFERENCE_SEED
-    status: READY_FOR_COPY_THEN_DELETE
+    action: ABSORBED_TO_AETHERIUS_OS
+    status: ABSORBED_COPY_COMPLETE_DELETE_READY
     analysis: "4 files / 11KB: README, LICENSE (CC0), build.yaml, disclosure; seed only."
     migration: "Copy cross-platform architecture note into Aetherius-OS docs; verify; then delete old repo."
-    delete_ready: true
+    delete_ready: false
   - name: "Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai"
     role: absorb_then_delete
     target: "Aetherius-OS"
@@ -168,19 +168,19 @@ starred_repos:
   - name: "self-building-ai"
     role: absorb_then_delete
     target: "Aetherius-OS"
-    action: ABSORB_AUTONOMOUS_BUILD_LOOP
-    status: MIGRATION_REQUIRED
+    action: ABSORBED_TO_AETHERIUS_OS
+    status: ABSORBED_COPY_COMPLETE_DELETE_READY
     analysis: "34 files / 50KB Python: public/private scaffold, scripts, devcontainer, CI workflow."
     migration: "Absorb reusable self-building/autonomy patterns into Aetherius-OS; preserve MIT notice; verify; then delete old repo."
     delete_ready: false
   - name: "aetherion-engine"
     role: absorb_then_delete
     target: "Aetherius-OS"
-    action: ABSORB_DESIGN_SEED
-    status: READY_FOR_COPY_THEN_DELETE
+    action: ABSORBED_TO_AETHERIUS_OS
+    status: ABSORBED_COPY_COMPLETE_DELETE_READY
     analysis: "5 files / 54KB: DESIGN_SEED.md, README, licence/disclosure; video/graphics/audio/game engine design seed, NOT_STARTED."
     migration: "Copy DESIGN_SEED.md into Aetherius-OS docs/media-engine or research; keep as reference only; verify; then delete old repo."
-    delete_ready: true
+    delete_ready: false
   - name: "aetherial-platform"
     role: absorb_then_delete
     target: "Aetherius-OS"
@@ -201,7 +201,7 @@ starred_repos:
     role: absorb_then_delete
     target: "Aetherius-OS"
     action: VERIFY_EXISTING_ABSORPTION
-    status: CLAIMED_ABSORBED_VERIFY
+    status: CLAIMED_ABSORBED_NOTES_COPIED_VERIFY_FULL_CODE
     analysis: "1539 files / 14.8MB Python/MD; ABSORBED.md claims absorption by Aetherius OS and this repo kept for history."
     migration: "Absorb/verify the ABSORBED.md material into Aetherius-OS research/workspace; rely on ABSORBED.md as a claim that must be validated; then delete old repo."
     delete_ready: false
@@ -216,8 +216,8 @@ starred_repos:
   - name: "QVA-merged"
     role: absorb_then_delete
     target: "Aetherius-OS"
-    action: VERIFY_EXISTING_ABSORPTION
-    status: CLAIMED_ABSORBED_VERIFY
+    action: ABSORBED_TO_AETHERIUS_OS
+    status: ABSORBED_COPY_COMPLETE_DELETE_READY
     analysis: "33 files / 136KB Python: quantum/ai/backend/frontend/blockchain seed; ABSORBED.md claims absorption by Aetherius OS."
     migration: "Absorb/verify ABSORBED.md modules into Aetherius-OS research/workspace; port anything missing; verify; then delete old repo."
     delete_ready: false
@@ -225,7 +225,7 @@ starred_repos:
     role: absorb_then_delete
     target: "Aetherius-OS"
     action: VERIFY_EXISTING_ABSORPTION
-    status: CLAIMED_ABSORBED_VERIFY
+    status: CLAIMED_ABSORBED_NOTES_COPIED_VERIFY_FULL_CODE
     analysis: "164 files / 624KB mostly SVG/PNG icons + README/build.yaml; ABSORBED.md claims absorption by Aetherius OS."
     migration: "Absorb/verify ABSORBED.md icon assets/docs into Aetherius-OS assets/research; port missing assets; verify; then delete old repo."
     delete_ready: false
@@ -248,8 +248,8 @@ starred_repos:
   - name: "GitHub-Markdown-Syntax"
     role: absorb_then_delete
     target: "Aetherius-OS"
-    action: ABSORB_REFERENCE_DOC
-    status: READY_FOR_COPY_THEN_DELETE
+    action: ABSORBED_TO_AETHERIUS_OS
+    status: ABSORBED_COPY_COMPLETE_DELETE_READY
     analysis: "2 files / 9.4KB: Markdown syntax guide and README."
     migration: "Copy into Aetherius-OS docs/reference (or link), verify; then delete old repo."
-    delete_ready: true
+    delete_ready: false

@@ -103,3 +103,10 @@ At least five structured channels are required before calling it complete: ATSM,
 - [ ] Agent-Bridge policy/approval integration test
 - [ ] audit log + replay protection test
 - [ ] live test only after owner approval
+
+## Implementation status (2026-12-23)
+
+- Module: `genesis_model/communication_bridge.py` (Genesis-Model) — ATSM v1 envelope validation, content hashes, policy decision hook, loopback bus with dedupe/offline queue/audit, and adapters for ATSM, MCP, A2A, FIPA-ACL, KQML, AgentSpeak/Jason, and spec-gated Gobble.
+- Tests: `tests/test_communication_bridge.py` — **12 passed** locally on iPad Python 3.14 (unittest); no network or torch required for the bridge tests.
+- Gobble: `SPEC_REQUIRED`; adapter raises `GobbleSpecMissing` unless owner supplies `version` + `performatives`; no grammar invented.
+- Still pending: Agent-Bridge policy integration test, transport adapters (HTTP/WS/gRPC/NATS/libp2p/Nostr/Tor), live relay tests, and full hive-mind content dedupe.
