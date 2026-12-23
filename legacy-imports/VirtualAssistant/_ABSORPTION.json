@@ -1,0 +1,79 @@
+{
+  "repository": "jayprophit/VirtualAssistant",
+  "source_url": "https://github.com/jayprophit/VirtualAssistant",
+  "default_branch": "main",
+  "source_head_sha": "9f4f64f79ef448d7cbc82de3e511463750849d6f",
+  "archived_at_import": false,
+  "license": "MIT",
+  "description": "A virtual assistant with private and public builds, AI integration, and plugin support",
+  "language": null,
+  "imported_at": "2026-12-23T08:36:05Z",
+  "absorbed_into": "Aetherius-OS",
+  "snapshot_path": "legacy-imports/VirtualAssistant",
+  "files_imported": 12,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 3415,
+      "sha256": "e69dba7c0de9da21cdce2d2949a6c96c5114343dee330a67641c4ce32236b4aa"
+    },
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 2725,
+      "sha256": "f34f5767cd879d1869434ba3d1f64f3c4716f5395070c8c3af8ecb5b2794176e"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1795,
+      "sha256": "326202ba0bc5048b346e2c9be909e25dcad697c58d7bdf8b8b06c3b914014fd2"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1072,
+      "sha256": "4a974ffc353557b4c114e45e44004ee8a0e728bcdd1fe0cebd1954b1f1f1a0b3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 382,
+      "sha256": "699cb9950cbea59403532b4525017305961b13f730fc971e9296916fde1cce79"
+    }
+  ],
+  "note": "Safe source snapshot for absorption/audit; excluded secrets/caches/logs are not copied. License terms of source repo retained."
+}

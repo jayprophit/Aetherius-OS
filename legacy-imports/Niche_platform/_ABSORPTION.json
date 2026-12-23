@@ -1,0 +1,1435 @@
+{
+  "repository": "jayprophit/Niche_platform",
+  "source_url": "https://github.com/jayprophit/Niche_platform",
+  "default_branch": "main",
+  "source_head_sha": "4c861935fc107a9192be904ed04b5e0f92314be4",
+  "archived_at_import": false,
+  "license": "AGPL-3.0",
+  "description": null,
+  "language": "JavaScript",
+  "imported_at": "2026-12-23T08:36:05Z",
+  "absorbed_into": "Aetherius-OS",
+  "snapshot_path": "legacy-imports/Niche_platform",
+  "files_imported": 271,
+  "files_excluded": 15,
+  "exclusions": [
+    {
+      "path": ".env.local",
+      "reason": "env_file"
+    },
+    {
+      "path": ".next/package.json",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": ".next/routes-manifest.json",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": ".next/trace",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/clover.xml",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/coverage-final.json",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/base.css",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/block-navigation.js",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/favicon.png",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/index.html",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/prettify.css",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/prettify.js",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov-report/sorter.js",
+      "reason": "cache_or_dependency_dir"
+    },
+    {
+      "path": "coverage/lcov.info",
+      "reason": "cache_or_dependency_dir"
+    }
+  ],
+  "files": [
+    {
+      "path": ".devcontainer/devcontainer-config.json",
+      "bytes": 1883,
+      "sha256": "7f534bcc221e8b61d7c0e1b52123db448b900f8c6adc6853eac5776ddc18ccb1"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 13,
+      "sha256": "16d30e4462189fb14dd611bdb708c510630c576a1f35b9383e89a4352da36c97"
+    },
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "babel.config.js",
+      "bytes": 267,
+      "sha256": "ebdba34a59d6c9a01ad2fbaaf68a0b4c527504f132ee7eee9f0360a2301c6cd4"
+    },
+    {
+      "path": "basic.test.js",
+      "bytes": 116,
+      "sha256": "57dcb0f51d0503f7ee1c551fe88360a430e632bc3c24c97aaf51d77afb52eb6a"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 3299,
+      "sha256": "4b45bbdddfe3ec1e6afd30c0d03c2cc28a68f09abe908a9f5aaed672f55bc90b"
+    },
+    {
+      "path": "database/additional_features.sql",
+      "bytes": 9702,
+      "sha256": "1a007cd108d2085a16e3d5f80ebd9f017c0f005abc20caf8d998d9b5384094c4"
+    },
+    {
+      "path": "database/blogging.sql",
+      "bytes": 5714,
+      "sha256": "9c15f02260b6958b648abc2bd1195d89d67924942a995606eb4c615e6f1680ce"
+    },
+    {
+      "path": "database/chat_communication.sql",
+      "bytes": 5593,
+      "sha256": "c18f62c7216b3395038a496fb3f54206cbb24e3284f124d0b32d5d1989b9c3c3"
+    },
+    {
+      "path": "database/database-service.ts",
+      "bytes": 7767,
+      "sha256": "9ba4a5fef7a680e0b51ae88640f3fbce52abf019d521f8368a28c14ef1569910"
+    },
+    {
+      "path": "database/database.ts",
+      "bytes": 10873,
+      "sha256": "0404ae2a01ec8326a87eaf8c55ca10337a5c839e5940e588213d277f689fb7fb"
+    },
+    {
+      "path": "database/ecommerce.sql",
+      "bytes": 6550,
+      "sha256": "ba879726472f217edce2c07186ee28cf66b8eb4a0eb4bac67a86a4294bb4f872"
+    },
+    {
+      "path": "database/elearning.sql",
+      "bytes": 6961,
+      "sha256": "bfeac9e7ba1f4a4cd5da5708e06d8c44f4f481f1793a74b7305259db94132e6c"
+    },
+    {
+      "path": "database/gamification.sql",
+      "bytes": 8731,
+      "sha256": "bb267e44e846d5c36b756173c2e3d8ad5e0673467b39a137fbce1340c4e35a64"
+    },
+    {
+      "path": "database/social_media.sql",
+      "bytes": 6530,
+      "sha256": "91d394da54776f6b8f19c6f1bdda39aaa548f1433786f3afea939927448a0771"
+    },
+    {
+      "path": "database/users.sql",
+      "bytes": 2572,
+      "sha256": "2077ac3a9b19d80135badf1a69ffa352197c58217dbc272ae3eda488354c5728"
+    },
+    {
+      "path": "debug-jest.js",
+      "bytes": 1393,
+      "sha256": "fccd63472297a681f30bc0bf27494163f71a75617c2f937c778e2893170ea256"
+    },
+    {
+      "path": "docs/advanced-gaming.txt",
+      "bytes": 2760,
+      "sha256": "c5eda11afe1b1e0c1d93ecd0f2a0e998132bcf45960c85902ee24830f259113c"
+    },
+    {
+      "path": "docs/advanced-web3.txt",
+      "bytes": 3564,
+      "sha256": "9dbfc5c2409fb65095fdcf86b06986caaddd30a6381694f021b27aa77b9617a0"
+    },
+    {
+      "path": "docs/ai-metaverse.txt",
+      "bytes": 1655,
+      "sha256": "33c7e7fd3987e9e9924212199fd19d23f1f7dfec0d958eb557454804d49b5cea"
+    },
+    {
+      "path": "docs/ai-npc-system.txt",
+      "bytes": 2635,
+      "sha256": "48c4defc2f6ed310dbd8f18b7f217195e541c5c6a6dd247eb14b662073030144"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/alert-manager.txt",
+      "bytes": 9181,
+      "sha256": "0d84965e1f2036cd774ba7e31b164e3e066e789e59d3412371fbbfb9df03aa90"
+    },
+    {
+      "path": "docs/analytics-tracking.txt",
+      "bytes": 3827,
+      "sha256": "d19e1a636b01bcb20852c5491776789d35a34ea7df18a48f9fbd65ea1e92cf9a"
+    },
+    {
+      "path": "docs/audit-compliance.txt",
+      "bytes": 3735,
+      "sha256": "1b221a7d60ae11efdc63fdfd1226dc9bcfd0a6d43e7696d3bf6528d6cfc1930d"
+    },
+    {
+      "path": "docs/behavior-tracking.txt",
+      "bytes": 1807,
+      "sha256": "c19b488ecb38eee8802fb8b3b26a51533576f94634abdf879032cb302b1dd626"
+    },
+    {
+      "path": "docs/blockchain-defi.txt",
+      "bytes": 3251,
+      "sha256": "5b72b3a48de3e21c0047c58419f00ed178112e6a7c315a041a95b351ac6f79bd"
+    },
+    {
+      "path": "docs/blockchain-systems.txt",
+      "bytes": 1497,
+      "sha256": "ed28bf0b61fb3f4cea4ff4260f49703d21b272e7d1dcf8185f43db43c4270f89"
+    },
+    {
+      "path": "docs/chain-bridge.txt",
+      "bytes": 1619,
+      "sha256": "5c007725057124087e2a3ad1885da409ed42dbb133be7cf5ab8211f367f798ed"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/complete-implementation.txt",
+      "bytes": 1014,
+      "sha256": "015c7936d1089edbc8c069b0efc054ee570433ed0fb3c337f192db4b27466b46"
+    },
+    {
+      "path": "docs/complete-integration.txt",
+      "bytes": 4129,
+      "sha256": "4f6a7d77e68a90b6de4bea95963c39420c1871c01b637e912e75d78b0f075ac8"
+    },
+    {
+      "path": "docs/complete-platform.txt",
+      "bytes": 4339,
+      "sha256": "01b87f22f455e56f6492bd5acf3cd556edff4f7e0cfbe88f7bb37eefd6f411d8"
+    },
+    {
+      "path": "docs/complete-systems.txt",
+      "bytes": 5730,
+      "sha256": "afd9b716aceff82a0e02bd1509b9049c97f16a6c734f7ea3702f64e25c469163"
+    },
+    {
+      "path": "docs/consensus-system.txt",
+      "bytes": 1805,
+      "sha256": "fded9cdbf28f4f8f27d2806c3655d5d29ed8576c1a44fd1a4ccfba18788aff84"
+    },
+    {
+      "path": "docs/core-business-logic.txt",
+      "bytes": 2318,
+      "sha256": "5b5af52e5970094f300533a4944650a0515885d5465013e21631e09719765e95"
+    },
+    {
+      "path": "docs/core-systems.txt",
+      "bytes": 4394,
+      "sha256": "7fd3b9a8c77eb9a64ccf684b3d20121374f7e9fbb03cd1eeaa8e4d76014191eb"
+    },
+    {
+      "path": "docs/course-content.txt",
+      "bytes": 4148,
+      "sha256": "65513958669884a6453a20eeef8f0e165e65ae5e640cdb0b5b6f5f1b24b2f8b9"
+    },
+    {
+      "path": "docs/data-pipeline.txt",
+      "bytes": 3536,
+      "sha256": "be14c2430d6903c17bcd2c27d1673ec47e4e97ffa449780350f84b4b09f083c8"
+    },
+    {
+      "path": "docs/data-security.txt",
+      "bytes": 1380,
+      "sha256": "0c12d9b2f1362930cc1487d23e2b6270bb26a727f1ddcf87c46bb65c1bace8f5"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/decision-systems.txt",
+      "bytes": 1171,
+      "sha256": "02bd57845e73004540a79f2c516e42b3fab2a9245a392468fcb306f746b3d749"
+    },
+    {
+      "path": "docs/deployment-config.txt",
+      "bytes": 2373,
+      "sha256": "af4fc6935e6d2f2b686778c6c918a909215688e93559842aa5836f9bfa425814"
+    },
+    {
+      "path": "docs/dispute-resolution.txt",
+      "bytes": 6547,
+      "sha256": "a85d838c10cae88b9c1ad1d29372170bce5ecb808d5c48c4d6789d4db3cb7306"
+    },
+    {
+      "path": "docs/docker-compose.txt",
+      "bytes": 2373,
+      "sha256": "af4fc6935e6d2f2b686778c6c918a909215688e93559842aa5836f9bfa425814"
+    },
+    {
+      "path": "docs/docker-config.txt",
+      "bytes": 1406,
+      "sha256": "ee749a088918b6d38bbd596217bf757b7f2a19f38dabe17634508b76918cd747"
+    },
+    {
+      "path": "docs/education-credentials-contract.txt",
+      "bytes": 7284,
+      "sha256": "a606c3aa4f75f95d9ea69224f3f5fa3aa8731c9a8817a4bbe5f3b46181d2e269"
+    },
+    {
+      "path": "docs/education-features.txt",
+      "bytes": 2096,
+      "sha256": "ab6b90fb67c0cbc9b82b363d331093d4ceddb7e204c00c89f45ed84eb4e6a965"
+    },
+    {
+      "path": "docs/education-platform.txt",
+      "bytes": 2832,
+      "sha256": "c4d0cb804059057353af31bebbbf6131628b34acf3129f4a9e18923809e119d2"
+    },
+    {
+      "path": "docs/email-notification-channel.txt",
+      "bytes": 8490,
+      "sha256": "e131c9f639d9660d523ea6165c3990ade25f4f5364a119b4fb5be3e8046a9707"
+    },
+    {
+      "path": "docs/enhanced-core.txt",
+      "bytes": 3023,
+      "sha256": "3eaa46960457305223475fc49fba9173566f8016ad34d86a52751cbc46e0c02f"
+    },
+    {
+      "path": "docs/enhanced-visuals.txt",
+      "bytes": 2899,
+      "sha256": "f803c6aa9d123111d05533b70e873550a0a9d58da44c6d3e1f43924ded511191"
+    },
+    {
+      "path": "docs/env-config.txt",
+      "bytes": 2575,
+      "sha256": "60508651cb3b012ab6d3899376e2b6e397b04db5fdd7ed913352070943d3c998"
+    },
+    {
+      "path": "docs/environment-config.txt",
+      "bytes": 2603,
+      "sha256": "8c413bdd47d3ad6545d05ef9a47c0270530af741f9e3e33808c8b8200ed71508"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1778,
+      "sha256": "5ddc0dd8d748920f6541404f89c5e7418028bb4e4afdf11165d801cd8d99d0e9"
+    },
+    {
+      "path": "docs/event-bus.txt",
+      "bytes": 9011,
+      "sha256": "5a5167c7a270d28aca43c1db60cd059433c8a00ce3cb4b1ab5010546fd5f0b53"
+    },
+    {
+      "path": "docs/event-notification.txt",
+      "bytes": 3915,
+      "sha256": "b64c22563a7ce8357715493d0e0c3665c3da90f97f74e581e905d15fdaf3f635"
+    },
+    {
+      "path": "docs/Final Comprehensive Platform Abstraction (Version 6).md",
+      "bytes": 55206,
+      "sha256": "85b8baa2494c8af2e73740abd0ca40a5be1baed5f32b5c47772c9f559f8ca4a4"
+    },
+    {
+      "path": "docs/freelance-escrow.txt",
+      "bytes": 6765,
+      "sha256": "a32c8952142f1c133aeb8bb7de352aec8b4f902c97f6ef8079c1ffc8f3edce48"
+    },
+    {
+      "path": "docs/game-content.txt",
+      "bytes": 2346,
+      "sha256": "079963394bf9356e3f46ed16b925ec4af726db596a421083a838521ac65cc503"
+    },
+    {
+      "path": "docs/game-mechanics.txt",
+      "bytes": 2255,
+      "sha256": "0695bb6bf95aaf2943ac205d778edc72a000e209fd88b0a7061e996a5aac5334"
+    },
+    {
+      "path": "docs/game-physics.txt",
+      "bytes": 1491,
+      "sha256": "af8bf092971560a7f3f37a4890735eb84d275aff5f1928cf1fdf9467ba76e53c"
+    },
+    {
+      "path": "docs/game-systems.txt",
+      "bytes": 3795,
+      "sha256": "38e89658b15a5acad50b72892c31b0efda2d508771e645487639daea822e5f41"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/health-monitor.txt",
+      "bytes": 7863,
+      "sha256": "d4a7f7f3d62c37734227149c48022003a35ca7c72e20f49d9e912c3423a7d070"
+    },
+    {
+      "path": "docs/integrated-systems.txt",
+      "bytes": 4673,
+      "sha256": "35dda7e97c03af30121e67a84cf11bac86fbb43aa21878ac9de06957e80caf1f"
+    },
+    {
+      "path": "docs/interface-state.txt",
+      "bytes": 1290,
+      "sha256": "f1354f9110c19539ac95f18dfccebaa7d5c2b0d36c4c7ad76ecba4c6aaaf8784"
+    },
+    {
+      "path": "docs/interface-system.txt",
+      "bytes": 2173,
+      "sha256": "ad7005ec2a248b29494404a18f84086f687dee7816685a57de710e073ae06141"
+    },
+    {
+      "path": "docs/iot-automation.txt",
+      "bytes": 3409,
+      "sha256": "170a073c5f8687d4a0aa7bdbf0b78218d1cba240a9f93e58f27f8c262b18586f"
+    },
+    {
+      "path": "docs/layer2-scaling.txt",
+      "bytes": 2969,
+      "sha256": "03f2ac5770708c63a7c0fb213a115cbf099c93f28304cc95f6c7cdec9975e5b7"
+    },
+    {
+      "path": "docs/marketplace-systems.txt",
+      "bytes": 1681,
+      "sha256": "00d9f10209228b9a6ea9fc2d00f2091320121f73571c2510fc3b9aec405ca463"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/message-router.txt",
+      "bytes": 9913,
+      "sha256": "fbffc742d0024a5a06874bbe285203848de6211d04a69ce8ba7ee82ebefe6668"
+    },
+    {
+      "path": "docs/messaging-service.txt",
+      "bytes": 11181,
+      "sha256": "7081fdb1160879a14d19b8fe99ef0c730d6758eb193ae4e2b7cabde08f24c03d"
+    },
+    {
+      "path": "docs/metaverse-gaming.txt",
+      "bytes": 3468,
+      "sha256": "c001ec23a118a783b89fe505df1054283ed97f5d786f99ce2bc9bc671f8e0163"
+    },
+    {
+      "path": "docs/metrics-collector.txt",
+      "bytes": 7886,
+      "sha256": "af7265c70508c0fc792bbb0e76f3efaac0b94f5579fb79ddb5690152bd8f25e0"
+    },
+    {
+      "path": "docs/ml-pipeline.txt",
+      "bytes": 2086,
+      "sha256": "98411c3b9529e6857eae9d0b52deac519f7fd5ad4e0fd1796a70e7b5cf92ebc6"
+    },
+    {
+      "path": "docs/moderation-system.txt",
+      "bytes": 4356,
+      "sha256": "da6b9a4d071f5276ff737b693d4ce82077014909b45f31a0dff5385822743f97"
+    },
+    {
+      "path": "docs/monitoring-service.txt",
+      "bytes": 8791,
+      "sha256": "cfa23f88dccf7f344c0d5fb0e5fe1b469820b472527670618cd857681fd5ac61"
+    },
+    {
+      "path": "docs/notification-channels.txt",
+      "bytes": 2998,
+      "sha256": "c4c04018669b51ec01e71537bb1b54eb89a96149793df4aabaa367efe054c67e"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "docs/platform-complete.txt",
+      "bytes": 2531,
+      "sha256": "1413f301cc1a2bff20811d3d8145de03eaa732751fc6857e0c794165d2d03da3"
+    },
+    {
+      "path": "docs/platform-core.txt",
+      "bytes": 2525,
+      "sha256": "1b2bcc294b29d51293205c87dbbc05c2aa12642fd38ccd3c032afe7c39010c5c"
+    },
+    {
+      "path": "docs/platform-docs.txt",
+      "bytes": 1446,
+      "sha256": "e7320f3dea60ceb4d46a7c4cbc80bb46f3c812f160c712328ad2b790645e3272"
+    },
+    {
+      "path": "docs/platform-sync.txt",
+      "bytes": 1948,
+      "sha256": "249b3421cc01ebccd0b539d43ddd1a71774e87d7a109716f59c58a6d509a7dbb"
+    },
+    {
+      "path": "docs/project-structure.md",
+      "bytes": 7047,
+      "sha256": "a7e1ee7af329db1e45acef899ab4d7510bd9f75525d64c56e66d24a34af9c18d"
+    },
+    {
+      "path": "docs/realtime-systems.txt",
+      "bytes": 1493,
+      "sha256": "fb9a76f99373c64a7540c84942de19d3feed07270f79915b1d0b5942e9bdb2e5"
+    },
+    {
+      "path": "docs/remaining-systems.txt",
+      "bytes": 2218,
+      "sha256": "6ba4250bf9d5a2ea02413747e47c92cb77d745130f71a97536ceab44b21d8b4b"
+    },
+    {
+      "path": "docs/retry-manager.txt",
+      "bytes": 6305,
+      "sha256": "501d9b023f2a612b7408ac58c32d26226f2f5185c64d688301b4414149861a06"
+    },
+    {
+      "path": "docs/rewards-contract.txt",
+      "bytes": 5220,
+      "sha256": "6f1ea7acae3b58a9bbf5b0c9064bb99ed208ae85adc7d1197e5b72f89bc767c4"
+    },
+    {
+      "path": "docs/security-system.txt",
+      "bytes": 1922,
+      "sha256": "b815009846d3403cbf6cec748c9a6f9c4fecf11dfbc7b2cf403d27676a1f375f"
+    },
+    {
+      "path": "docs/skills-assessment.txt",
+      "bytes": 2236,
+      "sha256": "5f5d5f7a497ba39e2c46a041a4b274326237197d2a70642821a26f5ce14fbdf0"
+    },
+    {
+      "path": "docs/smart-contracts.txt",
+      "bytes": 2967,
+      "sha256": "e1d33e69b23fa5b7ea5e9eb3b1e9e69aafbffd1e54d57fa2e74a06f85b11de69"
+    },
+    {
+      "path": "docs/social-job-systems.txt",
+      "bytes": 1503,
+      "sha256": "2824d02824ea7c95bba3a8157e292f01d0e6bd655a338a4334f0733cc4f1f283"
+    },
+    {
+      "path": "docs/system-architecture.md",
+      "bytes": 4909,
+      "sha256": "84aa1d9b61e8c7a01319ebcd2d2c68644ff08881f3c75564b2e144ceda9fb214"
+    },
+    {
+      "path": "docs/todo.md",
+      "bytes": 3464,
+      "sha256": "1d27ab3e26babda3b41514447686a8812279eae727fb6a1366ed9d933bfc06d1"
+    },
+    {
+      "path": "docs/ui-advanced-features.txt",
+      "bytes": 1717,
+      "sha256": "0363a96e7d5cfa6a97ca5c6f55287ca66d9ef5dfe958e65f5191db8f9c9c4ea7"
+    },
+    {
+      "path": "docs/vr-multiplayer.txt",
+      "bytes": 3257,
+      "sha256": "584b1a4493bc36f821bb341f27b5b7f1db636d909ed0f0717b147ca497da6572"
+    },
+    {
+      "path": "docs/web3-integrations.txt",
+      "bytes": 2430,
+      "sha256": "d2d28f12caec04b81cd6690895b2022586122124070ecb78ae4c685fd50bd1fa"
+    },
+    {
+      "path": "docs/web3-interaction.txt",
+      "bytes": 1388,
+      "sha256": "73bc872b4c13022bb343dc649b3b3672f11b04a270f872de87ee6ca4471169ed"
+    },
+    {
+      "path": "docs/web3-system.txt",
+      "bytes": 3940,
+      "sha256": "c4a49ac98ab379cbb8f314e692150cd6a3098f08a03283676465bf6ce0ef2531"
+    },
+    {
+      "path": "docs/workflow-system.txt",
+      "bytes": 1573,
+      "sha256": "960c0181eaf7600ce7f14fe497fd2ba6324fb2ce08da2ff5ce52b6f3dbd1c70c"
+    },
+    {
+      "path": "jest.config.js",
+      "bytes": 917,
+      "sha256": "0a28e55f3e0347b3a39d70662c68360c5cfdfc8a90838b5ac3b5603e400c5f7a"
+    },
+    {
+      "path": "jest.setup.js",
+      "bytes": 509,
+      "sha256": "aa74c08d770aa8a776d8a57f2a9070b7bc3ae5847992166d6ed7ef47b495efff"
+    },
+    {
+      "path": "jest.setup.tsx",
+      "bytes": 1209,
+      "sha256": "dddf80e81aca1a94b62a19954c669d7fade4ec2a34c4a44005ba032ded66abb7"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "next.config.js",
+      "bytes": 934,
+      "sha256": "6513d505da6e02fed24b882d5e1411516f5aa814b017dbf1e7a77b44da9f6f3d"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 591946,
+      "sha256": "21e44f25c3ae8a570fac2387fa06ef97ba0ed76ed570901583fc585536c7e0c5"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2061,
+      "sha256": "59d8d98b7e1bf1c13c1e2e439288fda6586b476cd56b994ee96ef228ec0e0891"
+    },
+    {
+      "path": "public/sounds/error.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/like.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/mention.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/message.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/notification.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/README.md",
+      "bytes": 1545,
+      "sha256": "c08f55f00799bb2174e437884b24220956259f2f3f043f2125180f815e21b5d5"
+    },
+    {
+      "path": "public/sounds/reminder.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/success.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/sounds/warning.mp3",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4402,
+      "sha256": "125b94d83a91c079ab2ff550d4ae88123d284ea79d3f3d7e508978602e18b39c"
+    },
+    {
+      "path": "src/app/api/auth/[...nextauth]/route.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/app/api/social/.keep",
+      "bytes": 79,
+      "sha256": "0f164bc0b587631bf9ff4f341bc01dc295a4fb6c560699763db57702ebf9d710"
+    },
+    {
+      "path": "src/app/api/social/feed/route.ts",
+      "bytes": 579,
+      "sha256": "66fde77734fc42c25280c1659d56905dd54fa149b28eaabde442ddae1b590187"
+    },
+    {
+      "path": "src/app/api/social/reaction/route.ts",
+      "bytes": 769,
+      "sha256": "7a8d831b59249a03f0a2a801967f9049412359ac668753deb170afa5bc1b2dcb"
+    },
+    {
+      "path": "src/app/api/social/report/route.ts",
+      "bytes": 593,
+      "sha256": "918c19b52e7d0e15ae1d178137c1be095b22b35a1be03c644f93ca8e58b125a6"
+    },
+    {
+      "path": "src/app/api/social/share/route.ts",
+      "bytes": 597,
+      "sha256": "ba343eea780ea9a2ab7d8a642ad86713110d274eba7f4444cdcb2b210a66b8cf"
+    },
+    {
+      "path": "src/app/api/social/socialModule.ts",
+      "bytes": 558,
+      "sha256": "8b1eeb4ff69d6aab879a2439593f5515a74b42452b2df5369e9be3870220f2c7"
+    },
+    {
+      "path": "src/app/api/user_notification-preferences.ts",
+      "bytes": 1900,
+      "sha256": "7dd77f514a2055105e79ea9da247500de1666f4ad44067edaeb689ad8361c818"
+    },
+    {
+      "path": "src/app/app-layout.tsx",
+      "bytes": 4755,
+      "sha256": "b5937b271330bf9b1ae93543e7d96658c51057b5e259a1ffa5e7aefd8d15bb24"
+    },
+    {
+      "path": "src/app/examples/notification-demo-page.tsx",
+      "bytes": 6026,
+      "sha256": "c2d2561d70235a18ae1c96d5a7ef4ffd66e5ae77750c8996e96a81c2dcdb7725"
+    },
+    {
+      "path": "src/app/examples/page.tsx",
+      "bytes": 140,
+      "sha256": "fc20818808527c121f743a640cde08344dfcfe25db0216078e234bd33d4e9603"
+    },
+    {
+      "path": "src/app/frontend-ui.tsx",
+      "bytes": 4234,
+      "sha256": "418d0cb02eb9d718838296425e43ddfba0656c5eacf2be7f84de30a3c3bc51ce"
+    },
+    {
+      "path": "src/app/globals.css",
+      "bytes": 1527,
+      "sha256": "9e250639dff86984280fca2ab58b1ca35b8f1f06be3b21414ef205ab7ef0fc3a"
+    },
+    {
+      "path": "src/app/index.jsx",
+      "bytes": 16240,
+      "sha256": "82a5d884bbc8e68a9f294367e1225590fc44ff48d4b1bf7aa20e3dbc5115c493"
+    },
+    {
+      "path": "src/app/integrated-platform.tsx",
+      "bytes": 9875,
+      "sha256": "9f8587289e093ce72651873950464a64cec72e9004ec7b072354e8c931d5fdd3"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "bytes": 703,
+      "sha256": "c8cbf04df5fdcf4207db18134e9b8f2c87c98c17d56e27f834b0a7f57c6d3130"
+    },
+    {
+      "path": "src/app/main-platform.tsx",
+      "bytes": 4695,
+      "sha256": "f984e13de0484ebc108d866dfa7c45a76d8183eba1022d1d6f815d2e9561096c"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "bytes": 7607,
+      "sha256": "0eb3eb6eba073bdea3d9110d56261e3b4847fb40f54d9d30c7ebd8b226c6acf4"
+    },
+    {
+      "path": "src/app/platformTheme.js",
+      "bytes": 6129,
+      "sha256": "695c4aaa731e3c2c26c1efe8333dd0b4653998a62c090ca03a899ab87cf3fd0a"
+    },
+    {
+      "path": "src/app/product-view.tsx",
+      "bytes": 8759,
+      "sha256": "9cd19744847302f60fbd1e5e9bfd3e0324a7479a6d48463940e675bedd24c265"
+    },
+    {
+      "path": "src/app/providers.tsx",
+      "bytes": 1075,
+      "sha256": "5ba8821d31ff0fcbfb273c7ed45964e19b95bb6be5ca7ecd99e12aa877146f9a"
+    },
+    {
+      "path": "src/app/settings/notifications/page.tsx",
+      "bytes": 1814,
+      "sha256": "71d3414fa37d310e6d57c003244eb596c7d00970ae1d52cfb868c5bc9bf03d99"
+    },
+    {
+      "path": "src/app/tab-layout.tsx",
+      "bytes": 4242,
+      "sha256": "1bc7d5215c4257ea11aeaec22fdc9d89cf0207d4344bb24987dbd5b006276f3c"
+    },
+    {
+      "path": "src/components/ai/ai-integration-system.ts",
+      "bytes": 8765,
+      "sha256": "a564f9bdb43b7ee751a6c478b1466b07647aae6f3f531a2e353d4590c92173d0"
+    },
+    {
+      "path": "src/components/ai/ai-integration.js",
+      "bytes": 4422,
+      "sha256": "861c8472c44ac305b0d95cc80b6959476a64305727e3c47c2a56a9f79ee1f285"
+    },
+    {
+      "path": "src/components/ai/AIComponents.jsx",
+      "bytes": 16240,
+      "sha256": "0de54ebde02c352496d98df841648182b1bdeaeab39ba5dbea0d13406e075755"
+    },
+    {
+      "path": "src/components/ai/deep-learning.js",
+      "bytes": 3177,
+      "sha256": "75007c4ad3b4ea0a5f454328c34ef6519a4531fbe39ddfed88b6dbc768b9ba96"
+    },
+    {
+      "path": "src/components/alerts/early-warning.tsx",
+      "bytes": 2934,
+      "sha256": "1001b03d5ec9129ebd0cd0d2b27ca0529397b93f6cb3fafb29030dd0386003ab"
+    },
+    {
+      "path": "src/components/arbitration/arbitration-panel.tsx",
+      "bytes": 7921,
+      "sha256": "25758cc76855eea1d634a3101a673811b18e3838b8b82695c0fe46d0ea65d336"
+    },
+    {
+      "path": "src/components/auth/AgeRestrictionComponents.jsx",
+      "bytes": 16243,
+      "sha256": "9a4ff6e73022a66efea89908b69c5a53ae767cc11e3e7286bd0d3ba033f2c145"
+    },
+    {
+      "path": "src/components/blockchain/blockchain-auth.tsx",
+      "bytes": 6785,
+      "sha256": "11294fbf0a2a492db7851fc1445e2603effc3ded00963a1a297092302f560b13"
+    },
+    {
+      "path": "src/components/blockchain/blockchain-system.js",
+      "bytes": 4519,
+      "sha256": "f659a55ee080d93baac0d9cc9ad9b0fa866aee3148df5b0e3db5427860dff083"
+    },
+    {
+      "path": "src/components/blockchain/BlockchainComponents.jsx",
+      "bytes": 16240,
+      "sha256": "9988b4da89d64acb982b95d747a4379489f7d01dc955b18529bc5b2eca8588c5"
+    },
+    {
+      "path": "src/components/blogging/BloggingComponents.jsx",
+      "bytes": 16266,
+      "sha256": "1ae6018a2923855815b77b78060d33932a8f390ada5fda2f56d691b8a1673b1b"
+    },
+    {
+      "path": "src/components/buddyboss/BuddyBossComponents.jsx",
+      "bytes": 16240,
+      "sha256": "a56f3a865bbd3eebfed8bd7727b86e95ded3f6d6b6712d6a6fcf09bb300b5704"
+    },
+    {
+      "path": "src/components/buddyboss/BuddyBossLayout.jsx",
+      "bytes": 8749,
+      "sha256": "a532a801d096b28755c81e153b0bf04ffe771a34955a19b262708c53cfdd5ade"
+    },
+    {
+      "path": "src/components/buddyboss/BuddyBossNotifications.jsx",
+      "bytes": 7217,
+      "sha256": "d7c906bb380f19c4a21820eafc8f191319e56b3d8a7f2b7d510ea4e711ab1e01"
+    },
+    {
+      "path": "src/components/business/BusinessComponents.jsx",
+      "bytes": 16240,
+      "sha256": "c6811a4314ba618530169b3f787afc58084eef81192abe315ff9a24d494f6bcc"
+    },
+    {
+      "path": "src/components/chat/ChatComponents.jsx",
+      "bytes": 16359,
+      "sha256": "dca96591f17948c7fffb91a0151583557e82fb7dbe4e59f0b4dd866e578ec20a"
+    },
+    {
+      "path": "src/components/content/content-interface.tsx",
+      "bytes": 6446,
+      "sha256": "8884656d838bc870d1ad3c817b4a5aab870b92f428a4f823b6a8cd338503efcb"
+    },
+    {
+      "path": "src/components/content/content-publishing.js",
+      "bytes": 3657,
+      "sha256": "546907b210f6763114f88dc053860f78b0c3167d4e06eac767e74c2ee23ec018"
+    },
+    {
+      "path": "src/components/core/CoreLayout.jsx",
+      "bytes": 13604,
+      "sha256": "161921e1d865cf4709e7c903ffdc05bd4b18b8d12b8d9aa66d731289815f9d3d"
+    },
+    {
+      "path": "src/components/core/CorePages.jsx",
+      "bytes": 16268,
+      "sha256": "5434d578835a07992200bccdd6255f1a491c982ebce118faa21347d432d04442"
+    },
+    {
+      "path": "src/components/dispute/dispute-analytics.tsx",
+      "bytes": 4136,
+      "sha256": "83a95388d1d23ae869c5e31630f37debed183933b9065e0183c2af08b848bc3b"
+    },
+    {
+      "path": "src/components/dispute/dispute-interface.tsx",
+      "bytes": 6850,
+      "sha256": "5c697ea8e62fd16cf691521e0bbbfbd87d8ef903e164807dfb95ab279aed69bd"
+    },
+    {
+      "path": "src/components/ecommerce/EcommerceComponents.jsx",
+      "bytes": 16253,
+      "sha256": "9748f66004d7cc05b6c9d1949c1a0fc1c84ae2e3a1544be123a5754031417664"
+    },
+    {
+      "path": "src/components/ecommerce/EnhancedProductComponents.jsx",
+      "bytes": 16240,
+      "sha256": "59adc069991eddc1198580b1ade09bab4df9d4569c48f50f5dbb6901dc416f87"
+    },
+    {
+      "path": "src/components/ecommerce/marketplace-interface.txt",
+      "bytes": 2528,
+      "sha256": "2dbede3abc497a85b42389fb9d5ef2c094b66ac57d1ec23bafbb9abeab8095f7"
+    },
+    {
+      "path": "src/components/ecommerce/marketplace-service.js",
+      "bytes": 4938,
+      "sha256": "bdc5e540fcc1c9cb0ce233400ba2e1e522ad81eef3c3257c8e2918c6423b9f04"
+    },
+    {
+      "path": "src/components/elearning/ElearningComponents.jsx",
+      "bytes": 16287,
+      "sha256": "aefebd0893d94151b366180df99f7192b2100bbfe03ac3b67142c88856a25664"
+    },
+    {
+      "path": "src/components/elearning/learning-assessment.js",
+      "bytes": 3639,
+      "sha256": "34c0bd8efa6c9a150686d978d38f7a4bd81f84f7b401d63cfe116077f38697fd"
+    },
+    {
+      "path": "src/components/elearning/learning-interface.tsx",
+      "bytes": 5365,
+      "sha256": "ff641501c5fe5756cbae711c9e29422900d512ced6f39144252a45b8101c8a7f"
+    },
+    {
+      "path": "src/components/elearning/learning-service.js",
+      "bytes": 6561,
+      "sha256": "89f1e5199ead9a18ad78c7a87159af17f24868850fdafa5db473e9a9b4e38d1b"
+    },
+    {
+      "path": "src/components/events/EventComponents.jsx",
+      "bytes": 16277,
+      "sha256": "bb627cb0d5d2c35a9f7d329a924a523fa8b09bb7f870574c2c5e0a9d788d0700"
+    },
+    {
+      "path": "src/components/external/ExternalPlatformComponents.jsx",
+      "bytes": 16240,
+      "sha256": "6dafc37ad78d49ffd6742b0406b42e38721c490472b32ae5de1ce793e374dbed"
+    },
+    {
+      "path": "src/components/external/wp-integration.js",
+      "bytes": 5914,
+      "sha256": "528654abb21569258fbc0ed1356117dd72dbc23a6b72d841b0d1b98b80e1fb19"
+    },
+    {
+      "path": "src/components/finance/dispute-prevention.js",
+      "bytes": 5647,
+      "sha256": "5b054335e8a0a10ddd109d6bd4509b4f87a3ebeea8e5dd44c9caecda045b5bb4"
+    },
+    {
+      "path": "src/components/finance/escrow-interface.tsx",
+      "bytes": 5268,
+      "sha256": "9c39bffbb798ceb387fbcebcaa4ea331e9c880d2943113d93f159e6077e71c73"
+    },
+    {
+      "path": "src/components/finance/financial-system.js",
+      "bytes": 2313,
+      "sha256": "cf28996e7ba75c626ad967355b46de5d9bc00811350ae54aa9a32897283373f9"
+    },
+    {
+      "path": "src/components/finance/risk-analysis.js",
+      "bytes": 4588,
+      "sha256": "adcde981ccf23992b96a44b8aa64d8e8328dcbc5528140d96874c86fae7592b9"
+    },
+    {
+      "path": "src/components/finance/transaction-service.js",
+      "bytes": 1296,
+      "sha256": "6d5acb6b8b1823dfd64c723b6282c81b04d00052adb6ccc3498bca39168892d8"
+    },
+    {
+      "path": "src/components/gamification/gamification-system.tsx",
+      "bytes": 6700,
+      "sha256": "844108a4adead3acf90fbc614ccfba83c07db47b22d0bbceca3b256aa6d54896"
+    },
+    {
+      "path": "src/components/gamification/GamificationComponents.jsx",
+      "bytes": 16280,
+      "sha256": "f928c26b1ac16e8fdc9d537844831e823260330790d66129b290f9a87c076aaa"
+    },
+    {
+      "path": "src/components/groups/GroupComponents.jsx",
+      "bytes": 16301,
+      "sha256": "456db5e36be1a90ff0c0e3e06bfa43e588ae9f557bb68671aec921ef06dc292f"
+    },
+    {
+      "path": "src/components/jobmarket/job-marketplace.tsx",
+      "bytes": 10879,
+      "sha256": "e34583844777e506d386ecb5b4b21f450b320c4655542659a5dd61524e0d4e33"
+    },
+    {
+      "path": "src/components/jobmarket/JobMarketplaceComponents.jsx",
+      "bytes": 16240,
+      "sha256": "0adb740300cdf047f9f277cd34ea0e302f07c2b98ec1e3f9fbae8384e8ffd048"
+    },
+    {
+      "path": "src/components/layout/AppShell.tsx",
+      "bytes": 1447,
+      "sha256": "ab68c3fa6d11bf839f7c2f7ec2d53482726cd40a71af54700f7704e62713dbc2"
+    },
+    {
+      "path": "src/components/layout/ResponsiveLayout.jsx",
+      "bytes": 5354,
+      "sha256": "c18579fb10ec7aec2c0c990e15f064771aa594f3c72653db9ef580e7d8087ad2"
+    },
+    {
+      "path": "src/components/livestream/livestream-feature.tsx",
+      "bytes": 6405,
+      "sha256": "30b0e337382b051cffdd433678779700871fc11c3653fa02771d1596f97e40b3"
+    },
+    {
+      "path": "src/components/marketplace/enhanced-marketplace.tsx",
+      "bytes": 6968,
+      "sha256": "7d72a9a6494ea3a38b6ba0d674154d4dcce573061228a8bdb105bd658545a4a4"
+    },
+    {
+      "path": "src/components/navigation/AdaptiveNavigation.jsx",
+      "bytes": 5906,
+      "sha256": "483caecefb1ce14db8bf9995a407743362645533df44687b4cd6e0018eb78b27"
+    },
+    {
+      "path": "src/components/social/NotificationIcons.tsx",
+      "bytes": 1138,
+      "sha256": "b65a6608273b5667f2a71dd4d8c242d22cddab9547fe297ed2482b55e5d5fa9d"
+    },
+    {
+      "path": "src/components/social/NotificationPreferences.tsx",
+      "bytes": 10690,
+      "sha256": "b1bb4d155fbd8279d25ac2777bbd51db0a680867f1d77ff51288629b8cd98b57"
+    },
+    {
+      "path": "src/components/social/PostCard.tsx",
+      "bytes": 4476,
+      "sha256": "f2a25dd79483ec7624be33944defa14d7fe59991d80b80df39af17936c945123"
+    },
+    {
+      "path": "src/components/social/social-features.tsx",
+      "bytes": 7608,
+      "sha256": "7b96baa4d7032fffd380f6ff95ebad68a1f1ddcaddb1eab03d556db59a8e4d5f"
+    },
+    {
+      "path": "src/components/social/social-platform.js",
+      "bytes": 2674,
+      "sha256": "98bd417e9d1396907029aeaf8e146721c5cc3b0948915eeddec46df50c0b66a4"
+    },
+    {
+      "path": "src/components/social/social-service.js",
+      "bytes": 4535,
+      "sha256": "8fd5f214522fdc599b848abe001eb77bf110c686a954d325c0b047b83b9f6ea6"
+    },
+    {
+      "path": "src/components/social/SocialComponents.jsx",
+      "bytes": 16314,
+      "sha256": "1b86e6547c140319f31aab9e81de3d521bf3eb7bffa522081559c6ce5b7871cd"
+    },
+    {
+      "path": "src/components/social/SocialFeed.tsx",
+      "bytes": 3325,
+      "sha256": "4fdb61837553b01dd686a1f1a8091a4c1dcfc50adf1aec4123283063ce547aab"
+    },
+    {
+      "path": "src/components/social/socialModule.ts",
+      "bytes": 7140,
+      "sha256": "e9e4818b650a5bf6d369c1ea98e6603104cd599b86439f106d0018f0ab8213b4"
+    },
+    {
+      "path": "src/components/social/types.ts",
+      "bytes": 1052,
+      "sha256": "9b3ae391be6f56e39ddc6055ce4ac00326385c5d01a67f7f0f7a9f3becdd5429"
+    },
+    {
+      "path": "src/components/social/useFeedRealtime.ts",
+      "bytes": 323,
+      "sha256": "221bf0a398766e249e456ffb1a06b0bb8d8227fd08e19abf9b9443852fd25a54"
+    },
+    {
+      "path": "src/components/stream/stream-features.tsx",
+      "bytes": 6030,
+      "sha256": "2b30869afcd84902f805ad883f373c45cb6679bc24f26d3d4c385380ef06b3cb"
+    },
+    {
+      "path": "src/components/technical/technical-viewer.tsx",
+      "bytes": 5805,
+      "sha256": "772ca05f844726151b1f946f9f18e3aa11119b9b996252283da3a1761de51dfa"
+    },
+    {
+      "path": "src/components/ui/NOTIFICATION-SYSTEM-GUIDE.md",
+      "bytes": 6547,
+      "sha256": "ebeb62561ee525cbcc811c79be64364f87cae6efdb002be81f6a4d103b2c00e1"
+    },
+    {
+      "path": "src/components/ui/NOTIFICATION-SYSTEM-INTEGRATION-GUIDE.md",
+      "bytes": 10328,
+      "sha256": "e39e7206e208cf8e0ed39f7c78ccfc7f967968f401833f135b25fc7c6dc20752"
+    },
+    {
+      "path": "src/components/ui/NOTIFICATION-SYSTEM-OVERVIEW.md",
+      "bytes": 4790,
+      "sha256": "f0c12d23d926f3c067d37ddbc1eeeb1deb88e8cbe2d55e5f371c773f6f0e10ab"
+    },
+    {
+      "path": "src/components/ui/NotificationAnalytics.tsx",
+      "bytes": 9977,
+      "sha256": "ff3beac4bc4f18bc966b9635d1049cef8f06b7aeec4c850a403d1293f756761f"
+    },
+    {
+      "path": "src/components/ui/NotificationCenter.tsx",
+      "bytes": 9327,
+      "sha256": "b93943675a79368c2126f5f65c77eee2c6901ffec33e1bdedad9032b15d123c4"
+    },
+    {
+      "path": "src/components/ui/NotificationContextProvider.tsx",
+      "bytes": 10320,
+      "sha256": "510163a3bb5bd213005ecc0a9ee85c03e54578a7a6e170bd877047305828227d"
+    },
+    {
+      "path": "src/components/ui/NotificationDemo.tsx",
+      "bytes": 4714,
+      "sha256": "e0deb7d897c016e69bc91b5d22128b0760658ac13808c6e4f2907268ef7675f0"
+    },
+    {
+      "path": "src/components/ui/NotificationSettings.tsx",
+      "bytes": 4727,
+      "sha256": "2e9eef395ed3631f904f1c02a9a5d38bab41289055cd735f17a0eabd26a92b2c"
+    },
+    {
+      "path": "src/components/ui/NotificationSounds.ts",
+      "bytes": 4967,
+      "sha256": "f5990eedd28ff64e71626bffa2fb23f79bdf132994b898e0c7f80d32d71f25cc"
+    },
+    {
+      "path": "src/components/ui/NotificationSoundSelector.tsx",
+      "bytes": 3555,
+      "sha256": "ccfaf5c7c950f0e05a55259ac28c296758cbe1b8e357d42d37be69778324b525"
+    },
+    {
+      "path": "src/components/ui/NotificationUserTesting.tsx",
+      "bytes": 11013,
+      "sha256": "b532e60d6e0088e49703ae968fec5ac37be909835c9311edb0453f8ce0fe948f"
+    },
+    {
+      "path": "src/components/ui/README-TESTING.md",
+      "bytes": 2716,
+      "sha256": "5dddb77fbb83585a20fdea3cbca0e6e667a32a92522e75aad00f363ed56f129d"
+    },
+    {
+      "path": "src/components/ui/README.md",
+      "bytes": 3328,
+      "sha256": "f407359bb6d5ece62903a6f3530a176a1fabcc7c4393e5f948406cd00ecd0fbc"
+    },
+    {
+      "path": "src/components/ui/styles.css",
+      "bytes": 7155,
+      "sha256": "8959e8fc039865458e32596f40ff2015b92041eebd8d6d659be711163b99d070"
+    },
+    {
+      "path": "src/components/ui/ToastProvider.tsx",
+      "bytes": 1473,
+      "sha256": "25d2c22dd67d0a35a2295b89772a848284c7e3e2a8d9962f74ad56ef780f3829"
+    },
+    {
+      "path": "src/components/video/video-conference.tsx",
+      "bytes": 5719,
+      "sha256": "3d347cd7044e4714f0e9a99ab67b13b12c09c489379e2353d4397843c3506a7a"
+    },
+    {
+      "path": "src/components/wp/wp-dashboard.tsx",
+      "bytes": 4573,
+      "sha256": "7e5dc3ba22e40eff01233fd32569694f82be2e380b446072ace97dc821d7416b"
+    },
+    {
+      "path": "src/core/analytics-engine.js",
+      "bytes": 7355,
+      "sha256": "cfc3f0f85a1fe2a901a096f489b0ac99d1d0ddb2a6f4753cb0bc4bec40c0b2bd"
+    },
+    {
+      "path": "src/core/api-gateway.ts",
+      "bytes": 5434,
+      "sha256": "1fafb0bf047ccb49e07084cb5825c4f2b448c21bd710d6b1c61dd07d398b3994"
+    },
+    {
+      "path": "src/core/blockchain-integration.ts",
+      "bytes": 9795,
+      "sha256": "3bea0bdeae13a38fccf095012f179517a650056936dcf01a0f25679824c10284"
+    },
+    {
+      "path": "src/core/cache-service.ts",
+      "bytes": 8420,
+      "sha256": "4d9b9049a6da9d04df613147fad3d6f2d0766551287fe97a68ad1e006482da72"
+    },
+    {
+      "path": "src/core/connection-pool.ts",
+      "bytes": 2454,
+      "sha256": "d37d6184e6dd3ea60bbef43ee11c8b9ef087a627a875101150820f8707a1adce"
+    },
+    {
+      "path": "src/core/core-platform.js",
+      "bytes": 4323,
+      "sha256": "0b601a0eb9b98b8e5c342831d905a3f957080a6ad4151d727412d9ad922dbc9e"
+    },
+    {
+      "path": "src/core/credentials-interface.ts",
+      "bytes": 6727,
+      "sha256": "8734ac213b3c51db47bdf2265d65dacc2bb28cfe2839590ba1079ce18b4acf01"
+    },
+    {
+      "path": "src/core/enhanced-platform.js",
+      "bytes": 5090,
+      "sha256": "1f82f4ff4be21c2bbb8fcbc3c382a65c72cebdc99b2ecbffa9633bc6f6be5b38"
+    },
+    {
+      "path": "src/core/monitoring-system.ts",
+      "bytes": 5458,
+      "sha256": "8035f57f0010d608866f136ebf6dc7a21eee71e8a38370d3598666d0365226e2"
+    },
+    {
+      "path": "src/core/platform-core.ts",
+      "bytes": 4168,
+      "sha256": "eaadc96746cb8f5c16acc197c7a707fa4d9c6073b717486155c54f97d6befec5"
+    },
+    {
+      "path": "src/core/platform.ts",
+      "bytes": 7817,
+      "sha256": "52d6e846acc63af4307240a303335d684e3edf78bff4ebc307e03e3a7e469477"
+    },
+    {
+      "path": "src/core/security-service.ts",
+      "bytes": 5138,
+      "sha256": "713df5deb290c72ccf08d567295b578e70033c3b76ff2a504b133a0d8afec02f"
+    },
+    {
+      "path": "src/core/security.ts",
+      "bytes": 6088,
+      "sha256": "3e5f2dfd7066715df46f924ac9188e5c5af1a3aab12cdaef3d5e5a04efb73e41"
+    },
+    {
+      "path": "src/core/service-mesh.ts",
+      "bytes": 6075,
+      "sha256": "4f9b5953550b9acde01429a4abeb4c4054fa3f47007f4ff308690184f1d047c2"
+    },
+    {
+      "path": "src/core/unified-platform-core.ts",
+      "bytes": 3448,
+      "sha256": "863c478dcd3ec98ff81ead2ca8e7df765e261c6b2703ffa4798df0f47977f049"
+    },
+    {
+      "path": "src/lib/mongoClient.ts",
+      "bytes": 338,
+      "sha256": "af33d58908615ebb1bd401f3288cbd64d0e72c9ad04ba89f31da59b3028c8b21"
+    },
+    {
+      "path": "src/server/realtime.ts",
+      "bytes": 959,
+      "sha256": "becfb9f4adc30072ac1fe484a25fe71b7014da1ea27355a49dd5365240827b00"
+    },
+    {
+      "path": "src/services/analytics/NotificationAnalyticsService.ts",
+      "bytes": 5948,
+      "sha256": "9f8f4f820b46d3c05cb5327e89762f67970c65d535ebdf20fd53912f21473908"
+    },
+    {
+      "path": "src/services/feedback/NotificationFeedbackService.ts",
+      "bytes": 4545,
+      "sha256": "3d2288359214b6778d81231d2f0a063645d2dab59fff96623543291a55412cf3"
+    },
+    {
+      "path": "src/services/websockets/NotificationSocket.ts",
+      "bytes": 5915,
+      "sha256": "bde9cd2d331caf1b4c04f024dd1eca14019c1d348b3cd813598d53646ddde595"
+    },
+    {
+      "path": "src/styles/buddyboss-styles.css",
+      "bytes": 16240,
+      "sha256": "679d407a197bbeb17c31a6b6b45a0b19d2ed84d114f5ee1924beda519ba997a0"
+    },
+    {
+      "path": "src/styles/business-styles.css",
+      "bytes": 15765,
+      "sha256": "997e229c13595f05905f29a87ad2c0e39ff0d6efe055acf0da0eb80970c839fb"
+    },
+    {
+      "path": "src/styles/globals.css",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/styles/theme.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/utils/ComponentAdapter.js",
+      "bytes": 16240,
+      "sha256": "f5409d4c108fc196bc4accd9eca003c8c15cbf166bf65531235d8edfae3228ee"
+    },
+    {
+      "path": "src/utils/deviceDetection.js",
+      "bytes": 5215,
+      "sha256": "d0235701dbbab80b38b8a0eedb0865cd3e703cca6cc6440addc50ed5db4f56e1"
+    },
+    {
+      "path": "src/utils/ExistingComponentIntegration.js",
+      "bytes": 12864,
+      "sha256": "bee40e991db23afa075e265b26266045066cce3ad68d1c5357b9d111f0838bce"
+    },
+    {
+      "path": "src/utils/mediaQueries.js",
+      "bytes": 4479,
+      "sha256": "7369de064307a2557629016ac031ed68690c2a061ce7ec4f76806b0cdca59c18"
+    },
+    {
+      "path": "tailwind.config.js",
+      "bytes": 2362,
+      "sha256": "ed29892ca91b33956fe0362f8f5df5d16d7e8b61bbdbb1c71234b9228e8b1cfd"
+    },
+    {
+      "path": "test/basic.test.ts",
+      "bytes": 232,
+      "sha256": "8a6631704b6a2e1bfad366f84badc9360ea99d26e5421d5f11981fd38a7946f1"
+    },
+    {
+      "path": "test/components/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "test/components/simple/SimpleComponent.test.tsx",
+      "bytes": 394,
+      "sha256": "4200f9db55ad30597dd62cb2dd3f4b25d26704a83adae2c01f30e607fe7ec787"
+    },
+    {
+      "path": "test/components/simple/SimpleComponent.tsx",
+      "bytes": 221,
+      "sha256": "fa997c33215e7e2fdc8021606b9c2d89e35ca2dfb4aa7cb9de19d9a1269b5635"
+    },
+    {
+      "path": "test/components/social/FinalTest.test.tsx",
+      "bytes": 711,
+      "sha256": "0b979e74d80ae6beef11d623701bec2a43001ed5808f5fb21c5988caf11e6377"
+    },
+    {
+      "path": "test/components/social/NotificationPreferences.edge.test.tsx",
+      "bytes": 2383,
+      "sha256": "db56e49bfd7ce3da7fa3251c70197bc41b7295fab230751df64aeb30fb759c4b"
+    },
+    {
+      "path": "test/components/social/NotificationPreferences.test.tsx",
+      "bytes": 4269,
+      "sha256": "3d0de24f1d2a56ffb6f9e40413cd3ff21e9ed2e973cbe3a7183a34517a917320"
+    },
+    {
+      "path": "test/components/social/NotificationPreferencesFinal.test.tsx",
+      "bytes": 3714,
+      "sha256": "89715f10d77ac59aaf35ae7d1035bf270ce077983d0cc414dd68c0add6de2d68"
+    },
+    {
+      "path": "test/components/social/SimplePreferenceTest.test.tsx",
+      "bytes": 476,
+      "sha256": "8b62553cfbcc6b5b9691742966d34f5f4e7720f25b9f1cd4f236952ca8f32ed0"
+    },
+    {
+      "path": "test/components/social/SimplePreferenceTest.tsx",
+      "bytes": 428,
+      "sha256": "7cdf3861d9d52f0edc24ba3c93d645fe6a8e42ff40cf2bd74a9a7428145906ae"
+    },
+    {
+      "path": "test/components/social/SimplifiedNotificationPreferences.test.tsx",
+      "bytes": 2353,
+      "sha256": "6867dcb73d837d0c19a5e529fbe4077b1e6eafec2938e3182e31350c89a49121"
+    },
+    {
+      "path": "test/components/social/socialModule.test.ts",
+      "bytes": 1402,
+      "sha256": "4c9f113220a8795433d5044b7a207f8f59ae07a5fd9ccc44601ee2a4432b403c"
+    },
+    {
+      "path": "test/components/social/TestableNotificationPreferences.tsx",
+      "bytes": 4333,
+      "sha256": "ace68e1d1d72f204035adf0043192f759b3791353716c98fa505cce7592e3fe5"
+    },
+    {
+      "path": "test/components/social/TestablePreferences.test.tsx",
+      "bytes": 3151,
+      "sha256": "5d942ae24b2a9fb0046bdbcc1334fb890e0ad241b20e4071ad0bbc47f99d4d8d"
+    },
+    {
+      "path": "test/components/social/TestWrapper.tsx",
+      "bytes": 1095,
+      "sha256": "71a92d95f09beff431d0d7736634bb03e1d523f5d72a42975a9ed263d4dd31c8"
+    },
+    {
+      "path": "test/components/ui/NotificationSounds.test.ts",
+      "bytes": 2599,
+      "sha256": "22f5dcd5d615c9c7836d0160cd82b09dcd5edd7bbe721cf55be950bbe998d787"
+    },
+    {
+      "path": "test/minimal.test.tsx",
+      "bytes": 302,
+      "sha256": "434efd1e1c54a6386da567e5498d8fa26046f2b577250ba54d49699391dd8ee9"
+    },
+    {
+      "path": "test/services/analytics/NotificationAnalyticsService.test.ts",
+      "bytes": 3302,
+      "sha256": "8f7b8ef371b01e399ad35cdeced4d083c098e5faf98ad53d89e0e77d823f0025"
+    },
+    {
+      "path": "test/utils/mock-hooks.tsx",
+      "bytes": 659,
+      "sha256": "c91d9fc9e6e9c7cb242f5c829371e6166a09a79fd19bda1f3a84a988547e75af"
+    },
+    {
+      "path": "test/utils/test-providers.tsx",
+      "bytes": 2487,
+      "sha256": "926a28105217c5505842770ae3916448860368387dd10662d00be16c915496dc"
+    },
+    {
+      "path": "test/very-simple.test.js",
+      "bytes": 365,
+      "sha256": "325ceb938f9b31c868e64d29e382f5f2865c5b2fd8407ae1c0300bbce611ca7b"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 1169,
+      "sha256": "35c6c69de63af16daee5ae4d4878abf62d2e3b3b6621e7c57aed99fa9b75f71e"
+    }
+  ],
+  "note": "Safe source snapshot for absorption/audit; excluded secrets/caches/logs are not copied. License terms of source repo retained."
+}

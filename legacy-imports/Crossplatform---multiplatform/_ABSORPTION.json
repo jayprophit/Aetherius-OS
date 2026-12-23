@@ -1,0 +1,74 @@
+{
+  "repository": "jayprophit/Crossplatform---multiplatform",
+  "source_url": "https://github.com/jayprophit/Crossplatform---multiplatform",
+  "default_branch": "main",
+  "source_head_sha": "0c72134a40b430861e62fbc71ceabb5564b26e9d",
+  "archived_at_import": false,
+  "license": "CC0-1.0",
+  "description": "Crossplatform - multiplatform",
+  "language": null,
+  "imported_at": "2026-12-23T08:36:05Z",
+  "absorbed_into": "Aetherius-OS",
+  "snapshot_path": "legacy-imports/Crossplatform---multiplatform",
+  "files_imported": 11,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 2766,
+      "sha256": "00c02f90d7aad481cdd90e3ed629f5e73fecc9c9359132b0bceba4c88aacf426"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1842,
+      "sha256": "c9daba233617e985c151bc6082a455458e16a22c4d89d83654a9faec4d7f41b1"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "README.md",
+      "bytes": 338,
+      "sha256": "5b6596ff27e8f4de758df8a0da2e25be504be61c584bf3590d2a577e181318e8"
+    }
+  ],
+  "note": "Safe source snapshot for absorption/audit; excluded secrets/caches/logs are not copied. License terms of source repo retained."
+}

@@ -1,0 +1,79 @@
+{
+  "repository": "jayprophit/aetherion-engine",
+  "source_url": "https://github.com/jayprophit/aetherion-engine",
+  "default_branch": "main",
+  "source_head_sha": "e9a084afdad3f1d5ef5508efc5003389eabcfde8",
+  "archived_at_import": false,
+  "license": "AGPL-3.0",
+  "description": "Design seed for aetherion-engine: video, graphics, audio and game engine (NOT_STARTED)",
+  "language": null,
+  "imported_at": "2026-12-23T08:36:05Z",
+  "absorbed_into": "Aetherius-OS",
+  "snapshot_path": "legacy-imports/aetherion-engine",
+  "files_imported": 12,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 2471,
+      "sha256": "32000a92caf221592a5b4586a4d4ca26d6259b6516c0fff081e040aa4cded8ec"
+    },
+    {
+      "path": "DESIGN_SEED.md",
+      "bytes": 12909,
+      "sha256": "a1fdf7bedb906820120c77e8837fa63dd738e38f959fb880c949b24af3885a43"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1844,
+      "sha256": "48112c157034f752fd3cb4a3bd6d80cb99b1c531fb3661bdf704071d63f67870"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3541,
+      "sha256": "ce993bccca26dcdc38e39e7e613535e83d2702e92906d8c0912637988b849fb3"
+    }
+  ],
+  "note": "Safe source snapshot for absorption/audit; excluded secrets/caches/logs are not copied. License terms of source repo retained."
+}

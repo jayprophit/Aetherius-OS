@@ -1,0 +1,19 @@
+# Cloudflare Pages Template
+name: veyra-zero-cost
+compatibility_date: "2024-01-01"
+
+build:
+  command: "npm run build"
+  destination: "dist"
+
+env:
+  NODE_ENV: "production"
+  API_URL: "https://veyra-api.workers.dev"
+  DATABASE_URL: "$DATABASE_URL"
+  AUTH0_DOMAIN: "$AUTH0_DOMAIN"
+  AUTH0_CLIENT_ID: "$AUTH0_CLIENT_ID"
+
+hooks:
+  build: |
+    npm install
+    npm run build

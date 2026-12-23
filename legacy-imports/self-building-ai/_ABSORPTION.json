@@ -1,0 +1,222 @@
+{
+  "repository": "jayprophit/self-building-ai",
+  "source_url": "https://github.com/jayprophit/self-building-ai",
+  "default_branch": "main",
+  "source_head_sha": "64808e6455c3d820612986b068c2d8eb99de9dfd",
+  "archived_at_import": false,
+  "license": "MIT",
+  "description": "A self-building AI project for autonomous development",
+  "language": "Python",
+  "imported_at": "2026-12-23T08:36:05Z",
+  "absorbed_into": "Aetherius-OS",
+  "snapshot_path": "legacy-imports/self-building-ai",
+  "files_imported": 38,
+  "files_excluded": 3,
+  "exclusions": [
+    {
+      "path": ".env",
+      "reason": "env_file"
+    },
+    {
+      "path": "private/data/training_data.csv",
+      "reason": "private_log_or_data"
+    },
+    {
+      "path": "private/logs/main.log",
+      "reason": "private_log_or_data"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflow/ci.yml",
+      "bytes": 451,
+      "sha256": "bd45def921d92eb82828b5d3e707b73eda034130d47fa066e0bfbc1fc07059d3"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 3509,
+      "sha256": "883be9fef36ed570fb3e9cd8e6851c39b90acd6dff258f84ccfa7d510306eb84"
+    },
+    {
+      "path": "AI_ASSISTANCE.md",
+      "bytes": 907,
+      "sha256": "442dec44566417554bb640c1d0ebfa512bd6878bf078fef877d6297b0ac49875"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 2452,
+      "sha256": "da7631f8d5f12cff87e11f5f6c3d3fe5c54ed22c74c3190f66fc151860cdf622"
+    },
+    {
+      "path": "devcontainer/devcontainer.json",
+      "bytes": 1278,
+      "sha256": "b7cfb50646455125869616f075e1ab18363a31aba2fd8e8f2dbc41d0c27c94a5"
+    },
+    {
+      "path": "devcontainer/docker-compose.yml",
+      "bytes": 1652,
+      "sha256": "9c3c90b013c59e26d7a8aee5d42ada7037e84fbb92cfe8f58603cb2b84f69b4c"
+    },
+    {
+      "path": "devcontainer/dockerfile",
+      "bytes": 856,
+      "sha256": "b36098bd1164cc8a3584b9bc64cc5aea71734bd78021ea8938dc30e1350fe556"
+    },
+    {
+      "path": "devcontainer/requirements.txt",
+      "bytes": 542,
+      "sha256": "65c8e9fc140d4d750d3b05a81a452b2cb2eaa9d7f3f8f79a9533bc2129ae26ba"
+    },
+    {
+      "path": "docs/AI_MODELS_AND_PROTOCOLS.md",
+      "bytes": 3539,
+      "sha256": "be61af2f6f7f2d6b44933d6abae191f60ecdd0687847fd8658f5b512aef9925c"
+    },
+    {
+      "path": "docs/COMMUNICATION_SERVICE.md",
+      "bytes": 2881,
+      "sha256": "1a92348b56a5e35a8a9a69463e7a646e925d8ae2940f183deab56286fcae6b01"
+    },
+    {
+      "path": "docs/DECENTRALISED_DATA_POLICY.md",
+      "bytes": 3356,
+      "sha256": "54c6dc0668c976ec3e0c253ea800452fd4b184fe992c6e166aaccbf0ccf98fa6"
+    },
+    {
+      "path": "docs/ESTATE-INTEGRATION.md",
+      "bytes": 1832,
+      "sha256": "abb31e910dd0178371c866872102db8e932d09000a0afa7e0cfe032bef97ffa1"
+    },
+    {
+      "path": "docs/GOVERNANCE_AND_COMPLIANCE.md",
+      "bytes": 2822,
+      "sha256": "749bc408432b301570dada131b1bb5762dd2b9f540d7d5c3b0768e2b6e270400"
+    },
+    {
+      "path": "docs/MESH_AND_SMART_NETWORK.md",
+      "bytes": 2491,
+      "sha256": "72b3354c73b8e9d789a06820fd0a8c996b46140f5cbdf96e1e7fe47ae6d69eed"
+    },
+    {
+      "path": "docs/ONBOARDING_AND_NETWORK_ID.md",
+      "bytes": 3006,
+      "sha256": "36eeaa56fcf5c194622163c316e9262471612f7c3fa3f17b8fcc39b3d257de70"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1072,
+      "sha256": "4a974ffc353557b4c114e45e44004ee8a0e728bcdd1fe0cebd1954b1f1f1a0b3"
+    },
+    {
+      "path": "manage.py",
+      "bytes": 1103,
+      "sha256": "a639cb69554781ebb6442551c4f57749247ab6cfc2c0e88598c337aa0abb38bb"
+    },
+    {
+      "path": "private/code/database_url.py",
+      "bytes": 606,
+      "sha256": "1a43bf0fb130ede1465f81d2389dfe2dd36a4c663d0e5801a2f24ef70f96369f"
+    },
+    {
+      "path": "private/code/logger.py",
+      "bytes": 795,
+      "sha256": "7440791ece5c710e9b97e8ecc22c772f866e95efc0213a076d6ca89b43f40b94"
+    },
+    {
+      "path": "private/code/main.py",
+      "bytes": 2221,
+      "sha256": "b1fddd17bec79a4ccbd7cdef5adb3bc9545e7a5b02ff3a0db19bf0ef2d57cdfd"
+    },
+    {
+      "path": "private/code/model_training.py",
+      "bytes": 130,
+      "sha256": "ec92b103102173e22d1025f7840c1173a851839be03374cde2d51267a573a402"
+    },
+    {
+      "path": "private/code/self_iteration.py",
+      "bytes": 2813,
+      "sha256": "b0f47b6553c2fc47986c9942f1d18e19497f9c209e51270b9f69b30c2760fc69"
+    },
+    {
+      "path": "private/code/utils.py",
+      "bytes": 2071,
+      "sha256": "41a0396cde8f589e54207b605d5aa1649fd9138bd1e1644f26f1e7e98deca8dc"
+    },
+    {
+      "path": "private/models/ai_model.py",
+      "bytes": 4023,
+      "sha256": "756c6553310af84351e90371b4af7238fe31ba4b61b7433ada13745306331385"
+    },
+    {
+      "path": "public/__init__.py",
+      "bytes": 735,
+      "sha256": "cf69ff0611ac19bde8077d6f6f79b1860c618f643525c79207b5a08655d92852"
+    },
+    {
+      "path": "public/code/api.py",
+      "bytes": 5429,
+      "sha256": "c0421c27f02af28e4d5a546ec625802d38894bcc060aea163d6dc3375a0ccde0"
+    },
+    {
+      "path": "public/code/self_iteration.py",
+      "bytes": 2812,
+      "sha256": "1d2087ed18eac31d2b7802e9f40d72069316579e1f80b0e3ceab97310a32ced1"
+    },
+    {
+      "path": "public/static/css/style.css",
+      "bytes": 158,
+      "sha256": "c0c0179435375166b10a850397da5b4906b9858559efd0e1e2669d5d5373bc0d"
+    },
+    {
+      "path": "public/static/index.html",
+      "bytes": 539,
+      "sha256": "83f39cb6b9e18ea7bdf7bd92906271a83fffe747d2fd75c7630cfcb278321146"
+    },
+    {
+      "path": "public/static/js/script.js",
+      "bytes": 45,
+      "sha256": "0b65ba51ead684cb7cab4e2164b1c6933b504bb3ff21979ab3d909fb54d0ca70"
+    },
+    {
+      "path": "public/streamlit_app.py",
+      "bytes": 2309,
+      "sha256": "cc05e29ed16e4071917774a3bd0e3d83cedc48660d8fce40c41265fa30a9def5"
+    },
+    {
+      "path": "public/subscriptions/subscriptions.py",
+      "bytes": 366,
+      "sha256": "e3f04afd52f898fbf0bdcdc2736266f942cd40a7898dfc86b7e0ce9af97f5794"
+    },
+    {
+      "path": "public/subscriptions/subscriptions.txt",
+      "bytes": 45,
+      "sha256": "40aeadce64b64f9eb8f5a9718c1afc28694715948aae87dd601eabbf833fce74"
+    },
+    {
+      "path": "public/ui/streamlit_ui.py",
+      "bytes": 2465,
+      "sha256": "5a7dcd6f668cf83bdd57361ebdde3bc2e4466540d527dd7d0b915ac046ee191c"
+    },
+    {
+      "path": "public/ui/styles.css",
+      "bytes": 519,
+      "sha256": "cccde05a7d8c5c896ad3ec248b616e3130c1935986a75693eacfa93625a68480"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1463,
+      "sha256": "3fa7081ec0b9627f8e686cd70e5bb6ced32bfeb7ab01f3dd1489e07327e17a0c"
+    },
+    {
+      "path": "scripts/deploy.sh",
+      "bytes": 375,
+      "sha256": "f86f4c7f2d61a8ba00f401d4ba86995dd388963f89b86c732d70ec10f1a5654c"
+    },
+    {
+      "path": "scripts/pre_deploy.py",
+      "bytes": 844,
+      "sha256": "2d168fdc8eaed4b6a58a45ddc05a346de03b520245589ecf03f9daf2f2cdb6ff"
+    }
+  ],
+  "note": "Safe source snapshot for absorption/audit; excluded secrets/caches/logs are not copied. License terms of source repo retained."
+}

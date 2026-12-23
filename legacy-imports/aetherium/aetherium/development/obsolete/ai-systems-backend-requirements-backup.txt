@@ -1,0 +1,5 @@
+# Sample requirements.txt for backend
+fastapi
+uvicorn[standard]
+pytest
+python-socketio

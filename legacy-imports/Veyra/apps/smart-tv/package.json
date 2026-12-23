@@ -1,0 +1,13 @@
+{
+  "name": "@veyra/smart-tv",
+  "version": "1.0.0",
+  "description": "Veyra Smart TV Application",
+  "main": "index.js",
+  "scripts": {
+    "dev": "expo start",
+    "android": "expo start --android",
+    "build": "expo build"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

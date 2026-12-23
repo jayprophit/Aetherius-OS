@@ -1,0 +1,32 @@
+version: "3.9"  # Specify the Docker Compose version
+
+services:
+  self_building_ai:
+    build: .  # Build the Docker image from the current directory
+    container_name: self_building_ai_container  # Name the container
+    volumes:
+      - .:/app  # Mount the entire project directory to /app inside the container
+    working_dir: /app  # Set the working directory inside the container
+    ports:
+      - "8000:8000"  # Map the container's port 8000 to the host's port 8000
+      - "8501:8501"  # Map the container's port for Streamlit UI
+    environment:
+      - PYTHONUNBUFFERED=1  # Ensure Python output is shown in real time
+      - ENV_FILE_LOCATION=.env  # Specify the location of the .env file
+      - OPENAI_API_KEY=${OPENAI_API_KEY}  # Load the OpenAI API Key from environment variables
+    command: ["uvicorn", "public.code.api:app", "--host", "0.0.0.0", "--port", "8000"]  # Start the FastAPI app
+
+  cron_service:
+    build: .  # Use the same Docker image as the main service
+    container_name: cron_service_container  # Name the cron service container
+    volumes:
+      - .:/app  # Mount the entire project directory to /app inside the container
+    working_dir: /app  # Set the working directory inside the container
+    entrypoint: ["/bin/bash", "-c", "cron && tail -f /var/log/cron.log"]  # Run the cron service
+    environment:
+      - PYTHONUNBUFFERED=1  # Ensure Python output is shown in real time
+      - ENV_FILE_LOCATION=.env  # Specify the location of the .env file
+      - OPENAI_API_KEY=${OPENAI_API_KEY}  # Load the OpenAI API Key from environment variables
+
+volumes:
+  app_data:  # Named volume for persistent data storage

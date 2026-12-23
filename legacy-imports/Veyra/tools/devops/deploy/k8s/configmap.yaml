@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vra-config
+  namespace: veyra
+data:
+  API_VERSION: "4.0.0"
+  API_TITLE: "Veyra API"
+  ENVIRONMENT: "production"
+  DEBUG: "false"
+  BROKER_DEFAULT: "alpaca"
+  PAPER_TRADING: "false"
+  PROMETHEUS_ENABLED: "true"
+  GRAFANA_ENABLED: "true"
+  RATE_LIMIT_PER_MINUTE: "60"
+  RATE_LIMIT_BURST: "10"
+  MODEL_CACHE_DIR: "/app/models"
+  ENABLE_QUANTUM_OPTIMIZATION: "true"
+  ENABLE_AUTONOMOUS_AGENT: "true"
+  BCI_ENABLED: "false"

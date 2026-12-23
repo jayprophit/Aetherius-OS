@@ -1,0 +1,14 @@
+{
+  "name": "@veyra/smart-glasses",
+  "version": "1.0.0",
+  "description": "Veyra Smart Glasses Application",
+  "main": "index.js",
+  "scripts": {
+    "dev": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "build": "expo build"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

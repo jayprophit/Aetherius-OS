@@ -1,0 +1,184 @@
+{
+  "repository": "jayprophit/QVA-merged",
+  "source_url": "https://github.com/jayprophit/QVA-merged",
+  "default_branch": "main",
+  "source_head_sha": "8ccee753509ce48e16610562d9765c060492d9c6",
+  "archived_at_import": true,
+  "license": null,
+  "description": null,
+  "language": "Python",
+  "imported_at": "2026-12-23T08:36:05Z",
+  "absorbed_into": "Aetherius-OS",
+  "snapshot_path": "legacy-imports/QVA-merged",
+  "files_imported": 33,
+  "files_excluded": 0,
+  "exclusions": [],
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 891,
+      "sha256": "1537f166d846f38a1f3edb59b4098a7a56b5773c95fee6086ce9e5bd166b4a79"
+    },
+    {
+      "path": "ABSORBED.md",
+      "bytes": 297,
+      "sha256": "8c9a43999432ed921c977387d4cae5a14716cf25798692864442d28d4f98493b"
+    },
+    {
+      "path": "ai/__init__.py",
+      "bytes": 136,
+      "sha256": "149c917cad7705a01b2c208089412667d16b34fa130515e9683475c62590aaec"
+    },
+    {
+      "path": "ai/orchestrator.py",
+      "bytes": 6068,
+      "sha256": "68e9922a48f018b94f1c8e4b4805757b49aab0297836dfd6777705e3e9fbea90"
+    },
+    {
+      "path": "backend/__init__.py",
+      "bytes": 130,
+      "sha256": "aed52144c18491c9d996a1626b474e76368dcc6b6f25ea43725eccb76a7aed44"
+    },
+    {
+      "path": "backend/api/__init__.py",
+      "bytes": 144,
+      "sha256": "ad4d25b4e4c7d8199758f7cce06dbef45664424b50e08441758b6eb0abe62851"
+    },
+    {
+      "path": "backend/api/server.py",
+      "bytes": 5202,
+      "sha256": "e5b38af98aaae04a867905114ecaf2d8229277be944a216b356fdf2a1581f182"
+    },
+    {
+      "path": "blockchain/__init__.py",
+      "bytes": 163,
+      "sha256": "bd568e50cbc49f2b5ac397eb67f0461b1c0dd4d11dafb65676830cca76a0fc4d"
+    },
+    {
+      "path": "blockchain/manager.py",
+      "bytes": 7592,
+      "sha256": "193ed398a80b719c055ac64647d0b59f52f000b0a5644e1402d6a1e1a2b18918"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 3000,
+      "sha256": "4eb4630927e38b0b846dc85b310f09325a5bf6ff024f28f41a7316be1510a8d7"
+    },
+    {
+      "path": "core/__init__.py",
+      "bytes": 91,
+      "sha256": "51679368149ecfe48f4d55e71abb07734d4f033578c6ab16a34d97316723c63d"
+    },
+    {
+      "path": "core/config.py",
+      "bytes": 10422,
+      "sha256": "705d6e72d971f5946a70b30387dcd2ab22c42deafe55d6aaf0fc99bf6c4d7c64"
+    },
+    {
+      "path": "core/interfaces/__init__.py",
+      "bytes": 146,
+      "sha256": "fc95b2bbe3e7a193bc99cef78efd3ec5f2283c9742ce0ba0e781f70b5a51ccd9"
+    },
+    {
+      "path": "core/interfaces/manager.py",
+      "bytes": 3970,
+      "sha256": "0085922fb067cb41183a88cde2e9f71133f489c1b0bc771fbf1359b06c2bdebf"
+    },
+    {
+      "path": "core/system.py",
+      "bytes": 8734,
+      "sha256": "e41e53fa429f8e2c271a416973c26e1ac1b5f1baf09bf7cd41b62f7643cab523"
+    },
+    {
+      "path": "docker-compose.yml",
+      "bytes": 1692,
+      "sha256": "0b4ca972a729e74cf03ad221204f35c3dfc93981f6934a48c0e1fa3f576bcbfb"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 670,
+      "sha256": "b62e0d2a0d3f65ae75d4570e4f3f311aa358dd61770a68ea4aecbfcdd3b1d53c"
+    },
+    {
+      "path": "docs/INTEGRATION_PLAN.md",
+      "bytes": 3868,
+      "sha256": "704b2122775501622582240234e4ed14b8056b921d11ab279f45c46a29423328"
+    },
+    {
+      "path": "docs/PROJECT_STRUCTURE.md",
+      "bytes": 1848,
+      "sha256": "89120bad078d0fed4769a75f9e4e1c7ab4129d4c1c9acb35907de4c43066f843"
+    },
+    {
+      "path": "frontend/__init__.py",
+      "bytes": 131,
+      "sha256": "dcca6a02319a371d8a81ce8c6ac51742180ee5ebbe59ad2a065f92f13647ab70"
+    },
+    {
+      "path": "frontend/web/__init__.py",
+      "bytes": 138,
+      "sha256": "828de1bc50cb31574e07fa9c5942820d7fe2c0e9ba00433d0628c902700265ad"
+    },
+    {
+      "path": "frontend/web/css/quantum-ui.css",
+      "bytes": 2861,
+      "sha256": "5530eaae78aa95c15f952d314348b586c5ce6fe15784d477868d9a707cca86b5"
+    },
+    {
+      "path": "frontend/web/css/styles.css",
+      "bytes": 7556,
+      "sha256": "01c9ae64827cc08ae4dbe0acac03eaf04ba1f54775e2643d7d31c7c61eaf8826"
+    },
+    {
+      "path": "frontend/web/index.html",
+      "bytes": 10981,
+      "sha256": "b9d7419d577c951b17d3589ed93b1f878dbc40bc0d4d32256299eac59da78dc4"
+    },
+    {
+      "path": "frontend/web/js/app.js",
+      "bytes": 27632,
+      "sha256": "a80c44c9f8432438fae190cf2bbd5a5cf24cbfdd5901a7adab009c75e0c66adb"
+    },
+    {
+      "path": "frontend/web/js/utils.js",
+      "bytes": 5791,
+      "sha256": "5e1a51670604263abbdb5fa757cc77979b6804916f8e067fb835fc0906f0e49e"
+    },
+    {
+      "path": "main.py",
+      "bytes": 3223,
+      "sha256": "99d6c68695a2196e627980d307d99aeb3dd3241d1cd7f8589a6b70b4b5e8e5b9"
+    },
+    {
+      "path": "quantum/__init__.py",
+      "bytes": 149,
+      "sha256": "d141ba66218dd26805965d68c3eaa5269acc3036d2690587b230f58c9d62eead"
+    },
+    {
+      "path": "quantum/processor.py",
+      "bytes": 7861,
+      "sha256": "935991583693b276dabcf3d49c4ae100ceb9ee6790b18de213e4ec1cdb3d987d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1703,
+      "sha256": "87d7d81b97ec563d2ca7c526e6056b38e09f7f34b3a1ea2ecc982a0bad054510"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 745,
+      "sha256": "0200f45a0c16c11047ba4831e3d3cab1918f421b06ce5bf40a658c23f30ddaff"
+    },
+    {
+      "path": "scripts/create_directory_structure.py",
+      "bytes": 2172,
+      "sha256": "14f8df07d88bb17828474c185572105305e0d16e521dacd978438c788c3e4436"
+    },
+    {
+      "path": "scripts/merge_repositories.py",
+      "bytes": 10176,
+      "sha256": "7925ae782944a2ff7ed9ad393dedf73054afca63b4a4ac809d8c134f1804d5f0"
+    }
+  ],
+  "note": "Safe source snapshot for absorption/audit; excluded secrets/caches/logs are not copied. License terms of source repo retained."
+}
