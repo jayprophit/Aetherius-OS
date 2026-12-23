@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 8,
+  "version": 9,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -1364,6 +1364,68 @@
         "AC-05"
       ],
       "scope_notes": "Only later portion of chat loaded; state-matrix proposal and compiled 27-section handoff reproduced in full; conceptual names preserved with precise engineering meanings; no consciousness/omniscience/immortality/zero-point capability claims; repo snapshot must be re-checked; proposals only."
+    },
+    {
+      "id": "AC-20",
+      "kind": "absorbed_chat_conversation",
+      "title": "Genesis — AI / Robot Laws, Humanity Protection & Safety Protocols",
+      "chat_title": "Robot Laws Summary",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/67d71748-8210-8006-b423-f070021e1b86",
+      "date": "no date stamp shown (absorbed 2026-12-23)",
+      "conversation_doc": "docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_CONVERSATION_2026-12-23.md",
+      "handoff_doc": "docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_CONVERSATION_2026-12-23.md (pointer in other repos)",
+      "aetherius_os_commit": "ba7b7b0df9695e08b3eaf8ca0839685e2b675ed2",
+      "genesis_commit": "a568a44f41fa391de9bdf2d9b790303d11c941bd",
+      "aetherius_os_handoff_commit": "dbdc6281456a8cfd1a5660aeac7a6689746fa4a2",
+      "genesis_handoff_commit": "10b25a445a5b26bde45d58a5921a407b858d994a",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "AI-builder prompts (safety protocols; Asimov Four Laws + modern protocols)",
+        "Asimov Three Laws + Zeroth Law as conceptual/literary foundations (not sufficient engineering spec)",
+        "hierarchy: humanity → individual humans → legitimate instruction → self-preservation",
+        "broader protection architecture",
+        "transparency / traceability / explainability",
+        "accountability chain (who authorised, model, data, permissions, action, time, human approval)",
+        "privacy: data minimisation, permissions, access controls, encryption, purpose limitation, retention, deletion, secure storage, compartmentalisation, anti-surveillance, user control",
+        "fairness / bias mitigation across lifecycle",
+        "human oversight levels (HITL/HOTL, approval gates, admin/multi-person auth, restricted permissions, emergency intervention; not all instructions equally authorised)",
+        "fail-safe mechanisms (e-stop, safe shutdown, pause/freeze, isolation, quarantine, permission revocation, network disconnect, rollback, known-good recovery, restricted safe mode; no obstruction; self-preservation subordinate)",
+        "security controls list",
+        "ethical/safety auditing list",
+        "humanity-protection principle + Zeroth-Law problem + constraints (human rights, law, proportionality, necessity, uncertainty, authorisation, oversight, due process, conservative interpretation; protect humanity ≠ unlimited authority)",
+        "modern law stack Laws 0–20",
+        "laws are not enough — 12-layer defence-in-depth incl. independent safety monitor",
+        "Intelligence ≠ Authority principles (knowledge≠permission; capability≠authorization; autonomy≠sovereignty; self-awareness claims≠legal authority; self-preservation≠resistance to shutdown)",
+        "next development task: implementable AI Constitution / safety-law framework (definitions, conflicts, rights, permissions, thresholds, audit, incident response, tests, threat models, etc.)",
+        "defence in depth not single prompt/model"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-15",
+        "AC-12",
+        "AC-19",
+        "AC-03",
+        "AC-17",
+        "AC-13",
+        "AC-14"
+      ],
+      "scope_notes": "Only later portion of chat loaded; compiled 13-section handoff and both prompts reproduced in full; Asimov laws are fictional literary concepts; overlaps AC-15/AC-12 to reconcile; proposals only."
     }
   ],
   "mapping_matrix": {
@@ -1382,7 +1444,8 @@
       "AC-16",
       "AC-17",
       "AC-18",
-      "AC-19"
+      "AC-19",
+      "AC-20"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
@@ -1407,7 +1470,8 @@
       "AC-16",
       "AC-17",
       "AC-18",
-      "AC-19"
+      "AC-19",
+      "AC-20"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1420,7 +1484,8 @@
       "AC-16",
       "AC-17",
       "AC-18",
-      "AC-19"
+      "AC-19",
+      "AC-20"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1442,11 +1507,14 @@
     ],
     "GENESIS_60_STATE_COGNITIVE_ARCHITECTURE_HANDOFF": [
       "AC-19"
+    ],
+    "GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_HANDOFF": [
+      "AC-20"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
