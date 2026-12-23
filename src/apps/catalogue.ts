@@ -245,6 +245,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "testScript": "node --test tests/*.test.ts"
   },
   {
+    "directory": "aetherius-athena-athletics",
+    "packageName": "@aetherius/aetherius-athena-athletics",
+    "aetheriusSlice": true,
+    "id": "aetherius-athena-athletics",
+    "name": "Aetherius Athena Athletics",
+    "kind": "application",
+    "description": "Coaching library and practice logging app slice for Athletics throwing events, hurdles and steeplechase, seeded from Athena Project Requirements Batches 24–25.",
+    "status": "PARTIAL",
+    "lastVerified": "2026-12-23",
+    "hasSource": true,
+    "testFiles": 1,
+    "testScript": "node --test \"tests/*.test.ts\""
+  },
+  {
     "directory": "aetherius-athena-health",
     "packageName": "@aetherius/athena-health",
     "aetheriusSlice": true,
