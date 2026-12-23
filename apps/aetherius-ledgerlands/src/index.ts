@@ -18,8 +18,8 @@ export class PropertyLedger {
     if (!debit.trim() || !credit.trim() || debit === credit) throw new Error("distinct debit/credit accounts required");
     const entry: LedgerEntry = { id: `le-${++this.seq}`, debit, credit, amount: this.amount(amount), memo: String(memo || "") };
     this.entries.push(entry);
-    this.balances.set(debit, (this.balances.get(debit) ?? 0) - entry.amount);
-    this.balances.set(credit, (this.balances.get(credit) ?? 0) + entry.amount);
+    this.balances.set(debit, (this.balances.get(debit) ?? 0) + entry.amount);
+    this.balances.set(credit, (this.balances.get(credit) ?? 0) - entry.amount);
     return entry;
   }
 
@@ -30,7 +30,7 @@ export class PropertyLedger {
   fund(operator: Actor, ownerId: string, amount: number): LedgerEntry {
     if (!operator.roles.some((r) => VALID_ROLES.has(r))) throw new Error("owner/admin role required for practice funding");
     if (!ownerId.trim()) throw new Error("ownerId required");
-    return this.post("mint", `cash:${ownerId}`, amount, "practice funding (no real value)");
+    return this.post(`cash:${ownerId}`, "mint", amount, "practice funding (no real value)");
   }
 
   grantProperty(operator: Actor, ownerId: string, propertyId: string): void {
