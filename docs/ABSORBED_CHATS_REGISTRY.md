@@ -20,6 +20,7 @@ Canonical registry for everything absorbed into the Aetherius ecosystem reposito
 | AC-10 | chat | Multi-layered cybersecurity system (**Multi-layered cybersecurity system**) | https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/694b421e-6bbc-8325-9c76-7c8e0068685c | 2026-12-24 | `GENESIS_MULTILAYERED_CYBERSECURITY_CONVERSATION_2026-12-24.md` | `GENESIS_MULTILAYERED_CYBERSECURITY_HANDOFF.md` | Aetherius-OS, Genesis | 6 others | only tail loaded; IAM + logging/auditing + rights/compliance/governance captured |
 | AC-11 | chat | Universal Multi-Layer Web & Quantum AI System (**8 Layers of the Web**) | https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/6798472f-0c8c-8006-bdee-7813d81c7a04 | 2025-01-28 | `GENESIS_UNIVERSAL_LAYER_WEB_AI_CONVERSATION_2025-01-28.md` (includes compiled 77-section handoff) | `GENESIS_UNIVERSAL_LAYER_WEB_AI_HANDOFF.md` | Aetherius-OS, Genesis | 6 others | later portion loaded; original opening not; corrections recorded |
 | AC-12 | chat | Genesis project assessment, missing principles, rights recommendations (**Genesis**) | https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/6a96e1c0-7004-83ed-95ab-f2bef50e8b81 | not shown in loaded portion | `GENESIS_PROJECT_ASSESSMENT_AND_RIGHTS_CONVERSATION_2026-12-24.md` | `GENESIS_PROJECT_ASSESSMENT_HANDOFF.md` | Aetherius-OS, Genesis | 6 others | ChatGPT handoff compile errored; derived handoff supplied |
+| AC-13 | chat | Genesis — AI Procurement, Supply Chain, Inventory, Logistics & Robotics (**AI Supply Chain Management**) | https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/67351cd2-8010-8006-8724-d32222a36a16 | 2025-01-24 (handoff request Sep 17) | `GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_CONVERSATION_2025-01-24.md` (includes compiled 79-section handoff) | `GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF.md` | Aetherius-OS, Genesis | 6 others | later portion loaded; existing Genesis repo authoritative; Codex audit-first workflow; "all patents" corrected to IP/FTO provenance layer |
 
 “all 7” / “6 others” = Genesis, Genesis-Model, Genesis-World, Aetherius_One, Agent-Bridge, IDE-Workspace (branch `master`), Pi-Agent — pointer docs at the same `docs/` path link back to the Aetherius-OS canonical copy.
 
@@ -27,10 +28,10 @@ Canonical registry for everything absorbed into the Aetherius ecosystem reposito
 
 | Inventory / anchor doc | Absorptions that feed it |
 | --- | --- |
-| `AI_OS_ARCHITECTURE_INVENTORY.md` | AC-01 (base), AC-06 (AI business/agents), AC-07 (training/optimisation gate), AC-08 (cloud fabric/config/services), AC-09 (workforce/model router), AC-10 (security/AI governance), AC-11 (layer plugins/scientific classification), AC-12 (organism architecture/kernels/rights) |
-| `COMMUNICATION_OS_ARCHITECTURE_INVENTORY.md` | AC-02 (base), AC-08 (identity/connectors/cloud), AC-10 (privacy/compliance/audit), AC-12 (rights/human oversight) |
-| `ENCRYPTED_OS_ARCHITECTURE_INVENTORY.md` | AC-03 (base), AC-06 (agent permissions/contracts), AC-07 (model vault/provenance), AC-08 (Aetherius Security Core/secrets), AC-10 (IAM/audit/compliance mapping), AC-12 (safety kernel/rights) |
-| `GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17.md` (includes Codex prompt + 33-section handoff) | AC-04 (anchor), AC-05 (final-phase design), AC-08 (permissions/billing policies), AC-11 (plugins/scientific classification) |
+| `AI_OS_ARCHITECTURE_INVENTORY.md` | AC-01 (base), AC-06 (AI business/agents), AC-07 (training/optimisation gate), AC-08 (cloud fabric/config/services), AC-09 (workforce/model router), AC-10 (security/AI governance), AC-11 (layer plugins/scientific classification), AC-12 (organism architecture/kernels/rights), AC-13 (procurement agents/procurement domain/data & event architecture) |
+| `COMMUNICATION_OS_ARCHITECTURE_INVENTORY.md` | AC-02 (base), AC-08 (identity/connectors/cloud), AC-10 (privacy/compliance/audit), AC-12 (rights/human oversight), AC-13 (protocol abstraction, adaptive communications, mesh/satellite/acoustic/optical, IoT/robotics comms) |
+| `ENCRYPTED_OS_ARCHITECTURE_INVENTORY.md` | AC-03 (base), AC-06 (agent permissions/contracts), AC-07 (model vault/provenance), AC-08 (Aetherius Security Core/secrets), AC-10 (IAM/audit/compliance mapping), AC-12 (safety kernel/rights), AC-13 (zero-trust, robot identity, human safety layers, payments tokenisation) |
+| `GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17.md` (includes Codex prompt + 33-section handoff) | AC-04 (anchor), AC-05 (final-phase design), AC-08 (permissions/billing policies), AC-11 (plugins/scientific classification), AC-13 (Codex audit-first workflow, existing-repo integration, reuse principle) |
 
 ## Topic coverage map (short)
 
@@ -41,11 +42,13 @@ Canonical registry for everything absorbed into the Aetherius ecosystem reposito
 - **Workforce & orchestration:** AC-09 (team sizes/roles/execution levels), AC-06 (departments/QA/acceptance/settlement), AC-12 (Organism Kernel/Minimal Living Loop), AC-04/05 (AI co-pilot surfaces/actions).
 - **Evidence, provenance & scientific classification:** AC-11 (A–F classification, provenance/contradiction engines), AC-07 (research status claims), AC-12 (evidence separation, Epistemic Constitution), AC-06 (evidence registries).
 - **Rights, governance & ethics:** AC-12 (Human Rights Charter, Digital Being Status Ladder, Precautionary Charter, power asymmetry, fairness, amendment), AC-10 (GDPR/governance/user data ownership), AC-03 (audit/compliance), AC-06 (client protection/dispute).
+- **Commerce, procurement, supply chain, logistics, robotics & embodied operations:** AC-13 (location-first supplier discovery, total landed cost, spec matching, procurement agents, reverse auctions, negotiation, inventory/auto-restock modes, forecasting, logistics/route optimisation, digital twins, IoT/edge, robotics/ROS 2/underwater/fleet/swarms, comms protocol abstraction, approval/policy engine, payments/fraud, IP provenance/FTO, industry plugins, circular economy, marketplace, maturity labels, Codex integration workflow).
+- **Genesis repository integration & Codex workflow:** AC-04, AC-10, AC-12, AC-13 (audit-first on existing repository, reuse/extend/adapt, Git→Codex→tests→review→commit, report format, no duplicate subsystems, existing repository authoritative).
 
 ## Repo distribution summary
 
 - **Aetherius-OS:** canonical copy of all absorbed docs, derived handoffs and this registry (plus JSON).
-- **Genesis:** full copies of the Genesis-project conversations AC-04, AC-05, AC-10, AC-11, AC-12 (both conversation doc and handoff where present); pointer docs for AC-01, AC-02, AC-03, AC-06, AC-07, AC-08, AC-09.
+- **Genesis:** full copies of the Genesis-project conversations AC-04, AC-05, AC-10, AC-11, AC-12, AC-13 (both conversation doc and handoff where present); pointer docs for AC-01, AC-02, AC-03, AC-06, AC-07, AC-08, AC-09.
 - **Genesis-Model, Genesis-World, Aetherius_One, Agent-Bridge, IDE-Workspace, Pi-Agent:** pointer docs only (link to Aetherius-OS), at the same relative paths.
 
 ## Build / audit procedure (repeatable for new absorptions)
@@ -60,4 +63,4 @@ Canonical registry for everything absorbed into the Aetherius ecosystem reposito
 
 ## Version
 
-- Registry v1 — 2026-12-23 (covers AC-01 … AC-12).
+- Registry v2 — 2026-12-23 (covers AC-01 … AC-13).
