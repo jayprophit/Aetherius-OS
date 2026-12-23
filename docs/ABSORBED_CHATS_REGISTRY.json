@@ -1,6 +1,6 @@
 {
  "registry": "Aetherius absorbed chats and reference documents",
- "version": 14,
+ "version": 15,
  "updated": "2026-12-23",
  "canonical_repo": "jayprophit/Aetherius-OS",
  "canonical_dir": "docs/",
@@ -1895,6 +1895,85 @@
     "AC-24"
    ],
    "scope_notes": "only loaded portion read ('Loading older messages…'); some list/code blocks in first reply not exposed by extractor; no ChatGPT handoff file (two inline handoff prompts); LifeOS/Fabric/Cloudroom third-party claims not independently re-verified during absorption; earlier Cronin-video exchange not loaded; MAT historical checkpoint isn't current state; nothing implemented/verified; scientific caveats retained (Russell/Rife/Assembly Theory/podcasts not established fact; frequency modality; no invented values)"
+  },
+  {
+   "id": "AC-26",
+   "kind": "pasted_document",
+   "title": "Master Autonomous Engineering Directive v1.0 + Autonomous Engineering & Continuous Improvement Protocol v2.0 + Universal Document-to-Architecture Protocol v1.0",
+   "chat_title": null,
+   "url": null,
+   "date": "absorbed 2026-12-23",
+   "conversation_doc": "docs/AETHERIUS_ENGINEERING_DIRECTIVE_AND_DOCUMENT_TO_ARCHITECTURE_PROTOCOL_2026-12-23.md",
+   "handoff_doc": "docs/AETHERIUS_ENGINEERING_DIRECTIVE_HANDOFF.md",
+   "pointer_doc": "docs/AETHERIUS_ENGINEERING_DIRECTIVE_AND_DOCUMENT_TO_ARCHITECTURE_PROTOCOL_2026-12-23.md (pointer in other repos)",
+   "repos_full_copy": [
+    "Aetherius-OS"
+   ],
+   "repos_pointer": [
+    "Genesis",
+    "Genesis-Model",
+    "Genesis-World",
+    "Aetherius_One",
+    "Agent-Bridge",
+    "IDE-Workspace",
+    "Pi-Agent"
+   ],
+   "topics": [
+    "senior multidisciplinary engineering organisation; full-lifecycle responsibility",
+    "33-step discovery-to-continuous-improvement requirement applicability",
+    "comprehensive discovery and historical recovery; preserve provenance/IDs",
+    "master capability/requirements registry fields and acceptance criteria",
+    "complete architecture coverage: hardware, firmware/boot, kernel, OS, apps/platforms, digital ecosystem",
+    "AI/ML architecture, agentic systems, training/fine-tuning/evaluation, anti-fabrication of metrics",
+    "cross-platform/cross-device matrix and execution/installation modes",
+    "bidirectional system mapping and traceability; orphan detection",
+    "complete implementation, no placeholders, integration/interoperability and real-world connections",
+    "cloud/edge/distributed infrastructure; simulation/emulation/digital twins limitations",
+    "comprehensive testing, independent verification vs validation, security/privacy/supply chain, performance",
+    "research/technology advancement classification; build/packaging; CI/CD/DevSecOps/MLOps; observability; data governance",
+    "UI/settings/config, sustainability/efficiency, documentation/knowledge preservation",
+    "authoritative lifecycle states, strict definition of done, evidence/auditability",
+    "9-phase adaptive autonomous cycle; prioritisation; blocker recovery; authority/resource/budget control",
+    "separate completion metrics; required reports; anti-fabrication; final programme acceptance",
+    "G01–G21 completion gates; illustrative separate completion percentages (100% inventoried → 9.7% fully completed)",
+    "proposed permanent registry/instruction files (AGENTS.md, REQUIREMENTS_REGISTRY.json, COMPLETION_GATES.json, PROGRAMME_STATE.json, etc.)",
+    "Autonomous Engineering Protocol v2.0: nine-phase loop, expanded execution sequence, governing prompt",
+    "5 nested loops; risk-adaptive modes; explicit task states; sample autonomy policy",
+    "proposed .project/ memory structure and improvement metrics",
+    "Aetherius ONE first-party orchestrator recommendation; execution harness enforces prompt principle",
+    "Universal Document-to-Architecture Protocol v1.0: universal source ingestion, provenance/source registry, untrusted-content handling",
+    "deep extraction; evidence classification; atomic building blocks; proposed registry prefix scheme (SRC/DOC/BLK/REQ/CMP/API/TST/EVD/GAP/ADR/WKP/VRF/LRN)",
+    "hierarchy, 40 architecture layers, typed relationship graph, bidirectional traceability",
+    "existing software/repo reconciliation, dedupe/conflict resolution, gap analysis, external comparison",
+    "engineering spec and bounded work-package generation; authorised implementation/integration; testing/verification",
+    "lifecycle states, four-level explanations, machine-readable JSON example, engineering-knowledge/ structure",
+    "honest coverage metrics, incremental updates, block definition of done",
+    "illustrative encrypted-sync requirements decomposition REQ-001…010",
+    "proposed per-project roles (Genesis, Genesis Model, Agent Bridge, Aetherius ONE, Aetherius OS, IDE Workspace, Pi-Agent, Hive Mind REA, MAT, Codex)",
+    "preserve existing 620-requirement INF IDs; proposed defaults; no repo inspection in source"
+   ],
+   "mapped_inventories": [
+    "AI_OS_ARCHITECTURE_INVENTORY",
+    "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17",
+    "AETHERIUS_ENGINEERING_DIRECTIVE_HANDOFF"
+   ],
+   "related": [
+    "AC-11",
+    "AC-12",
+    "AC-13",
+    "AC-14",
+    "AC-15",
+    "AC-17",
+    "AC-18",
+    "AC-19",
+    "AC-20",
+    "AC-21",
+    "AC-22",
+    "AC-23",
+    "AC-24",
+    "AC-25"
+   ],
+   "scope_notes": "pasted document set, no URL/author/date; repeated v2.0 loop section deduplicated; proposal/governance input only; nothing implemented/audited/verified; source notes prompt cannot grant tools/credentials/reviewers/time and no repo inspection/doc processing occurred; proposed registry names, directory structure and per-project roles must be reconciled against existing repositories; 620 INF IDs not verified here; proposed acceptance criteria distinguished from approved; sample autonomy policy is not live configuration"
   }
  ],
  "mapping_matrix": {
@@ -1919,7 +1998,8 @@
    "AC-22",
    "AC-23",
    "AC-24",
-   "AC-25"
+   "AC-25",
+   "AC-26"
   ],
   "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
    "AC-02",
@@ -1972,7 +2052,8 @@
    "AC-22",
    "AC-23",
    "AC-24",
-   "AC-25"
+   "AC-25",
+   "AC-26"
   ],
   "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
    "AC-13"
@@ -2012,6 +2093,9 @@
   ],
   "GENESIS_AETHERIUS_SCIENCE_REGISTRY_AND_MAT_HANDOFF": [
    "AC-25"
+  ],
+  "AETHERIUS_ENGINEERING_DIRECTIVE_HANDOFF": [
+   "AC-26"
   ]
  },
  "repos": {
