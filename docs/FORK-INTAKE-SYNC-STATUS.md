@@ -20,12 +20,15 @@ Provenance manifests now include verified upstream URL/owner, fork head commit S
 
 Each updated repo has `docs/FORK-INTAKE.md`, `docs/FORK-INTAKE.json` and `docs/UPSTREAM-PROVENANCE.json`.
 
-## Pending direct push (2/11; Contents-write token scope required)
+## Completed direct push (11/11)
 
-- **Poietek** — 36 forks. Exact hash-verified copies in Aetherius-OS: `docs/project-fork-intake/Poietek/`.
-- **Universal-Bridge** — 24 forks. Exact hash-verified copies: `docs/project-fork-intake/Universal-Bridge/`.
+Token scope refreshed and retry succeeded:
 
-GitHub API returned `403 Resource not accessible by personal access token` for writes to these repositories.
-Once Contents read/write is granted for these two repositories, copy `FORK-INTAKE.md`, `FORK-INTAKE.json` and `UPSTREAM-PROVENANCE.json` into their `docs/`.
+| Project | Forks | Commit |
+|---|---:|---|
+| Poietek | 36 | `9160145` |
+| Universal-Bridge | 24 | `0387e1e` |
+
+Both repositories now have `docs/FORK-INTAKE.md`, `docs/FORK-INTAKE.json` and `docs/UPSTREAM-PROVENANCE.json`; staged copies remain in Aetherius-OS as verified backups. **All 353 forks / 11 projects are synced.**
 
 **Scope:** routing + live provenance ingestion only. Upstream source code has **not** been vendored or copied; licence, security, upstream-purpose and tests still gate any code adoption.
