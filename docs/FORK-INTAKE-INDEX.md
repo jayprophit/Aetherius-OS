@@ -1,10 +1,10 @@
-# Fork Intake Index — assignments per project
+# Fork Intake Index — assignments + live provenance per project
 
-**Generated:** 2026-12-23 · **Total forks:** 353 · **Projects:** 11 · **Unique fork assignments:** 353
+**Generated:** 2026-12-23 · **Total forks:** 353 · **Projects:** 11 · **Other users’ upstream repos:** 353 · **Unique fork assignments:** 353
 
-Canonical routing is `FORK-ABSORPTION-MAP.json` (rechecked against GitHub: **353 forks** on 2026-12-23, all assigned once). Each project repository now carries its own `docs/FORK-INTAKE.md` and `docs/FORK-INTAKE.json`.
+Canonical routing is `FORK-ABSORPTION-MAP.json`; live upstream provenance is `FORK-PROVENANCE-INDEX.json`. Every project repository carries `docs/FORK-INTAKE.*` and `docs/UPSTREAM-PROVENANCE.json`.
 
-> **Routing assignment only** — no upstream fork code has been imported. Licence, upstream purpose, security and tests must be verified before adoption.
+> **Routing + provenance only** — no upstream fork code has been vendored or copied. Licence, upstream purpose, security and tests must be verified before adoption.
 
 | Project repository | Assigned forks | Layers | Own intake manifest |
 |---|---:|---|---|
@@ -22,4 +22,4 @@ Canonical routing is `FORK-ABSORPTION-MAP.json` (rechecked against GitHub: **353
 
 ## Verification
 
-Run `python3 tools/verify_fork_intake.py` in Aetherius-OS. It checks the canonical map (353 unique forks, one assignment each), index consistency, counts and manifest hashes.
+Run `python3 tools/verify_fork_intake.py` in Aetherius-OS. It checks the canonical map (353 unique forks, one assignment each), live provenance counts, index consistency, manifest hashes and staged pending-repo copies.

@@ -1,9 +1,11 @@
 {
   "generated": "2026-12-23",
   "source_map": "docs/FORK-ABSORPTION-MAP.json",
+  "provenance": "docs/FORK-PROVENANCE-INDEX.json",
   "total_forks": 353,
   "total_projects": 11,
   "assignment_unique": 353,
+  "other_user_upstream_forks": 353,
   "projects": {
     "Aetherius-OS": {
       "fork_count": 139,
@@ -23,7 +25,7 @@
         "OBSERVABILITY_AND_TOOLCHAIN": 13,
         "SCIENCE_AND_MATERIALS": 1
       },
-      "manifest_sha256": "f2d0ec3aa00d24854af68996b9f157bd9fd92bec1c53dd94bf304d4ee0324ea8",
+      "manifest_sha256": "7642ada38aa58cab42b3162915607b8d42e9c0911d0daf966f7c9c1b4f1486d8",
       "fork_names": [
         "7zip",
         "9front",
@@ -171,7 +173,7 @@
       "layers": {
         "REFERENCE_AND_LEARNING": 1
       },
-      "manifest_sha256": "96c5b7c780927d910dc390288d022e61eb49f2e1302e41dd750a1d296b2f2965",
+      "manifest_sha256": "440a81c925c0ecf944f80be7361664b402039e973d59b29c7ba17fc3564370ad",
       "fork_names": [
         "hello-world-1"
       ]
@@ -183,7 +185,7 @@
         "CONTAINERS": 2,
         "NETWORK": 1
       },
-      "manifest_sha256": "835b633cbb899998269e939feb17045f485cac038d6f1c6602bb6bf64271a6bd",
+      "manifest_sha256": "76fd2f7f97acf30135080919cedf46a1e4a7d2a7757f26d1003faa6381da118a",
       "fork_names": [
         "firecracker",
         "gvisor",
@@ -204,7 +206,7 @@
         "NETWORK": 7,
         "ROBOTICS_AND_EMBODIMENT": 26
       },
-      "manifest_sha256": "c7554cee74fc9b35b5d484aa85bdf4a011e8dd608e81386cd90b3aeb067e4e33",
+      "manifest_sha256": "769c949db556b544798659ffe5749cc63d89a5c3218128989d8c4c53012d168e",
       "fork_names": [
         "AliceVision",
         "Carla",
@@ -268,7 +270,7 @@
         "OBSERVABILITY_AND_TOOLCHAIN": 2,
         "SCIENCE_AND_MATERIALS": 1
       },
-      "manifest_sha256": "9c9e9bafcfc9a2f5147180842278c96c8054d22b961b195bf1760f6bb174099f",
+      "manifest_sha256": "de4628649af7df84ebc3fd458e9ff44e0b2f0b7488ff6ddd060c8094b07b0784",
       "fork_names": [
         "BitNet",
         "ComfyUI",
@@ -324,7 +326,7 @@
         "FULLSTACK": 4,
         "OBSERVABILITY_AND_TOOLCHAIN": 1
       },
-      "manifest_sha256": "1275cde2d29888b4bb9d0887bd785058f50e4829fd3489576625f3d3e938f713",
+      "manifest_sha256": "88597685f0614cc450ba7f8f9fc94bec7b6f2265468cbd440c2480600612b4b6",
       "fork_names": [
         "cesium",
         "code-server",
@@ -344,7 +346,7 @@
       "layers": {
         "SCIENCE_AND_MATERIALS": 20
       },
-      "manifest_sha256": "5b37acd4c50cf2291fd59895bae0a2360a00d747fdfb5b2fdf409cc20e39da5e",
+      "manifest_sha256": "10e60d91d4ae32dcf0b0608d78e8a986e90bf105477ee06c6be2057edbc71f27",
       "fork_names": [
         "EnergyPlus",
         "PlasmaPy",
@@ -375,7 +377,7 @@
         "AI_MODEL_RUNTIME": 1,
         "SECURITY_AND_IDENTITY": 1
       },
-      "manifest_sha256": "1c6a7343db4074813d1a9fd89e1fc1ee8557ee3f8d0daac80d75ced6930120c6",
+      "manifest_sha256": "7cec108709d6c806fde8176b883ed29a8e3df5c9752988b7b95b37c2b8e7fe60",
       "fork_names": [
         "OpenHands",
         "SkillSpector",
@@ -398,7 +400,7 @@
         "AUDIO_AND_MUSIC": 22,
         "CREATIVE_MEDIA_AND_GAMES": 14
       },
-      "manifest_sha256": "80c3c03c28be033117131e1e0f713169054bf4f6fad9bf819f636d7ba32dcbbf",
+      "manifest_sha256": "89c51f0e9b4c389f64f34d7db437c443d0f26131c08aa8187758b61a25aeb70b",
       "fork_names": [
         "BEBE",
         "BirdNET-Analyzer",
@@ -444,7 +446,7 @@
         "AUDIO_AND_MUSIC": 23,
         "REFERENCE_AND_LEARNING": 1
       },
-      "manifest_sha256": "fc826656e356ff2df7dfe12537fc721c4836833deaff3d47f33d50a3a25c565e",
+      "manifest_sha256": "221c612db2af0e61b2f948020384b0c7c1c610d558b55d601dedc2a22893eaed",
       "fork_names": [
         "JUCE",
         "clap",
@@ -480,7 +482,7 @@
         "FULLSTACK": 1,
         "OBSERVABILITY_AND_TOOLCHAIN": 3
       },
-      "manifest_sha256": "b94cbdce03a7fcb80f7805bc06090720a8c5c9d09f498b700fa8c0789d93f10c",
+      "manifest_sha256": "2a8a423cb87b58dc49c3301b48684dcbfdb215ec4dce7c89f71ecead7c98b902",
       "fork_names": [
         "craft-anything",
         "devops-directive-docker-course",

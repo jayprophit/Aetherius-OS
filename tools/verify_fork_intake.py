@@ -77,6 +77,36 @@ def main() -> int:
             pdoc = json.loads(pfile.read_text())
             if pdoc.get("fork_count") != projects[pending]["fork_count"]:
                 problems.append(f"staged count mismatch for {pending}")
+        pprov = DOCS / "project-fork-intake" / pending / "UPSTREAM-PROVENANCE.json"
+        if not pprov.exists():
+            problems.append(f"missing staged provenance for {pending}")
+    # Live upstream provenance ingestion (workflow output).
+    pp = DOCS / "FORK-PROVENANCE-INDEX.json"
+    if not pp.exists():
+        problems.append("missing FORK-PROVENANCE-INDEX.json")
+    else:
+        prov = json.loads(pp.read_text())
+        pe = prov.get("entries", [])
+        if prov.get("live_forks") != len(forks) or len(pe) != len(forks):
+            problems.append("provenance count mismatch")
+        if prov.get("other_user_upstream_forks") != len(forks):
+            problems.append("not all forks have other-user upstream provenance")
+        if prov.get("missing_live") or prov.get("new_unassigned"):
+            problems.append("provenance missing/unassigned entries")
+        pnames = sorted(e.get("name") for e in pe)
+        if pnames != sorted(names):
+            problems.append("provenance fork names differ from canonical map")
+        for e in pe:
+            mf = next((f for f in forks if f["name"] == e.get("name")), None)
+            if not mf or e.get("project") != mf["project"] or e.get("layer") != mf["layer"]:
+                problems.append(f"provenance routing mismatch: {e.get('name')}")
+                break
+            if not e.get("parent_url") or not e.get("parent_full_name") or not e.get("fork_head_sha"):
+                problems.append(f"incomplete provenance: {e.get('name')}")
+                break
+        ownprov = json.loads((DOCS / "UPSTREAM-PROVENANCE.json").read_text()) if (DOCS / "UPSTREAM-PROVENANCE.json").exists() else {}
+        if ownprov.get("fork_count") != projects.get("Aetherius-OS", {}).get("fork_count"):
+            problems.append("own provenance manifest count mismatch")
     if problems:
         print("FORK INTAKE ERRORS:")
         for p in problems:
