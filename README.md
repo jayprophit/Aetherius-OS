@@ -793,6 +793,8 @@ commercial terms for designated modules. See [LICENSE](LICENSE) and
 
 ## Implemented tools
 
+- `tools/ai_model_registry.py` — 57 AI model types and 43 learning paradigms with status/validation and SPEC_REQUIRED ambiguous owner terms (5 tests; catalogue, not trained models)
+- `tools/generative_protocols.py` — 25 AI protocol contracts; 11 deterministic local baselines emit valid text/email/PNG/WAV/GIF/DXF/STL/code/plan/summary/classify outputs; 14 contract-only return MODEL_REQUIRED (6 tests)
 - `tools/mesh_network.py` — multi-hop mesh simulation: fragmentation/reassembly, quality/balanced routing, dedupe, TTL, store-and-forward; opaque ciphertext relays (6 tests)
 - `tools/smart_network.py` — smart network selection: profiles (realtime/bulk/emergency/low_power/private), metric scoring, eligibility, circuit breaker/failover/offline flush (6 tests)
 - `tools/communication_service.py` — E2E-encrypted messaging, attachments, groups, call signalling and media frames over simulated WiFi/Bluetooth/cellular/satellite/internet-relay/mesh transports with offline queue/fallback (8 tests; transports simulated, crypto local not audited, not certified NIP-44)
