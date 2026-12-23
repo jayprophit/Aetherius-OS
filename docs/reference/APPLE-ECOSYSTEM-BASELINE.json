@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-23T10:56:41Z",
+  "source": "Owner-supplied Apple ecosystem master inventory (macOS/iOS/iPadOS/watchOS/tvOS/visionOS/HomePod/embedded/iCloud/CarPlay/CarPlay Ultra)",
+  "status": "REFERENCE_BASELINE_ONLY",
+  "platforms": [
+    "macOS",
+    "iOS",
+    "iPadOS",
+    "watchOS",
+    "tvOS",
+    "visionOS",
+    "HomePod software",
+    "embedded firmware",
+    "iCloud",
+    "CarPlay",
+    "CarPlay Ultra"
+  ],
+  "app_group_counts": {
+    "1.1_core_os_apps": 49,
+    "1.2_office_productivity": 13,
+    "1.3_professional_creative": 11,
+    "1.4_entertainment_media": 12,
+    "1.5_development_technical": 22,
+    "1.6_commercial_admin": 11,
+    "1.7_macos_system_utilities": 29
+  },
+  "validation": {
+    "sections": 29,
+    "platforms": 11,
+    "first_party_app_rows": 147,
+    "problems": []
+  },
+  "sections": [
+    {
+      "id": "APPLE-01",
+      "section": "Apple first-party applications",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-02",
+      "section": "Complete operating system settings and configurations",
+      "architecture_layer": "system_services",
+      "namespace": "SYS",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-03",
+      "section": "Security, privacy and cybersecurity",
+      "architecture_layer": "security_privacy_sovereignty",
+      "namespace": "SEC",
+      "proposed_owner": "Agent-Bridge",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-04",
+      "section": "Artificial intelligence and intelligent assistance",
+      "architecture_layer": "aetherius_one_ai_intelligence",
+      "namespace": "AI",
+      "proposed_owner": "Aetherius-One",
+      "status": "PARTIAL_LOCAL_ANALOGUE",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-05",
+      "section": "Cross-device interoperability and Continuity",
+      "architecture_layer": "networking_and_distributed_computing",
+      "namespace": "DIST",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-06",
+      "section": "Cloud computing and online infrastructure",
+      "architecture_layer": "data_and_storage",
+      "namespace": "DATA",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-07",
+      "section": "Communications and social interaction",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "PARTIAL_LOCAL_ANALOGUE",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-08",
+      "section": "E-commerce, payments and digital identity",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "STORE",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-09",
+      "section": "Education and e-learning",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-10",
+      "section": "Health, fitness and wellbeing",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-11",
+      "section": "Navigation, transport and automotive systems",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-12",
+      "section": "Photography, video, audio and multimedia mechanisms",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-13",
+      "section": "Smart home, IoT and connected devices",
+      "architecture_layer": "networking_and_distributed_computing",
+      "namespace": "NET",
+      "proposed_owner": "Agent-Bridge",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-14",
+      "section": "Gaming infrastructure",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "APP",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-15",
+      "section": "Accessibility and assistive technology",
+      "architecture_layer": "ui_ux",
+      "namespace": "ACC",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-16",
+      "section": "Parental controls and family governance",
+      "architecture_layer": "security_privacy_sovereignty",
+      "namespace": "GOV",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-17",
+      "section": "Automation, scripting and extensibility",
+      "architecture_layer": "system_services",
+      "namespace": "SYS",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-18",
+      "section": "Enterprise and professional device administration",
+      "architecture_layer": "security_privacy_sovereignty",
+      "namespace": "GOV",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-19",
+      "section": "Operating system kernel and foundational architecture",
+      "architecture_layer": "kernel",
+      "namespace": "KRN",
+      "proposed_owner": "Aetherius-OS",
+      "status": "PARTIAL_LOCAL_ANALOGUE",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-20",
+      "section": "Developer frameworks, APIs and SDKs",
+      "architecture_layer": "development_environment",
+      "namespace": "IDE",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-21",
+      "section": "Virtualisation, emulation and compatibility",
+      "architecture_layer": "virtualisation_compatibility",
+      "namespace": "VIRT",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-22",
+      "section": "Backup, restoration and disaster recovery",
+      "architecture_layer": "system_services",
+      "namespace": "REL",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-23",
+      "section": "Hardware and sensor integration",
+      "architecture_layer": "physical_and_virtual_hardware",
+      "namespace": "HW",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-24",
+      "section": "Application distribution and software lifecycle",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "STORE",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-25",
+      "section": "Other Apple ecosystem capabilities",
+      "architecture_layer": "store_and_application_ecosystem",
+      "namespace": "STORE",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-26",
+      "section": "Legacy Apple technologies worth studying",
+      "architecture_layer": "system_services",
+      "namespace": "SYS",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-27",
+      "section": "Capabilities Aetherius OS could incorporate beyond Apple",
+      "architecture_layer": "system_services",
+      "namespace": "INF",
+      "proposed_owner": "Aetherius-OS",
+      "status": "PROPOSED_EXTENSION",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-28",
+      "section": "Recommended feature registry structure",
+      "architecture_layer": "security_privacy_sovereignty",
+      "namespace": "GOV",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    },
+    {
+      "id": "APPLE-29",
+      "section": "Official research and reference sources",
+      "architecture_layer": "development_environment",
+      "namespace": "QA",
+      "proposed_owner": "Aetherius-OS",
+      "status": "REFERENCE_BASELINE_ONLY",
+      "implementation_claim": false
+    }
+  ],
+  "gap_summary": {
+    "by_status": {
+      "PARTIAL_LOCAL_ANALOGUE": 3,
+      "PROPOSED_EXTENSION": 1,
+      "REFERENCE_BASELINE_ONLY": 25
+    },
+    "reference_only": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-03",
+      "APPLE-05",
+      "APPLE-06",
+      "APPLE-08",
+      "APPLE-09",
+      "APPLE-10",
+      "APPLE-11",
+      "APPLE-12",
+      "APPLE-13",
+      "APPLE-14",
+      "APPLE-15",
+      "APPLE-16",
+      "APPLE-17",
+      "APPLE-18",
+      "APPLE-20",
+      "APPLE-21",
+      "APPLE-22",
+      "APPLE-23",
+      "APPLE-24",
+      "APPLE-25",
+      "APPLE-26",
+      "APPLE-28",
+      "APPLE-29"
+    ],
+    "partial_local_analogue": [
+      "APPLE-04",
+      "APPLE-07",
+      "APPLE-19"
+    ],
+    "proposed_extension": [
+      "APPLE-27"
+    ],
+    "note": "All sections are reference/inventory mappings, not a parity claim, unless specific implementation evidence is separately recorded in the governance registry."
+  }
+}
