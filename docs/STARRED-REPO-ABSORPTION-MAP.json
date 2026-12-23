@@ -1,0 +1,282 @@
+{
+ "generated": "2026-12-23",
+ "scope": "28 starred repositories",
+ "main_projects": [
+  "Aetherius-OS",
+  "Aetherius_One",
+  "Agent-Bridge",
+  "Genesis-Model",
+  "Materials-Atlas-Table-Codex---MAT"
+ ],
+ "apps": [
+  "Universal-Bridge",
+  "Poietek",
+  "LedgerLands",
+  "Athena (Aetherius-OS/apps/Athena)",
+  "football-card-game"
+ ],
+ "book": "THE-ARCHITECTURE-OF-SHADOWS",
+ "starred_repos": [
+  {
+   "name": "Aetherius-OS",
+   "role": "main_project",
+   "target": "Aetherius-OS",
+   "action": "KEEP_AS_MAIN",
+   "status": "ACTIVE",
+   "analysis": "OS shell, estate docs/registries, Athena app, kernel, apps and self-host layers.",
+   "migration": "Main destination for absorbed web/platform/quantum/engine repos; never deleted."
+  },
+  {
+   "name": "Aetherius_One",
+   "role": "main_project",
+   "target": "Aetherius_One",
+   "action": "KEEP_AS_MAIN",
+   "status": "ACTIVE",
+   "analysis": "Umbrella programme / agent OS identity.",
+   "migration": "Receives Pi-Agent as foundation and IDE-Workspace integration; main destination for Aetherius One work."
+  },
+  {
+   "name": "Agent-Bridge",
+   "role": "main_project",
+   "target": "Agent-Bridge",
+   "action": "KEEP_AS_MAIN",
+   "status": "ACTIVE",
+   "analysis": "Unified runtime, policy/approvals, tool execution, provider and device adapters.",
+   "migration": "Main execution authority; all agent communication adapters route identity/policy/audit through Agent-Bridge."
+  },
+  {
+   "name": "Genesis-Model",
+   "role": "main_project",
+   "target": "Genesis-Model",
+   "action": "KEEP_AS_MAIN",
+   "status": "ACTIVE",
+   "analysis": "Genesis model/organism layer: tokenizer, model, tools, training, runtime, agent loop.",
+   "migration": "Receives duplicate Genesis repo and hive-mind communication bridge; canonical Genesis repository."
+  },
+  {
+   "name": "Materials-Atlas-Table-Codex---MAT",
+   "role": "main_project",
+   "target": "Materials-Atlas-Table-Codex---MAT",
+   "action": "KEEP_AS_MAIN",
+   "status": "ACTIVE",
+   "analysis": "Scientific materials atlas, generated book/reader, validation suites.",
+   "migration": "Main scientific data project; keep standalone and linked from estate."
+  },
+  {
+   "name": "Universal-Bridge",
+   "role": "app",
+   "target": "Universal-Bridge",
+   "action": "KEEP_AS_APP",
+   "status": "ACTIVE",
+   "analysis": "C++ / Windows / DAW / hardware session bridge app; proprietary licence retained.",
+   "migration": "Keep as app; no absorption into OS core. Cross-links with Poietek for audio workflows."
+  },
+  {
+   "name": "Poietek",
+   "role": "app",
+   "target": "Poietek",
+   "action": "KEEP_AS_APP",
+   "status": "ACTIVE",
+   "analysis": "Music production suite / Studio DAW Station.",
+   "migration": "Keep as app; aetherion-engine audio concepts may be referenced but Poietek stays the DAW app."
+  },
+  {
+   "name": "LedgerLands",
+   "role": "app",
+   "target": "LedgerLands",
+   "action": "KEEP_AS_APP",
+   "status": "ACTIVE",
+   "analysis": "Property-trading strategy / practice-currency ledger app derived from CryptoMonopoly.",
+   "migration": "Keep as app; absorbs CryptoMonopoly history; then old CryptoMonopoly repo becomes deletable."
+  },
+  {
+   "name": "Athena",
+   "role": "app",
+   "target": "Aetherius-OS/apps/Athena",
+   "action": "KEEP_AS_APP_IN_AETHERIUS_OS",
+   "status": "ACTIVE",
+   "analysis": "No separate GitHub repo found; lives in Aetherius-OS/apps/Athena with health-related sibling app.",
+   "migration": "Keep as app inside Aetherius-OS; do not create a duplicate repository."
+  },
+  {
+   "name": "football-card-game",
+   "role": "app",
+   "target": "football-card-game",
+   "action": "KEEP_AS_APP",
+   "status": "ACTIVE",
+   "analysis": "Football card game with chess-like movement (React/TS + design docs).",
+   "migration": "Keep as app; MIT licence added; no absorption into OS core."
+  },
+  {
+   "name": "THE-ARCHITECTURE-OF-SHADOWS",
+   "role": "book",
+   "target": "THE-ARCHITECTURE-OF-SHADOWS",
+   "action": "KEEP_AS_BOOK",
+   "status": "ACTIVE",
+   "analysis": "Encyclopedia/reference book project with PDF/EPUB masters, Python build/verify scripts; not a software runtime.",
+   "migration": "Keep as standalone PDF/book project; references may be used in research but content stays in its repo."
+  },
+  {
+   "name": "Pi-Agent",
+   "role": "merge_then_delete",
+   "target": "Aetherius_One",
+   "action": "MERGE_WHOLE_REPO_INTO_AETHERIUS_ONE",
+   "status": "MIGRATION_REQUIRED",
+   "analysis": "Mobile-first multi-agent environment, harness, skills, docs, research; foundation to build Aetherius One on.",
+   "migration": "1) Move/merge harness+skills+extensions+docs into Aetherius_One; 2) preserve CI/tests and provenance; 3) verify links, tests, docs; 4) then delete old Pi-Agent repo."
+  },
+  {
+   "name": "IDE-Workspace",
+   "role": "merge_then_delete",
+   "target": "Aetherius_One + Aetherius-OS",
+   "action": "MERGE_INTO_TWO_MAINS",
+   "status": "MIGRATION_REQUIRED",
+   "analysis": "Aetherius IDE UI/prototype, workspace app, bridge integration, references/prototypes.",
+   "migration": "1) Move reusable IDE UI into Aetherius_One workspace and Aetherius-OS shell integration; 2) verify pages/tests; 3) dedupe; 4) then delete old IDE-Workspace repo."
+  },
+  {
+   "name": "Genesis",
+   "role": "merge_then_delete",
+   "target": "Genesis-Model",
+   "action": "DEDUPE_INTO_GENESIS_MODEL",
+   "status": "DEDUPE_READY_PENDING_FINAL_DELETE",
+   "analysis": "Older duplicate of Genesis-Model; local diff showed Genesis files are a subset of Genesis-Model (Model has extra build/handoff/organism/human docs; both now carry same disclosure/licence).",
+   "migration": "Verify remote tree subset once more, then delete Genesis; keep Genesis-Model canonical."
+  },
+  {
+   "name": "hive-mind-rea-template",
+   "role": "merge_then_delete",
+   "target": "Genesis-Model",
+   "action": "MERGE_AS_COMMUNICATION_BRIDGE",
+   "status": "MIGRATION_REQUIRED",
+   "analysis": "REA template, local Hermes/Ollama/OpenClaw stack, Obsidian vault, Grafana, knowledge DB, scripts.",
+   "migration": "Absorb as Genesis communication-bridge module + knowledge/Obsidian/agent-message fixtures; implement 5+ language adapters; dedupe; verify; then delete old hive-mind repo."
+  },
+  {
+   "name": "VirtualAssistant",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_REFERENCE_SEED",
+   "status": "READY_FOR_COPY_THEN_DELETE",
+   "analysis": "5 files / 8.5KB: README, build.yaml, licence, disclosure; seed/placeholder.",
+   "migration": "Copy README/build intent into Aetherius-OS docs or apps/assistant notes; verify; then delete old repo."
+  },
+  {
+   "name": "Crossplatform---multiplatform",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_REFERENCE_SEED",
+   "status": "READY_FOR_COPY_THEN_DELETE",
+   "analysis": "4 files / 11KB: README, LICENSE (CC0), build.yaml, disclosure; seed only.",
+   "migration": "Copy cross-platform architecture note into Aetherius-OS docs; verify; then delete old repo."
+  },
+  {
+   "name": "Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_SELECTIVE_CODE_AND_BLUEPRINTS",
+   "status": "MIGRATION_REQUIRED",
+   "analysis": "134 files / 612KB: 23 TSX + 17 JS + 12 TS + 75 txt blueprints for e-commerce/social/e-learning/jobs/blockchain/AI platform.",
+   "migration": "Extract useful modules/blueprints into Aetherius-OS apps or docs/legacy; run licence review; verify; then delete old repo."
+  },
+  {
+   "name": "self-building-ai",
+   "role": "absorb_then_delete",
+   "target": "Aetherius_One",
+   "action": "ABSORB_AUTONOMOUS_BUILD_LOOP",
+   "status": "MIGRATION_REQUIRED",
+   "analysis": "34 files / 50KB Python: public/private scaffold, scripts, devcontainer, CI workflow.",
+   "migration": "Move reusable self-building/autonomy patterns into Aetherius_One harness/skills; preserve MIT notice; verify; then delete old repo."
+  },
+  {
+   "name": "aetherion-engine",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_DESIGN_SEED",
+   "status": "READY_FOR_COPY_THEN_DELETE",
+   "analysis": "5 files / 54KB: DESIGN_SEED.md, README, licence/disclosure; video/graphics/audio/game engine design seed, NOT_STARTED.",
+   "migration": "Copy DESIGN_SEED.md into Aetherius-OS docs/media-engine or research; keep as reference only; verify; then delete old repo."
+  },
+  {
+   "name": "aetherial-platform",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_SELECTIVE_CODE_AND_DOCS",
+   "status": "MIGRATION_REVIEW",
+   "analysis": "1249 files / 19.8MB: 307 TSX, 284 TS, 95 JSX, 238 MD, 85 CSS, client/server/docs/k8s/tests.",
+   "migration": "Audit licence/deps and extract reusable web/platform modules into Aetherius-OS; archive unique docs; verify build/tests; then delete old repo."
+  },
+  {
+   "name": "Niche_platform",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_SELECTIVE_CODE_AND_DOCS",
+   "status": "MIGRATION_REVIEW",
+   "analysis": "279 files / 2.0MB: 58 TSX, 36 TS, 33 JS, 23 JSX, docs, tests, database, .next artefacts.",
+   "migration": "Audit licence/deps; extract reusable platform modules/docs into Aetherius-OS; avoid copying build artefacts/.next/coverage; verify; then delete old repo."
+  },
+  {
+   "name": "aetherium",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "VERIFY_EXISTING_ABSORPTION",
+   "status": "CLAIMED_ABSORBED_VERIFY",
+   "analysis": "1539 files / 14.8MB Python/MD; ABSORBED.md claims absorption by Aetherius OS and this repo kept for history.",
+   "migration": "Verify code/knowledge is in Aetherius-OS research/workspace; absorb remaining knowledge base references into hive-mind/Genesis docs or Aetherius-OS research; then delete old repo."
+  },
+  {
+   "name": "Veyra",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_FINANCE_OPERATIONS_REFERENCE",
+   "status": "MIGRATION_REVIEW",
+   "analysis": "2987 files / 22.1MB Python/TSX; services/tools/apps/docs/tests/infrastructure; modular financial operations intelligence platform.",
+   "migration": "Audit licence/deps and sensitive/financial content; extract reusable architecture/docs into Aetherius-OS finance/cloud docs; do not enable live trading; verify; then delete old repo."
+  },
+  {
+   "name": "QVA-merged",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "VERIFY_EXISTING_ABSORPTION",
+   "status": "CLAIMED_ABSORBED_VERIFY",
+   "analysis": "33 files / 136KB Python: quantum/ai/backend/frontend/blockchain seed; ABSORBED.md claims absorption by Aetherius OS.",
+   "migration": "Verify unique Python modules are in Aetherius-OS research/workspace; port anything missing; verify; then delete old repo."
+  },
+  {
+   "name": "Quantum-OS",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "VERIFY_EXISTING_ABSORPTION",
+   "status": "CLAIMED_ABSORBED_VERIFY",
+   "analysis": "164 files / 624KB mostly SVG/PNG icons + README/build.yaml; ABSORBED.md claims absorption by Aetherius OS.",
+   "migration": "Verify icon assets/docs are in Aetherius-OS assets/research; port missing assets; verify; then delete old repo."
+  },
+  {
+   "name": "Aetherial",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_SELECTIVE_CODE_AND_DOCS",
+   "status": "MIGRATION_REVIEW",
+   "analysis": "1622 files / 16.5MB Python/TSX/JS/MD/txt in numbered folders; old multi-facet platform/app build.",
+   "migration": "Audit licence/GPL obligations and stale code; extract unique useful docs/modules into Aetherius-OS research/apps; verify; then delete old repo."
+  },
+  {
+   "name": "CryptoMonopoly",
+   "role": "absorb_then_delete",
+   "target": "LedgerLands",
+   "action": "ABSORB_HISTORY_NOTE",
+   "status": "READY_FOR_NOTE_THEN_DELETE",
+   "analysis": "2 files / 1.1KB: README + MIT LICENSE; legacy concept behind LedgerLands.",
+   "migration": "Add lineage/history note to LedgerLands docs/README; verify; then delete old repo."
+  },
+  {
+   "name": "GitHub-Markdown-Syntax",
+   "role": "absorb_then_delete",
+   "target": "Aetherius-OS",
+   "action": "ABSORB_REFERENCE_DOC",
+   "status": "READY_FOR_COPY_THEN_DELETE",
+   "analysis": "2 files / 9.4KB: Markdown syntax guide and README.",
+   "migration": "Copy into Aetherius-OS docs/reference (or link), verify; then delete old repo."
+  }
+ ]
+}
