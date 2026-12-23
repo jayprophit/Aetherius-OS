@@ -12,5 +12,5 @@
 - [ ] Real local stack activation on Linux/VPS/Crabbox (Docker/Node unavailable on iPad): run `tools/estate_activation.py --live`.
 - [ ] Finish native OS architecture: bootable image, hybrid microkernel, binary/ternary/quantum compute fabric, drivers, filesystem, networking; currently architecture/simulations only.
 - [ ] Wire app slices to shared `platform_services` semantics and App Store distribution/update/signing.
-- [ ] CI currently runs typecheck/test/build/registers/kernel/secret scan; add `npm run test:apps`/`typecheck:apps` job with Node 24 and fix any failures.
+- [x] Added `.github/workflows/apps.yml` (Node 24) running `typecheck:apps` + `test:apps` for every app slice; verify it green in Actions, then fix any slice failures it reports.
 - [ ] Accessibility, security/privacy review, external providers only with approved credentials.
