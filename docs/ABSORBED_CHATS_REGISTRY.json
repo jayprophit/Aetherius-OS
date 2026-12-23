@@ -1,6 +1,6 @@
 {
   "registry": "Aetherius absorbed chats and reference documents",
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-23",
   "canonical_repo": "jayprophit/Aetherius-OS",
   "canonical_dir": "docs/",
@@ -968,6 +968,98 @@
         "AC-08"
       ],
       "scope_notes": "Only later portion of chat loaded; compiled spec and 56-section inheritance handoff reproduced in full; corrections preserved; 'dinker codes' term unresolved pending owner definition; proposals only."
+    },
+    {
+      "id": "AC-16",
+      "kind": "absorbed_chat_conversation",
+      "title": "OmniSynthesis → Genesis — Virtual Quantum Computer Design",
+      "chat_title": "Virtual Quantum Computer Design",
+      "url": "https://chatgpt.com/g/g-p-6a99a5861f508191a4d132d9372577e3-genesis/c/66f5c7da-c568-8006-b01b-2240093d38dc",
+      "date": "handoff stamp Sep 17 8:08 PM (year not shown)",
+      "conversation_doc": "docs/GENESIS_OMNISYNTHESIS_CONVERSATION_2026-09-17.md",
+      "handoff_doc": "docs/GENESIS_OMNISYNTHESIS_HANDOFF.md",
+      "pointer_doc": "docs/GENESIS_OMNISYNTHESIS_CONVERSATION_2026-09-17.md (pointer in other repos)",
+      "aetherius_os_commit": "a62c03f3618b805c60c10f8238b903017961a0f5",
+      "genesis_commit": "b445f892aa6f9371ddadd4545cc16f38c84cd9a6",
+      "aetherius_os_handoff_commit": "62a299c4baa36f87e98f6dc813ee1ecfee93734b",
+      "genesis_handoff_commit": "b12aad63b1eed30a8f0a925cfb178af87e07d56c",
+      "repos_full_copy": [
+        "Aetherius-OS",
+        "Genesis"
+      ],
+      "repos_pointer": [
+        "Genesis-Model",
+        "Genesis-World",
+        "Aetherius_One",
+        "Agent-Bridge",
+        "IDE-Workspace",
+        "Pi-Agent"
+      ],
+      "topics": [
+        "OmniSynthesis book skeleton (docx created in ChatGPT)",
+        "Codex integration guidance",
+        "virtual quantum computer (qubits/gates/circuits/measurement/superposition/entanglement/noise/decoherence/circuit optimisation/hybrid/QML/visualisation/benchmarking/device abstraction)",
+        "modular narrow-AI specialist systems + model routing + RAG/knowledge graphs/agents/tool calling",
+        "multimodal perception + uncertainty labelling",
+        "audio/speech/language",
+        "ciphers/symbols/steganography legitimate analysis + evidence analysis for conspiracy claims",
+        "engineering/CAD/FEA/CFD/PCB/CAM/CNC/3D printing/digital twins",
+        "brain-inspired computation research (no consciousness claims)",
+        "self-model/metacognition + emotion modelling (computational)",
+        "multitasking/scheduling",
+        "federated multidisciplinary knowledge",
+        "ancient/esoteric knowledge as cultural/symbolic (Ma'at, Ka, Ba, Akh, Kheper, Seshat, Thoth, Ogdoad, Ennead, Hermetic)",
+        "Sanskrit-inspired organisation with English",
+        "dual chronology + 13-period calendar (Ophiuchus) correction",
+        "time-crystal research correction",
+        "authorised connectivity (1G–6G+, Morse, IoT, satellites)",
+        "physical embodiment + safety + nonviolence precedence",
+        "energy harvesting/management",
+        "flight/propulsion established vs speculative split",
+        "holography/AR/VR",
+        "nanotechnology research",
+        "blockchain where advantageous + PQC research",
+        "security + authorised pentesting only",
+        "monitoring/self-healing/gated self-improvement/controlled replication",
+        "genetics/bioinformatics (no 'cure any disease')",
+        "Healing Web",
+        "Rife historical/research module + frequency evidence DB schema (no medical presets)",
+        "frequency-delivery research",
+        "species communication pipeline",
+        "plant/fungal systems",
+        "agriculture (animal welfare priority)",
+        "conservation/environmental intelligence",
+        "protection protocols",
+        "nonviolence & peace",
+        "layered ethics",
+        "universal creation engine pipeline",
+        "knowledge provenance",
+        "patents (claim ≠ proof)",
+        "policy→tool router→auth→adapter",
+        "resource efficiency",
+        "conceptual target taxonomy",
+        "6-class status classification emojis (implementable/simulation/research/historical/speculative/restricted)",
+        "name history",
+        "Genesis relationship",
+        "Codex workflow + audit-only directive",
+        "8-class requirement classification + traceability matrix fields",
+        "immediate next action"
+      ],
+      "mapped_inventories": [
+        "AI_OS_ARCHITECTURE_INVENTORY",
+        "COMMUNICATION_OS_ARCHITECTURE_INVENTORY",
+        "ENCRYPTED_OS_ARCHITECTURE_INVENTORY",
+        "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17"
+      ],
+      "related": [
+        "AC-15",
+        "AC-11",
+        "AC-13",
+        "AC-14",
+        "AC-03",
+        "AC-12"
+      ],
+      "scope_notes": "Only later portion of chat loaded; book docx was a skeleton (one paragraph/chapter) not a capability claim; all earlier overstatements corrected (speculative/medical/energy claims); proposals only."
     }
   ],
   "mapping_matrix": {
@@ -982,14 +1074,16 @@
       "AC-12",
       "AC-13",
       "AC-14",
-      "AC-15"
+      "AC-15",
+      "AC-16"
     ],
     "COMMUNICATION_OS_ARCHITECTURE_INVENTORY": [
       "AC-02",
       "AC-08",
       "AC-10",
       "AC-12",
-      "AC-13"
+      "AC-13",
+      "AC-16"
     ],
     "ENCRYPTED_OS_ARCHITECTURE_INVENTORY": [
       "AC-03",
@@ -1000,7 +1094,8 @@
       "AC-12",
       "AC-13",
       "AC-14",
-      "AC-15"
+      "AC-15",
+      "AC-16"
     ],
     "GENESIS_SPATIAL_OS_CONVERSATION_2026-09-17": [
       "AC-04",
@@ -1009,7 +1104,8 @@
       "AC-11",
       "AC-13",
       "AC-14",
-      "AC-15"
+      "AC-15",
+      "AC-16"
     ],
     "GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF": [
       "AC-13"
@@ -1019,11 +1115,14 @@
     ],
     "GENESIS_AI_CORE_VALUES_CONSTITUTION_HANDOFF": [
       "AC-15"
+    ],
+    "GENESIS_OMNISYNTHESIS_HANDOFF": [
+      "AC-16"
     ]
   },
   "repos": {
     "Aetherius-OS": "canonical full copies of every absorption + derived handoffs + this registry",
-    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15) + pointer docs for others",
+    "Genesis": "full copies of Genesis-project conversation docs (AC-04, AC-05, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16) + pointer docs for others",
     "Genesis-Model": "pointers to Aetherius-OS docs",
     "Genesis-World": "pointers",
     "Aetherius_One": "pointers",
