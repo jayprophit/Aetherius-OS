@@ -66,3 +66,8 @@ jobs:
         run: CI=false npm run build
         env:
           NODE_OPTIONS: --openssl-legacy-provider
+      - name: Verify built application output
+        run: |
+          test -f build/index.html
+          grep -q 'id="root"' build/index.html
+          test -n "$(find build/static/js -name '*.js' -print -quit)"
