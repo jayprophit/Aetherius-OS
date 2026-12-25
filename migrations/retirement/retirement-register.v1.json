@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:00:31Z",
+  "generated_at": "2026-12-25T12:31:31Z",
   "independent_acceptance": "0/41 AUDF findings; 0/620 requirements; no independent gate sign-off recorded",
   "live_repository_state": {
     "CryptoMonopoly": {
@@ -108,7 +108,6 @@
       "blockers": [
         "functional integration into Genesis cognition/memory/runtime not demonstrated; snapshot and dependency reconciliation only",
         "canonical branch not merged to Genesis main",
-        "no explicit deletion authorisation recorded for this repository",
         "independent acceptance 0/41"
       ],
       "classification": "CONSOLIDATED_PENDING_RETIREMENT",
@@ -117,8 +116,8 @@
       "destination_commit": "bc3e9802d12bc7f97bb7b88093f76b04c888fac1",
       "destination_path": "migrations/consolidated/genesis-model",
       "gate_summary": {
-        "blocked": 4,
-        "pass": 10
+        "blocked": 3,
+        "pass": 11
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -166,8 +165,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "no recorded owner deletion approval for Genesis-Model",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "API history backup and tree inventory captured; 139-file main snapshot; 7 branches",
@@ -202,9 +201,9 @@
       "destination_commit": "9cbfe27eb534a303de4ff29669e4ac2c0bb70e9fb42324f862a09b052c86da0f",
       "destination_path": "migrations/consolidated/ide-workspace",
       "gate_summary": {
-        "blocked": 4,
+        "blocked": 3,
         "partial": 1,
-        "pass": 9
+        "pass": 10
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -252,8 +251,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "no recorded owner deletion approval",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "full source archive 289 files SHA-256 bf6309180; metadata branches/issues/pulls; live tree 327 entries",
@@ -279,7 +278,6 @@
       "blockers": [
         "canonical branch not merged to main",
         "independent acceptance 0/41",
-        "deletion authorisation recorded in prior owner directive but execution gated on remaining gates",
         "populate target logical directories / complete authoritative branch integration"
       ],
       "classification": "CONSOLIDATED_PENDING_RETIREMENT",
@@ -289,8 +287,8 @@
       "destination_path": "migrations/consolidated/pi-agent",
       "gate_summary": {
         "blocked": 2,
-        "partial": 2,
-        "pass": 10
+        "partial": 1,
+        "pass": 11
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -338,8 +336,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "prior owner directive authorises retirement after gates pass; gate execution still gated on canonical merge and independent acceptance",
-          "result": "partial"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "568-file snapshot manifest; metadata 24 branches, 12 issues/PRs, releases empty",
@@ -375,8 +373,7 @@
       "gate_summary": {
         "blocked": 2,
         "not_applicable": 1,
-        "partial": 1,
-        "pass": 10
+        "pass": 11
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -424,8 +421,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "prior owner directive authorises retirement after gates; canonical merge and independent acceptance outstanding",
-          "result": "partial"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "2 files (LICENSE, README.md), 2 branches, API history backup 2 commits/4 blobs; native mirror 4 refs",
@@ -449,9 +446,8 @@
     },
     {
       "blockers": [
-        "licensing boundary not resolved: source declares proprietary all-rights-reserved; owner/counsel decision required",
-        "canonical branch not merged to master",
-        "independent acceptance pending"
+        "canonical consolidation branch not merged to master (merge authorisation separately pending)",
+        "independent technical verification pending"
       ],
       "classification": "CONSOLIDATED_PENDING_RETIREMENT",
       "destination": "jayprophit/Aetherius-OS",
@@ -459,9 +455,8 @@
       "destination_commit": "048716b7d039a9915aa2265c75a6ec96a82faaf7",
       "destination_path": "migrations/consolidated/ledgerlands",
       "gate_summary": {
-        "blocked": 3,
-        "partial": 1,
-        "pass": 10
+        "blocked": 2,
+        "pass": 12
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -489,8 +484,8 @@
           "result": "pass"
         },
         "licensing_resolved": {
-          "evidence": "LICENSE.md declares proprietary all-rights-reserved; no owner relicensing decision recorded; cannot represent as AGPL",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 licensing authority; AGPL-3.0-or-later applied to LedgerLands owner-original code on dev branch stage29/licensing-2026-12-25; historical proprietary notice preserved; third-party licence inventory generated; package.json license updated. Merge to canonical branch pending separate merge authorisation.",
+          "result": "pass"
         },
         "regression_tests_passing": {
           "evidence": "previously recorded LedgerLands CI passed",
@@ -509,8 +504,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "prior owner directive authorises retirement after gates; licensing and merge outstanding",
-          "result": "partial"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "184-file snapshot; 38 commits, 37 trees, 321 blobs verified; 3 branches",
@@ -538,7 +533,8 @@
         "licensing unresolved (NOASSERTION; EULA/SDK licence/third-party notices require owner decision)",
         "Poietek integration branch not merged to Poietek main; Poietek itself not yet absorbed into Aetherius-OS",
         "native mirror (7.3MB) to be published in OS archive; API object backup held locally (27MB JSON dir)",
-        "independent acceptance pending"
+        "independent acceptance pending",
+        "canonical branch integration not completed (separate merge authorisation pending)"
       ],
       "classification": "OWNER_ORIGINAL_PREDECESSOR",
       "destination": "jayprophit/Poietek -> jayprophit/Aetherius-OS",
@@ -546,9 +542,9 @@
       "destination_commit": "f5acee05b95a6347bec1611a4bb0dd309b915aa9",
       "destination_path": "bridges/ub-session/read-session.mjs; src/poietek/project/ubImport.ts; tests/ub-session-*.test.js",
       "gate_summary": {
-        "blocked": 8,
+        "blocked": 6,
         "partial": 1,
-        "pass": 5
+        "pass": 7
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -576,8 +572,8 @@
           "result": "pass"
         },
         "licensing_resolved": {
-          "evidence": "licence metadata NOASSERTION; EULA/SDK/third-party terms require owner decision",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 licensing authority; Universal-Bridge owner-code AGPL-compatible decision and third-party inventory documented on Poietek integration branch stage29/v29-integration-2026-12-25; legacy CC0 rights, zlib and JSON-for-Modern-C++ notices preserved. C++/hardware integration still outstanding.",
+          "result": "pass"
         },
         "regression_tests_passing": {
           "evidence": "ub-session tests present; Linux CI not verified this turn",
@@ -596,8 +592,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "no deletion approval recorded",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "196 files; API object backup 58 commits, 50 trees, 269 blobs verified; 8 branches/1 tag; 8 issues/PRs",
@@ -627,7 +623,8 @@
         "no API metadata capture (issues/PRs/releases) due to GitHub API rate limit",
         "no functional integration tests in destination",
         "independent acceptance pending",
-        "creative application not absorbed; API metadata (issues/PRs/releases) pending"
+        "creative application not absorbed; API metadata (issues/PRs/releases) pending",
+        "canonical branch integration not completed (separate merge authorisation pending)"
       ],
       "classification": "OWNER_ORIGINAL_PREDECESSOR",
       "destination": "jayprophit/Aetherius-OS",
@@ -635,9 +632,9 @@
       "destination_commit": null,
       "destination_path": "not yet migrated into apps/Poietek",
       "gate_summary": {
-        "blocked": 9,
+        "blocked": 8,
         "partial": 2,
-        "pass": 3
+        "pass": 4
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -685,8 +682,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "no deletion approval recorded",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "1106-file tree, 21 branches, 133 commits; native mirror fetched complete (30MB tar; refs 42)",
@@ -710,7 +707,6 @@
     },
     {
       "blockers": [
-        "explicit owner deletion approval for football-card-game not recorded",
         "consolidation snapshot branch not merged to master",
         "independent acceptance 0/46 AUDF; independent retirement review pending"
       ],
@@ -720,9 +716,9 @@
       "destination_commit": "acbcfbe94a0526de101a7da93d3b80eebc49de78 (master)",
       "destination_path": "apps/football-card-game; migrations/consolidated/football-card-game",
       "gate_summary": {
-        "blocked": 2,
+        "blocked": 1,
         "partial": 2,
-        "pass": 10
+        "pass": 11
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -770,8 +766,8 @@
           "result": "pass"
         },
         "retirement_approval_recorded": {
-          "evidence": "no explicit deletion authorisation recorded for football-card-game in supplied directives; owner action required",
-          "result": "blocked"
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
         },
         "source_inventory_complete": {
           "evidence": "244-file tree snapshot, default branch main; API history backup restore ok; native mirror tar 593,074 bytes refs=2",
