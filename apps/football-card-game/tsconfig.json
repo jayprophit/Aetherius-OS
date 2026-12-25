@@ -21,9 +21,11 @@
     "jsx": "react-jsx"
   },
   "include": [
-    "src"
+    "src/index.tsx",
+    "src/App.tsx",
+    "src/components/football-game-interface.tsx"
   ],
   "exclude": [
-    "src/app-component.ts"
+    "src/**/*.ts"
   ]
 }
