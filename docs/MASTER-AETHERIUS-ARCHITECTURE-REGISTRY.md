@@ -81,3 +81,22 @@ The existing **620/620 evidence mapping** and **620/620 independent functional a
 - `docs/ABSORPTION-DELETION-RECORD-2026-12-23.md` — old-repo snapshots and deletions.
 
 **Completion status:** architecture baseline recorded only; full 620/620 verification, independent audit and implementation across the listed domains remain open.
+
+## Architecture reconciliation v3.0 (2026-12-25)
+
+The machine-readable reconciled registry is
+[`docs/architecture/canonical-architecture.v1.json`](architecture/canonical-architecture.v1.json),
+validated by `tools/canonical_architecture.py` and `tests/test_canonical_architecture.py`.
+
+It preserves all 17 legacy layer identifiers through an explicit crosswalk to the
+20-layer expanded architecture, preserves the nine legacy deployment profiles and
+maps them to the expanded deployment targets, keeps existing namespaces and
+permanent requirement IDs, resolves ARC-F001–ARC-F016 in a machine-readable record,
+integrates Parent/Child/Grandchild and VM-A/VM-B/HyperVM contracts, and separates
+L0–L7 authority levels from I0–I15 innovation maturity and evidence status.
+
+Reconciliation in this registry is not independent functional qualification.
+Poietek and Universal Bridge remain transitional subsystems assigned through
+Aetherius OS/Poietek with licensing boundaries preserved; authorised predecessor
+repository retirement still requires the established preservation, parity and
+independent acceptance gates.

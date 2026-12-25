@@ -71,3 +71,14 @@ jobs:
           test -f build/index.html
           grep -q 'id="root"' build/index.html
           test -n "$(find build/static/js -name '*.js' -print -quit)"
+
+  canonical-architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Validate canonical architecture, ownership and dependency registry
+        run: python tools/canonical_architecture.py docs/architecture/canonical-architecture.v1.json
+      - name: Canonical architecture regression tests
+        run: python tests/test_canonical_architecture.py
