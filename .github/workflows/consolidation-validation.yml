@@ -82,3 +82,5 @@ jobs:
         run: python tools/canonical_architecture.py docs/architecture/canonical-architecture.v1.json
       - name: Canonical architecture regression tests
         run: python tests/test_canonical_architecture.py
+      - name: AUDF local-first fabric regression tests
+        run: python tests/test_audf_fabric.py

@@ -88,6 +88,16 @@ class TestCanonicalArchitecture(unittest.TestCase):
         bad2["findings"] = bad2["findings"][:-1]
         self.assertTrue(any("ARC-F001..ARC-F016" in e for e in self.validate(bad2)))
 
+    def test_decentralised_fabric_is_internal_optional_and_non_mandatory(self):
+        self.assertEqual(self.base["decentralised_fabric"]["canonical_owner"], "Aetherius-OS")
+        self.assertFalse(self.base["decentralised_fabric"]["blockchain_mandatory"])
+        bad = copy.deepcopy(self.base)
+        bad["decentralised_fabric"]["blockchain_mandatory"] = True
+        self.assertTrue(any("blockchain must not be mandatory" in e for e in self.validate(bad)))
+        bad2 = copy.deepcopy(self.base)
+        bad2["decentralised_fabric"]["canonical_owner"] = "Agent-Bridge"
+        self.assertTrue(any("owned by Aetherius-OS" in e for e in self.validate(bad2)))
+
     def test_namespaces_and_shared_contracts_preserved(self):
         bad = copy.deepcopy(self.base)
         bad["namespaces_preserved"].remove("INF")

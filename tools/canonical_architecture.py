@@ -195,6 +195,20 @@ def validate_registry(doc) -> list[str]:
     contracts = doc.get("shared_contracts")
     if not isinstance(contracts, list) or set(contracts) != set(SHARED_CONTRACTS):
         errors.append("shared_contracts must define the 12 canonical contract responsibilities")
+    audf = doc.get("decentralised_fabric")
+    if not isinstance(audf, dict):
+        errors.append("decentralised_fabric section required")
+    else:
+        if audf.get("canonical_owner") != "Aetherius-OS":
+            errors.append("decentralised_fabric must be owned by Aetherius-OS")
+        if audf.get("internal_subsystem") is not True or audf.get("not_a_separate_repository") is not True:
+            errors.append("decentralised_fabric must be an internal subsystem, not a separate repository/project")
+        if audf.get("blockchain_mandatory") is not False:
+            errors.append("blockchain must not be mandatory for AUDF/ordinary OS operation")
+        if not isinstance(audf.get("protocols"), list) or not audf["protocols"]:
+            errors.append("decentralised_fabric protocols must be listed as candidate/qualified inventory")
+        if not isinstance(audf.get("implemented_primitives"), list) or not audf["implemented_primitives"]:
+            errors.append("decentralised_fabric implemented_primitives required")
     return errors
 
 

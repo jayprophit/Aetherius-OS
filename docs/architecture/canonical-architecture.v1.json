@@ -83,6 +83,81 @@
       "responsibility": "Scientific knowledge, materials data, calculation, simulation, provenance, uncertainty, evidence and publication"
     }
   },
+  "decentralised_fabric": {
+    "blockchain_mandatory": false,
+    "canonical_owner": "Aetherius-OS",
+    "implemented_primitives": [
+      "LocalEventStore append/replay checks",
+      "LWWMap CRDT deterministic merge",
+      "FabricRouter local-first/offline/outbox/fallback",
+      "ProtocolAdapter interface (injected transports only)",
+      "CapabilityGrant attenuation with caller-supplied verifier"
+    ],
+    "internal_subsystem": true,
+    "limitations": [
+      "No live Nostr, Matrix, ActivityPub, AT Protocol, libp2p, IPFS, Tor, I2P, blockchain or wallet transport is implemented by this foundation.",
+      "No production cryptography, DID resolution, consensus, federation or physical network qualification is claimed.",
+      "Protocol adapters must implement and independently qualify transports before integration.",
+      "Blockchain is optional and must never be mandatory for ordinary OS use."
+    ],
+    "modes_allowed": [
+      "centralised",
+      "federated",
+      "hybrid",
+      "local_only",
+      "offline"
+    ],
+    "name": "Aetherius Universal Decentralised Fabric (AUDF)",
+    "not_a_separate_repository": true,
+    "protocols": [
+      {
+        "category": "communication",
+        "id": "nostr",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "communication",
+        "id": "activitypub",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "communication",
+        "id": "at_protocol",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "communication",
+        "id": "matrix",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "networking",
+        "id": "libp2p",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "storage",
+        "id": "ipfs",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "storage",
+        "id": "crdt_local",
+        "status": "local_primitive_implemented"
+      },
+      {
+        "category": "ledger",
+        "id": "blockchain",
+        "status": "optional_adapter_interface_only"
+      },
+      {
+        "category": "storage",
+        "id": "local_file",
+        "status": "local_primitive_implemented"
+      }
+    ],
+    "status": "local_primitives_implemented_protocol_adapters_not_integrated"
+  },
   "deployment_profiles": {
     "expanded": [
       {

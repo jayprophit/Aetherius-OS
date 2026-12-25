@@ -100,3 +100,18 @@ Poietek and Universal Bridge remain transitional subsystems assigned through
 Aetherius OS/Poietek with licensing boundaries preserved; authorised predecessor
 repository retirement still requires the established preservation, parity and
 independent acceptance gates.
+
+### Decentralised fabric reconciliation
+
+The proposed Aetherius Universal Decentralised Fabric (AUDF) is registered as an
+internal Aetherius OS subsystem, not another repository or canonical project.
+Protocol candidates (Nostr, ActivityPub, AT Protocol, Matrix, libp2p, IPFS and
+optional ledger adapters) are tracked as unintegrated adapter candidates; blockchain
+is explicitly optional and never mandatory for ordinary OS operation.
+
+Local-first foundations implemented in `tools/audf_fabric.py` are limited to event
+store/replay checks, deterministic LWW CRDT merge, capability attenuation,
+protocol-adapter registration and offline outbox/fallback routing. Live network
+transports, production cryptography, DID resolution, consensus and digital-economy
+operations remain unqualified and require separate implementation and independent
+acceptance. Regression coverage is in `tests/test_audf_fabric.py`.
