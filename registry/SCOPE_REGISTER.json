@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-25T13:18:31Z",
+  "policy_id": "POL-SCOPE-0001",
+  "schema": "aetherius.scope-register/v1",
+  "scope_items": [
+    {
+      "area": "Native OS kernel/bootloader/firmware/HAL/drivers/memory/scheduling/processes",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-001",
+      "owner": "OS"
+    },
+    {
+      "area": "Binary/ternary/quantum/qutrit experimental computing",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-002",
+      "owner": "OS"
+    },
+    {
+      "area": "Virtualisation: Digital-Body VM, Virtual Computer VM, HyperVM, containers, sandboxes",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-003",
+      "owner": "OS"
+    },
+    {
+      "area": "Deployment: native, VM, hosted, web",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-004",
+      "owner": "OS"
+    },
+    {
+      "area": "Devices: desktop, mobile, tablet, wearables, vehicles, robotics, IoT",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-005",
+      "owner": "OS"
+    },
+    {
+      "area": "Interface: Touch OS, spatial, desktop, gestures, accessibility",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-006",
+      "owner": "OS"
+    },
+    {
+      "area": "Unified settings",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-007",
+      "owner": "OS"
+    },
+    {
+      "area": "Infrastructure: AUDF, decentralised internet, P2P, cloud, edge, offline",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-008",
+      "owner": "OS"
+    },
+    {
+      "area": "Economy: commerce, payments, wallets, trading, business automation",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-009",
+      "owner": "OS"
+    },
+    {
+      "area": "Governance: Parent/Child/Grandchild architecture",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-010",
+      "owner": "OS"
+    },
+    {
+      "area": "Complete consumer/professional/creative/scientific/enterprise application ecosystem",
+      "canonical_ref": "registry/POL-SCOPE-0001.json",
+      "disposition": "PRESERVED_TARGET_NOT_VERIFIED",
+      "id": "OS-SCOPE-011",
+      "owner": "OS"
+    }
+  ],
+  "status": "owner_authorised"
+}
