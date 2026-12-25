@@ -10,9 +10,9 @@ Machine-readable record: `retirement-register.v1.json` (8 repositories x 14 gate
 | Pi-Agent | Aetherius_One | AWAITING_APPROVAL | branch not merged to main; independent acceptance |
 | LedgerLands | Aetherius-OS | RETIREMENT_BLOCKED | proprietary licence decision required; branch merge |
 | Genesis-Model | Genesis | RETIREMENT_BLOCKED | functional integration into Genesis runtime not demonstrated; merge |
-| IDE-Workspace | Aetherius_One | RETIREMENT_BLOCKED | functional integration qualification; large native mirror remote upload pending |
+| IDE-Workspace | Aetherius_One | RETIREMENT_BLOCKED | functional integration qualification (durable backup now remotely verified) |
 | Universal-Bridge | Poietek -> Aetherius-OS | RETIREMENT_BLOCKED | only ub-session import boundary integrated; licence and C++/hardware integration outstanding |
-| Poietek | Aetherius-OS | PARTIALLY_MIGRATED | creative application not absorbed; 30MB native mirror local only; metadata pending |
+| Poietek | Aetherius-OS | PARTIALLY_MIGRATED | creative application not absorbed; API metadata pending (durable mirror now remotely verified) |
 | Football Card Game | Aetherius-OS | AWAITING_APPROVAL | app on master and build previously fixed; explicit deletion approval not recorded; independent review pending |
 
 ## Durable backups in this checkpoint
@@ -22,8 +22,10 @@ Machine-readable record: `retirement-register.v1.json` (8 repositories x 14 gate
   Universal-Bridge and Pi-Agent; digests in `native-git-mirror-digests.json`.
 - API object-store history backups (commits/trees/blobs/refs/metadata with restoration
   results) copied into `provenance/` for CryptoMonopoly, Genesis-Model and LedgerLands.
-- IDE-Workspace (55.7 MB) and Poietek (30.1 MB) native mirrors are retained on the
-  operator device with SHA-256 recorded; remote durable upload is pending.
+- IDE-Workspace (55.7 MB) and Poietek (30.1 MB) native mirrors are now published in
+  verified 4 MB chunks under `backups/large/` with `MANIFEST.json`; all 23 chunk
+  git-blob hashes matched the remote tree at commit `57d4319`, and full assembly
+  SHA-256 (`4f83e099…`, `ad503192…`) matched the source mirrors.
 - Existing durable evidence also remains in destination branches: Aetherius-OS
   `migrations/consolidated/*` + `migrations/history-backups/*` and Aetherius_One
   `migrations/consolidated/*`.

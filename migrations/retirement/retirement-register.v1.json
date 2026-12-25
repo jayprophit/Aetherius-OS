@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:14:15Z",
+  "generated_at": "2026-12-25T12:00:31Z",
   "independent_acceptance": "0/41 AUDF findings; 0/620 requirements; no independent gate sign-off recorded",
   "live_repository_state": {
     "CryptoMonopoly": {
@@ -192,10 +192,9 @@
     {
       "blockers": [
         "integration qualification outstanding (snapshot + IDE source tree; not full runtime integration)",
-        "native 55.7MB mirror is local-only, remote durable upload pending",
-        "API blob object capture incomplete due to secondary rate limit",
         "canonical branch not merged to main",
-        "independent acceptance pending"
+        "independent acceptance pending",
+        "functional integration qualification outstanding; API object metadata capture incomplete"
       ],
       "classification": "CONSOLIDATED_PENDING_RETIREMENT",
       "destination": "jayprophit/Aetherius_One",
@@ -203,9 +202,9 @@
       "destination_commit": "9cbfe27eb534a303de4ff29669e4ac2c0bb70e9fb42324f862a09b052c86da0f",
       "destination_path": "migrations/consolidated/ide-workspace",
       "gate_summary": {
-        "blocked": 5,
+        "blocked": 4,
         "partial": 1,
-        "pass": 8
+        "pass": 9
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -221,8 +220,8 @@
           "result": "pass"
         },
         "durable_backup_verified": {
-          "evidence": "55.7MB native mirror retained locally; source archive chunks already durable in Aetherius_One; remote native mirror publication pending",
-          "result": "blocked"
+          "evidence": "55.7MB native mirror published in 14 chunks at Aetherius-OS 57d4319 migrations/retirement/backups/large; all 23 chunk git-blob SHAs matched remote tree; assembly SHA-256 4f83e099... verified; manifest remote match",
+          "result": "pass"
         },
         "functional_integration_verified": {
           "evidence": "IDE source tree integrated; full functional integration qualification outstanding",
@@ -249,7 +248,7 @@
           "result": "blocked"
         },
         "restoration_test_passing": {
-          "evidence": "CI native Git preservation matrix incl IDE-Workspace run 51724591347 (recorded); local extract refs equal pending",
+          "evidence": "full assembly from chunks matches original mirror SHA-256; native extract refs verified; prior CI native preservation run 51724591347",
           "result": "pass"
         },
         "retirement_approval_recorded": {
@@ -625,10 +624,10 @@
       "blockers": [
         "full Poietek creative application (Tauri/React/TS/audio/MIDI/UI/assets/plugins) not absorbed into Aetherius-OS",
         "Universal-Bridge integration branch not merged into Poietek main",
-        "native mirror 30MB local-only; remote durable upload pending",
         "no API metadata capture (issues/PRs/releases) due to GitHub API rate limit",
         "no functional integration tests in destination",
-        "independent acceptance pending"
+        "independent acceptance pending",
+        "creative application not absorbed; API metadata (issues/PRs/releases) pending"
       ],
       "classification": "OWNER_ORIGINAL_PREDECESSOR",
       "destination": "jayprophit/Aetherius-OS",
@@ -636,9 +635,9 @@
       "destination_commit": null,
       "destination_path": "not yet migrated into apps/Poietek",
       "gate_summary": {
-        "blocked": 11,
+        "blocked": 9,
         "partial": 2,
-        "pass": 1
+        "pass": 3
       },
       "gates": {
         "canonical_branch_integration_completed": {
@@ -654,8 +653,8 @@
           "result": "blocked"
         },
         "durable_backup_verified": {
-          "evidence": "30MB native mirror local only; 4MB-part upload pending",
-          "result": "blocked"
+          "evidence": "30.1MB native mirror published in 8 chunks at Aetherius-OS 57d4319 migrations/retirement/backups/large; all chunk git-blob SHAs matched remote tree; assembly SHA-256 ad503192... verified",
+          "result": "pass"
         },
         "functional_integration_verified": {
           "evidence": "Poietek not integrated into Aetherius-OS; only UB bridge files prepared on Poietek integration branch",
@@ -682,8 +681,8 @@
           "result": "blocked"
         },
         "restoration_test_passing": {
-          "evidence": "native extract refs matched on first restore; final recorded run pending",
-          "result": "blocked"
+          "evidence": "full assembly matches original mirror SHA-256; extraction refs match verified earlier",
+          "result": "pass"
         },
         "retirement_approval_recorded": {
           "evidence": "no deletion approval recorded",
