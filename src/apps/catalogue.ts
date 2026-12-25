@@ -1953,6 +1953,20 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "testScript": "node --test \"tests/*.test.ts\""
   },
   {
+    "directory": "cryptomonopoly",
+    "packageName": null,
+    "aetheriusSlice": false,
+    "id": "cryptomonopoly",
+    "name": "cryptomonopoly",
+    "kind": "product",
+    "description": null,
+    "status": "UNSET",
+    "lastVerified": null,
+    "hasSource": false,
+    "testFiles": 0,
+    "testScript": null
+  },
+  {
     "directory": "font-viewer",
     "packageName": "@aetherius/font-viewer",
     "aetheriusSlice": true,

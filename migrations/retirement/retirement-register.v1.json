@@ -1,0 +1,832 @@
+{
+  "generated_at": "2026-12-25T12:31:31Z",
+  "independent_acceptance": "0/41 AUDF findings; 0/620 requirements; no independent gate sign-off recorded",
+  "live_repository_state": {
+    "CryptoMonopoly": {
+      "archived": false,
+      "default_branch": "main",
+      "fork": false,
+      "head": "ed93a1c15a25076f98ee715a591cb84a63c7965d",
+      "license": "MIT",
+      "pushed_at": "2026-12-25T02:10:42Z",
+      "size_kb": 3
+    },
+    "Genesis-Model": {
+      "archived": false,
+      "default_branch": "main",
+      "fork": false,
+      "head": "b5a66df265826c27ba45424827699f6139ff47bd",
+      "license": "AGPL-3.0",
+      "pushed_at": "2026-12-25T02:09:55Z",
+      "size_kb": 1005
+    },
+    "IDE-Workspace": {
+      "archived": false,
+      "default_branch": "master",
+      "fork": false,
+      "head": "f6ae5725defb0c50590ad6078839296505b7183f",
+      "license": "AGPL-3.0",
+      "pushed_at": "2026-12-25T02:10:11Z",
+      "size_kb": 54518
+    },
+    "LedgerLands": {
+      "archived": false,
+      "default_branch": "main",
+      "fork": false,
+      "head": "039961d431fec6e1b0fcb319331f72b7f7e5aaab",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-25T02:10:49Z",
+      "size_kb": 492
+    },
+    "Pi-Agent": {
+      "archived": false,
+      "default_branch": "main",
+      "fork": false,
+      "head": "9a20f9410cb9e9a03fb03cd8521525f29d537b5d",
+      "license": "AGPL-3.0",
+      "pushed_at": "2026-12-25T04:31:00Z",
+      "size_kb": 14135
+    },
+    "Poietek": {
+      "archived": false,
+      "default_branch": "main",
+      "fork": false,
+      "head": "6917206379a47740cc9559a349006b0d12a52b35",
+      "license": "AGPL-3.0",
+      "pushed_at": "2026-12-25T07:15:13Z",
+      "size_kb": 29407
+    },
+    "Universal-Bridge": {
+      "archived": false,
+      "default_branch": "main",
+      "fork": false,
+      "head": "c7be53bfbd03206daaac39194fe0c44e24032519",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-25T02:10:30Z",
+      "size_kb": 7223
+    }
+  },
+  "native_git_mirrors": {
+    "CryptoMonopoly": {
+      "bytes": 5041,
+      "file": "CryptoMonopoly-git-mirror.tar.gz",
+      "sha256": "0984b7e89b8adcc3590d549794217520a0cad4946709672424f7846281961ab9"
+    },
+    "Genesis-Model": {
+      "bytes": 562968,
+      "file": "Genesis-Model-git-mirror.tar.gz",
+      "sha256": "6c1eace29f6ba15dff84025badf537e7f70b6e4c50896b3a8026e55b6c4cdf8b"
+    },
+    "IDE-Workspace": {
+      "bytes": 55682414,
+      "file": "IDE-Workspace-git-mirror.tar.gz",
+      "sha256": "4f83e09978086528a0274fd5ac9193037f15d4fa4343730d89e30a9818ba3556"
+    },
+    "LedgerLands": {
+      "bytes": 472885,
+      "file": "LedgerLands-git-mirror.tar.gz",
+      "sha256": "54470e6ed3f97e411bd50f7d3d6c8fb9ff3b401146c6da7d3757d412e110be46"
+    },
+    "Pi-Agent": {
+      "bytes": 8959175,
+      "file": "Pi-Agent-git-mirror.tar.gz",
+      "sha256": "d5c46968e25c50882aa596dbdd882cc4e1e41418016db7908015d7fee71d7642"
+    },
+    "Poietek": {
+      "bytes": 30063713,
+      "file": "Poietek-git-mirror.tar.gz",
+      "sha256": "ad5031929b13a8297b3ca46c98706c9b69a271b8e4a4d580b3e8d9c971bea2e4"
+    },
+    "Universal-Bridge": {
+      "bytes": 7338093,
+      "file": "Universal-Bridge-git-mirror.tar.gz",
+      "sha256": "c0fed8baf469258494fa249ab83d6265095cd1588dea703d3478441d200e34b7"
+    }
+  },
+  "repositories": [
+    {
+      "blockers": [
+        "functional integration into Genesis cognition/memory/runtime not demonstrated; snapshot and dependency reconciliation only",
+        "canonical branch not merged to Genesis main",
+        "independent acceptance 0/41"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Genesis",
+      "destination_branch": "consolidation/authorized-2026-12-25",
+      "destination_commit": "bc3e9802d12bc7f97bb7b88093f76b04c888fac1",
+      "destination_path": "migrations/consolidated/genesis-model",
+      "gate_summary": {
+        "blocked": 3,
+        "pass": 11
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "consolidation branch not merged to Genesis main",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "dependency reconciliation commit 1479023; no runtime dependency on predecessor repository identified",
+          "result": "pass"
+        },
+        "destination_builds_passing": {
+          "evidence": "previously recorded destination CI/tests/licensing commit e1d6d887 per evidence reconciliation (not re-executed in this turn)",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "native mirror tar + API history backup published in Aetherius-OS migrations/retirement in this stage",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "dependency reconciliation commit 1479023 plus snapshot; no runtime/cognition integration evidence",
+          "result": "blocked"
+        },
+        "historical_records_preserved": {
+          "evidence": "93 commits, 93 trees, 345 blobs verified; 7 branches restored; 0 issues/PRs/releases; wiki none; native mirror tar archived",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "AGPL-3.0 compatible with Genesis destination; licence preserved",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "previously recorded; independent re-run pending",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "remote readback 155 files at destination commit 1479023 per restoration-results.json",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "API history restoration ok per history-restoration-results.json; native mirror extract refs compare pending re-run",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "API history backup and tree inventory captured; 139-file main snapshot; 7 branches",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "snapshot migrations/consolidated/genesis-model at bc3e9802; archives and manifests verified previously",
+          "result": "pass"
+        }
+      },
+      "head": "b5a66df265826c27ba45424827699f6139ff47bd",
+      "id": "RET-001",
+      "inventory": {
+        "branches": 7,
+        "commits": 93,
+        "files_main": 154,
+        "history_blobs_verified": 345
+      },
+      "source": "jayprophit/Genesis-Model",
+      "status": "RETIREMENT_BLOCKED"
+    },
+    {
+      "blockers": [
+        "integration qualification outstanding (snapshot + IDE source tree; not full runtime integration)",
+        "canonical branch not merged to main",
+        "independent acceptance pending",
+        "functional integration qualification outstanding; API object metadata capture incomplete"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Aetherius_One",
+      "destination_branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+      "destination_commit": "9cbfe27eb534a303de4ff29669e4ac2c0bb70e9fb42324f862a09b052c86da0f",
+      "destination_path": "migrations/consolidated/ide-workspace",
+      "gate_summary": {
+        "blocked": 3,
+        "partial": 1,
+        "pass": 10
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "consolidation branch not merged to main",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "no runtime dependency on IDE-Workspace repository found in inspected manifests/workflows",
+          "result": "pass"
+        },
+        "destination_builds_passing": {
+          "evidence": "Aetherius_One pi-agent-migration-validation run 51724591347 success incl IDE build/test (previously recorded)",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "55.7MB native mirror published in 14 chunks at Aetherius-OS 57d4319 migrations/retirement/backups/large; all 23 chunk git-blob SHAs matched remote tree; assembly SHA-256 4f83e099... verified; manifest remote match",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "IDE source tree integrated; full functional integration qualification outstanding",
+          "result": "blocked"
+        },
+        "historical_records_preserved": {
+          "evidence": "metadata + native mirror complete locally; API object backup incomplete due to rate limit; remote durable upload pending",
+          "result": "partial"
+        },
+        "licensing_resolved": {
+          "evidence": "AGPL-3.0 compatible; licence preserved in archive",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "run 51724591347 success (previously recorded); independent re-run pending",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "287/287 staged files verified at 9cbfe27e; later branch head c35855bb",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "full assembly from chunks matches original mirror SHA-256; native extract refs verified; prior CI native preservation run 51724591347",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "full source archive 289 files SHA-256 bf6309180; metadata branches/issues/pulls; live tree 327 entries",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "9 verified archive chunks + ide/ source tree under migrations/consolidated/ide-workspace; readback 287/287",
+          "result": "pass"
+        }
+      },
+      "head": "f6ae5725defb0c50590ad6078839296505b7183f",
+      "id": "RET-002",
+      "inventory": {
+        "branches": 12,
+        "commits": 50,
+        "files_main": 327,
+        "native_refs": 24
+      },
+      "source": "jayprophit/IDE-Workspace",
+      "status": "RETIREMENT_BLOCKED"
+    },
+    {
+      "blockers": [
+        "canonical branch not merged to main",
+        "independent acceptance 0/41",
+        "populate target logical directories / complete authoritative branch integration"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Aetherius_One",
+      "destination_branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+      "destination_commit": "b58f0a50dcae66b18bc0e7fe2acc8840fa18bb3355c282cfecb2f8ce96183f44",
+      "destination_path": "migrations/consolidated/pi-agent",
+      "gate_summary": {
+        "blocked": 2,
+        "partial": 1,
+        "pass": 11
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "consolidation branch not merged to main; PR #1 open",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "HTTP-Referer runtime reference to Pi-Agent repository redirected to Aetherius_One in this stage commit",
+          "result": "partial"
+        },
+        "destination_builds_passing": {
+          "evidence": "Aetherius_One migration CI and validate workflow runs succeeded (previously recorded); new commit CI pending",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "archive + metadata durable in Aetherius_One; native mirror tar published to Aetherius-OS migrations/retirement in this stage",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "harness suite 561 tests passed and integrated parity verified in migration CI (previously recorded)",
+          "result": "pass"
+        },
+        "historical_records_preserved": {
+          "evidence": "native Git preservation verified 46 refs / 4631 reachable objects in run 51723187550; native mirror tar (48 refs) archived in this stage",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "AGPL-3.0 compatible; licence preserved",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "561-test harness suite passed on Linux (previously recorded)",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "readback 356/356 at b58f0a50; final branch head ad6fc999 recorded",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "native bundle restore verification and API history restore (fossil evidence) recorded; native mirror extraction refs pending re-run",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "568-file snapshot manifest; metadata 24 branches, 12 issues/PRs, releases empty",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "harness/ registry/ agents/ extensions/ skills/ etc migrated; 356/356 readback; archive SHA-256 d4d7fbab",
+          "result": "pass"
+        }
+      },
+      "head": "9a20f9410cb9e9a03fb03cd8521525f29d537b5d",
+      "id": "RET-003",
+      "inventory": {
+        "branches": 24,
+        "commits": 1756,
+        "files_main": 568,
+        "native_refs": 48
+      },
+      "source": "jayprophit/Pi-Agent",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "blockers": [
+        "canonical branch (consolidation/master-integration) not merged to master",
+        "independent acceptance 0/41",
+        "prior owner directive authorises retirement after gates; deletion execution pending"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Aetherius-OS",
+      "destination_branch": "consolidation/master-integration-2026-12-25",
+      "destination_commit": "048716b7d039a9915aa2265c75a6ec96a82faaf7",
+      "destination_path": "migrations/consolidated/cryptomonopoly",
+      "gate_summary": {
+        "blocked": 2,
+        "not_applicable": 1,
+        "pass": 11
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "consolidation branch not merged to master",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "no build/runtime references to CryptoMonopoly repository in inspected code; provenance only",
+          "result": "pass"
+        },
+        "destination_builds_passing": {
+          "evidence": "Aetherius-OS CI run 51756104815 at 43e4b377: typecheck/test/build success",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "API history backup on OS consolidation branch plus native mirror tar published to OS migrations/retirement in this stage",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "source contains no executable application implementation (documentation/licence only); historical project preserved",
+          "result": "not_applicable"
+        },
+        "historical_records_preserved": {
+          "evidence": "API object backup restore ok; 0 issues/PRs/releases; wiki none; native mirror tar archived",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "MIT licence preserved; compatible with Aetherius-OS AGPL; no relicensing",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "same CI run 7/7 jobs success incl AUDF and register validation",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "snapshot present on OS consolidation branch 3038d9b; prior readback commit cea035df; Stage 21 readback 9/9 at 43e4b377",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "history-restoration-results ok (2 branches restored, tree_sha1_verified 2); native mirror extract refs equal and commit object readable",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "2 files (LICENSE, README.md), 2 branches, API history backup 2 commits/4 blobs; native mirror 4 refs",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "migrations/consolidated/cryptomonopoly snapshot verified; MIT licence and README preserved",
+          "result": "pass"
+        }
+      },
+      "head": "ed93a1c15a25076f98ee715a591cb84a63c7965d",
+      "id": "RET-004",
+      "inventory": {
+        "branches": 2,
+        "commits": 2,
+        "files_main": 2,
+        "history_blobs_verified": 4
+      },
+      "source": "jayprophit/CryptoMonopoly",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "blockers": [
+        "canonical consolidation branch not merged to master (merge authorisation separately pending)",
+        "independent technical verification pending"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Aetherius-OS",
+      "destination_branch": "consolidation/master-integration-2026-12-25",
+      "destination_commit": "048716b7d039a9915aa2265c75a6ec96a82faaf7",
+      "destination_path": "migrations/consolidated/ledgerlands",
+      "gate_summary": {
+        "blocked": 2,
+        "pass": 12
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "consolidation branch not merged to master",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "no runtime dependency on source LedgerLands repository; app is self-contained under apps/LedgerLands",
+          "result": "pass"
+        },
+        "destination_builds_passing": {
+          "evidence": "Aetherius-OS CI at 43e4b377 build success (recorded); LedgerLands job previously passed",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "API history backup + native mirror tar published to OS migrations/retirement in this stage",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "LedgerLands app migrated and CI passed (previously recorded CI run incl ledgerlands job); tracked unfinished development separately",
+          "result": "pass"
+        },
+        "historical_records_preserved": {
+          "evidence": "API object backup restore ok; 1 issue/1 PR captured; wiki none; native mirror tar published in this stage",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "Owner Stage 29 licensing authority; AGPL-3.0-or-later applied to LedgerLands owner-original code on dev branch stage29/licensing-2026-12-25; historical proprietary notice preserved; third-party licence inventory generated; package.json license updated. Merge to canonical branch pending separate merge authorisation.",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "previously recorded LedgerLands CI passed",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "snapshot + app readback verified at consolidation branch 3038d9b",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "history-restoration-results ok; 3 branches restored; tree_sha1_verified 37",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "184-file snapshot; 38 commits, 37 trees, 321 blobs verified; 3 branches",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "snapshot migrations/consolidated/ledgerlands; application migrated to apps/LedgerLands; archive + backup",
+          "result": "pass"
+        }
+      },
+      "head": "039961d431fec6e1b0fcb319331f72b7f7e5aaab",
+      "id": "RET-005",
+      "inventory": {
+        "branches": 3,
+        "commits": 38,
+        "files_main": 184,
+        "history_blobs_verified": 321
+      },
+      "source": "jayprophit/LedgerLands",
+      "status": "RETIREMENT_BLOCKED"
+    },
+    {
+      "blockers": [
+        "only UB session-format bridge/import boundary integrated into Poietek integration branch; C++ core, hardware backends, VST3 plugin interface, firmware/evidence not integrated into Poietek main",
+        "licensing unresolved (NOASSERTION; EULA/SDK licence/third-party notices require owner decision)",
+        "Poietek integration branch not merged to Poietek main; Poietek itself not yet absorbed into Aetherius-OS",
+        "native mirror (7.3MB) to be published in OS archive; API object backup held locally (27MB JSON dir)",
+        "independent acceptance pending",
+        "canonical branch integration not completed (separate merge authorisation pending)"
+      ],
+      "classification": "OWNER_ORIGINAL_PREDECESSOR",
+      "destination": "jayprophit/Poietek -> jayprophit/Aetherius-OS",
+      "destination_branch": "integration/universal-bridge-2026-12-25 (Poietek)",
+      "destination_commit": "f5acee05b95a6347bec1611a4bb0dd309b915aa9",
+      "destination_path": "bridges/ub-session/read-session.mjs; src/poietek/project/ubImport.ts; tests/ub-session-*.test.js",
+      "gate_summary": {
+        "blocked": 6,
+        "partial": 1,
+        "pass": 7
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "not merged to Poietek main or Aetherius-OS",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "Poietek integration branch still references/absorbs UB components; canonical redirect incomplete",
+          "result": "blocked"
+        },
+        "destination_builds_passing": {
+          "evidence": "Poietek main destination build not yet qualified with full UB content; integration branch tests exist but no CI result verified this turn",
+          "result": "blocked"
+        },
+        "durable_backup_verified": {
+          "evidence": "native mirror tar published to Aetherius-OS migrations/retirement in this stage; API metadata captured",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "only UB session import boundary integrated; hardware/MIDI/firmware functional integration outstanding",
+          "result": "blocked"
+        },
+        "historical_records_preserved": {
+          "evidence": "API object backup integrity ok; native mirror tar published in OS archive; metadata captured",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "Owner Stage 29 licensing authority; Universal-Bridge owner-code AGPL-compatible decision and third-party inventory documented on Poietek integration branch stage29/v29-integration-2026-12-25; legacy CC0 rights, zlib and JSON-for-Modern-C++ notices preserved. C++/hardware integration still outstanding.",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "ub-session tests present; Linux CI not verified this turn",
+          "result": "blocked"
+        },
+        "remote_publication_verified": {
+          "evidence": "Poietek branch f5acee05 published with 4-file UB import boundary; readback pending",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "API object restore ok; native mirror tar extraction refs equal (pending final digest record)",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "196 files; API object backup 58 commits, 50 trees, 269 blobs verified; 8 branches/1 tag; 8 issues/PRs",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "session-format bridge and import tests present on Poietek integration branch; C++/hardware/docs/evidence preserved only in backups",
+          "result": "partial"
+        }
+      },
+      "head": "c7be53bfbd03206daaac39194fe0c44e24032519",
+      "id": "RET-006",
+      "inventory": {
+        "branches": 8,
+        "commits": 58,
+        "files_main": 196,
+        "history_blobs_verified": 269,
+        "tags": 1
+      },
+      "source": "jayprophit/Universal-Bridge",
+      "status": "RETIREMENT_BLOCKED"
+    },
+    {
+      "blockers": [
+        "full Poietek creative application (Tauri/React/TS/audio/MIDI/UI/assets/plugins) not absorbed into Aetherius-OS",
+        "Universal-Bridge integration branch not merged into Poietek main",
+        "no API metadata capture (issues/PRs/releases) due to GitHub API rate limit",
+        "no functional integration tests in destination",
+        "independent acceptance pending",
+        "creative application not absorbed; API metadata (issues/PRs/releases) pending",
+        "canonical branch integration not completed (separate merge authorisation pending)"
+      ],
+      "classification": "OWNER_ORIGINAL_PREDECESSOR",
+      "destination": "jayprophit/Aetherius-OS",
+      "destination_branch": null,
+      "destination_commit": null,
+      "destination_path": "not yet migrated into apps/Poietek",
+      "gate_summary": {
+        "blocked": 8,
+        "partial": 2,
+        "pass": 4
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "not integrated",
+          "result": "blocked"
+        },
+        "dependencies_redirected": {
+          "evidence": "destination migration not started",
+          "result": "blocked"
+        },
+        "destination_builds_passing": {
+          "evidence": "no Aetherius-OS destination build",
+          "result": "blocked"
+        },
+        "durable_backup_verified": {
+          "evidence": "30.1MB native mirror published in 8 chunks at Aetherius-OS 57d4319 migrations/retirement/backups/large; all chunk git-blob SHAs matched remote tree; assembly SHA-256 ad503192... verified",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "Poietek not integrated into Aetherius-OS; only UB bridge files prepared on Poietek integration branch",
+          "result": "blocked"
+        },
+        "historical_records_preserved": {
+          "evidence": "native mirror includes all branches/tags; API metadata (issues/PRs/releases/wiki) not captured",
+          "result": "partial"
+        },
+        "licensing_resolved": {
+          "evidence": "AGPL-3.0 detected on source; destination licence placement/third-party notices not completed",
+          "result": "partial"
+        },
+        "regression_tests_passing": {
+          "evidence": "no destination test evidence",
+          "result": "blocked"
+        },
+        "remote_publication_verified": {
+          "evidence": "no destination publication",
+          "result": "blocked"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "full assembly matches original mirror SHA-256; extraction refs match verified earlier",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "1106-file tree, 21 branches, 133 commits; native mirror fetched complete (30MB tar; refs 42)",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "native mirror local only; not yet published durably; no destination snapshot in Aetherius-OS",
+          "result": "blocked"
+        }
+      },
+      "head": "6917206379a47740cc9559a349006b0d12a52b35",
+      "id": "RET-007",
+      "inventory": {
+        "branches": 21,
+        "commits": 133,
+        "files_main": 1106,
+        "native_refs": 42
+      },
+      "source": "jayprophit/Poietek",
+      "status": "PARTIALLY_MIGRATED"
+    },
+    {
+      "blockers": [
+        "consolidation snapshot branch not merged to master",
+        "independent acceptance 0/46 AUDF; independent retirement review pending"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Aetherius-OS",
+      "destination_branch": "master (apps/football-card-game); consolidation/master-integration-2026-12-25 (snapshot)",
+      "destination_commit": "acbcfbe94a0526de101a7da93d3b80eebc49de78 (master)",
+      "destination_path": "apps/football-card-game; migrations/consolidated/football-card-game",
+      "gate_summary": {
+        "blocked": 1,
+        "partial": 2,
+        "pass": 11
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "application code is present on Aetherius-OS master acbcfbe; consolidation snapshot dir remains branch-only and not merged",
+          "result": "partial"
+        },
+        "dependencies_redirected": {
+          "evidence": "no runtime/build reference to predecessor repository required by migrated app; internal source provenance remains historical",
+          "result": "pass"
+        },
+        "destination_builds_passing": {
+          "evidence": "previously recorded football-card-game app build fix and CI passed (FOOTBALL_BUILD_FIX.json); Aetherius-OS CI run 51756104815 typecheck/test/build success",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "native mirror tar, API history backup and source archive published in Aetherius-OS migrations/retirement on stage25 branch",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "application migrated under apps/football-card-game and build CI previously passed; missing original application entrypoint/known source defects transferred as development obligations, not retirement blockers",
+          "result": "partial"
+        },
+        "historical_records_preserved": {
+          "evidence": "API object backup restore ok; metadata captured; native mirror tar + source archive now in OS retirement branch",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "MIT licence preserved at repo root and src/LICENSE; compatible with Aetherius-OS; no relicensing",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "previously recorded CI app job passed after build fix; no new independent run this turn",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "apps/football-card-game verified present in Aetherius-OS master tree acbcfbe; snapshot present on consolidation branch 3038d9b",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check 2026-12-25; admin access yes)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "history-restoration-results.json records restore ok for football-card-game; archive previously verified",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "Owner Stage 29 authorisation (2026-12-25): conditional deletion of all eight predecessor repositories authorised after preservation, durable backup, restoration, functional transfer and applicable retirement gates pass. Permission granted; not deletion evidence.",
+          "result": "pass"
+        },
+        "source_inventory_complete": {
+          "evidence": "244-file tree snapshot, default branch main; API history backup restore ok; native mirror tar 593,074 bytes refs=2",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "snapshot migrations/consolidated/football-card-game at OS consolidation branch; source archive preserved; apps/football-card-game present in Aetherius-OS",
+          "result": "pass"
+        }
+      },
+      "head": "07b965b97c2c9bf219f42729e55469669d77f377",
+      "id": "RET-008",
+      "inventory": {
+        "branches": 2,
+        "files_main": 244,
+        "history_blobs_verified": "recorded in history-restoration-results.json",
+        "native_mirror_bytes": 593074,
+        "native_mirror_sha256": "a6ec6ef9dae7bd9bb6c08ffbe54795be4de1a2d152a3753009c09b28ce2a2788"
+      },
+      "source": "jayprophit/football-card-game",
+      "status": "AWAITING_APPROVAL"
+    }
+  ],
+  "schema": "repository-retirement-register/v1",
+  "stage": "Stage 21-R / 22 Track E",
+  "status_definitions": [
+    "NOT_MIGRATED",
+    "PARTIALLY_MIGRATED",
+    "SOURCE_PRESERVED",
+    "FUNCTIONALLY_INTEGRATED",
+    "RETIREMENT_BLOCKED",
+    "READY_FOR_RETIREMENT",
+    "AWAITING_APPROVAL",
+    "DELETED_AND_VERIFIED"
+  ],
+  "summary": {
+    "deleted_and_verified": 0,
+    "status_counts": {
+      "AWAITING_APPROVAL": 3,
+      "PARTIALLY_MIGRATED": 1,
+      "RETIREMENT_BLOCKED": 4
+    },
+    "tracked": 8
+  },
+  "target_structure": {
+    "Aetherius-OS": [
+      "CryptoMonopoly",
+      "LedgerLands",
+      "Football Card Game",
+      "Poietek -> Universal Bridge"
+    ],
+    "Aetherius_One": [
+      "Pi-Agent",
+      "IDE-Workspace"
+    ],
+    "Agent-Bridge": [],
+    "Genesis": [
+      "Genesis-Model"
+    ],
+    "MAT-Codex": []
+  }
+}

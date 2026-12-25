@@ -62,6 +62,20 @@ function number(env) {
 // read from disk win whenever the directory is present.
 const EXTERNAL_APP_SNAPSHOT = [
   {
+    "directory": "cryptomonopoly",
+    "packageName": null,
+    "aetheriusSlice": false,
+    "id": "cryptomonopoly",
+    "name": "cryptomonopoly",
+    "kind": "product",
+    "description": null,
+    "status": "UNSET",
+    "lastVerified": null,
+    "hasSource": false,
+    "testFiles": 0,
+    "testScript": null
+  },
+  {
     "directory": "Food Wiki App",
     "packageName": null,
     "aetheriusSlice": false,

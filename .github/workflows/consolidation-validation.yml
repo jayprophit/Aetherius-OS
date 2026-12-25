@@ -1,0 +1,92 @@
+name: consolidation-validation
+
+on:
+  push:
+    branches: [consolidation/authorized-2026-12-25, consolidation/main-integration-2026-12-25, consolidation/master-integration-2026-12-25]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  restoration-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Hardened restoration verifier regression tests
+        run: python migrations/consolidation-2026-12-25/test_verify_restoration.py
+      - name: Verify migrated snapshots against manifest
+        run: python migrations/consolidation-2026-12-25/verify_restoration.py .
+      - name: Compile migrated Python modules
+        run: python -m compileall -q migrations/consolidation-2026-12-25
+
+  ledgerlands-application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/LedgerLands
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: apps/LedgerLands/package-lock.json }
+      - name: Install LedgerLands dependencies
+        run: npm ci
+      - name: Prisma client generation
+        run: npm run db:generate
+      - name: Build workspace packages in dependency order
+        run: |
+          for pkg in shared-types game-engine game-ai ledger aetherius-sdk marketplace ranked match-store matchmaking auth blockchain tournaments; do
+            npm run build -w @ledgerlands/$pkg
+          done
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build applications
+        run: npm run build
+
+  football-card-game-application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/football-card-game
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '18' }
+      - name: Install football-card-game dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Unit tests (repository currently has no test files)
+        run: CI=true npm test -- --watchAll=false --passWithNoTests
+      - name: Build
+        run: CI=false npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - name: Verify built application output
+        run: |
+          test -f build/index.html
+          grep -q 'id="root"' build/index.html
+          test -n "$(find build/static/js -name '*.js' -print -quit)"
+
+  canonical-architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Validate canonical architecture, ownership and dependency registry
+        run: python tools/canonical_architecture.py docs/architecture/canonical-architecture.v1.json
+      - name: Canonical architecture regression tests
+        run: python tests/test_canonical_architecture.py
+      - name: AUDF local-first fabric regression tests
+        run: python tests/test_audf_fabric.py
+      - name: AUDF protocol negotiation, discovery and update verification tests
+        run: python tests/test_audf_protocols.py
+      - name: AUDF security regression tests (AUDF-F001..F028)
+        run: python tests/test_audf_security.py
+      - name: AUDF review round 2 regression tests (AUDF-F029..F041)
+        run: python tests/test_audf_security_round2.py

@@ -32,7 +32,7 @@ describe("app catalogue", () => {
 
   it("covers every directory under apps/, including absorbed products", () => {
     const directories = new Set(APP_CATALOGUE.map((entry) => entry.directory));
-    expect(directories.size).toBe(151);
+    expect(directories.size).toBe(152);
     expect(directories.has("LedgerLands")).toBe(true);
     expect(directories.has("Poietek")).toBe(true);
     expect(directories.has("football-card-game")).toBe(true);

@@ -1,0 +1,1069 @@
+{
+  "canonical_projects": {
+    "Aetherius-ONE": {
+      "canonical_name": "Aetherius ONE",
+      "depends_on": [
+        "Agent-Bridge",
+        "MAT"
+      ],
+      "owned_components": [
+        "engineering_harness",
+        "visual_studio",
+        "ide_workspace",
+        "pi_agent_runtime",
+        "hive_mind_provider_neutral",
+        "development_runtimes"
+      ],
+      "responsibility": "Provider-neutral engineering harness, IDE, visual development, independent Hive Mind, Pi-Agent and IDE-Workspace consolidation"
+    },
+    "Aetherius-OS": {
+      "canonical_name": "Aetherius OS",
+      "depends_on": [
+        "Genesis",
+        "Aetherius-ONE",
+        "Agent-Bridge",
+        "MAT"
+      ],
+      "owned_components": [
+        "kernel",
+        "firmware_and_boot",
+        "system_services",
+        "settings_engine",
+        "touch_os",
+        "applications_estate",
+        "poietek_creative_suite",
+        "universal_bridge_subsystem_via_poietek",
+        "ledgerlands_application",
+        "cryptomonopoly_application",
+        "football_card_game"
+      ],
+      "responsibility": "Unified operating system, desktop/tablet/mobile/web/spatial shell, Touch OS, settings, store, identity integration, release distribution and OS application estate"
+    },
+    "Agent-Bridge": {
+      "canonical_name": "Agent Bridge",
+      "depends_on": [],
+      "owned_components": [
+        "protocol_adapters",
+        "service_discovery",
+        "tool_execution_boundary",
+        "cross_project_transport",
+        "hardware_adapters"
+      ],
+      "responsibility": "Authenticated protocol adapters, service discovery, tool execution, cross-project communication and hardware interoperability"
+    },
+    "Genesis": {
+      "canonical_name": "Genesis",
+      "depends_on": [
+        "MAT"
+      ],
+      "owned_components": [
+        "genesis_model",
+        "genesis_cognition",
+        "genesis_organism",
+        "genesis_human",
+        "genesis_world",
+        "native_hive_mind",
+        "singular_mind",
+        "smart_mesh",
+        "embodied_world"
+      ],
+      "responsibility": "Owner-original persistent intelligence, model, cognition, memory, embodied world, native Hive Mind, Singular Mind and Smart Mesh; default orchestrator when active"
+    },
+    "MAT": {
+      "canonical_name": "MAT / Codex",
+      "depends_on": [],
+      "owned_components": [
+        "scientific_records",
+        "matcalc",
+        "materials_data",
+        "publication_book",
+        "scientific_validation",
+        "scientific_apis"
+      ],
+      "responsibility": "Scientific knowledge, materials data, calculation, simulation, provenance, uncertainty, evidence and publication"
+    }
+  },
+  "decentralised_fabric": {
+    "blockchain_mandatory": false,
+    "canonical_owner": "Aetherius-OS",
+    "implemented_primitives": [
+      "LocalEventStore append/replay checks",
+      "LWWMap CRDT deterministic merge",
+      "FabricRouter local-first/offline/outbox/fallback",
+      "ProtocolAdapter interface (injected transports only)",
+      "CapabilityGrant attenuation with caller-supplied verifier"
+    ],
+    "internal_subsystem": true,
+    "limitations": [
+      "No live Nostr, Matrix, ActivityPub, AT Protocol, libp2p, IPFS, Tor, I2P, blockchain or wallet transport is implemented by this foundation.",
+      "No production cryptography, DID resolution, consensus, federation or physical network qualification is claimed.",
+      "Protocol adapters must implement and independently qualify transports before integration.",
+      "Blockchain is optional and must never be mandatory for ordinary OS use."
+    ],
+    "modes_allowed": [
+      "centralised",
+      "federated",
+      "hybrid",
+      "local_only",
+      "offline"
+    ],
+    "name": "Aetherius Universal Decentralised Fabric (AUDF)",
+    "not_a_separate_repository": true,
+    "protocols": [
+      {
+        "category": "communication",
+        "id": "nostr",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "communication",
+        "id": "activitypub",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "communication",
+        "id": "at_protocol",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "communication",
+        "id": "matrix",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "networking",
+        "id": "libp2p",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "storage",
+        "id": "ipfs",
+        "status": "adapter_interface_only"
+      },
+      {
+        "category": "storage",
+        "id": "crdt_local",
+        "status": "local_primitive_implemented"
+      },
+      {
+        "category": "ledger",
+        "id": "blockchain",
+        "status": "optional_adapter_interface_only"
+      },
+      {
+        "category": "storage",
+        "id": "local_file",
+        "status": "local_primitive_implemented"
+      }
+    ],
+    "status": "local_primitives_implemented_protocol_adapters_not_integrated"
+  },
+  "deployment_profiles": {
+    "expanded": [
+      {
+        "description": "Native x86-64/ARM64/RISC-V hardware",
+        "id": "physical_bare_metal"
+      },
+      {
+        "description": "Qualified VM guest",
+        "id": "virtual_machine"
+      },
+      {
+        "description": "Hosted environment on Windows/Linux/macOS",
+        "id": "host_application"
+      },
+      {
+        "description": "Browser/PWA workspace and remote services",
+        "id": "browser_pwa"
+      },
+      {
+        "description": "Phone/tablet/touch interface",
+        "id": "mobile_tablet"
+      },
+      {
+        "description": "Embedded, IoT and robotics targets",
+        "id": "embedded_iot_robotics"
+      },
+      {
+        "description": "Cloud execution environment",
+        "id": "cloud"
+      },
+      {
+        "description": "Edge/server infrastructure",
+        "id": "edge_server"
+      },
+      {
+        "description": "Offline local-first operation",
+        "id": "offline"
+      },
+      {
+        "description": "Desktop workstation shell",
+        "id": "desktop"
+      },
+      {
+        "description": "Portable desktop profile",
+        "id": "laptop"
+      },
+      {
+        "description": "AR/VR/spatial shell where supported",
+        "id": "spatial_xr"
+      },
+      {
+        "description": "Vehicle systems where qualified",
+        "id": "automotive"
+      },
+      {
+        "description": "Wearable devices where qualified",
+        "id": "wearable"
+      },
+      {
+        "description": "Television/media profile",
+        "id": "smart_tv"
+      },
+      {
+        "description": "Industrial/real-time profile where qualified",
+        "id": "industrial"
+      },
+      {
+        "description": "Gaming/controller profile",
+        "id": "gaming"
+      },
+      {
+        "description": "Network appliance profile",
+        "id": "networking_appliance"
+      },
+      {
+        "description": "Installer/recovery image",
+        "id": "recovery_media"
+      },
+      {
+        "description": "Remote workspace/streaming profile",
+        "id": "remote_workspace"
+      }
+    ],
+    "legacy_9": [
+      "bare_metal",
+      "vm_guest",
+      "host_application",
+      "browser_pwa",
+      "mobile",
+      "embedded_iot_robotics",
+      "cloud",
+      "edge_server",
+      "offline"
+    ],
+    "legacy_to_expanded": {
+      "bare_metal": "physical_bare_metal",
+      "browser_pwa": "browser_pwa",
+      "cloud": "cloud",
+      "edge_server": "edge_server",
+      "embedded_iot_robotics": "embedded_iot_robotics",
+      "host_application": "host_application",
+      "mobile": "mobile_tablet",
+      "offline": "offline",
+      "vm_guest": "virtual_machine"
+    }
+  },
+  "findings": [
+    {
+      "id": "ARC-F001",
+      "original_issue": "Genesis-Model listed separately",
+      "owner": "Genesis",
+      "reconciliation": "Reconciled: Genesis-Model maps to Genesis/genesis_model",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F002",
+      "original_issue": "IDE-Workspace listed separately",
+      "owner": "Aetherius-ONE",
+      "reconciliation": "Reconciled: IDE-Workspace maps to Aetherius ONE/ide_workspace",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F003",
+      "original_issue": "Pi-Agent transitional foundation",
+      "owner": "Aetherius-ONE",
+      "reconciliation": "Reconciled: Pi-Agent runtime maps to Aetherius ONE/pi_agent_runtime; retirement gates pending",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F004",
+      "original_issue": "Hive Mind listed separately",
+      "owner": "Genesis",
+      "reconciliation": "Reconciled as shared architecture: Genesis-native and ONE-independent implementations",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F005",
+      "original_issue": "ONE assigned AI-native intelligence",
+      "owner": "Aetherius-ONE",
+      "reconciliation": "Reconciled: Genesis primary when active; ONE provider-neutral orchestration",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F006",
+      "original_issue": "MAT and Codex listed separately",
+      "owner": "MAT",
+      "reconciliation": "Reconciled under canonical MAT / Codex project",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F007",
+      "original_issue": "Poietek absent from ownership table",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Assigned to Aetherius OS creative/audio subsystem with transitional subsystem status",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F008",
+      "original_issue": "Universal Bridge absent",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Assigned through Poietek with proprietary licensing boundary preserved",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F009",
+      "original_issue": "17-layer architecture",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Reconciled to 20-layer model with explicit 17-layer crosswalk retaining all legacy layer IDs",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F010",
+      "original_issue": "Nine deployment profiles",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Preserved 9 legacy profiles and added 11 expanded profiles with explicit mapping",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F011",
+      "original_issue": "L0-L7 maturity classification",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Reconciled by separating L0-L7 authority levels from I0-I15 innovation maturity and evidence status",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F012",
+      "original_issue": "Linux production-kernel decision unresolved",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Resolved direction: owner-original native kernel primary; Linux compatibility layer optional, not a replacement",
+      "status": "decision_recorded_implementation_pending"
+    },
+    {
+      "id": "ARC-F013",
+      "original_issue": "Proposed namespaces",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Existing 29 namespaces preserved; no new permanent requirement IDs issued by this registry",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F014",
+      "original_issue": "Ownership assignments not enforced",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Implemented machine-readable ownership/dependency validator and CI tests",
+      "status": "implemented_tested"
+    },
+    {
+      "id": "ARC-F015",
+      "original_issue": "Parent/Child/Grandchild not explicitly defined",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Integrated release hierarchy with distinct authority and distribution responsibilities",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F016",
+      "original_issue": "VM-A/VM-B/HyperVM not explicitly defined",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Integrated distinct VM-A embodiment, VM-B virtual computer and HyperVM worker isolation contracts",
+      "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F017",
+      "original_issue": "Nostr protocol and relay infrastructure",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered as AUDF communication adapter candidate (nostr); relay/event transport implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F018",
+      "original_issue": "Federated social networking",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered ActivityPub/AT Protocol/Matrix adapter candidates; federation implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F019",
+      "original_issue": "Decentralised identity and credentials",
+      "owner": "Genesis",
+      "reconciliation": "Registered SSI/DID/VC boundary under Genesis identity continuity and OS services; production resolver/crypto pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F020",
+      "original_issue": "Distributed storage and local-first synchronisation",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered IPFS/CRDT/Solid Pods adapter candidates; local LWW CRDT/store primitive implemented; network sync pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F021",
+      "original_issue": "Pluggable consensus and ledger architecture",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered optional consensus/ledger adapter boundary; no mandatory blockchain; no live ledger integration",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F022",
+      "original_issue": "Mesh, onion and resilient networking",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered libp2p/mesh/Tor/I2P/Reticulum candidates under L10; no transport qualification",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F023",
+      "original_issue": "Distributed computing and federated learning",
+      "owner": "Genesis",
+      "reconciliation": "Registered Genesis Smart Mesh/federated learning responsibility; compute scheduler/transport pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F024",
+      "original_issue": "Cross-chain interoperability",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered optional cross-chain adapter boundary; no live chain or bridge integration claimed",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F025",
+      "original_issue": "Decentralised governance",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered governance contract candidate under L20; voting/treasury implementation and legal review pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F026",
+      "original_issue": "Privacy-enhancing computation",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered ZKP/MPC/FHE/TEE/differential privacy as optional candidate capabilities; no production implementation",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F027",
+      "original_issue": "Post-quantum cryptographic agility",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered ML-KEM/ML-DSA/SLH-DSA crypto-agility requirement under L11; library review/migration pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F028",
+      "original_issue": "Digital economy and settlement infrastructure",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered wallets/payments/settlement under L19; live financial operations separately authorised and regulated",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F029",
+      "original_issue": "Distributed service discovery and trust",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered AUDF service directory/protocol negotiation foundation; trust transport pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F030",
+      "original_issue": "Protocol interoperability and version negotiation",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Implemented version/capability negotiation foundation in AUDF protocols; adapter integration pending",
+      "status": "partially_implemented_foundation"
+    },
+    {
+      "id": "ARC-F031",
+      "original_issue": "Offline operation and network partition recovery",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Implemented local-first event store, offline outbox and bounded retry/dead-letter handling; distributed partition recovery pending",
+      "status": "partially_implemented_foundation"
+    },
+    {
+      "id": "ARC-F032",
+      "original_issue": "Distributed infrastructure benchmarking",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Benchmark plan/candidates registered; no measured distributed benchmark results yet",
+      "status": "benchmark_pending"
+    },
+    {
+      "id": "ARC-F033",
+      "original_issue": "Decentralised software distribution",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered TUF/Uptane/signed-update verification foundation candidate; release-signing integration pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F034",
+      "original_issue": "Cross-protocol identity and key recovery",
+      "owner": "Genesis",
+      "reconciliation": "Registered key rotation/delegation/recovery contract candidate; cross-protocol DID/key lifecycle pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F035",
+      "original_issue": "Distributed scientific and creative collaboration",
+      "owner": "MAT",
+      "reconciliation": "Registered MAT scientific/creative collaboration under L18 and Agent Bridge adapter boundary; implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F036",
+      "original_issue": "Network abuse prevention and moderation",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered abuse prevention/moderation/gateway policy contract candidate under L11/L20; implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    }
+  ],
+  "historical_aliases": [
+    {
+      "canonical_owner": "Genesis",
+      "component": "genesis_model",
+      "disposition": "consolidated_predecessor",
+      "historical_name": "Genesis-Model",
+      "source_revision": "b5a66df265826c27ba45424827699f6139ff47bd",
+      "status": "source preserved; conditional retirement requires independent acceptance"
+    },
+    {
+      "canonical_owner": "Aetherius-ONE",
+      "component": "pi_agent_runtime",
+      "disposition": "consolidated_predecessor",
+      "historical_name": "Pi-Agent",
+      "source_revision": "9e64c8e852bbbad729dc4a1a194813883d29c5cd",
+      "status": "preserved/absorbed on development branch; retirement conditions unmet"
+    },
+    {
+      "canonical_owner": "Aetherius-ONE",
+      "component": "ide_workspace",
+      "disposition": "consolidated_predecessor",
+      "historical_name": "IDE-Workspace",
+      "source_revision": "f6ae5725defb0c50590ad6078839296505b7183f",
+      "status": "preserved/absorbed on development branch; retirement conditions unmet"
+    },
+    {
+      "canonical_owner": "Genesis",
+      "component": "native_hive_mind",
+      "disposition": "shared_architecture",
+      "historical_name": "Hive Mind REA",
+      "source_revision": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+      "status": "owner-original baseline 151e7ef36bcfd7e68533ca43019669e829b4805e; Genesis-native and ONE-independent implementations retained"
+    },
+    {
+      "canonical_owner": "MAT",
+      "component": "publication_book",
+      "disposition": "reconciled_name",
+      "historical_name": "Codex",
+      "source_revision": null,
+      "status": "reconciled under MAT / Codex"
+    },
+    {
+      "canonical_owner": "Aetherius-OS",
+      "component": "poietek_creative_suite",
+      "disposition": "transitional_subsystem",
+      "historical_name": "Poietek",
+      "source_revision": "6917206379a47740cc9559a349006b0d12a52b35",
+      "status": "functional integration and OS absorption outstanding"
+    },
+    {
+      "canonical_owner": "Aetherius-OS",
+      "component": "universal_bridge_subsystem_via_poietek",
+      "disposition": "transitional_subsystem",
+      "historical_name": "Universal-Bridge",
+      "source_revision": "c7be53bfbd03206daaac39194fe0c44e24032519",
+      "status": "licensing boundary and integration outstanding; routed through Poietek"
+    },
+    {
+      "canonical_owner": "Aetherius-OS",
+      "component": "ledgerlands_application",
+      "disposition": "consolidated_predecessor",
+      "historical_name": "LedgerLands",
+      "source_revision": "039961d431fec6e1b0fcb319331f72b7f7e5aaab",
+      "status": "application slice present; licensing and retirement acceptance outstanding"
+    },
+    {
+      "canonical_owner": "Aetherius-OS",
+      "component": "cryptomonopoly_application",
+      "disposition": "consolidated_predecessor",
+      "historical_name": "CryptoMonopoly",
+      "source_revision": "ed93a1c15a25076f98ee715a591cb84a63c7965d",
+      "status": "no implementation beyond README/licence recovered; retirement conditions unmet"
+    },
+    {
+      "canonical_owner": "Aetherius-OS",
+      "component": "football_card_game",
+      "disposition": "consolidated_predecessor",
+      "historical_name": "football-card-game",
+      "source_revision": "07b965b97c2c9bf219f42729e55469669d77f377",
+      "status": "application slice present; game mechanics qualification outstanding"
+    }
+  ],
+  "kernel_strategy": {
+    "compatibility": "optional Linux compatibility layer or virtualised guest; must not silently replace or relabel native kernel",
+    "primary": "owner-original native kernel (Aetherius native UEFI/x86-64 foundation)",
+    "status": "direction resolved; native memory protection/userspace and physical qualification outstanding"
+  },
+  "layer_scope_extensions": {
+    "L02": [
+      "distributed signed updates",
+      "TUF",
+      "Uptane"
+    ],
+    "L05": [
+      "distributed accelerators",
+      "verifiable computation"
+    ],
+    "L06": [
+      "distributed virtual machines",
+      "isolated workers"
+    ],
+    "L08": [
+      "relay management",
+      "identity",
+      "network settings"
+    ],
+    "L09": [
+      "IPFS",
+      "CRDTs",
+      "Solid Pods",
+      "distributed databases"
+    ],
+    "L10": [
+      "Nostr",
+      "blockchain",
+      "Matrix",
+      "ActivityPub",
+      "AT Protocol",
+      "libp2p",
+      "mesh networks"
+    ],
+    "L11": [
+      "SSI",
+      "DIDs",
+      "verifiable credentials",
+      "zero-knowledge proofs",
+      "post-quantum cryptography"
+    ],
+    "L12": [
+      "cross-protocol adapters",
+      "authenticated discovery"
+    ],
+    "L13": [
+      "distributed engineering",
+      "remote execution"
+    ],
+    "L14": [
+      "federated learning",
+      "Smart Mesh intelligence"
+    ],
+    "L15": [
+      "unified network controls",
+      "identity controls",
+      "privacy controls"
+    ],
+    "L16": [
+      "decentralised application distribution",
+      "decentralised plugin distribution"
+    ],
+    "L17": [
+      "smart-contract development",
+      "distributed application development"
+    ],
+    "L18": [
+      "distributed simulation",
+      "distributed research collaboration",
+      "distributed creative collaboration"
+    ],
+    "L19": [
+      "wallets",
+      "payments",
+      "marketplaces",
+      "digital assets"
+    ],
+    "L20": [
+      "consensus",
+      "transparency",
+      "voting",
+      "provenance"
+    ]
+  },
+  "layers": [
+    {
+      "id": "L01",
+      "name": "Physical and virtual hardware",
+      "scope": "CPU/GPU/NPU/FPGA/QPU, memory, storage, networking, sensors and embedded hardware"
+    },
+    {
+      "id": "L02",
+      "name": "Firmware, boot, installation and recovery",
+      "scope": "UEFI/BIOS/ARM boot, bootloader, secure/measured boot, TPM, installer, images, updates and recovery"
+    },
+    {
+      "id": "L03",
+      "name": "Hardware abstraction and drivers",
+      "scope": "CPU/GPU/accelerator discovery, capability negotiation, graphics/compute APIs, drivers, sensors, power profiles"
+    },
+    {
+      "id": "L04",
+      "name": "Kernel and resource management",
+      "scope": "Processes, threads, scheduling, virtual memory, interrupts, syscalls, IPC, VFS, isolation, virtualisation, power and observability"
+    },
+    {
+      "id": "L05",
+      "name": "Binary, ternary, quantum and hybrid compute",
+      "scope": "Native classical execution plus separately qualified ternary, quantum/qudit simulation and hybrid accelerator interfaces"
+    },
+    {
+      "id": "L06",
+      "name": "Virtualisation and compatibility",
+      "scope": "VMs, containers, compatibility runtimes, emulation, sandboxed execution and virtual hardware"
+    },
+    {
+      "id": "L07",
+      "name": "Universal runtime and SDK",
+      "scope": "Native/managed/portable runtimes, SDKs, package resolution, lifecycle, permissions and cross-compilation"
+    },
+    {
+      "id": "L08",
+      "name": "System services and settings",
+      "scope": "Service management, identity, accounts, sessions, settings, notifications, tasks, search, accessibility, backup and policy engines"
+    },
+    {
+      "id": "L09",
+      "name": "Data, storage and knowledge",
+      "scope": "Filesystems, databases, vector/graph/object stores, provenance, encryption, retention, portability and sync"
+    },
+    {
+      "id": "L10",
+      "name": "Networking, blockchain and distributed computing",
+      "scope": "IPv6/QUIC/WebRTC/gRPC/NATS/MQTT/WireGuard/libp2p/Matter, distributed consensus and optional ledger adapters"
+    },
+    {
+      "id": "L11",
+      "name": "Security, privacy and sovereignty",
+      "scope": "Boot integrity, isolation, sandboxing, authentication, encryption, key vault, supply chain, PQC migration, audit and privacy controls"
+    },
+    {
+      "id": "L12",
+      "name": "Agent Bridge and hardware interoperability",
+      "scope": "Authenticated protocol adapters, service discovery, tool execution, hardware/device interoperability and cross-project communication"
+    },
+    {
+      "id": "L13",
+      "name": "Aetherius ONE orchestration",
+      "scope": "Provider-neutral agent orchestration, engineering harness, IDE, visual development and independent Hive Mind"
+    },
+    {
+      "id": "L14",
+      "name": "Genesis persistent intelligence",
+      "scope": "Owner-original model, cognition, learning, memory, embodied world, native Hive Mind, Singular Mind and Smart Mesh"
+    },
+    {
+      "id": "L15",
+      "name": "UI/UX, Touch OS and spatial interfaces",
+      "scope": "Adaptive desktop/tablet/mobile/spatial shells, compositor, window manager, design system, touch, voice and accessibility"
+    },
+    {
+      "id": "L16",
+      "name": "Application store and plugin ecosystem",
+      "scope": "Application/plugin lifecycle, discovery, signing, permissions, isolation, updates, rollback and marketplace"
+    },
+    {
+      "id": "L17",
+      "name": "Universal development environment",
+      "scope": "Editor, LSP/DAP, terminals, Git, build/test, AI engineering, visual blocks, notebooks, CAD/electronics and deployment"
+    },
+    {
+      "id": "L18",
+      "name": "Science, engineering and creative production",
+      "scope": "MAT scientific services, materials/chemistry/physics/engineering simulation, Poietek/Universal Bridge audio and creative engines"
+    },
+    {
+      "id": "L19",
+      "name": "Applications, commerce and digital economy",
+      "scope": "Productivity, communications, games, education, employment, commerce, finance, autonomous enterprise and public apps"
+    },
+    {
+      "id": "L20",
+      "name": "Governance, evidence and independent qualification",
+      "scope": "Requirements, provenance, licensing, policies, audit, benchmarks, release gates and independent acceptance"
+    }
+  ],
+  "legacy_17_layer_crosswalk": {
+    "aetherius_one_ai_intelligence": [
+      "L13",
+      "L14"
+    ],
+    "agent_bridge_interoperability": [
+      "L12"
+    ],
+    "data_and_storage": [
+      "L09"
+    ],
+    "development_environment": [
+      "L17"
+    ],
+    "firmware_boot_installation": [
+      "L02"
+    ],
+    "genesis_persistent_intelligence": [
+      "L14"
+    ],
+    "hardware_abstraction": [
+      "L03"
+    ],
+    "kernel": [
+      "L04"
+    ],
+    "networking_and_distributed_computing": [
+      "L10"
+    ],
+    "physical_and_virtual_hardware": [
+      "L01"
+    ],
+    "scientific_engineering_stack": [
+      "L18"
+    ],
+    "security_privacy_sovereignty": [
+      "L11"
+    ],
+    "store_and_application_ecosystem": [
+      "L16"
+    ],
+    "system_services": [
+      "L08"
+    ],
+    "ui_ux": [
+      "L15"
+    ],
+    "universal_runtime": [
+      "L07"
+    ],
+    "virtualisation_compatibility": [
+      "L06"
+    ]
+  },
+  "maturity_reconciliation": {
+    "authority_levels_L0_L7": "L0 disabled, L1 read-only, L2 assisted, L3 session-authorised, L4 task-authorised, L5 standing authorisation, L6 bounded autonomy, L7 owner administration; authority levels are not engineering maturity",
+    "five_star_rubric": "proposed 100-point rubric with mandatory gates; 0/5 independently established",
+    "innovation_maturity_I0_I15": [
+      "I0 inspiration identified",
+      "I1 source recovered",
+      "I2 concept documented",
+      "I3 mechanism decomposed",
+      "I4 feasibility assessed",
+      "I5 mathematical model",
+      "I6 engineering requirements",
+      "I7 simulation completed",
+      "I8 experimental proof of concept",
+      "I9 functional prototype",
+      "I10 integrated implementation",
+      "I11 laboratory qualification",
+      "I12 real-world qualification",
+      "I13 independently reproduced",
+      "I14 production deployment",
+      "I15 continuous improvement"
+    ],
+    "qualifiers": [
+      "simulated",
+      "experimental",
+      "blocked",
+      "superseded"
+    ],
+    "status_vocabulary": [
+      "proposed",
+      "specified",
+      "implemented",
+      "connected",
+      "tested",
+      "independently qualified",
+      "released"
+    ]
+  },
+  "namespaces_preserved": [
+    "INF",
+    "KRN",
+    "HW",
+    "BOOT",
+    "SYS",
+    "RUN",
+    "VIRT",
+    "NET",
+    "SEC",
+    "PRIV",
+    "DATA",
+    "DIST",
+    "UI",
+    "ACC",
+    "AI",
+    "GEN",
+    "BRG",
+    "IDE",
+    "APP",
+    "STORE",
+    "SCI",
+    "ENG",
+    "ROB",
+    "QNT",
+    "TER",
+    "SUS",
+    "GOV",
+    "QA",
+    "REL"
+  ],
+  "notices": [
+    "Architecture registry reconciliation is not independent functional qualification.",
+    "Existing permanent requirement and layer identifiers are preserved through crosswalk; proposed work-package IDs are not authoritative until registered.",
+    "No third-party copyright or licence obligation is removed by renaming or reorganisation."
+  ],
+  "release_hierarchy": {
+    "child": {
+      "authority": "distributed regional infrastructure, identity attestation, routing, selective sharing, consensus and service operation",
+      "name": "Child OS",
+      "priv": "no automatic Parent privileges"
+    },
+    "grandchild": {
+      "authority": "personal/business OS, local-first user data, one canonical Genesis identity per human, optional cloud/network participation",
+      "name": "Grandchild OS",
+      "priv": "user-controlled; no automatic Parent/Child privileges"
+    },
+    "parent": {
+      "authority": "protected owner engineering, simulation, qualification, signing and release authority",
+      "name": "Parent OS",
+      "priv": "owner-controlled; no automatic delegation to Child/Grandchild"
+    }
+  },
+  "revision": "2026-12-25-v3",
+  "schema": "aetherius.canonical-architecture/v1",
+  "shared_contracts": [
+    "identity",
+    "policy",
+    "capability_discovery",
+    "event_bus",
+    "resource_accounting",
+    "cryptography",
+    "audit",
+    "versioned_schemas",
+    "migrations",
+    "telemetry",
+    "accessibility",
+    "recovery"
+  ],
+  "shared_contracts_status": "contracts defined as responsibilities; concrete cross-project implementations vary and require qualification",
+  "stage20_shared_contracts": [
+    {
+      "id": "peer_discovery_network_transport",
+      "maps_to_existing": [
+        "event_bus",
+        "versioned_schemas"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "protocol_negotiation_interoperability",
+      "maps_to_existing": [
+        "versioned_schemas",
+        "capability_discovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_identity_credential_verification",
+      "maps_to_existing": [
+        "identity",
+        "cryptography",
+        "audit"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "key_rotation_delegation_recovery",
+      "maps_to_existing": [
+        "cryptography",
+        "identity",
+        "recovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_storage_synchronisation",
+      "maps_to_existing": [
+        "versioned_schemas",
+        "migrations",
+        "recovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "consensus_transaction_finality",
+      "maps_to_existing": [
+        "audit",
+        "resource_accounting",
+        "versioned_schemas"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_computing_workload_scheduling",
+      "maps_to_existing": [
+        "resource_accounting",
+        "policy",
+        "telemetry"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "payments_settlement",
+      "maps_to_existing": [
+        "policy",
+        "audit",
+        "cryptography"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "network_governance_moderation",
+      "maps_to_existing": [
+        "policy",
+        "audit",
+        "accessibility"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "offline_operation_partition_recovery",
+      "maps_to_existing": [
+        "recovery",
+        "event_bus",
+        "policy"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_software_updates",
+      "maps_to_existing": [
+        "cryptography",
+        "audit",
+        "recovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "cross_protocol_privacy_data_portability",
+      "maps_to_existing": [
+        "policy",
+        "accessibility",
+        "migrations"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    }
+  ],
+  "status": "proposed_reconciled_not_independently_qualified",
+  "virtual_computing": {
+    "HyperVM": "managed worker/virtual execution with checkpoints, isolation and recovery",
+    "VM-A": "virtual digital organism and embodiment environment",
+    "VM-B": "virtual computer and computational hardware environment"
+  }
+}
