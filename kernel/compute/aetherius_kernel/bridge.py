@@ -164,8 +164,8 @@ class TriComputeBridge:
                         "hardware_claim": spec.hardware_claim})
         return {"schema": "aetherius.tri-compute-bridge/v1",
                 "domains": {d: [b for b in out if b["domain"] == d] for d in DOMAINS},
-                "hardware_claims": {"physical_ternary": any(b["hardware_claim"] and b["domain"] == "ternary" for b in out),
-                                    "physical_quantum": any(b["hardware_claim"] and b["domain"] == "quantum" for b in out)},
+                "hardware_claims": {"physical_ternary": any(b["hardware_claim"] and b["domain"] == "ternary" and b["available"] for b in out),
+                                    "physical_quantum": any(b["hardware_claim"] and b["domain"] == "quantum" and b["available"] for b in out)},
                 "note": "No physical ternary/quantum hardware is claimed unless a registered backend has scope=hardware with evidence."}
 
     def _policy_check(self, spec: BackendSpec) -> str | None:
@@ -280,7 +280,9 @@ def default_backends() -> list[tuple[BackendSpec, Callable[[ComputeTask], Any], 
     def binary_valid(task, result):
         if task.operation == "dot":
             w = task.payload["weights"]; a = task.payload["activations"]
-            return int(result) == sum(int(x) * int(y) for x, y in zip(w, a))
+            # binary kernel maps bit 1 -> +1, bit 0 -> -1 (pack_bits/to_pm1 contract)
+            expected = sum((1 if int(x) else -1) * (1 if int(y) else -1) for x, y in zip(w, a))
+            return int(result) == expected
         return result is not None
 
     def ternary_valid(task, result):
