@@ -1,6 +1,6 @@
 # Predecessor repository retirement — Stage 21-R / 22 Track E checkpoint
 
-Machine-readable record: `retirement-register.v1.json` (7 repositories x 14 gates).
+Machine-readable record: `retirement-register.v1.json` (8 repositories x 14 gates; RET-008 football-card-game added in Stage 25).
 
 ## Current status (evidence-backed; independent acceptance 0/41; deletions 0/7)
 
@@ -13,6 +13,7 @@ Machine-readable record: `retirement-register.v1.json` (7 repositories x 14 gate
 | IDE-Workspace | Aetherius_One | RETIREMENT_BLOCKED | functional integration qualification; large native mirror remote upload pending |
 | Universal-Bridge | Poietek -> Aetherius-OS | RETIREMENT_BLOCKED | only ub-session import boundary integrated; licence and C++/hardware integration outstanding |
 | Poietek | Aetherius-OS | PARTIALLY_MIGRATED | creative application not absorbed; 30MB native mirror local only; metadata pending |
+| Football Card Game | Aetherius-OS | AWAITING_APPROVAL | app on master and build previously fixed; explicit deletion approval not recorded; independent review pending |
 
 ## Durable backups in this checkpoint
 

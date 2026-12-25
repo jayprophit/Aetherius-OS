@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T10:05:12Z",
+  "generated_at": "2026-12-25T11:14:15Z",
   "independent_acceptance": "0/41 AUDF findings; 0/620 requirements; no independent gate sign-off recorded",
   "live_repository_state": {
     "CryptoMonopoly": {
@@ -708,6 +708,92 @@
       },
       "source": "jayprophit/Poietek",
       "status": "PARTIALLY_MIGRATED"
+    },
+    {
+      "blockers": [
+        "explicit owner deletion approval for football-card-game not recorded",
+        "consolidation snapshot branch not merged to master",
+        "independent acceptance 0/46 AUDF; independent retirement review pending"
+      ],
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "destination": "jayprophit/Aetherius-OS",
+      "destination_branch": "master (apps/football-card-game); consolidation/master-integration-2026-12-25 (snapshot)",
+      "destination_commit": "acbcfbe94a0526de101a7da93d3b80eebc49de78 (master)",
+      "destination_path": "apps/football-card-game; migrations/consolidated/football-card-game",
+      "gate_summary": {
+        "blocked": 2,
+        "partial": 2,
+        "pass": 10
+      },
+      "gates": {
+        "canonical_branch_integration_completed": {
+          "evidence": "application code is present on Aetherius-OS master acbcfbe; consolidation snapshot dir remains branch-only and not merged",
+          "result": "partial"
+        },
+        "dependencies_redirected": {
+          "evidence": "no runtime/build reference to predecessor repository required by migrated app; internal source provenance remains historical",
+          "result": "pass"
+        },
+        "destination_builds_passing": {
+          "evidence": "previously recorded football-card-game app build fix and CI passed (FOOTBALL_BUILD_FIX.json); Aetherius-OS CI run 51756104815 typecheck/test/build success",
+          "result": "pass"
+        },
+        "durable_backup_verified": {
+          "evidence": "native mirror tar, API history backup and source archive published in Aetherius-OS migrations/retirement on stage25 branch",
+          "result": "pass"
+        },
+        "functional_integration_verified": {
+          "evidence": "application migrated under apps/football-card-game and build CI previously passed; missing original application entrypoint/known source defects transferred as development obligations, not retirement blockers",
+          "result": "partial"
+        },
+        "historical_records_preserved": {
+          "evidence": "API object backup restore ok; metadata captured; native mirror tar + source archive now in OS retirement branch",
+          "result": "pass"
+        },
+        "licensing_resolved": {
+          "evidence": "MIT licence preserved at repo root and src/LICENSE; compatible with Aetherius-OS; no relicensing",
+          "result": "pass"
+        },
+        "regression_tests_passing": {
+          "evidence": "previously recorded CI app job passed after build fix; no new independent run this turn",
+          "result": "pass"
+        },
+        "remote_publication_verified": {
+          "evidence": "apps/football-card-game verified present in Aetherius-OS master tree acbcfbe; snapshot present on consolidation branch 3038d9b",
+          "result": "pass"
+        },
+        "repository_deletion_verified": {
+          "evidence": "repository still exists (live check 2026-12-25; admin access yes)",
+          "result": "blocked"
+        },
+        "restoration_test_passing": {
+          "evidence": "history-restoration-results.json records restore ok for football-card-game; archive previously verified",
+          "result": "pass"
+        },
+        "retirement_approval_recorded": {
+          "evidence": "no explicit deletion authorisation recorded for football-card-game in supplied directives; owner action required",
+          "result": "blocked"
+        },
+        "source_inventory_complete": {
+          "evidence": "244-file tree snapshot, default branch main; API history backup restore ok; native mirror tar 593,074 bytes refs=2",
+          "result": "pass"
+        },
+        "unique_content_preserved": {
+          "evidence": "snapshot migrations/consolidated/football-card-game at OS consolidation branch; source archive preserved; apps/football-card-game present in Aetherius-OS",
+          "result": "pass"
+        }
+      },
+      "head": "07b965b97c2c9bf219f42729e55469669d77f377",
+      "id": "RET-008",
+      "inventory": {
+        "branches": 2,
+        "files_main": 244,
+        "history_blobs_verified": "recorded in history-restoration-results.json",
+        "native_mirror_bytes": 593074,
+        "native_mirror_sha256": "a6ec6ef9dae7bd9bb6c08ffbe54795be4de1a2d152a3753009c09b28ce2a2788"
+      },
+      "source": "jayprophit/football-card-game",
+      "status": "AWAITING_APPROVAL"
     }
   ],
   "schema": "repository-retirement-register/v1",
@@ -725,11 +811,11 @@
   "summary": {
     "deleted_and_verified": 0,
     "status_counts": {
-      "AWAITING_APPROVAL": 2,
+      "AWAITING_APPROVAL": 3,
       "PARTIALLY_MIGRATED": 1,
       "RETIREMENT_BLOCKED": 4
     },
-    "tracked": 7
+    "tracked": 8
   },
   "target_structure": {
     "Aetherius-OS": [
