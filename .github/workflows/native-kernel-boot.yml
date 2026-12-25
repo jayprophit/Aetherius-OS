@@ -1,0 +1,61 @@
+name: Aetherius native kernel boot qualification
+
+on:
+  push:
+    branches: ['consolidation/**', master, main]
+  pull_request:
+    branches: ['consolidation/**', master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-kernel-host-c:
+    name: C kernel host tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run C kernel host test suite
+        run: make -C native/kernel test
+
+  native-uefi-boot:
+    name: Rust UEFI boot build and QEMU serial smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-uefi
+      - name: Install QEMU and OVMF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf
+      - name: Host-test boot logic
+        run: cargo test --manifest-path native/Cargo.toml -p aether-boot-logic --locked
+      - name: Build freestanding UEFI boot image
+        run: cargo build --manifest-path native/Cargo.toml -p aether-boot --target x86_64-unknown-uefi --release --locked
+      - name: Create ESP image and boot in QEMU
+        run: |
+          set -eu
+          EFI=$(find native/target/x86_64-unknown-uefi/release -maxdepth 1 -type f \( -name 'aether-boot.efi' -o -name 'aether-boot' \) | head -n 1)
+          if [ -z "$EFI" ]; then echo 'EFI binary not found'; exit 1; fi
+          cp "$EFI" native/aether-boot.efi
+          python3 native/scripts/mkesp.py native/aether-boot.efi native/esp.img
+          OVMF=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -n 1)
+          if [ -z "$OVMF" ]; then echo 'OVMF firmware not found'; exit 1; fi
+          OVMF_CODE="$OVMF" python3 native/scripts/qemu_smoke.py native/esp.img native/serial.log --qemu qemu-system-x86_64
+          sha256sum native/aether-boot.efi native/esp.img native/serial.log > native/boot-artifacts.sha256
+          cat native/boot-artifacts.sha256
+      - name: Upload bootable image and serial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aetherius-native-boot-evidence
+          retention-days: 90
+          path: |
+            native/aether-boot.efi
+            native/esp.img
+            native/serial.log
+            native/boot-artifacts.sha256
+          if-no-files-found: warn
