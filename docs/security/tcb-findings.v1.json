@@ -5,6 +5,13 @@
       "id": "TCB-F001",
       "independent_verification": "not_started",
       "remediation": "SecurityPolicy __post_init__ strict type/range/finite validation; tests",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "SecurityPolicy did not validate budget limits or Boolean fields"
@@ -14,6 +21,13 @@
       "id": "TCB-F002",
       "independent_verification": "not_started",
       "remediation": "atomic reservation counters under RLock before execution; thread contention test",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Concurrent executions could exceed budgets (non-atomic reservation)"
@@ -23,6 +37,13 @@
       "id": "TCB-F003",
       "independent_verification": "not_started",
       "remediation": "conservative failure settlement charges task/cost on attempted execution; test",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Failed executions consumed resources without budget charge"
@@ -32,6 +53,13 @@
       "id": "TCB-F004",
       "independent_verification": "not_started",
       "remediation": "BackendSpec hardware_claim requires scope=hardware and hardware_evidence; report requires available+evidence",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Hardware claims relied on self-declared metadata without evidence"
@@ -41,6 +69,13 @@
       "id": "TCB-F005",
       "independent_verification": "not_started",
       "remediation": "register_backend requires authorizer approval under policy.require_authenticated_registration",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Backend registration had no authentication/authorization check"
@@ -50,6 +85,13 @@
       "id": "TCB-F006",
       "independent_verification": "not_started",
       "remediation": "constraints allowlist keys; backend_id/allowed/denied/scope/deterministic/network/max_cost/timeout enforced in selection",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Task constraints were recorded but not enforced in selection"
@@ -68,6 +110,13 @@
       "id": "TCB-F008",
       "independent_verification": "not_started",
       "remediation": "validate_quantum_operation checks program.n_qubits, shots, counts total/keys or normalized statevector norm",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Quantum validation checked counts attribute rather than measurement correctness"
@@ -77,6 +126,13 @@
       "id": "TCB-F009",
       "independent_verification": "not_started",
       "remediation": "validate_binary_operation and validate_ternary_operation implement exact reference math and shape contracts",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "High",
       "status": "remediated_pending_independent_acceptance",
       "title": "Linear-operation validation accepted any non-null result"
@@ -86,6 +142,13 @@
       "id": "TCB-F010",
       "independent_verification": "not_started",
       "remediation": "FrozenDict/FrozenList deep freeze in ComputeTask; mutation tests",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
       "status": "remediated_pending_independent_acceptance",
       "title": "Frozen task payload/constraints dictionaries remained mutable"
@@ -95,6 +158,13 @@
       "id": "TCB-F011",
       "independent_verification": "not_started",
       "remediation": "BridgeResult frozen dataclass with frozen result; history property returns tuple",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
       "status": "remediated_pending_independent_acceptance",
       "title": "Execution history and returned results were mutable"
@@ -113,6 +183,13 @@
       "id": "TCB-F013",
       "independent_verification": "not_started",
       "remediation": "provenance binds backend version, executor digest, validator digest-derived registration, policy digest",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
       "status": "remediated_pending_independent_acceptance",
       "title": "Provenance did not bind backend version, executable digest or policy revision"
@@ -122,6 +199,13 @@
       "id": "TCB-F014",
       "independent_verification": "not_started",
       "remediation": "task signature/idempotent replay returns stored receipt; divergent content raises DuplicateTask",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
       "status": "remediated_pending_independent_acceptance",
       "title": "Duplicate task IDs were not handled idempotently"
@@ -131,8 +215,16 @@
       "id": "TCB-F015",
       "independent_verification": "not_started",
       "remediation": "thread timeout + cancellation event before execution; timed-out attempts fail closed and are charged",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
-      "status": "remediated_pending_independent_acceptance",
+      "stage35_residual": "Deadline timeout + cooperative cancellation implemented; Python daemon thread cannot be forcibly killed; enforceable termination requires qualified isolated worker (residual limitation).",
+      "status": "partially_remediated_residual_limitation",
       "title": "No enforced execution deadline or cancellation"
     },
     {
@@ -185,6 +277,13 @@
       "id": "TCB-F021",
       "independent_verification": "not_started",
       "remediation": "optional state_path atomic durable JSON with policy digest binding; reload restores budget/history/idempotency",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
       "status": "remediated_pending_independent_acceptance",
       "title": "Execution history and budget state not durably persisted"
@@ -194,8 +293,16 @@
       "id": "TCB-F022",
       "independent_verification": "not_started",
       "remediation": "ledger_sink hook records executed/failed events (ProgrammeControlStore wiring remains integration task)",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
-      "status": "remediated_pending_independent_acceptance",
+      "stage35_residual": "Transactional ledger outbox + retry hook implemented; wiring to shared authoritative ProgrammeControlStore ledger remains integration work.",
+      "status": "partially_remediated_residual_limitation",
       "title": "No authenticated connection to ProgrammeControlStore/execution ledger"
     },
     {
@@ -212,8 +319,16 @@
       "id": "TCB-F024",
       "independent_verification": "not_started",
       "remediation": "max_payload_bytes/max_result_bytes/max_history limits enforced with ResourceLimit",
+      "reopen_history": [
+        {
+          "date": "2026-12-25",
+          "reason": "Kai source review residual defect",
+          "stage": 35
+        }
+      ],
       "severity": "Medium",
-      "status": "remediated_pending_independent_acceptance",
+      "stage35_residual": "Concurrent history capacity reservation added; payload/result size caps enforced; pre-allocation memory ceiling requires isolated worker resource limits.",
+      "status": "partially_remediated_residual_limitation",
       "title": "No bounded payload, result, or history sizes"
     },
     {
@@ -226,11 +341,13 @@
       "title": "Hardware backends received automatic preference without suitability evidence"
     }
   ],
-  "generated_at": "2026-12-25T14:10:59Z",
+  "generated_at": "2026-12-25T14:21:53Z",
   "schema": "aetherius.tcb-findings/v1",
   "source_revision": "fdfbe4dbcb8796f0576ad63088b2fc5dda3fa78d",
+  "stage35_note": "Residual findings reopened and remediated; F015/F022/F024 retain documented residual limitations. Independent acceptance remains 0.",
   "status_counts": {
-    "remediated_pending_independent_acceptance": 25
+    "partially_remediated_residual_limitation": 3,
+    "remediated_pending_independent_acceptance": 22
   },
   "total": 25
 }

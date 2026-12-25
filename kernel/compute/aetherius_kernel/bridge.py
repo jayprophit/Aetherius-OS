@@ -25,6 +25,11 @@ import tempfile
 import threading
 import time
 from dataclasses import dataclass, field
+from contextlib import contextmanager
+try:
+    import fcntl  # type: ignore
+except Exception:  # pragma: no cover
+    fcntl = None  # type: ignore
 from typing import Any, Callable
 
 DOMAINS = ("binary", "ternary", "quantum")
@@ -97,6 +102,8 @@ def _freeze(value: Any) -> Any:
         return FrozenDict({k: _freeze(v) for k, v in value.items()})
     if isinstance(value, (list, tuple)):
         return FrozenList(_freeze(v) for v in value)
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        return FrozenDict({f.name: _freeze(getattr(value, f.name)) for f in dataclasses.fields(value)})
     return value
 
 
@@ -220,6 +227,26 @@ class ComputeTask:
         unknown = set(self.constraints) - CONSTRAINT_KEYS
         if unknown:
             raise ValidationError("unknown task constraint keys: %s" % sorted(unknown))
+        for bkey in ("require_deterministic", "allow_network"):
+            if bkey in self.constraints and not isinstance(self.constraints[bkey], bool):
+                raise ValidationError("constraint %s must be boolean" % bkey)
+        for lkey in ("allowed_backends", "denied_backends"):
+            if lkey in self.constraints:
+                val = self.constraints[lkey]
+                if not isinstance(val, (list, tuple)) or any(not isinstance(x, str) or not x for x in val):
+                    raise ValidationError("constraint %s must be list of non-empty strings" % lkey)
+        if "backend_id" in self.constraints and (not isinstance(self.constraints["backend_id"], str) or not self.constraints["backend_id"]):
+            raise ValidationError("constraint backend_id must be non-empty string")
+        if "required_scope" in self.constraints and self.constraints["required_scope"] not in SCOPES:
+            raise ValidationError("constraint required_scope invalid")
+        if "max_cost_units" in self.constraints:
+            v = self.constraints["max_cost_units"]
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) < 0:
+                raise ValidationError("constraint max_cost_units must be finite non-negative")
+        if "timeout_s" in self.constraints:
+            v = self.constraints["timeout_s"]
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) <= 0:
+                raise ValidationError("constraint timeout_s must be positive finite")
         try:
             _json_value(self.payload)       # validate canonical serialisability/size contract
             _json_value(self.constraints)
@@ -250,7 +277,7 @@ class BridgeResult:
     task_signature: str = ""
 
 
-@dataclass
+@dataclass(frozen=True)
 class SecurityPolicy:
     allowed_backends: tuple[str, ...] | None = None
     denied_backends: tuple[str, ...] = ()
@@ -297,68 +324,160 @@ class SecurityPolicy:
 
 class TriComputeBridge:
     def __init__(self, policy: SecurityPolicy | None = None, *, state_path: str | None = None,
-                 ledger_sink: Callable[[dict[str, Any]], None] | None = None):
+                 ledger_sink: Callable[[dict[str, Any]], None] | None = None,
+                 registration_authority: Callable[[BackendSpec], bool] | None = None,
+                 hardware_verifier: Callable[[BackendSpec], bool] | None = None):
         self.policy = policy if policy is not None else SecurityPolicy()
         if not isinstance(self.policy, SecurityPolicy):
             raise ValidationError("SecurityPolicy required")
         if ledger_sink is not None and not callable(ledger_sink):
             raise ValidationError("ledger_sink must be callable")
+        if registration_authority is not None and not callable(registration_authority):
+            raise ValidationError("registration_authority must be callable")
+        if hardware_verifier is not None and not callable(hardware_verifier):
+            raise ValidationError("hardware_verifier must be callable")
         self.state_path = state_path
         self.ledger_sink = ledger_sink
+        self.registration_authority = registration_authority
+        self.hardware_verifier = hardware_verifier
         self._lock = threading.RLock()
         self._backends: dict[str, dict[str, Any]] = {}
         self._history: list[BridgeResult] = []
-        self._results: dict[str, BridgeResult] = {}
         self._seen: dict[str, tuple[str, BridgeResult | None]] = {}
+        self._inflight: dict[str, dict[str, Any]] = {}
+        self._outbox: list[dict[str, Any]] = []
         self.tasks_submitted = 0
         self.cost_spent = 0.0
         self._reserved_tasks = 0
         self._reserved_cost = 0.0
         if state_path and os.path.exists(state_path):
-            self._load_state()
+            with self._state_tx():
+                self._load_locked()
+
+    @contextmanager
+    def _state_tx(self):
+        with self._lock:
+            fd = None
+            try:
+                if self.state_path and fcntl is not None:
+                    os.makedirs(os.path.dirname(os.path.abspath(self.state_path)), exist_ok=True)
+                    fd = os.open(self.state_path + ".lock", os.O_CREAT | os.O_RDWR, 0o600)
+                    fcntl.flock(fd, fcntl.LOCK_EX)
+                yield
+            finally:
+                if fd is not None:
+                    try:
+                        fcntl.flock(fd, fcntl.LOCK_UN)
+                    finally:
+                        os.close(fd)
 
     # ----- persistence (TCB-F021) -----
 
-    def _load_state(self) -> None:
+    def _state_payload(self) -> dict[str, Any]:
+        return {"schema": STATE_SCHEMA, "policy_digest": self.policy.digest(),
+                "tasks_submitted": self.tasks_submitted, "cost_spent": self.cost_spent,
+                "seen": [{"task_id": k, "signature": v[0]} for k, v in sorted(self._seen.items()) if v[1] is not None],
+                "inflight": self._inflight,
+                "outbox": self._outbox,
+                "history": [dataclasses.asdict(r) for r in self._history]}
+
+    def _load_locked(self, *, recover: bool = True) -> None:
+        if not self.state_path or not os.path.exists(self.state_path):
+            return
         with open(self.state_path, encoding="utf-8") as fh:
             data = json.load(fh)
         if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
             raise BridgeError("malformed bridge state schema")
         if data.get("policy_digest") != self.policy.digest():
             raise SecurityViolation("durable state policy digest mismatch")
-        self.tasks_submitted = int(data.get("tasks_submitted", 0))
-        self.cost_spent = float(data.get("cost_spent", 0.0))
+        self.tasks_submitted = max(self.tasks_submitted, int(data.get("tasks_submitted", 0)))
+        self.cost_spent = max(self.cost_spent, float(data.get("cost_spent", 0.0)))
         if self.tasks_submitted > self.policy.max_tasks or self.cost_spent > self.policy.max_cost_units + 1e-9:
             raise BudgetExceeded("durable state exceeds current policy budget")
-        self._seen = {}
+        disk_seen = {}
         for item in data.get("seen", []):
             if isinstance(item, dict) and isinstance(item.get("task_id"), str):
-                self._seen[item["task_id"]] = (item.get("signature", ""), None)
-        self._history = []
+                disk_seen[item["task_id"]] = item.get("signature", "")
+        for k, sig in disk_seen.items():
+            existing = self._seen.get(k)
+            if existing is None or (existing[1] is None and existing[0] == sig):
+                self._seen[k] = (sig, existing[1] if existing else None)
+        disk_inflight = data.get("inflight", {})
+        if isinstance(disk_inflight, dict):
+            for k, v in disk_inflight.items():
+                if k not in self._inflight:
+                    self._inflight[k] = v
+        disk_outbox = data.get("outbox", [])
+        if isinstance(disk_outbox, list):
+            known = {json.dumps(x, sort_keys=True) for x in self._outbox}
+            for ev in disk_outbox:
+                key = json.dumps(ev, sort_keys=True)
+                if key not in known:
+                    self._outbox.append(ev); known.add(key)
+        existing_history = {r.task_id + ":" + r.provenance_digest for r in self._history}
+        loaded_history = []
         for item in data.get("history", []):
             if isinstance(item, dict):
                 fields = dict(item)
                 fields["metadata"] = tuple(tuple(x) for x in fields.get("metadata", []))
-                self._history.append(BridgeResult(**fields))
-        # successful receipts are replay-protected idempotently after restart
+                fields["result"] = _freeze(copy.deepcopy(fields.get("result")))
+                loaded_history.append(BridgeResult(**fields))
+        for receipt in loaded_history:
+            if receipt.task_id + ":" + receipt.provenance_digest not in existing_history:
+                self._history.append(receipt)
+                existing_history.add(receipt.task_id + ":" + receipt.provenance_digest)
         for receipt in self._history:
-            if receipt.task_signature:
+            if receipt.task_signature and receipt.task_id not in self._seen:
                 self._seen[receipt.task_id] = (receipt.task_signature, receipt)
+        if recover and self._inflight:
+            crashed = []
+            for tid, record in sorted(self._inflight.items()):
+                cost = float(record.get("cost_units", 0.0))
+                self.tasks_submitted += 1
+                self.cost_spent += cost
+                crashed.append({"event": "failed_recovered", "task_id": tid,
+                                "backend_id": record.get("backend_id"), "cost_units": cost,
+                                "scope": record.get("scope"), "reason": "crash_recovery_inflight"})
+            self._inflight = {}
+            for ev in crashed:
+                self._outbox.append(ev)
+            self._save_locked()
 
-    def _save_state(self) -> None:
+    def _save_locked(self) -> None:
         if not self.state_path:
             return
-        payload = {"schema": STATE_SCHEMA, "policy_digest": self.policy.digest(),
-                   "tasks_submitted": self.tasks_submitted, "cost_spent": self.cost_spent,
-                   "seen": [{"task_id": k, "signature": v[0]} for k, v in sorted(self._seen.items())],
-                   "history": [dataclasses.asdict(r) for r in self._history]}
-        _atomic_write(self.state_path, payload)
+        _atomic_write(self.state_path, self._state_payload())
+
+    def _save_state(self) -> None:
+        with self._state_tx():
+            self._save_locked()
+
+    def _flush_ledger(self) -> None:
+        if not callable(self.ledger_sink) or not self._outbox:
+            return
+        with self._lock:
+            pending = list(self._outbox)
+        delivered = []
+        for ev in pending:
+            try:
+                self.ledger_sink(copy.deepcopy(ev))
+                delivered.append(ev)
+            except Exception:
+                break
+        if delivered:
+            with self._state_tx():
+                self._load_locked(recover=False)
+                for ev in delivered:
+                    try:
+                        self._outbox.remove(ev)
+                    except ValueError:
+                        pass
+                self._save_locked()
 
     # ----- registration / discovery -----
 
     def register_backend(self, spec: BackendSpec, executor: Callable[[ComputeTask], Any],
                          validator: Callable[[ComputeTask, Any], bool], *,
-                         authorizer: Callable[[BackendSpec], bool] | None = None,
                          health_probe: Callable[[], bool] | None = None) -> None:
         if not isinstance(spec, BackendSpec):
             raise ValidationError("BackendSpec required")
@@ -368,11 +487,21 @@ class TriComputeBridge:
             raise ValidationError("mandatory validator callable required")
         if health_probe is not None and not callable(health_probe):
             raise ValidationError("health_probe must be callable")
-        if self.policy.require_authenticated_registration:
-            if not callable(authorizer):
-                raise SecurityViolation("authenticated backend registration authorizer required")
+        hardware_verified = False
+        if spec.hardware_claim:
+            if not callable(self.hardware_verifier):
+                raise SecurityViolation("hardware claim requires runtime hardware_verifier")
             try:
-                allowed = authorizer(spec) is True
+                hardware_verified = self.hardware_verifier(spec) is True
+            except Exception:
+                hardware_verified = False
+            if not hardware_verified:
+                raise SecurityViolation("hardware qualification not verified for " + spec.backend_id)
+        if self.policy.require_authenticated_registration:
+            if not callable(self.registration_authority):
+                raise SecurityViolation("runtime registration authority not configured")
+            try:
+                allowed = self.registration_authority(spec) is True
             except Exception:
                 allowed = False
             if not allowed:
@@ -380,10 +509,16 @@ class TriComputeBridge:
         with self._lock:
             if spec.backend_id in self._backends:
                 raise ValidationError("duplicate backend: " + spec.backend_id)
+            executor_digest = _callable_digest(executor)
+            validator_digest = _callable_digest(validator)
+            chain = _digest({"executor": executor_digest, "validator": validator_digest,
+                             "version": spec.version, "domain": spec.domain,
+                             "operations": sorted(spec.operations), "scope": spec.scope})
             self._backends[spec.backend_id] = {"spec": spec, "executor": executor, "validator": validator,
                                                "health_probe": health_probe,
-                                               "executor_digest": _callable_digest(executor),
-                                               "validator_digest": _callable_digest(validator)}
+                                               "executor_digest": chain,
+                                               "validator_digest": validator_digest,
+                                               "hardware_verified": hardware_verified}
 
     def _probe(self, entry: dict[str, Any]) -> bool:
         spec = entry["spec"]
@@ -423,14 +558,15 @@ class TriComputeBridge:
                             "requires_network": spec.requires_network, "cost_units": spec.cost_units,
                             "hardware_claim": spec.hardware_claim,
                             "hardware_evidence": spec.hardware_evidence,
+                            "hardware_verified": entry.get("hardware_verified", False),
                             "version": spec.version, "executor_digest": entry["executor_digest"]})
         out.sort(key=lambda b: (DOMAINS.index(b["domain"]), b["backend_id"]))
         return {"schema": "aetherius.tri-compute-bridge/v2",
                 "policy_digest": self.policy.digest(),
                 "domains": {d: [b for b in out if b["domain"] == d] for d in DOMAINS},
                 "hardware_claims": {
-                    "physical_ternary": any(b["hardware_claim"] and b["domain"] == "ternary" and b["available"] and b["hardware_evidence"] for b in out),
-                    "physical_quantum": any(b["hardware_claim"] and b["domain"] == "quantum" and b["available"] and b["hardware_evidence"] for b in out)},
+                    "physical_ternary": any(b["hardware_claim"] and b["domain"] == "ternary" and b["available"] and b["hardware_verified"] for b in out),
+                    "physical_quantum": any(b["hardware_claim"] and b["domain"] == "quantum" and b["available"] and b["hardware_verified"] for b in out)},
                 "note": "Physical hardware is claimed only for available scope=hardware backends with verified evidence references."}
 
     # ----- selection -----
@@ -453,7 +589,11 @@ class TriComputeBridge:
             return "simulated backends disabled by policy"
         if spec.scope == "emulated" and not p.allow_emulated:
             return "emulated backends disabled by policy"
-        allow_network = p.allow_network or bool(task_constraints.get("allow_network", False))
+        # Task constraints may only narrow global network permission (TCB-F006)
+        task_allow_network = task_constraints.get("allow_network", True)
+        if not isinstance(task_allow_network, bool):
+            return "invalid allow_network constraint"
+        allow_network = bool(p.allow_network) and task_allow_network
         if spec.requires_network and not allow_network:
             return "network backends disabled by policy"
         if (p.require_deterministic or task_constraints.get("require_deterministic")) and not spec.deterministic:
@@ -546,32 +686,76 @@ class TriComputeBridge:
         if payload_size > self.policy.max_payload_bytes:
             raise ResourceLimit("task payload exceeds max_payload_bytes")
         signature = self._task_signature(task)
-        with self._lock:
-            if len(self._history) >= self.policy.max_history:
-                raise ResourceLimit("execution history capacity exceeded")
-            previous = self._seen.get(task.task_id)
-            if previous is not None:
-                prev_sig, prev_result = previous
-                if prev_sig != signature:
-                    raise DuplicateTask("duplicate task_id with different content: " + task.task_id)
-                if prev_result is not None:
-                    return prev_result
-                raise DuplicateTask("task_id already attempted: " + task.task_id)
-            if self.tasks_submitted + self._reserved_tasks >= self.policy.max_tasks:
-                raise BudgetExceeded("task budget exceeded")
-            spec, advisory_used, advisory_rejected = self.select_backend(task, advisory_recommendation=advisory_recommendation)
-            if self.cost_spent + self._reserved_cost + spec.cost_units > self.policy.max_cost_units + 1e-12:
-                raise BudgetExceeded("cost budget exceeded for backend " + spec.backend_id)
-            entry = self._backends[spec.backend_id]
-            timeout_s = min(float(self.policy.task_timeout_s), float(task.constraints.get("timeout_s", self.policy.task_timeout_s)))
-            if timeout_s <= 0 or not math.isfinite(timeout_s):
-                raise ValidationError("timeout_s must be positive and finite")
-            # atomic reservation (TCB-F002)
-            self._reserved_tasks += 1
-            self._reserved_cost += spec.cost_units
-            self._seen[task.task_id] = (signature, None)
+        with self._state_tx():
+            self._load_locked(recover=False)
+            with self._lock:
+                if task.task_id in self._inflight:
+                    raise DuplicateTask("task_id already in flight: " + task.task_id)
+                if len(self._history) + len(self._inflight) >= self.policy.max_history:
+                    raise ResourceLimit("execution history capacity exceeded")
+                previous = self._seen.get(task.task_id)
+                if previous is not None:
+                    prev_sig, prev_result = previous
+                    if prev_sig != signature:
+                        raise DuplicateTask("duplicate task_id with different content: " + task.task_id)
+                    if prev_result is not None:
+                        return prev_result
+                    raise DuplicateTask("task_id already attempted: " + task.task_id)
+                if self.tasks_submitted + len(self._inflight) >= self.policy.max_tasks:
+                    raise BudgetExceeded("task budget exceeded")
+                spec, advisory_used, advisory_rejected = self.select_backend(task, advisory_recommendation=advisory_recommendation)
+                if self.cost_spent + sum(float(v.get("cost_units", 0.0)) for v in self._inflight.values()) + spec.cost_units > self.policy.max_cost_units + 1e-12:
+                    raise BudgetExceeded("cost budget exceeded for backend " + spec.backend_id)
+                entry = self._backends[spec.backend_id]
+                timeout_s = min(float(self.policy.task_timeout_s), float(task.constraints.get("timeout_s", self.policy.task_timeout_s)))
+                if timeout_s <= 0 or not math.isfinite(timeout_s):
+                    raise ValidationError("timeout_s must be positive and finite")
+                reservation = {"task_id": task.task_id, "signature": signature, "backend_id": spec.backend_id,
+                               "cost_units": float(spec.cost_units), "scope": spec.scope,
+                               "reserved_at": time.time()}
+                self._inflight[task.task_id] = reservation
+                self._reserved_tasks += 1
+                self._reserved_cost += float(spec.cost_units)
+                try:
+                    self._save_locked()
+                except Exception:
+                    self._inflight.pop(task.task_id, None)
+                    self._reserved_tasks = max(0, self._reserved_tasks - 1)
+                    self._reserved_cost = max(0.0, self._reserved_cost - float(spec.cost_units))
+                    raise BridgeError("failed to persist execution reservation")
         started = time.monotonic()
-        attempt_charged = True
+        settled = False
+
+        def settle(success: bool, receipt: BridgeResult | None = None, reason: str | None = None):
+            nonlocal settled
+            if settled:
+                return
+            with self._state_tx():
+                self._load_locked(recover=False)
+                with self._lock:
+                    if task.task_id not in self._inflight:
+                        settled = True
+                        return
+                    self._inflight.pop(task.task_id, None)
+                    self._reserved_tasks = max(0, self._reserved_tasks - 1)
+                    self._reserved_cost = max(0.0, self._reserved_cost - float(spec.cost_units))
+                    self.tasks_submitted += 1
+                    self.cost_spent += float(spec.cost_units)
+                    if success and receipt is not None:
+                        self._history.append(receipt)
+                        self._seen[task.task_id] = (signature, receipt)
+                        self._outbox.append({"event": "executed", "task_id": task.task_id,
+                                             "backend_id": spec.backend_id, "cost_units": float(spec.cost_units),
+                                             "provenance_digest": receipt.provenance_digest,
+                                             "scope": spec.scope, "validated": True})
+                    else:
+                        self._seen.pop(task.task_id, None)
+                        self._outbox.append({"event": "failed", "task_id": task.task_id,
+                                             "backend_id": spec.backend_id, "cost_units": float(spec.cost_units),
+                                             "scope": spec.scope, "reason": reason or "execution_failed"})
+                    self._save_locked()
+                    settled = True
+
         try:
             if cancel_event is not None and cancel_event.is_set():
                 raise ExecutionFailed("execution cancelled before start")
@@ -595,6 +779,7 @@ class TriComputeBridge:
                                   "task_signature": signature,
                                   "backend_id": spec.backend_id, "backend_version": spec.version,
                                   "backend_executable_digest": entry["executor_digest"],
+                                  "backend_validator_digest": entry["validator_digest"],
                                   "policy_digest": policy_digest, "scope": spec.scope,
                                   "result": result_json, "validated": True, "advisory_used": advisory_used})
             receipt = BridgeResult(task_id=task.task_id, backend_id=spec.backend_id, backend_version=spec.version,
@@ -604,35 +789,16 @@ class TriComputeBridge:
                                    advisory_rejected_reason=advisory_rejected, provenance_digest=provenance,
                                    cost_units=float(spec.cost_units), elapsed_s=elapsed, metadata=metadata,
                                    task_signature=signature)
-            with self._lock:
-                self._reserved_tasks -= 1
-                self._reserved_cost -= spec.cost_units
-                self.tasks_submitted += 1
-                self.cost_spent += float(spec.cost_units)  # charged on attempt (success)
-                self._history.append(receipt)
-                self._seen[task.task_id] = (signature, receipt)
-                self._save_state()
-                ledger_event = {"event": "executed", "task_id": task.task_id, "backend_id": spec.backend_id,
-                                "cost_units": float(spec.cost_units), "provenance_digest": provenance,
-                                "scope": spec.scope, "validated": True}
-            if callable(self.ledger_sink):
-                self.ledger_sink(ledger_event)
-            return receipt
-        except Exception:
-            elapsed = time.monotonic() - started
-            with self._lock:
-                # conservative failure settlement: attempted executions consume budget (TCB-F003)
-                if attempt_charged:
-                    self._reserved_tasks -= 1
-                    self._reserved_cost -= spec.cost_units
-                    self.tasks_submitted += 1
-                    self.cost_spent += float(spec.cost_units)
-                self._save_state()
-                self._seen.pop(task.task_id, None) if self._seen.get(task.task_id, (None, None))[1] is None else None
-            if callable(self.ledger_sink):
-                self.ledger_sink({"event": "failed", "task_id": task.task_id, "backend_id": spec.backend_id,
-                                  "cost_units": float(spec.cost_units), "scope": spec.scope})
+            settle(True, receipt)
+        except Exception as exc:
+            try:
+                settle(False, reason=type(exc).__name__)
+            except Exception:
+                pass
             raise
+        finally:
+            self._flush_ledger()
+        return receipt
 
     @property
     def history(self) -> tuple[BridgeResult, ...]:
@@ -677,7 +843,9 @@ def validate_binary_operation(task: ComputeTask, result: Any) -> bool:
         if any(not _is_int(x) or x not in (0, 1) for row in weights for x in row):
             return False
         expected = [sum((1 if int(w) else -1) * (1 if int(a) else -1) for w, a in zip(row, activations)) for row in weights]
-        return isinstance(result, (list, tuple)) and [int(x) for x in result] == expected
+        if not isinstance(result, (list, tuple)) or len(result) != len(expected):
+            return False
+        return all(_is_int(x) and x == e for x, e in zip(result, expected))
     return False
 
 
@@ -699,19 +867,130 @@ def validate_ternary_operation(task: ComputeTask, result: Any) -> bool:
         if any(not _is_int(x) or x not in (-1, 0, 1) for row in weights for x in row):
             return False
         expected = [sum(int(w) * int(a) for w, a in zip(row, activations)) for row in weights]
-        return isinstance(result, (list, tuple)) and [int(x) for x in result] == expected
+        if not isinstance(result, (list, tuple)) or len(result) != len(expected):
+            return False
+        return all(_is_int(x) and x == e for x, e in zip(result, expected))
     return False
 
 
+def _get_field(obj, name, default=None):
+    if isinstance(obj, dict):
+        return obj.get(name, default)
+    return getattr(obj, name, default)
+
+
+def _reference_program_fields(program):
+    n_qubits = _get_field(program, "n_qubits")
+    gates_raw = _get_field(program, "gates", [])
+    gates = []
+    for g in gates_raw:
+        gates.append((_get_field(g, "name"), tuple(_get_field(g, "targets", ())), tuple(_get_field(g, "params", ()) or ())))
+    return n_qubits, gates
+
+
+_SINGLE = {
+    "h": ((1, 1), (1, -1)),
+    "x": ((0, 1), (1, 0)),
+    "y": ((0, -1j), (1j, 0)),
+    "z": ((1, 0), (0, -1)),
+    "s": ((1, 0), (0, 1j)),
+    "t": ((1, 0), (0, 2 ** -0.5 + 1j * 2 ** -0.5)),
+}
+
+
+def _single_matrix(name, params):
+    import cmath
+    if name in _SINGLE:
+        return _SINGLE[name]
+    if name == "rx":
+        th = params[0] / 2.0
+        return ((cmath.cos(th), -1j * cmath.sin(th)), (-1j * cmath.sin(th), cmath.cos(th)))
+    if name == "ry":
+        th = params[0] / 2.0
+        return ((cmath.cos(th), -cmath.sin(th)), (cmath.sin(th), cmath.cos(th)))
+    if name == "rz":
+        th = params[0] / 2.0
+        return ((cmath.exp(-1j * th), 0), (0, cmath.exp(1j * th)))
+    raise ValueError("unknown single-qubit gate " + str(name))
+
+
+def _reference_statevector(program):
+    """Independent pure-Python statevector simulator for small circuits."""
+    import cmath
+    n_qubits, gates = _reference_program_fields(program)
+    if not _is_int(n_qubits) or not (1 <= n_qubits <= 10):
+        raise ValueError("reference simulator supports 1..10 qubits")
+    size = 1 << n_qubits
+    state = [1.0 + 0j] + [0j] * (size - 1)
+    H = 2 ** -0.5
+    for name, targets, params in gates:
+        if name in ("h", "x", "y", "z", "s", "t", "rx", "ry", "rz"):
+            if len(targets) != 1:
+                raise ValueError("bad arity")
+            q = targets[0]
+            m = _single_matrix(name, params)
+            bit = 1 << q
+            new = [0j] * size
+            for i in range(size):
+                j = i ^ bit
+                a = state[i] if (i & bit) == 0 else state[j]
+                b = state[j] if (i & bit) == 0 else state[i]
+                # write using pairs instead below
+            for i in range(size):
+                if i & bit:
+                    continue
+                a0, a1 = state[i], state[i | bit]
+                new[i] = m[0][0] * a0 + m[0][1] * a1
+                new[i | bit] = m[1][0] * a0 + m[1][1] * a1
+            state = new
+        elif name == "cnot":
+            c, t = targets
+            new = list(state)
+            for i in range(size):
+                if (i & (1 << c)) and not (i & (1 << t)):
+                    j = i | (1 << t)
+                    new[i], new[j] = state[j], state[i]
+            state = new
+        elif name == "cz":
+            c, t = targets
+            for i in range(size):
+                if (i & (1 << c)) and (i & (1 << t)):
+                    state[i] = -state[i]
+        elif name == "swap":
+            a, b = targets
+            new = list(state)
+            for i in range(size):
+                ba, bb = (i >> a) & 1, (i >> b) & 1
+                if ba != bb:
+                    j = i ^ (1 << a) ^ (1 << b)
+                    new[i] = state[j]
+            state = new
+        elif name == "toffoli":
+            c1, c2, t = targets
+            new = list(state)
+            for i in range(size):
+                if (i & (1 << c1)) and (i & (1 << c2)) and not (i & (1 << t)):
+                    j = i | (1 << t)
+                    new[i], new[j] = state[j], state[i]
+            state = new
+        else:
+            raise ValueError("unknown gate " + str(name))
+    return state
+
+
 def validate_quantum_operation(task: ComputeTask, result: Any) -> bool:
-    if not isinstance(task.payload, dict) or "program" not in task.payload:
+    program = task.payload.get("program") if isinstance(task.payload, dict) else None
+    if program is None:
         return False
-    program = task.payload.get("program")
-    n_qubits = getattr(program, "n_qubits", None)
-    if not _is_int(n_qubits) or n_qubits < 1:
+    try:
+        n_qubits, _gates = _reference_program_fields(program)
+        reference = _reference_statevector(program)
+    except Exception:
         return False
     shots = task.payload.get("shots", 0)
     if not _is_int(shots) or shots < 0:
+        return False
+    if getattr(result, "n_qubits", None) != n_qubits or getattr(result, "shots", None) != shots:
         return False
     counts = getattr(result, "counts", None)
     if shots > 0:
@@ -724,20 +1003,41 @@ def validate_quantum_operation(task: ComputeTask, result: Any) -> bool:
             if not _is_int(value) or value < 0:
                 return False
             total += value
+            idx = int(key[::-1], 2)  # kernel little-endian q0 -> least significant bit
+            if abs(reference[idx]) ** 2 <= 1e-12 and abs(reference[int(key, 2)]) ** 2 <= 1e-12:
+                return False  # observed outcome has zero reference probability
         return total == shots
     state = getattr(result, "statevector", None)
-    if state is None or len(state) != 2 ** n_qubits:
+    if state is None or len(state) != len(reference):
         return False
-    norm = sum(abs(x) ** 2 for x in state)
-    return abs(norm - 1.0) < 1e-6
+    # compare up to global phase
+    pivot = next((i for i, a in enumerate(reference) if abs(a) > 1e-9), None)
+    if pivot is None:
+        return False
+    phase = state[pivot] / reference[pivot]
+    if abs(abs(phase) - 1.0) > 1e-6:
+        return False
+    for a, b in zip(state, reference):
+        if abs(a - phase * b) > 1e-5:
+            return False
+    return True
 
 
-def default_backends() -> list[tuple[BackendSpec, Callable[[ComputeTask], Any], Callable[[ComputeTask, Any], bool]]]:
+def default_backends():
     """Existing kernels wrapped with strict validators and explicit scope labels."""
     from .dispatch import ComputeKernel
-    from .quantum import QuantumProgram
+    from .quantum import Gate, QuantumProgram
 
     kernel = ComputeKernel()
+
+    def reconstruct_program(prog):
+        if isinstance(prog, QuantumProgram):
+            return prog
+        n_qubits, gates = _reference_program_fields(prog)
+        qp = QuantumProgram(int(n_qubits))
+        for name, targets, params in gates:
+            qp.gates.append(Gate(name, targets, params))
+        return qp
 
     def binary_exec(task: ComputeTask):
         return kernel.execute("BINARY", task.operation, **task.payload)
@@ -749,15 +1049,14 @@ def default_backends() -> list[tuple[BackendSpec, Callable[[ComputeTask], Any], 
         if "program" not in task.payload:
             raise ValueError("quantum task requires explicit program (TCB-F019)")
         payload = dict(task.payload)
-        if not isinstance(payload["program"], QuantumProgram):
-            raise ValueError("program must be a QuantumProgram instance")
+        payload["program"] = reconstruct_program(payload["program"])
         return kernel.execute("QUANTUM", task.operation, **payload)
 
     return [
-        (BackendSpec("binary.generic-host", "binary", ("dot", "linear"), "native_host", version="2.0",
+        (BackendSpec("binary.generic-host", "binary", ("dot", "linear"), "native_host", version="3.0",
                      notes="Existing binary kernel host operations"), binary_exec, validate_binary_operation),
-        (BackendSpec("ternary.simulated-bitpack", "ternary", ("dot", "linear"), "simulated", version="2.0",
+        (BackendSpec("ternary.simulated-bitpack", "ternary", ("dot", "linear"), "simulated", version="3.0",
                      notes="Balanced ternary over bit masks; not physical ternary CPU"), ternary_exec, validate_ternary_operation),
-        (BackendSpec("quantum.local-statevector", "quantum", ("run",), "simulated", version="2.0",
+        (BackendSpec("quantum.local-statevector", "quantum", ("run",), "simulated", version="3.0",
                      notes="Local statevector simulator; not physical QPU"), quantum_exec, validate_quantum_operation),
     ]
