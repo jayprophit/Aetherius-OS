@@ -1,0 +1,236 @@
+{
+  "findings": [
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F001",
+      "independent_verification": "not_started",
+      "remediation": "SecurityPolicy __post_init__ strict type/range/finite validation; tests",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "SecurityPolicy did not validate budget limits or Boolean fields"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F002",
+      "independent_verification": "not_started",
+      "remediation": "atomic reservation counters under RLock before execution; thread contention test",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Concurrent executions could exceed budgets (non-atomic reservation)"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F003",
+      "independent_verification": "not_started",
+      "remediation": "conservative failure settlement charges task/cost on attempted execution; test",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Failed executions consumed resources without budget charge"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F004",
+      "independent_verification": "not_started",
+      "remediation": "BackendSpec hardware_claim requires scope=hardware and hardware_evidence; report requires available+evidence",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Hardware claims relied on self-declared metadata without evidence"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F005",
+      "independent_verification": "not_started",
+      "remediation": "register_backend requires authorizer approval under policy.require_authenticated_registration",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Backend registration had no authentication/authorization check"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F006",
+      "independent_verification": "not_started",
+      "remediation": "constraints allowlist keys; backend_id/allowed/denied/scope/deterministic/network/max_cost/timeout enforced in selection",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Task constraints were recorded but not enforced in selection"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F007",
+      "independent_verification": "not_started",
+      "remediation": "register_backend requires callable validator; default_backends supply strict validators",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Missing validators defaulted to accepting non-null results"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F008",
+      "independent_verification": "not_started",
+      "remediation": "validate_quantum_operation checks program.n_qubits, shots, counts total/keys or normalized statevector norm",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Quantum validation checked counts attribute rather than measurement correctness"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F009",
+      "independent_verification": "not_started",
+      "remediation": "validate_binary_operation and validate_ternary_operation implement exact reference math and shape contracts",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Linear-operation validation accepted any non-null result"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F010",
+      "independent_verification": "not_started",
+      "remediation": "FrozenDict/FrozenList deep freeze in ComputeTask; mutation tests",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Frozen task payload/constraints dictionaries remained mutable"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F011",
+      "independent_verification": "not_started",
+      "remediation": "BridgeResult frozen dataclass with frozen result; history property returns tuple",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Execution history and returned results were mutable"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F012",
+      "independent_verification": "not_started",
+      "remediation": "_json_value strict conversion without default=str; non-serialisable values rejected",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Provenance serialisation used default=str weakening canonical reproducibility"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F013",
+      "independent_verification": "not_started",
+      "remediation": "provenance binds backend version, executor digest, validator digest-derived registration, policy digest",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Provenance did not bind backend version, executable digest or policy revision"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F014",
+      "independent_verification": "not_started",
+      "remediation": "task signature/idempotent replay returns stored receipt; divergent content raises DuplicateTask",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Duplicate task IDs were not handled idempotently"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F015",
+      "independent_verification": "not_started",
+      "remediation": "thread timeout + cancellation event before execution; timed-out attempts fail closed and are charged",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "No enforced execution deadline or cancellation"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F016",
+      "independent_verification": "not_started",
+      "remediation": "sanitised ExecutionFailed exposes backend id and exception class name only",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Backend exception messages could expose sensitive information"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F017",
+      "independent_verification": "not_started",
+      "remediation": "time.monotonic used for elapsed timing",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Wall-clock timing used instead of monotonic clock"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F018",
+      "independent_verification": "not_started",
+      "remediation": "affordable candidates filter by remaining budget and task max_cost before advisory acceptance",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Selection ignored remaining budget when accepting AI recommendation"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F019",
+      "independent_verification": "not_started",
+      "remediation": "quantum executor requires explicit QuantumProgram payload; missing program rejected",
+      "severity": "High",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Missing quantum program silently executed default Bell circuit"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F020",
+      "independent_verification": "not_started",
+      "remediation": "health_probe callable dynamically evaluated in discovery/selection/capability report",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Backend availability declared rather than dynamically probed"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F021",
+      "independent_verification": "not_started",
+      "remediation": "optional state_path atomic durable JSON with policy digest binding; reload restores budget/history/idempotency",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Execution history and budget state not durably persisted"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F022",
+      "independent_verification": "not_started",
+      "remediation": "ledger_sink hook records executed/failed events (ProgrammeControlStore wiring remains integration task)",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "No authenticated connection to ProgrammeControlStore/execution ledger"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F023",
+      "independent_verification": "not_started",
+      "remediation": "strict reference validators for binary/ternary dot/linear inputs and outputs",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Binary/ternary validators lacked complete input shape/value contracts"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F024",
+      "independent_verification": "not_started",
+      "remediation": "max_payload_bytes/max_result_bytes/max_history limits enforced with ResourceLimit",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "No bounded payload, result, or history sizes"
+    },
+    {
+      "completed_by": "implementer",
+      "id": "TCB-F025",
+      "independent_verification": "not_started",
+      "remediation": "removed hardware preference; sort by cost,backend_id; suitability via explicit constraints",
+      "severity": "Medium",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Hardware backends received automatic preference without suitability evidence"
+    }
+  ],
+  "generated_at": "2026-12-25T14:10:59Z",
+  "schema": "aetherius.tcb-findings/v1",
+  "source_revision": "fdfbe4dbcb8796f0576ad63088b2fc5dda3fa78d",
+  "status_counts": {
+    "remediated_pending_independent_acceptance": 25
+  },
+  "total": 25
+}
