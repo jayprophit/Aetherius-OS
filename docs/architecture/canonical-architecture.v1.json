@@ -376,6 +376,146 @@
       "owner": "Aetherius-OS",
       "reconciliation": "Integrated distinct VM-A embodiment, VM-B virtual computer and HyperVM worker isolation contracts",
       "status": "reconciled_in_registry"
+    },
+    {
+      "id": "ARC-F017",
+      "original_issue": "Nostr protocol and relay infrastructure",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered as AUDF communication adapter candidate (nostr); relay/event transport implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F018",
+      "original_issue": "Federated social networking",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered ActivityPub/AT Protocol/Matrix adapter candidates; federation implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F019",
+      "original_issue": "Decentralised identity and credentials",
+      "owner": "Genesis",
+      "reconciliation": "Registered SSI/DID/VC boundary under Genesis identity continuity and OS services; production resolver/crypto pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F020",
+      "original_issue": "Distributed storage and local-first synchronisation",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered IPFS/CRDT/Solid Pods adapter candidates; local LWW CRDT/store primitive implemented; network sync pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F021",
+      "original_issue": "Pluggable consensus and ledger architecture",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered optional consensus/ledger adapter boundary; no mandatory blockchain; no live ledger integration",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F022",
+      "original_issue": "Mesh, onion and resilient networking",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered libp2p/mesh/Tor/I2P/Reticulum candidates under L10; no transport qualification",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F023",
+      "original_issue": "Distributed computing and federated learning",
+      "owner": "Genesis",
+      "reconciliation": "Registered Genesis Smart Mesh/federated learning responsibility; compute scheduler/transport pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F024",
+      "original_issue": "Cross-chain interoperability",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered optional cross-chain adapter boundary; no live chain or bridge integration claimed",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F025",
+      "original_issue": "Decentralised governance",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered governance contract candidate under L20; voting/treasury implementation and legal review pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F026",
+      "original_issue": "Privacy-enhancing computation",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered ZKP/MPC/FHE/TEE/differential privacy as optional candidate capabilities; no production implementation",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F027",
+      "original_issue": "Post-quantum cryptographic agility",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered ML-KEM/ML-DSA/SLH-DSA crypto-agility requirement under L11; library review/migration pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F028",
+      "original_issue": "Digital economy and settlement infrastructure",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered wallets/payments/settlement under L19; live financial operations separately authorised and regulated",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F029",
+      "original_issue": "Distributed service discovery and trust",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Registered AUDF service directory/protocol negotiation foundation; trust transport pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F030",
+      "original_issue": "Protocol interoperability and version negotiation",
+      "owner": "Agent-Bridge",
+      "reconciliation": "Implemented version/capability negotiation foundation in AUDF protocols; adapter integration pending",
+      "status": "partially_implemented_foundation"
+    },
+    {
+      "id": "ARC-F031",
+      "original_issue": "Offline operation and network partition recovery",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Implemented local-first event store, offline outbox and bounded retry/dead-letter handling; distributed partition recovery pending",
+      "status": "partially_implemented_foundation"
+    },
+    {
+      "id": "ARC-F032",
+      "original_issue": "Distributed infrastructure benchmarking",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Benchmark plan/candidates registered; no measured distributed benchmark results yet",
+      "status": "benchmark_pending"
+    },
+    {
+      "id": "ARC-F033",
+      "original_issue": "Decentralised software distribution",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered TUF/Uptane/signed-update verification foundation candidate; release-signing integration pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F034",
+      "original_issue": "Cross-protocol identity and key recovery",
+      "owner": "Genesis",
+      "reconciliation": "Registered key rotation/delegation/recovery contract candidate; cross-protocol DID/key lifecycle pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F035",
+      "original_issue": "Distributed scientific and creative collaboration",
+      "owner": "MAT",
+      "reconciliation": "Registered MAT scientific/creative collaboration under L18 and Agent Bridge adapter boundary; implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
+    },
+    {
+      "id": "ARC-F036",
+      "original_issue": "Network abuse prevention and moderation",
+      "owner": "Aetherius-OS",
+      "reconciliation": "Registered abuse prevention/moderation/gateway policy contract candidate under L11/L20; implementation pending",
+      "status": "reconciled_in_registry_candidate_implementation_pending"
     }
   ],
   "historical_aliases": [
@@ -464,6 +604,90 @@
     "compatibility": "optional Linux compatibility layer or virtualised guest; must not silently replace or relabel native kernel",
     "primary": "owner-original native kernel (Aetherius native UEFI/x86-64 foundation)",
     "status": "direction resolved; native memory protection/userspace and physical qualification outstanding"
+  },
+  "layer_scope_extensions": {
+    "L02": [
+      "distributed signed updates",
+      "TUF",
+      "Uptane"
+    ],
+    "L05": [
+      "distributed accelerators",
+      "verifiable computation"
+    ],
+    "L06": [
+      "distributed virtual machines",
+      "isolated workers"
+    ],
+    "L08": [
+      "relay management",
+      "identity",
+      "network settings"
+    ],
+    "L09": [
+      "IPFS",
+      "CRDTs",
+      "Solid Pods",
+      "distributed databases"
+    ],
+    "L10": [
+      "Nostr",
+      "blockchain",
+      "Matrix",
+      "ActivityPub",
+      "AT Protocol",
+      "libp2p",
+      "mesh networks"
+    ],
+    "L11": [
+      "SSI",
+      "DIDs",
+      "verifiable credentials",
+      "zero-knowledge proofs",
+      "post-quantum cryptography"
+    ],
+    "L12": [
+      "cross-protocol adapters",
+      "authenticated discovery"
+    ],
+    "L13": [
+      "distributed engineering",
+      "remote execution"
+    ],
+    "L14": [
+      "federated learning",
+      "Smart Mesh intelligence"
+    ],
+    "L15": [
+      "unified network controls",
+      "identity controls",
+      "privacy controls"
+    ],
+    "L16": [
+      "decentralised application distribution",
+      "decentralised plugin distribution"
+    ],
+    "L17": [
+      "smart-contract development",
+      "distributed application development"
+    ],
+    "L18": [
+      "distributed simulation",
+      "distributed research collaboration",
+      "distributed creative collaboration"
+    ],
+    "L19": [
+      "wallets",
+      "payments",
+      "marketplaces",
+      "digital assets"
+    ],
+    "L20": [
+      "consensus",
+      "transparency",
+      "voting",
+      "provenance"
+    ]
   },
   "layers": [
     {
@@ -728,6 +952,114 @@
     "recovery"
   ],
   "shared_contracts_status": "contracts defined as responsibilities; concrete cross-project implementations vary and require qualification",
+  "stage20_shared_contracts": [
+    {
+      "id": "peer_discovery_network_transport",
+      "maps_to_existing": [
+        "event_bus",
+        "versioned_schemas"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "protocol_negotiation_interoperability",
+      "maps_to_existing": [
+        "versioned_schemas",
+        "capability_discovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_identity_credential_verification",
+      "maps_to_existing": [
+        "identity",
+        "cryptography",
+        "audit"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "key_rotation_delegation_recovery",
+      "maps_to_existing": [
+        "cryptography",
+        "identity",
+        "recovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_storage_synchronisation",
+      "maps_to_existing": [
+        "versioned_schemas",
+        "migrations",
+        "recovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "consensus_transaction_finality",
+      "maps_to_existing": [
+        "audit",
+        "resource_accounting",
+        "versioned_schemas"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_computing_workload_scheduling",
+      "maps_to_existing": [
+        "resource_accounting",
+        "policy",
+        "telemetry"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "payments_settlement",
+      "maps_to_existing": [
+        "policy",
+        "audit",
+        "cryptography"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "network_governance_moderation",
+      "maps_to_existing": [
+        "policy",
+        "audit",
+        "accessibility"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "offline_operation_partition_recovery",
+      "maps_to_existing": [
+        "recovery",
+        "event_bus",
+        "policy"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "distributed_software_updates",
+      "maps_to_existing": [
+        "cryptography",
+        "audit",
+        "recovery"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    },
+    {
+      "id": "cross_protocol_privacy_data_portability",
+      "maps_to_existing": [
+        "policy",
+        "accessibility",
+        "migrations"
+      ],
+      "status": "candidate_contract_requires_versioned_schema_and_independent_qualification"
+    }
+  ],
   "status": "proposed_reconciled_not_independently_qualified",
   "virtual_computing": {
     "HyperVM": "managed worker/virtual execution with checkpoints, isolation and recovery",

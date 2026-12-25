@@ -19,7 +19,7 @@ LEGACY_LAYERS = (
     "store_and_application_ecosystem", "development_environment", "scientific_engineering_stack",
 )
 LEGACY_PROFILES = ("bare_metal", "vm_guest", "host_application", "browser_pwa", "mobile", "embedded_iot_robotics", "cloud", "edge_server", "offline")
-FINDING_IDS = tuple("ARC-F%03d" % i for i in range(1, 17))
+FINDING_IDS = tuple("ARC-F%03d" % i for i in range(1, 37))
 STATUS_VOCAB = ("proposed", "specified", "implemented", "connected", "tested", "independently qualified", "released")
 QUALIFIERS = ("simulated", "experimental", "blocked", "superseded")
 SHARED_CONTRACTS = ("identity", "policy", "capability_discovery", "event_bus", "resource_accounting", "cryptography", "audit", "versioned_schemas", "migrations", "telemetry", "accessibility", "recovery")
@@ -181,7 +181,7 @@ def validate_registry(doc) -> list[str]:
         findings = []
     got = [f.get("id") for f in findings if isinstance(f, dict)]
     if sorted(got) != list(FINDING_IDS) or len(got) != len(set(got)):
-        errors.append("findings must contain exactly ARC-F001..ARC-F016 once each")
+        errors.append("findings must contain exactly ARC-F001..ARC-F036 once each")
     for f in findings:
         if not isinstance(f, dict):
             errors.append("malformed finding")
@@ -195,6 +195,30 @@ def validate_registry(doc) -> list[str]:
     contracts = doc.get("shared_contracts")
     if not isinstance(contracts, list) or set(contracts) != set(SHARED_CONTRACTS):
         errors.append("shared_contracts must define the 12 canonical contract responsibilities")
+    ext = doc.get("layer_scope_extensions")
+    if not isinstance(ext, dict) or not ext:
+        errors.append("layer_scope_extensions required by Stage 20 reconciliation")
+    else:
+        for lid, scopes in ext.items():
+            if lid not in layer_ids:
+                errors.append("layer_scope_extensions references unknown layer %s" % lid)
+            if not isinstance(scopes, list) or not scopes or any(not isinstance(x, str) or not x for x in scopes):
+                errors.append("layer_scope_extensions %s must be non-empty strings" % lid)
+    stage20 = doc.get("stage20_shared_contracts")
+    required_contracts = {
+        "peer_discovery_network_transport", "protocol_negotiation_interoperability",
+        "distributed_identity_credential_verification", "key_rotation_delegation_recovery",
+        "distributed_storage_synchronisation", "consensus_transaction_finality",
+        "distributed_computing_workload_scheduling", "payments_settlement",
+        "network_governance_moderation", "offline_operation_partition_recovery",
+        "distributed_software_updates", "cross_protocol_privacy_data_portability",
+    }
+    if not isinstance(stage20, list) or {c.get("id") for c in stage20 if isinstance(c, dict)} != required_contracts:
+        errors.append("stage20_shared_contracts must define the 12 proposed interoperability contracts")
+    else:
+        for c in stage20:
+            if not isinstance(c.get("maps_to_existing"), list) or any(m not in SHARED_CONTRACTS for m in c["maps_to_existing"]):
+                errors.append("stage20 contract %s must map to existing shared contracts" % c.get("id"))
     audf = doc.get("decentralised_fabric")
     if not isinstance(audf, dict):
         errors.append("decentralised_fabric section required")

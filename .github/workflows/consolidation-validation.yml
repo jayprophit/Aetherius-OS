@@ -84,3 +84,5 @@ jobs:
         run: python tests/test_canonical_architecture.py
       - name: AUDF local-first fabric regression tests
         run: python tests/test_audf_fabric.py
+      - name: AUDF protocol negotiation, discovery and update verification tests
+        run: python tests/test_audf_protocols.py

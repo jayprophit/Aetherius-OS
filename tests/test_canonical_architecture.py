@@ -86,7 +86,7 @@ class TestCanonicalArchitecture(unittest.TestCase):
         self.assertTrue(any("I0..I15" in e for e in self.validate(bad)))
         bad2 = copy.deepcopy(self.base)
         bad2["findings"] = bad2["findings"][:-1]
-        self.assertTrue(any("ARC-F001..ARC-F016" in e for e in self.validate(bad2)))
+        self.assertTrue(any("ARC-F001..ARC-F036" in e for e in self.validate(bad2)))
 
     def test_decentralised_fabric_is_internal_optional_and_non_mandatory(self):
         self.assertEqual(self.base["decentralised_fabric"]["canonical_owner"], "Aetherius-OS")
@@ -97,6 +97,17 @@ class TestCanonicalArchitecture(unittest.TestCase):
         bad2 = copy.deepcopy(self.base)
         bad2["decentralised_fabric"]["canonical_owner"] = "Agent-Bridge"
         self.assertTrue(any("owned by Aetherius-OS" in e for e in self.validate(bad2)))
+
+    def test_stage20_findings_layer_extensions_and_contracts(self):
+        self.assertEqual(len(self.base["findings"]), 36)
+        self.assertIn("L10", self.base["layer_scope_extensions"])
+        self.assertEqual(len(self.base["stage20_shared_contracts"]), 12)
+        bad = copy.deepcopy(self.base)
+        bad["layer_scope_extensions"]["L99"] = ["invalid"]
+        self.assertTrue(any("unknown layer L99" in e for e in self.validate(bad)))
+        bad2 = copy.deepcopy(self.base)
+        bad2["stage20_shared_contracts"] = bad2["stage20_shared_contracts"][:-1]
+        self.assertTrue(any("stage20_shared_contracts" in e for e in self.validate(bad2)))
 
     def test_namespaces_and_shared_contracts_preserved(self):
         bad = copy.deepcopy(self.base)

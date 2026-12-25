@@ -222,6 +222,7 @@ class FabricRouter:
         self.require_signature = require_signature
         self.adapters: dict[str, ProtocolAdapter] = {}
         self.outbox: list[dict[str, Any]] = []
+        self.dead_letter: list[dict[str, Any]] = []
 
     def register_adapter(self, adapter: ProtocolAdapter) -> None:
         if not isinstance(adapter, ProtocolAdapter):
@@ -305,10 +306,12 @@ class FabricRouter:
             if not ok:
                 item["attempts"] = int(item.get("attempts", 0)) + 1
                 if item["attempts"] >= 5:
-                    continue  # drop after bounded attempts? preserve dead-letter semantics instead
-                remaining.append(item)
+                    self.dead_letter.append(item)
+                else:
+                    remaining.append(item)
         self.outbox = remaining
-        return {"delivered": delivered, "remaining": len(self.outbox)}
+        return {"delivered": delivered, "remaining": len(self.outbox),
+                "dead_lettered": len(self.dead_letter)}
 
     def adapter_health(self) -> list[dict[str, Any]]:
         return [a.health() for a in sorted(self.adapters.values(), key=lambda x: x.adapter_id)]

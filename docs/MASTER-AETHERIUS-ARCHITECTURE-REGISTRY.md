@@ -115,3 +115,26 @@ protocol-adapter registration and offline outbox/fallback routing. Live network
 transports, production cryptography, DID resolution, consensus and digital-economy
 operations remain unqualified and require separate implementation and independent
 acceptance. Regression coverage is in `tests/test_audf_fabric.py`.
+
+### Stage 20 decentralised infrastructure extension (2026-12-25)
+
+ARC-F017–ARC-F036 are recorded in the machine-readable registry, with layer-scope
+extensions mapped onto existing L02–L20 layers (no additional layer IDs) and 12
+proposed Stage 20 shared contracts mapped to the existing 12 shared contracts.
+Nostr, ActivityPub, AT Protocol, Matrix, libp2p, IPFS, consensus/ledger, mesh/onion,
+distributed identity, privacy-enhancing computation, post-quantum agility, digital
+economy, service discovery, offline recovery, distributed updates, cross-protocol
+identity and moderation remain adapter/integration candidates, not deployed networks.
+
+Implemented local foundations:
+- `tools/audf_fabric.py` — event store/replay checks, LWW CRDT, protocol adapter
+  interface, local-first/offline outbox routing with bounded retry/dead-letter,
+  attenuated capability grants and caller-supplied verification hooks.
+- `tools/audf_protocols.py` — protocol registry, version/capability negotiation,
+  trusted service discovery/revocation and threshold update-manifest verification
+  with caller-supplied signature verifiers and expiry checks.
+
+Limitations remain explicit: no live protocol transports, production cryptography,
+DID resolution, consensus/finality, wallets or distributed benchmarks are claimed;
+blockchain stays optional. Tests: `tests/test_canonical_architecture.py` (13),
+`tests/test_audf_fabric.py` (6), `tests/test_audf_protocols.py` (3).
