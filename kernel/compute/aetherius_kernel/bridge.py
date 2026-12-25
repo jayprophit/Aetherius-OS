@@ -271,7 +271,11 @@ def default_backends() -> list[tuple[BackendSpec, Callable[[ComputeTask], Any], 
         return kernel.execute("TERNARY", task.operation, **task.payload)
 
     def quantum_exec(task: ComputeTask):
-        return kernel.execute("QUANTUM", task.operation, **task.payload)
+        payload = dict(task.payload)
+        if "program" not in payload:
+            from .quantum import QuantumProgram
+            payload["program"] = QuantumProgram(2).h(0).cnot(0, 1)
+        return kernel.execute("QUANTUM", task.operation, **payload)
 
     def binary_valid(task, result):
         if task.operation == "dot":
