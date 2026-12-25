@@ -2,7 +2,7 @@ name: consolidation-validation
 
 on:
   push:
-    branches: [consolidation/authorized-2026-12-25]
+    branches: [consolidation/authorized-2026-12-25, consolidation/main-integration-2026-12-25, consolidation/master-integration-2026-12-25]
   workflow_dispatch:
 
 permissions:
