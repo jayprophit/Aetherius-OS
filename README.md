@@ -12,6 +12,28 @@ Aetherius OS aims to unite personal computing, professional productivity, artifi
 
 Design principles: **local-first, offline-capable, privacy-preserving, accessible, modular, energy-efficient, secure by default, portable, recoverable, transparent about evidence, and extensible through documented interfaces.** Prefer owner-original implementations where justified; reuse compatible standards and third-party components rather than unnecessarily rebuilding mature technology.
 
+## Foundational architecture — AI-native heterogeneous operating system
+
+Aetherius OS is intended to be an owner-original operating system designed from firmware and kernel upwards for binary, ternary and quantum computing, with AI integrated into system architecture rather than confined to applications. Conventional binary hardware is the initial boot and control substrate; native ternary hardware and quantum processors require separately qualified hardware, drivers and execution contracts. This is a target architecture, not a claim that these capabilities currently exist.
+
+### Kernel-level intelligence and authority
+
+Genesis supplies intelligent planning, workload classification, adaptive resource recommendations, fault diagnosis and optimisation through authenticated, bounded system interfaces. Deterministic privileged kernel mechanisms retain final authority over memory protection, scheduling constraints, interrupts, isolation, permissions and safety. AI cannot rewrite privileged code or grant itself authority. Evaluate bounded kernel-resident inference only where timing, memory, isolation and fallback requirements can be demonstrated; keep general model inference outside the trusted kernel.
+
+### Binary, ternary and quantum execution foundations
+
+- Binary: native CPU execution, ISA, MMU, interrupts, processes, threads, drivers, memory, storage and networking.
+- Ternary: balanced and unbalanced trits, arithmetic and logic, ISA, assembler, compiler, VM, memory representations, low-bit neural execution, FPGA research and physical processor interfaces.
+- Quantum: qubits, qutrits, circuits, intermediate representations, compilation, device discovery, job scheduling, calibration, measurement, noise, error correction, resource estimation, simulation and authenticated QPU adapters. Classical control remains explicit.
+- Tri-Compute Middle Bridge: typed representations, translation, capability discovery, workload decomposition, heterogeneous scheduling, resource accounting, validation, provenance and result comparison. Quantum state is not treated as ordinary copyable classical memory.
+- AI compute: CPU/GPU/NPU and low-bit acceleration, model lifecycle, bounded inference, memory budgets, thermal and energy-aware routing, deterministic fallback and controlled optimisation.
+- Hybrid compiler and runtime: backend-specific lowering, typed data interchange, ABI contracts, isolation, error propagation, asynchronous jobs and reproducible receipts.
+- Research: native ternary processors, quantum control, photonics, neuromorphic systems and temporal/coherence experiments remain explicitly qualified research tracks.
+
+### Qualification boundary
+
+The currently documented native evidence is an early x86-64 UEFI QEMU/OVMF boot demonstration. Software ternary arithmetic and quantum simulation are not evidence of native ternary or quantum hardware execution. Each kernel, compiler, driver, AI policy and backend must receive permanent requirement mappings, executable tests and revision-bound evidence. Progress through native binary foundations, bounded heterogeneous reference runtimes, authenticated accelerator interfaces, integrated scheduling and physical hardware qualification without narrowing the target architecture.
+
 ## 2. Evidence and current position
 
 The historical README is preserved without modification as [`README.historical-v2.md`](README.historical-v2.md).
