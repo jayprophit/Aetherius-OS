@@ -20,10 +20,14 @@
 > The tested core is 108 app entry points, 15 passing app suites, a host-neutral
 > cross-platform runtime, a policy/orchestration bridge, domain libraries, a
 > compute kernel (binary native; ternary and quantum simulated), and a
-> 14-service self-host template. There is no bootable Aetherius OS image, native
-> app shell, signed installer, live exchange adapter or live browser driver.
-> The public-release gate is `NOT_RELEASABLE`. Do not quote this historical
-> README as proof of completion.
+> 14-service self-host template. The native Rust UEFI boot kernel
+> (`native/aether-boot`) builds a bootable EFI file and FAT16 ESP image and
+> passes QEMU/OVMF serial boot qualification (see `native/README.md` and
+> `.github/workflows/native-kernel-boot.yml`); it proves early boot, memory map,
+> frame allocator, interrupts, timer and scheduler demonstrations only. There is
+> still no complete native userspace, graphical desktop shell, signed installer,
+> live exchange adapter or live browser driver. The public-release gate is
+> `NOT_RELEASABLE`. Do not quote this historical README as proof of completion.
 
 See `docs/EXECUTION_STATUS.md`, `docs/GAP_ANALYSIS_COMPLETE.md`,
 `docs/RELEASE-SCOPE-RECOMMENDATION.md`, and `release/README.md` for the current
