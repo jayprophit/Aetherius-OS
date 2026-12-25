@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/
+.idea/
+.prisma/
+generated/
+apps/web/.vite/
+apps/web/dist/
+apps/api/dist/
+packages/*/dist/
+postgres-data/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+.match-data/
+# The other copies of this project and the repository's own
+# bundle. They are history, not source, and they are kept
+# beside the repository rather than inside it.
+history/
