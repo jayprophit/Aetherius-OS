@@ -45,6 +45,26 @@ try:
 except Exception:  # pragma: no cover - platform dependent
     fcntl = None  # type: ignore
 
+try:
+    import msvcrt  # type: ignore
+except Exception:  # pragma: no cover - platform dependent
+    msvcrt = None  # type: ignore
+
+_PATH_LOCKS: dict[str, threading.RLock] = {}
+_PATH_LOCKS_GUARD = threading.Lock()
+
+
+def _path_thread_lock(path: str | None) -> threading.RLock | None:
+    if not path:
+        return None
+    key = os.path.abspath(path)
+    with _PATH_LOCKS_GUARD:
+        lock = _PATH_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _PATH_LOCKS[key] = lock
+        return lock
+
 PROTOCOL_ID_RE = re.compile(r"^[a-z][a-z0-9_.-]{1,63}$")
 SEMVER_RE = re.compile(r"^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})$")
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
@@ -119,7 +139,14 @@ def _atomic_write_json(path: str, payload: Any) -> None:
             json.dump(payload, f, sort_keys=True, separators=(",", ":"), allow_nan=False)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, path)
+        for attempt in range(50):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(0.02)
     except Exception:
         try:
             os.unlink(tmp)
@@ -129,31 +156,52 @@ def _atomic_write_json(path: str, payload: Any) -> None:
 
 
 class _FileLock:
-    """Advisory cross-process lock around a state file (AUDF-F033/F034)."""
+    """Thread + advisory cross-process lock around a state file (AUDF-F033/F034)."""
 
     def __init__(self, path: str | None):
+        self.path = path
         self.lock_path = (path + ".lock") if path else None
         self._fd: int | None = None
+        self._thread_lock = _path_thread_lock(path)
+        self._thread_held = False
 
     def __enter__(self) -> "_FileLock":
-        if self.lock_path and fcntl is not None:
+        if self._thread_lock is not None:
+            self._thread_lock.acquire()
+            self._thread_held = True
+        if self.lock_path:
             directory = os.path.dirname(os.path.abspath(self.lock_path))
             os.makedirs(directory, exist_ok=True)
             self._fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
             try:
-                fcntl.flock(self._fd, fcntl.LOCK_EX)
+                if fcntl is not None:
+                    fcntl.flock(self._fd, fcntl.LOCK_EX)
+                elif msvcrt is not None:
+                    if os.fstat(self._fd).st_size == 0:
+                        os.write(self._fd, b"\0")
+                    os.lseek(self._fd, 0, 0)
+                    msvcrt.locking(self._fd, msvcrt.LK_LOCK, 1)
             except OSError:
                 os.close(self._fd)
                 self._fd = None
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
-        if self._fd is not None:
-            try:
-                fcntl.flock(self._fd, fcntl.LOCK_UN)
-            finally:
-                os.close(self._fd)
-                self._fd = None
+        try:
+            if self._fd is not None:
+                try:
+                    if fcntl is not None:
+                        fcntl.flock(self._fd, fcntl.LOCK_UN)
+                    elif msvcrt is not None:
+                        os.lseek(self._fd, 0, 0)
+                        msvcrt.locking(self._fd, msvcrt.LK_UNLCK, 1)
+                finally:
+                    os.close(self._fd)
+                    self._fd = None
+        finally:
+            if self._thread_held and self._thread_lock is not None:
+                self._thread_lock.release()
+                self._thread_held = False
 
 
 @dataclass(frozen=True)
