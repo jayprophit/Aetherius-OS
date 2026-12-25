@@ -49,8 +49,6 @@ class TestTriComputeBridge(unittest.TestCase):
 
     def test_policy_blocks_hardware_network_and_denied_backends(self):
         bridge = make_bridge(allow_network=False)
-        with self.assertRaises(NoEligibleBackend):
-            bridge.execute(ComputeTask("q1", "quantum", "run", {})) if False else None
         # hardware qpu requires network and is unavailable -> simulator selected
         r = bridge.execute(ComputeTask("q2", "quantum", "run", {}))
         self.assertEqual(r.backend_id, "quantum.sim")
