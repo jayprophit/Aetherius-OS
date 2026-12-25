@@ -86,3 +86,5 @@ jobs:
         run: python tests/test_audf_fabric.py
       - name: AUDF protocol negotiation, discovery and update verification tests
         run: python tests/test_audf_protocols.py
+      - name: AUDF security regression tests (AUDF-F001..F028)
+        run: python tests/test_audf_security.py
