@@ -88,3 +88,5 @@ jobs:
         run: python tests/test_audf_protocols.py
       - name: AUDF security regression tests (AUDF-F001..F028)
         run: python tests/test_audf_security.py
+      - name: AUDF review round 2 regression tests (AUDF-F029..F041)
+        run: python tests/test_audf_security_round2.py

@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
 """AUDF protocol negotiation, service discovery, trust and update verification.
 
-Hardened local foundation (Stage 21 remediation of AUDF-F001..AUDF-F028).
+Hardened local foundation. Stage 21 remediated AUDF-F001..AUDF-F028.
+Stage 22 remediates AUDF-F029..AUDF-F041:
 
-Stdlib-only. No live network, blockchain or production trust is implemented
-here. Cryptographic signature and authority decisions are delegated to
-caller-supplied verifier/authorizer callbacks that must come from an
-independently qualified adapter or library.
+* descriptor version-capability maps are frozen (F029);
+* service state is private and read-only externally (F030);
+* registry and directory persistence are transactional with rollback on save
+  failure (F031, F032);
+* mutations take a thread lock plus POSIX advisory file lock and reload remote
+  state before writing; a genuine multi-process regression test runs where the
+  platform supports processes (F033, F034);
+* clock and lease values are validated as finite non-negative numbers (F035);
+* endpoint policy rejects private, loopback, link-local, metadata and reserved
+  destinations in addition to scheme/credential checks (F036);
+* lease renewal authorises the proposed new lease (F037);
+* maximum service lease duration is enforced (F038);
+* persisted registry/directory files carry a SHA-256 integrity digest and are
+  strictly validated on reload (F039).
 
-Security properties enforced at this layer:
-* update acceptance policy (threshold, allowed signers, expiry, version floor,
-  artifact byte digest) is supplied independently of the manifest (AUDF-F001,
-  F007, F008, F009, F010);
-* service registration, trust assignment, lease renewal and revocation require
-  an authenticated authorizer callback (AUDF-F002, F016);
-* service endpoints are validated against a scheme allowlist and bounded in
-  length (AUDF-F015);
-* discovered services carry leases and are filtered for freshness (AUDF-F024);
-* protocol capabilities are negotiated per selected version (AUDF-F019);
-* semantic versions are canonical only (AUDF-F020);
-* protocol and service registries are durable with atomic writes (AUDF-F028).
+Stdlib-only. No live network, blockchain, production public-key trust or
+qualified remote receipt infrastructure is implemented here. Verification and
+authority decisions are delegated to caller-supplied callbacks; a concrete
+HMAC-SHA256 symmetric primitive is provided in audf_fabric for local
+qualification only (AUDF-F041 boundary remains explicit).
 """
 from __future__ import annotations
 from dataclasses import dataclass, replace
+import hashlib
+import ipaddress
 import json
 import math
 import os
@@ -30,26 +36,59 @@ import re
 import tempfile
 import threading
 import time
-from typing import Any, Callable
+import urllib.parse
+from types import MappingProxyType
+from typing import Any, Callable, Mapping
+
+try:
+    import fcntl  # type: ignore
+except Exception:  # pragma: no cover - platform dependent
+    fcntl = None  # type: ignore
 
 PROTOCOL_ID_RE = re.compile(r"^[a-z][a-z0-9_.-]{1,63}$")
-# Canonical semantic versions only: no leading zeros, bounded numeric components.
 SEMVER_RE = re.compile(r"^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})$")
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 TRUST_STATES = frozenset({"unverified", "reviewed", "trusted", "revoked"})
 TRUST_RANK = {"unverified": 0, "reviewed": 1, "trusted": 2, "revoked": 3}
 ENDPOINT_SCHEMES = frozenset({"local", "https", "http", "ws", "wss", "nostr", "matrix",
                               "ipfs", "libp2p", "at", "activitypub", "unix"})
+LOCAL_ONLY_SCHEMES = frozenset({"local", "unix"})
 MAX_ENDPOINT_LENGTH = 2048
 MAX_SIGNATURE_LENGTH = 8192
 MAX_MANIFEST_LIFETIME = 30 * 86400.0
 DEFAULT_CLOCK_SKEW = 300.0
+MAX_SERVICE_LEASE_SECONDS = 24 * 3600.0
 REGISTRY_SCHEMA = "audf.protocolregistry/v1"
 DIRECTORY_SCHEMA = "audf.servicedirectory/v1"
+BLOCKED_HOSTNAMES = frozenset({"localhost", "localhost.localdomain", "metadata.google.internal",
+                               "instance-data", "metadata"})
+BLOCKED_HOST_SUFFIXES = (".localhost", ".local", ".internal", ".home.arpa")
 
 
 class ProtocolError(ValueError):
     pass
+
+
+class FrozenDict(dict):
+    """Immutable dict used for nested descriptor data (AUDF-F029)."""
+
+    def _immutable(self, *args: Any, **kwargs: Any) -> None:
+        raise TypeError("value is immutable")
+
+    __setitem__ = _immutable
+    __delitem__ = _immutable
+    clear = _immutable
+    pop = _immutable
+    popitem = _immutable
+    setdefault = _immutable
+    update = _immutable
+    __ior__ = _immutable
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "FrozenDict":
+        return self
+
+    def __copy__(self) -> "FrozenDict":
+        return self
 
 
 def _semver(v: str) -> tuple[int, int, int]:
@@ -61,6 +100,14 @@ def _semver(v: str) -> tuple[int, int, int]:
 
 def _finite_number(value: Any) -> bool:
     return (not isinstance(value, bool)) and isinstance(value, (int, float)) and math.isfinite(float(value))
+
+
+def _canonical_bytes(payload: Any) -> bytes:
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=False).encode("utf-8")
+
+
+def _integrity_digest(body: Mapping[str, Any]) -> str:
+    return "sha256:" + hashlib.sha256(_canonical_bytes(body)).hexdigest()
 
 
 def _atomic_write_json(path: str, payload: Any) -> None:
@@ -81,23 +128,105 @@ def _atomic_write_json(path: str, payload: Any) -> None:
         raise
 
 
-def _validate_endpoint(endpoint: Any, allowed_schemes: frozenset[str] = ENDPOINT_SCHEMES) -> None:
+class _FileLock:
+    """Advisory cross-process lock around a state file (AUDF-F033/F034)."""
+
+    def __init__(self, path: str | None):
+        self.lock_path = (path + ".lock") if path else None
+        self._fd: int | None = None
+
+    def __enter__(self) -> "_FileLock":
+        if self.lock_path and fcntl is not None:
+            directory = os.path.dirname(os.path.abspath(self.lock_path))
+            os.makedirs(directory, exist_ok=True)
+            self._fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+            try:
+                fcntl.flock(self._fd, fcntl.LOCK_EX)
+            except OSError:
+                os.close(self._fd)
+                self._fd = None
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        if self._fd is not None:
+            try:
+                fcntl.flock(self._fd, fcntl.LOCK_UN)
+            finally:
+                os.close(self._fd)
+                self._fd = None
+
+
+@dataclass(frozen=True)
+class EndpointPolicy:
+    """Destination policy for service endpoints (AUDF-F015, AUDF-F036)."""
+    allowed_schemes: frozenset[str] = ENDPOINT_SCHEMES
+    allow_private_networks: bool = False
+    allowed_hosts: tuple[str, ...] | None = None
+    max_length: int = MAX_ENDPOINT_LENGTH
+
+    def __post_init__(self):
+        if not isinstance(self.allowed_schemes, frozenset) or not self.allowed_schemes:
+            raise ProtocolError("allowed_schemes must be a non-empty frozenset")
+        if not isinstance(self.allow_private_networks, bool):
+            raise ProtocolError("allow_private_networks must be boolean")
+        if self.allowed_hosts is not None:
+            if not isinstance(self.allowed_hosts, tuple) or not self.allowed_hosts or any(
+                    not isinstance(h, str) or not h.strip() for h in self.allowed_hosts):
+                raise ProtocolError("allowed_hosts must be a non-empty tuple of hostnames")
+        if isinstance(self.max_length, bool) or not isinstance(self.max_length, int) or not (16 <= self.max_length <= 8192):
+            raise ProtocolError("max_length must be an integer between 16 and 8192")
+
+
+def _validate_endpoint(endpoint: Any, policy: EndpointPolicy | None = None) -> None:
+    if policy is None:
+        policy = EndpointPolicy()
+    if not isinstance(policy, EndpointPolicy):
+        raise ProtocolError("EndpointPolicy required")
     if endpoint is None:
         return
-    if not isinstance(endpoint, str) or not endpoint or len(endpoint) > MAX_ENDPOINT_LENGTH:
+    if not isinstance(endpoint, str) or not endpoint or len(endpoint) > policy.max_length:
         raise ProtocolError("endpoint must be a bounded non-empty string")
     if any(ord(c) < 0x20 or ord(c) == 0x7F or c.isspace() for c in endpoint):
         raise ProtocolError("endpoint must not contain whitespace or control characters")
-    scheme, sep, rest = endpoint.partition("://")
-    if not sep or not rest:
-        raise ProtocolError("endpoint must use scheme://authority form")
-    if scheme.lower() not in allowed_schemes:
-        raise ProtocolError("endpoint scheme not allowed: " + scheme.lower())
-    authority = rest.split("/", 1)[0]
-    if "@" in authority:
+    if any(c in endpoint for c in ("\\", "\"", "'", "<", ">", "{", "}", "|", "^", "`")):
+        raise ProtocolError("endpoint contains unsafe characters")
+    parsed = urllib.parse.urlsplit(endpoint)
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in policy.allowed_schemes:
+        raise ProtocolError("endpoint scheme not allowed: " + scheme)
+    if parsed.username is not None or parsed.password is not None:
         raise ProtocolError("endpoint must not embed credentials")
-    if authority.startswith(".") or ".." in authority.split(":")[0].split("."):
-        raise ProtocolError("invalid endpoint authority")
+    host = parsed.hostname
+    if not host:
+        raise ProtocolError("endpoint host required")
+    if ".." in host:
+        raise ProtocolError("invalid endpoint host")
+    if scheme in LOCAL_ONLY_SCHEMES:
+        if not re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]{0,253}[a-z0-9])?", host):
+            raise ProtocolError("invalid local endpoint name")
+        return
+    # Network schemes: reject loopback, private, link-local, metadata targets unless explicitly allowed.
+    host_l = host.lower().rstrip(".")
+    if policy.allowed_hosts is not None and host_l not in {h.lower().rstrip(".") for h in policy.allowed_hosts}:
+        raise ProtocolError("endpoint host not in policy allowlist")
+    ip: ipaddress._BaseAddress | None = None
+    try:
+        ip = ipaddress.ip_address(host_l)
+    except ValueError:
+        ip = None
+    if ip is not None:
+        if not policy.allow_private_networks and (
+                ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
+                or ip.is_reserved or ip.is_unspecified):
+            raise ProtocolError("endpoint IP destination is not permitted by policy")
+        return
+    if not policy.allow_private_networks:
+        if host_l in BLOCKED_HOSTNAMES or any(host_l.endswith(s) for s in BLOCKED_HOST_SUFFIXES):
+            raise ProtocolError("endpoint host is a local or metadata name")
+        # Numeric-looking single-label hosts can be alternative IP encodings (decimal/octal/hex).
+        labels = host_l.split(".")
+        if len(labels) == 1 and re.fullmatch(r"(0x[0-9a-f]+|[0-9]+)", labels[0]):
+            raise ProtocolError("endpoint host uses ambiguous numeric form")
 
 
 @dataclass(frozen=True)
@@ -123,15 +252,19 @@ class ProtocolDescriptor:
             raise ProtocolError("invalid protocol status")
         if self.capabilities_by_version is not None:
             mapping = self.capabilities_by_version
-            if not isinstance(mapping, dict) or set(mapping) != set(self.versions):
+            if not isinstance(mapping, Mapping) or set(mapping) != set(self.versions):
                 raise ProtocolError("capabilities_by_version must cover every declared version exactly")
+            frozen: dict[str, tuple[str, ...]] = {}
             union: set[str] = set()
             for v, caps in mapping.items():
-                if not isinstance(caps, tuple) or not caps or any(not isinstance(c, str) or not c for c in caps):
+                if not isinstance(caps, (tuple, list)) or not caps or any(not isinstance(c, str) or not c for c in caps):
                     raise ProtocolError("version capabilities must be non-empty strings")
-                union.update(caps)
+                frozen[v] = tuple(caps)
+                union.update(frozen[v])
             if union != set(self.capabilities):
                 raise ProtocolError("descriptor capabilities must equal the union of version capabilities")
+            # Freeze nested mapping so the frozen descriptor cannot be mutated (AUDF-F029).
+            object.__setattr__(self, "capabilities_by_version", FrozenDict(frozen))
 
     def capabilities_for(self, version: str) -> tuple[str, ...]:
         _semver(version)
@@ -139,11 +272,17 @@ class ProtocolDescriptor:
             raise ProtocolError("version not declared by protocol descriptor: " + version)
         if self.capabilities_by_version is None:
             return self.capabilities
-        return self.capabilities_by_version[version]
+        return tuple(self.capabilities_by_version[version])
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"protocol_id": self.protocol_id, "versions": list(self.versions),
+                "capabilities": list(self.capabilities), "status": self.status,
+                "capabilities_by_version": ({k: list(v) for k, v in self.capabilities_by_version.items()}
+                                            if self.capabilities_by_version is not None else None)}
 
 
 class ProtocolRegistry:
-    """Durable protocol registry (AUDF-F028)."""
+    """Durable protocol registry with transactional save and cross-process lock (F028, F031, F033)."""
 
     def __init__(self, path: str | None = None):
         self.path = path
@@ -152,16 +291,21 @@ class ProtocolRegistry:
         if path and os.path.exists(path):
             self._load()
 
-    def _load(self) -> None:
-        with open(self.path, encoding="utf-8") as f:
-            data = json.load(f)
+    @staticmethod
+    def _validate_file(data: Any) -> dict[str, ProtocolDescriptor]:
         if not isinstance(data, dict) or data.get("schema") != REGISTRY_SCHEMA:
             raise ProtocolError("malformed protocol registry schema")
-        entries = data.get("protocols")
-        if not isinstance(entries, list):
+        protocols = data.get("protocols")
+        if not isinstance(protocols, list):
             raise ProtocolError("malformed protocol registry entries")
+        integrity = data.get("integrity")
+        if not isinstance(integrity, dict) or integrity.get("algorithm") != "sha256" or not isinstance(integrity.get("digest"), str):
+            raise ProtocolError("protocol registry integrity block required")
+        expected = _integrity_digest({"schema": REGISTRY_SCHEMA, "protocols": protocols})
+        if integrity["digest"] != expected:
+            raise ProtocolError("protocol registry integrity digest mismatch")
         loaded: dict[str, ProtocolDescriptor] = {}
-        for raw in entries:
+        for raw in protocols:
             if not isinstance(raw, dict):
                 raise ProtocolError("malformed protocol record")
             cbv = raw.get("capabilities_by_version")
@@ -175,27 +319,49 @@ class ProtocolRegistry:
             if desc.protocol_id in loaded:
                 raise ProtocolError("duplicate protocol in registry file")
             loaded[desc.protocol_id] = desc
+        return loaded
+
+    def _load(self) -> None:
+        with open(self.path, encoding="utf-8") as f:
+            data = json.load(f)
+        loaded = self._validate_file(data)
         self._protocols = loaded
 
-    def _save(self) -> None:
+    def _refresh(self) -> None:
+        if self.path and os.path.exists(self.path):
+            loaded = self._load_current()
+            self._protocols = loaded
+
+    def _load_current(self) -> dict[str, ProtocolDescriptor]:
+        with open(self.path, encoding="utf-8") as f:
+            data = json.load(f)
+        return self._validate_file(data)
+
+    @staticmethod
+    def _payload(protocols: dict[str, ProtocolDescriptor]) -> dict[str, Any]:
+        body = {"schema": REGISTRY_SCHEMA,
+                "protocols": [protocols[k].to_dict() for k in sorted(protocols)]}
+        body["integrity"] = {"algorithm": "sha256", "digest": _integrity_digest({"schema": REGISTRY_SCHEMA, "protocols": body["protocols"]})}
+        return body
+
+    def _persist(self, candidate: dict[str, ProtocolDescriptor]) -> None:
         if not self.path:
             return
-        payload = {"schema": REGISTRY_SCHEMA, "protocols": [
-            {"protocol_id": p.protocol_id, "versions": list(p.versions),
-             "capabilities": list(p.capabilities), "status": p.status,
-             "capabilities_by_version": ({k: list(v) for k, v in p.capabilities_by_version.items()}
-                                         if p.capabilities_by_version is not None else None)}
-            for p in sorted(self._protocols.values(), key=lambda x: x.protocol_id)]}
-        _atomic_write_json(self.path, payload)
+        _atomic_write_json(self.path, self._payload(candidate))
 
     def register(self, desc: ProtocolDescriptor) -> None:
         if not isinstance(desc, ProtocolDescriptor):
             raise ProtocolError("descriptor required")
-        with self._lock:
+        with self._lock, _FileLock(self.path):
+            if self.path and os.path.exists(self.path):
+                self._protocols = self._load_current()
             if desc.protocol_id in self._protocols:
                 raise ProtocolError("duplicate protocol id: " + desc.protocol_id)
-            self._protocols[desc.protocol_id] = desc
-            self._save()
+            candidate = dict(self._protocols)
+            candidate[desc.protocol_id] = desc
+            # Persist candidate first; commit memory only on success (AUDF-F031).
+            self._persist(candidate)
+            self._protocols = candidate
 
     def get(self, protocol_id: str) -> ProtocolDescriptor:
         with self._lock:
@@ -205,11 +371,7 @@ class ProtocolRegistry:
 
     def list(self) -> list[dict[str, Any]]:
         with self._lock:
-            return [{"protocol_id": p.protocol_id, "versions": list(p.versions),
-                     "capabilities": list(p.capabilities), "status": p.status,
-                     "capabilities_by_version": ({k: list(v) for k, v in p.capabilities_by_version.items()}
-                                                 if p.capabilities_by_version is not None else None)}
-                    for p in sorted(self._protocols.values(), key=lambda x: x.protocol_id)]
+            return [self._protocols[k].to_dict() for k in sorted(self._protocols)]
 
 
 def negotiate_protocol(registry: ProtocolRegistry, local_protocol: str, local_versions: list[str] | tuple[str, ...],
@@ -253,7 +415,7 @@ class ServiceRecord:
     lease_expires_at: float | None = None
 
     def __post_init__(self):
-        if not isinstance(self.service_id, str) or not self.service_id.strip():
+        if not isinstance(self.service_id, str) or not self.service_id.strip() or len(self.service_id) > 128:
             raise ProtocolError("service_id required")
         if not isinstance(self.protocol_id, str) or not PROTOCOL_ID_RE.fullmatch(self.protocol_id):
             raise ProtocolError("invalid protocol_id")
@@ -266,7 +428,6 @@ class ServiceRecord:
             raise ProtocolError("owner_project must be a non-empty string or None")
         if self.lease_expires_at is not None and (not _finite_number(self.lease_expires_at) or float(self.lease_expires_at) < 0):
             raise ProtocolError("lease_expires_at must be a non-negative finite number")
-        _validate_endpoint(self.endpoint)
 
     def to_dict(self) -> dict[str, Any]:
         return {"service_id": self.service_id, "protocol_id": self.protocol_id, "version": self.version,
@@ -291,45 +452,95 @@ class ServiceRecord:
 
 
 class ServiceDirectory:
-    """Authenticated, lease-bounded, durable service directory (AUDF-F002/F016/F024/F028)."""
+    """Authenticated, leased, durable, transactional service directory (F002, F016, F024, F028, F030-F039)."""
 
     def __init__(self, registry: ProtocolRegistry, *, endpoint_schemes: frozenset[str] = ENDPOINT_SCHEMES,
-                 path: str | None = None, clock: Callable[[], float] = time.time):
+                 path: str | None = None, clock: Callable[[], float] = time.time,
+                 endpoint_policy: EndpointPolicy | None = None,
+                 max_lease_seconds: float = MAX_SERVICE_LEASE_SECONDS):
         if not isinstance(registry, ProtocolRegistry):
             raise ProtocolError("protocol registry required")
         if not callable(clock):
             raise ProtocolError("clock callable required")
+        if not _finite_number(max_lease_seconds) or float(max_lease_seconds) <= 0:
+            raise ProtocolError("max_lease_seconds must be positive and finite")
+        if endpoint_policy is None:
+            policy = EndpointPolicy(allowed_schemes=frozenset(endpoint_schemes))
+        else:
+            if not isinstance(endpoint_policy, EndpointPolicy):
+                raise ProtocolError("endpoint_policy must be EndpointPolicy")
+            policy = endpoint_policy
         self.registry = registry
-        self.endpoint_schemes = frozenset(endpoint_schemes)
+        self.endpoint_policy = policy
+        self.endpoint_schemes = policy.allowed_schemes
         self.path = path
         self.clock = clock
+        self.max_lease_seconds = float(max_lease_seconds)
         self._lock = threading.RLock()
-        self.services: dict[str, ServiceRecord] = {}
+        self._services: dict[str, ServiceRecord] = {}
         if path and os.path.exists(path):
             self._load()
 
-    def _load(self) -> None:
-        with open(self.path, encoding="utf-8") as f:
-            data = json.load(f)
+    @property
+    def services(self) -> Mapping[str, ServiceRecord]:
+        """Read-only snapshot; callers cannot modify directory state (AUDF-F030)."""
+        with self._lock:
+            return MappingProxyType(dict(self._services))
+
+    def _now(self) -> float:
+        raw = self.clock()
+        if not _finite_number(raw) or float(raw) < 0:
+            raise ProtocolError("trusted clock must return a non-negative finite number")  # AUDF-F035
+        return float(raw)
+
+    def _validate_file(self, data: Any) -> dict[str, ServiceRecord]:
         if not isinstance(data, dict) or data.get("schema") != DIRECTORY_SCHEMA:
             raise ProtocolError("malformed service directory schema")
         entries = data.get("services")
         if not isinstance(entries, list):
             raise ProtocolError("malformed service directory entries")
+        integrity = data.get("integrity")
+        if not isinstance(integrity, dict) or integrity.get("algorithm") != "sha256" or not isinstance(integrity.get("digest"), str):
+            raise ProtocolError("service directory integrity block required (AUDF-F039)")
+        expected = _integrity_digest({"schema": DIRECTORY_SCHEMA, "services": entries})
+        if integrity["digest"] != expected:
+            raise ProtocolError("service directory integrity digest mismatch (AUDF-F039)")
         loaded: dict[str, ServiceRecord] = {}
         for raw in entries:
             rec = ServiceRecord.from_dict(raw)
-            _validate_endpoint(rec.endpoint, self.endpoint_schemes)
+            _validate_endpoint(rec.endpoint, self.endpoint_policy)
+            if rec.trust_state == "revoked" and rec.lease_expires_at is None:
+                pass  # revoked records need no lease
+            elif rec.lease_expires_at is None:
+                raise ProtocolError("persisted service record requires lease_expires_at (AUDF-F039)")
             if rec.service_id in loaded:
                 raise ProtocolError("duplicate service in directory file")
+            desc = self.registry.get(rec.protocol_id)
+            if rec.version not in desc.versions:
+                raise ProtocolError("persisted service version not supported by protocol descriptor")
+            if not set(rec.capabilities).issubset(set(desc.capabilities_for(rec.version))):
+                raise ProtocolError("persisted service capabilities exceed version declaration")
             loaded[rec.service_id] = rec
-        self.services = loaded
+        return loaded
 
-    def _save(self) -> None:
+    def _load(self) -> None:
+        with open(self.path, encoding="utf-8") as f:
+            data = json.load(f)
+        self._services = self._validate_file(data)
+
+    def _load_current(self) -> dict[str, ServiceRecord]:
+        with open(self.path, encoding="utf-8") as f:
+            data = json.load(f)
+        return self._validate_file(data)
+
+    def _persist(self, candidate: dict[str, ServiceRecord]) -> None:
         if not self.path:
             return
-        _atomic_write_json(self.path, {"schema": DIRECTORY_SCHEMA,
-                                       "services": [self.services[k].to_dict() for k in sorted(self.services)]})
+        services = [candidate[k].to_dict() for k in sorted(candidate)]
+        payload = {"schema": DIRECTORY_SCHEMA, "services": services,
+                   "integrity": {"algorithm": "sha256",
+                                 "digest": _integrity_digest({"schema": DIRECTORY_SCHEMA, "services": services})}}
+        _atomic_write_json(self.path, payload)
 
     @staticmethod
     def _authorise(authorizer: Callable[[ServiceRecord], Any], rec: ServiceRecord, action: str) -> Any:
@@ -343,19 +554,31 @@ class ServiceDirectory:
             raise ProtocolError("%s authorizer failed: %s" % (action, type(exc).__name__))
         return decision
 
+    def _lease_limit_check(self, lease_expires_at: Any, now: float) -> float:
+        if not _finite_number(lease_expires_at):
+            raise ProtocolError("lease_expires_at must be a finite number")
+        lease = float(lease_expires_at)
+        if lease <= now:
+            raise ProtocolError("service lease already expired")
+        if lease - now > self.max_lease_seconds:
+            raise ProtocolError("service lease exceeds maximum duration (AUDF-F038)")
+        return lease
+
     def register(self, rec: ServiceRecord, *, authorizer: Callable[[ServiceRecord], Any]) -> ServiceRecord:
         if not isinstance(rec, ServiceRecord):
             raise ProtocolError("service record required")
-        with self._lock:
+        with self._lock, _FileLock(self.path):
+            if self.path and os.path.exists(self.path):
+                self._services = self._load_current()
             desc = self.registry.get(rec.protocol_id)
             if rec.version not in desc.versions:
                 raise ProtocolError("service version not supported by protocol descriptor")
             if not set(rec.capabilities).issubset(set(desc.capabilities_for(rec.version))):
                 raise ProtocolError("service capabilities exceed version declaration")
-            _validate_endpoint(rec.endpoint, self.endpoint_schemes)
+            _validate_endpoint(rec.endpoint, self.endpoint_policy)
             if rec.lease_expires_at is None:
                 raise ProtocolError("service registration requires lease_expires_at (AUDF-F024)")
-            now = float(self.clock())
+            now = self._now()
             decision = self._authorise(authorizer, rec, "service registration")
             if decision is True:
                 trust = rec.trust_state
@@ -367,42 +590,53 @@ class ServiceDirectory:
                 raise ProtocolError("invalid authorizer decision")
             if trust not in TRUST_STATES or trust == "revoked":
                 raise ProtocolError("authorizer cannot grant trust state: %r" % (trust,))
-            if float(rec.lease_expires_at) <= now:
-                raise ProtocolError("service lease already expired")
-            if rec.service_id in self.services:
+            lease = self._lease_limit_check(rec.lease_expires_at, now)
+            if rec.service_id in self._services:
                 raise ProtocolError("duplicate service_id: " + rec.service_id)
-            stored = replace(rec, trust_state=trust)
-            self.services[rec.service_id] = stored
-            self._save()
+            stored = replace(rec, trust_state=trust, lease_expires_at=lease)
+            candidate = dict(self._services)
+            candidate[rec.service_id] = stored
+            # Persist candidate before committing memory (AUDF-F032).
+            self._persist(candidate)
+            self._services = candidate
             return stored
 
     def renew(self, service_id: str, lease_expires_at: float, *, authorizer: Callable[[ServiceRecord], Any]) -> ServiceRecord:
-        if not _finite_number(lease_expires_at) or float(lease_expires_at) <= float(self.clock()):
-            raise ProtocolError("renewal lease must be finite and in the future")
-        with self._lock:
-            rec = self.services.get(service_id)
+        with self._lock, _FileLock(self.path):
+            if self.path and os.path.exists(self.path):
+                self._services = self._load_current()
+            rec = self._services.get(service_id)
             if rec is None:
                 raise ProtocolError("unknown service: " + str(service_id))
             if rec.trust_state == "revoked":
                 raise ProtocolError("cannot renew a revoked service")
-            decision = self._authorise(authorizer, rec, "service renewal")
+            now = self._now()
+            lease = self._lease_limit_check(lease_expires_at, now)
+            proposed = replace(rec, lease_expires_at=lease)
+            # Authorizer sees the proposed new lease, not only the prior record (AUDF-F037).
+            decision = self._authorise(authorizer, proposed, "service renewal")
             if decision is not True:
                 raise ProtocolError("service renewal not authorised")
-            updated = replace(rec, lease_expires_at=float(lease_expires_at))
-            self.services[service_id] = updated
-            self._save()
-            return updated
+            candidate = dict(self._services)
+            candidate[service_id] = proposed
+            self._persist(candidate)
+            self._services = candidate
+            return proposed
 
     def revoke(self, service_id: str, *, authorizer: Callable[[ServiceRecord], Any]) -> None:
-        with self._lock:
-            rec = self.services.get(service_id)
+        with self._lock, _FileLock(self.path):
+            if self.path and os.path.exists(self.path):
+                self._services = self._load_current()
+            rec = self._services.get(service_id)
             if rec is None:
                 raise ProtocolError("unknown service: " + str(service_id))
             decision = self._authorise(authorizer, rec, "service revocation")
             if decision is not True:
                 raise ProtocolError("service revocation not authorised")
-            self.services[service_id] = replace(rec, trust_state="revoked")
-            self._save()
+            candidate = dict(self._services)
+            candidate[service_id] = replace(rec, trust_state="revoked")
+            self._persist(candidate)
+            self._services = candidate
 
     def discover(self, capability: str, *, protocol_id: str | None = None,
                  require_trusted: bool = True, now: float | None = None) -> list[dict[str, Any]]:
@@ -410,13 +644,14 @@ class ServiceDirectory:
             raise ProtocolError("capability required")
         if protocol_id is not None:
             self.registry.get(protocol_id)
-        current = float(self.clock()) if now is None else float(now)
-        if not math.isfinite(current):
-            raise ProtocolError("discovery time must be finite")
+        current = self._now() if now is None else now
+        if not _finite_number(current) or float(current) < 0:
+            raise ProtocolError("discovery time must be finite and non-negative")
+        current = float(current)
         out = []
         with self._lock:
-            for sid in sorted(self.services):
-                rec = self.services[sid]
+            for sid in sorted(self._services):
+                rec = self._services[sid]
                 if rec.trust_state == "revoked":
                     continue
                 if require_trusted and rec.trust_state not in ("trusted", "reviewed"):
@@ -478,7 +713,6 @@ def verify_artifact_bytes(manifest: dict[str, Any], artifact_bytes: bytes | byte
         raise ProtocolError("artifact_sha256 must be sha256 hex digest")
     if not isinstance(artifact_bytes, (bytes, bytearray)):
         raise ProtocolError("artifact bytes required")
-    import hashlib
     actual = "sha256:" + hashlib.sha256(bytes(artifact_bytes)).hexdigest()
     if actual != manifest["artifact_sha256"]:
         raise ProtocolError("artifact digest mismatch: declared %s actual %s" % (manifest["artifact_sha256"], actual))
@@ -500,7 +734,6 @@ def verify_update_manifest(manifest: dict[str, Any], verifiers: dict[str, Callab
     version = _semver(manifest["version"])
     if not DIGEST_RE.fullmatch(manifest["artifact_sha256"]):
         raise ProtocolError("artifact_sha256 must be sha256 hex digest")
-    # The manifest may echo the policy threshold but cannot lower or raise it (AUDF-F001).
     if "threshold" in manifest:
         supplied = manifest["threshold"]
         if isinstance(supplied, bool) or not isinstance(supplied, int) or supplied != policy.threshold:
@@ -511,8 +744,6 @@ def verify_update_manifest(manifest: dict[str, Any], verifiers: dict[str, Callab
     if not _finite_number(current):
         raise ProtocolError("trusted time must be finite")
     current = float(current)
-
-    # Expiry and lifetime (AUDF-F007, AUDF-F008).
     expires = manifest.get("expires_at")
     if expires is None:
         if policy.require_expiry:
@@ -535,16 +766,12 @@ def verify_update_manifest(manifest: dict[str, Any], verifiers: dict[str, Callab
             raise ProtocolError("update manifest issued_at is in the future")
         if expires_value is not None and expires_value <= issued_value:
             raise ProtocolError("update manifest expiry precedes issued_at")
-
-    # Rollback and downgrade protection (AUDF-F009).
     if policy.current_version is not None and version <= _semver(policy.current_version):
         raise ProtocolError("update version %s would roll back or repeat installed version %s"
                             % (manifest["version"], policy.current_version))
     if policy.minimum_version is not None and version < _semver(policy.minimum_version):
         raise ProtocolError("update version %s below trusted minimum %s"
                             % (manifest["version"], policy.minimum_version))
-
-    # Artifact byte digest verification (AUDF-F010).
     digest_verified = False
     if artifact_bytes is None:
         if policy.require_artifact_bytes:
@@ -552,7 +779,6 @@ def verify_update_manifest(manifest: dict[str, Any], verifiers: dict[str, Callab
     else:
         verify_artifact_bytes(manifest, artifact_bytes)
         digest_verified = True
-
     sigs = manifest.get("signatures")
     if not isinstance(sigs, list) or not sigs or len(sigs) > 128:
         raise ProtocolError("signatures list required")
@@ -586,7 +812,6 @@ def verify_update_manifest(manifest: dict[str, Any], verifiers: dict[str, Callab
         if ok is True:
             valid_signers.add(signer)
             valid_keys.add(key_id)
-    # Count unique authorised signing keys; one key cannot satisfy multiple slots (AUDF-F001).
     counted = min(len(valid_signers), len(valid_keys))
     if counted < policy.threshold:
         raise ProtocolError("threshold not met: %d valid unique authorised signers of %d required"

@@ -1,5 +1,9 @@
 {
   "baseline_revision": "3038d9baf62d60059985f8d17a2a8a155ea386f5",
+  "baseline_revisions": {
+    "stage21": "3038d9baf62d60059985f8d17a2a8a155ea386f5",
+    "stage22": "43e4b3777645894d887adef0378dea50435286e0"
+  },
   "classification_note": "Severity reflects the intended production security boundary; reproduction evidence records in-process observations on the baseline, not production exploitability claims.",
   "findings": [
     {
@@ -365,9 +369,178 @@
       "severity": "medium",
       "status": "remediated_pending_independent_acceptance",
       "title": "Trust and protocol registries are not durable across restarts"
+    },
+    {
+      "baseline_observation": "capabilities_by_version dict mutated after frozen construction",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F029",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f029_version_capability_map_immutable",
+      "remediation_area": "immutable_descriptor",
+      "remediation_summary": "Nested capability map is copied into an immutable FrozenDict; caller mutation has no effect.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Protocol version capability dictionaries remain mutable despite the frozen descriptor"
+    },
+    {
+      "baseline_observation": "directory.services public dict accepted direct insertion",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F030",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f030_service_directory_private_state",
+      "remediation_area": "private_state",
+      "remediation_summary": "Service state moved to private _services; services property returns a read-only MappingProxyType snapshot.",
+      "severity": "P0",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Public service dictionary permits direct modification outside authenticated registration and revocation"
+    },
+    {
+      "baseline_observation": "failed save left matrix registered in memory",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F031",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f031_protocol_registry_persist_failure_rolls_back_memory",
+      "remediation_area": "transactional_persist",
+      "remediation_summary": "Registry writes the candidate file first and commits memory only after successful persistence.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Protocol registry persistence lacks rollback of in-memory changes when saving fails"
+    },
+    {
+      "baseline_observation": "failed save left service registered in memory",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F032",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f032_service_directory_persist_failure_rolls_back_memory",
+      "remediation_area": "transactional_persist",
+      "remediation_summary": "Directory register/renew/revoke persist candidate state before committing memory.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Service directory persistence lacks equivalent transactional rollback protection"
+    },
+    {
+      "baseline_observation": "second registry instance overwrote first",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F033",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f033_f034_cross_instance_and_cross_process_state",
+      "remediation_area": "file_locking",
+      "remediation_summary": "Mutations take a POSIX advisory file lock and reload remote state before writing; cross-instance test added.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Protocol registry lacks cross-process transactional protection"
+    },
+    {
+      "baseline_observation": "second directory instance overwrote first",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F034",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f034_multiprocess_event_store_and_directory_writes",
+      "remediation_area": "file_locking",
+      "remediation_summary": "Directory mutations lock and reload under fcntl file lock; fork-based multiprocess regression test runs where permitted.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Service directory lacks cross-process transactional protection"
+    },
+    {
+      "baseline_observation": "NaN clock accepted during registration",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F035",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f035_clock_values_finite_validated",
+      "remediation_area": "clock_validation",
+      "remediation_summary": "_now() rejects non-finite, negative, boolean and non-numeric clock values in register/renew/discover.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Service clock values require explicit finite-number validation"
+    },
+    {
+      "baseline_observation": "metadata link-local endpoint accepted",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F036",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f036_endpoint_destination_policy",
+      "remediation_area": "destination_policy",
+      "remediation_summary": "EndpointPolicy blocks loopback, private, link-local, multicast, reserved, unspecified IPs, localhost/local/metadata names and ambiguous numeric hosts unless explicitly allowed.",
+      "severity": "P0",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Endpoint scheme validation alone does not prevent unsafe network destinations"
+    },
+    {
+      "baseline_observation": "renewal authorizer received [1500.0]",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F037",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f037_renewal_authorizer_receives_proposed_lease",
+      "remediation_area": "renewal_authorisation",
+      "remediation_summary": "Renewal authorizer now receives the proposed record with the new lease.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Lease renewal authorisation receives the existing record rather than the proposed new lease"
+    },
+    {
+      "baseline_observation": "unbounded lease accepted",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F038",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f038_maximum_service_lease_enforced",
+      "remediation_area": "lease_bounds",
+      "remediation_summary": "Configurable max_lease_seconds enforced on registration and renewal.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Maximum service lease duration is not enforced"
+    },
+    {
+      "baseline_observation": "persisted directory had no integrity digest or trust validation",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F039",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f039_persisted_record_integrity_and_trust_validation",
+      "remediation_area": "persisted_integrity",
+      "remediation_summary": "Registry/directory files carry SHA-256 integrity digests; reload validates digest, schema, records, endpoints and lease/capability consistency.",
+      "severity": "P0",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Persisted service records require stronger integrity and trust-state validation on reload"
+    },
+    {
+      "baseline_observation": "New round-2 test uses ThreadPoolExecutor with barrier across 8 threads and 80 events plus fork multiprocess test where supported",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F040",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f040_genuine_concurrent_thread_writers",
+      "remediation_area": "concurrency_tests",
+      "remediation_summary": "Genuine concurrent thread writer test and (on Linux CI) fork-based multiprocess test added.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Concurrent-writer regression test uses sequential writes rather than genuinely concurrent execution"
+    },
+    {
+      "baseline_observation": "no concrete authentication/receipt primitive existed",
+      "baseline_reproduced": true,
+      "completed_by": "implementer",
+      "id": "AUDF-F041",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_security_round2.py::test_f041_hmac_event_authentication_and_verified_receipts",
+      "remediation_area": "hmac_primitives",
+      "remediation_summary": "Added stdlib HMAC-SHA256 event authenticator and receipt issuer/verifier with constant-time comparison and router integration; public-key/remote production qualification remains an explicit external blocker.",
+      "severity": "P0",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Production cryptographic callbacks and authenticated remote receipts remain unqualified"
     }
   ],
-  "generated_at": "2026-12-25T08:27:28Z",
+  "generated_at": "2026-12-25T10:03:53Z",
   "independent_acceptance": "pending",
   "repository": "jayprophit/Aetherius-OS",
   "schema": "audf.security-findings/v1",
@@ -376,7 +549,7 @@
     "tools/audf_fabric.py"
   ],
   "status_counts": {
-    "remediated_pending_independent_acceptance": 28
+    "remediated_pending_independent_acceptance": 41
   },
-  "total": 28
+  "total": 41
 }

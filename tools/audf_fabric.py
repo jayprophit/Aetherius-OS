@@ -26,6 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import copy
 import hashlib
+import hmac
 import json
 import math
 import os
@@ -910,3 +911,120 @@ def verify_grant(grant: CapabilityGrant, verifier: Callable[[CapabilityGrant], b
     if verifier(grant) is not True:
         raise FabricError("grant verification failed")
     return True
+
+
+# ---------------------------------------------------------------------------
+# Local symmetric authentication primitives (AUDF-F041)
+#
+# These are stdlib HMAC-SHA256 verification callbacks for local/in-process
+# qualification only. They are NOT a substitute for independently qualified
+# production public-key signatures or remote receipt infrastructure; those
+# remain caller-supplied external dependencies. Secrets must be supplied by the
+# host and never embedded in events, logs or receipts.
+# ---------------------------------------------------------------------------
+
+AUTH_FIELD = "_auth"
+HMAC_RECEIPT_SCHEMA = "audf.hmac-receipt/v1"
+
+
+def _unsigned_event_body(event: "Event") -> dict[str, Any]:
+    payload = {k: v for k, v in event.payload.items() if k != AUTH_FIELD}
+    return {"author": event.author, "kind": event.kind, "created_at": event.created_at,
+            "payload": payload, "tags": list(event.tags)}
+
+
+class HmacEventAuthenticator:
+    """HMAC-SHA256 event signing/verification over the canonical unsigned body."""
+
+    def __init__(self, keys: dict[str, bytes]):
+        if not isinstance(keys, dict) or not keys:
+            raise FabricError("at least one HMAC key is required")
+        checked: dict[str, bytes] = {}
+        for key_id, secret in keys.items():
+            if not isinstance(key_id, str) or not key_id.strip():
+                raise FabricError("HMAC key_id required")
+            if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
+                raise FabricError("HMAC secrets must be at least 16 bytes")
+            checked[key_id] = bytes(secret)
+        self._keys = checked
+        self.active_key_id = sorted(checked)[0]
+
+    def _mac(self, key_id: str, event: "Event") -> str:
+        return hmac.new(self._keys[key_id], _canonical(_unsigned_event_body(event)), hashlib.sha256).hexdigest()
+
+    def sign(self, event: "Event") -> "Event":
+        """Return a new Event carrying an HMAC authentication envelope in its payload."""
+        if not isinstance(event, Event):
+            raise FabricError("event required")
+        clean = {k: copy.deepcopy(v) for k, v in event.payload.items() if k != AUTH_FIELD}
+        unsigned = Event(author=event.author, kind=event.kind, created_at=event.created_at,
+                         payload=clean, tags=event.tags)
+        mac = self._mac(self.active_key_id, unsigned)
+        signed_payload = dict(clean)
+        signed_payload[AUTH_FIELD] = {"alg": "hmac-sha256", "key_id": self.active_key_id, "mac": mac}
+        return Event(author=event.author, kind=event.kind, created_at=event.created_at,
+                     payload=signed_payload, tags=event.tags)
+
+    def verify(self, event: "Event") -> bool:
+        if not isinstance(event, Event):
+            return False
+        envelope = event.payload.get(AUTH_FIELD)
+        if not isinstance(envelope, dict) or envelope.get("alg") != "hmac-sha256":
+            return False
+        key_id = envelope.get("key_id")
+        mac = envelope.get("mac")
+        if not isinstance(key_id, str) or key_id not in self._keys:
+            return False
+        if not isinstance(mac, str) or len(mac) != 64:
+            return False
+        try:
+            expected = self._mac(key_id, event)
+        except Exception:
+            return False
+        return hmac.compare_digest(expected, mac)
+
+
+class HmacReceiptVerifier:
+    """Issue and verify HMAC-SHA256 delivery receipts (local qualification only)."""
+
+    def __init__(self, keys: dict[str, bytes]):
+        if not isinstance(keys, dict) or not keys:
+            raise FabricError("at least one HMAC key is required")
+        checked: dict[str, bytes] = {}
+        for key_id, secret in keys.items():
+            if not isinstance(key_id, str) or not key_id.strip():
+                raise FabricError("HMAC key_id required")
+            if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
+                raise FabricError("HMAC secrets must be at least 16 bytes")
+            checked[key_id] = bytes(secret)
+        self._keys = checked
+        self.issuer_key_id = sorted(checked)[0]
+
+    @staticmethod
+    def _receipt_body(event: "Event", adapter_id: str, claim: str) -> dict[str, Any]:
+        return {"schema": HMAC_RECEIPT_SCHEMA, "event_id": event.event_id,
+                "adapter_id": adapter_id, "claim": claim}
+
+    def issue(self, event: "Event", adapter_id: str, claim: str = "delivered") -> dict[str, Any]:
+        if not isinstance(event, Event) or not isinstance(adapter_id, str) or not adapter_id:
+            raise FabricError("event and adapter_id required")
+        if not isinstance(claim, str) or not claim or len(claim) > 256:
+            raise FabricError("claim must be a bounded non-empty string")
+        key_id = self.issuer_key_id
+        mac = hmac.new(self._keys[key_id], _canonical(self._receipt_body(event, adapter_id, claim)), hashlib.sha256).hexdigest()
+        return {"alg": "hmac-sha256", "key_id": key_id, "claim": claim, "mac": mac}
+
+    def verify_receipt(self, event: "Event", adapter_id: str, receipt: Any) -> bool:
+        if not isinstance(event, Event) or not isinstance(adapter_id, str) or not isinstance(receipt, dict):
+            return False
+        if receipt.get("alg") != "hmac-sha256" or receipt.get("schema") not in (None, HMAC_RECEIPT_SCHEMA):
+            return False
+        key_id = receipt.get("key_id")
+        mac = receipt.get("mac")
+        claim = receipt.get("claim")
+        if not isinstance(key_id, str) or key_id not in self._keys:
+            return False
+        if not isinstance(mac, str) or len(mac) != 64 or not isinstance(claim, str):
+            return False
+        expected = hmac.new(self._keys[key_id], _canonical(self._receipt_body(event, adapter_id, claim)), hashlib.sha256).hexdigest()
+        return hmac.compare_digest(expected, mac)
