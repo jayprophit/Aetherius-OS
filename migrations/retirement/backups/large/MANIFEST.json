@@ -1,0 +1,159 @@
+{
+  "chunk_bytes": 4000000,
+  "generated_at": "2026-12-25T11:30:00Z",
+  "items": [
+    {
+      "archive_name": "IDE-Workspace-git-mirror.tar.gz",
+      "assembly": "cat parts in numeric order into <archive_name>; verify sha256 equals this value",
+      "bytes": 55682414,
+      "name": "IDE-Workspace",
+      "parts": [
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-00",
+          "part": 0,
+          "sha256": "b61211dd9d6e845ca8291ccdbcbf63135efcee7b3e33633897d8009d866b6835"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-01",
+          "part": 1,
+          "sha256": "fde2f83039259e057a15c3115eddfb17d13f12731ad0d2b410cd65bea1c34015"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-02",
+          "part": 2,
+          "sha256": "d47f9ef291ec5ec409154de4c4f417cd18bfdc79631b90d5a4b457dea778bf3f"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-03",
+          "part": 3,
+          "sha256": "35fb2322778d5806e65e251df3d6493e6fa6205446820796f2d1c8dc15ff8ff6"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-04",
+          "part": 4,
+          "sha256": "8dbf3419856510421957b8370d585cebda2199cac5f47658954d363e070ed969"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-05",
+          "part": 5,
+          "sha256": "6da8fbcfa649a896b1711c1418ce915e59b8ed8b105f39f0cc65b73f293634ff"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-06",
+          "part": 6,
+          "sha256": "320e2946888dd1d56b82f441edb7439d763a9c407bbb3c02a8651957e46e1c96"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-07",
+          "part": 7,
+          "sha256": "9e8c57cab898c53272f83971666710b7dce70a19a4a0fe1505363e43a9692adc"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-08",
+          "part": 8,
+          "sha256": "625bec5b744ec8c7f77babea8b57b8ff3aa0c59039328cd204b689b6bf151fde"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-09",
+          "part": 9,
+          "sha256": "060337943ea41502966b1f066b0071c400d250fe2b8021f26d0a6d058e3a6490"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-10",
+          "part": 10,
+          "sha256": "c80d2d68f876dc65c5def2c27c12e0cf90995796d54ab2a7d24364a3d9eaebea"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-11",
+          "part": 11,
+          "sha256": "ae4555ed5af891b5b04b916797c403d458921268ce5901c601405062270d55ba"
+        },
+        {
+          "bytes": 4000000,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-12",
+          "part": 12,
+          "sha256": "e62227345f9534359e365d5bd0377bd5ed58ecec33e849b4a65dd8e147ca4a89"
+        },
+        {
+          "bytes": 3682414,
+          "file": "IDE-Workspace-git-mirror.tar.gz.part-13",
+          "part": 13,
+          "sha256": "e72bca5a188d558becb3ca19af6937d06224c8506c4d40117641adf1b0e10582"
+        }
+      ],
+      "sha256": "4f83e09978086528a0274fd5ac9193037f15d4fa4343730d89e30a9818ba3556",
+      "source": "native git mirror fetch all branches/tags"
+    },
+    {
+      "archive_name": "Poietek-git-mirror.tar.gz",
+      "assembly": "cat parts in numeric order into <archive_name>; verify sha256 equals this value",
+      "bytes": 30063713,
+      "name": "Poietek",
+      "parts": [
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-00",
+          "part": 0,
+          "sha256": "e89d4c4c523b52a66d1095018aed66ba6f8d2a83402c8971301e30b1eba28a66"
+        },
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-01",
+          "part": 1,
+          "sha256": "969d72b012d0644a4f61f6e25100fa965f14798bd8b9b4cae27bcd3735ee7c67"
+        },
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-02",
+          "part": 2,
+          "sha256": "54982923d06bee4c0a17ccbb75a2e707522d321d165c17fe001ac3c93b3775d4"
+        },
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-03",
+          "part": 3,
+          "sha256": "c80294c56634761f4df743d933806563aecc8398dd75a53c54b9983a221e58b2"
+        },
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-04",
+          "part": 4,
+          "sha256": "543dc37c7bc217d0c043ef3ec6ffd658bad65ec3abf0fed7a72e055d45ea95c8"
+        },
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-05",
+          "part": 5,
+          "sha256": "523589bcf8d93a446464465393fa8545770681b0e30776c5a8e799813cebd2f5"
+        },
+        {
+          "bytes": 4000000,
+          "file": "Poietek-git-mirror.tar.gz.part-06",
+          "part": 6,
+          "sha256": "76f2118b6405a30a8f696c41be9fddac8f0c87006a3d44e139b56955333ab885"
+        },
+        {
+          "bytes": 2063713,
+          "file": "Poietek-git-mirror.tar.gz.part-07",
+          "part": 7,
+          "sha256": "5caf63bc4e3cfc606b3338644b728c1a2cd248ebe62e413ff7fb2f5a8c30dba5"
+        }
+      ],
+      "sha256": "ad5031929b13a8297b3ca46c98706c9b69a271b8e4a4d580b3e8d9c971bea2e4",
+      "source": "native git mirror fetch all branches/tags"
+    }
+  ],
+  "schema": "aetherius.large-backup-chunks/v1"
+}
