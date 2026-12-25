@@ -41,6 +41,26 @@ try:  # POSIX advisory file locking; absent on some sandboxed platforms.
 except Exception:  # pragma: no cover - platform dependent
     fcntl = None  # type: ignore
 
+try:  # Windows advisory locking
+    import msvcrt  # type: ignore
+except Exception:  # pragma: no cover - platform dependent
+    msvcrt = None  # type: ignore
+
+_PATH_LOCKS: dict[str, threading.RLock] = {}
+_PATH_LOCKS_GUARD = threading.Lock()
+
+
+def _path_thread_lock(path: str | None) -> threading.RLock | None:
+    if not path:
+        return None
+    key = os.path.abspath(path)
+    with _PATH_LOCKS_GUARD:
+        lock = _PATH_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _PATH_LOCKS[key] = lock
+        return lock
+
 ADAPTER_ID_RE = re.compile(r"^[a-z][a-z0-9_.-]{1,63}$")
 MODES = frozenset({"local_only", "offline", "federated", "hybrid", "centralised"})
 REMOTE_MODES = frozenset({"federated", "hybrid", "centralised"})
@@ -161,7 +181,14 @@ def _atomic_write(path: str, payload: Any) -> None:
             json.dump(payload, f, sort_keys=True, separators=(",", ":"), allow_nan=False)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, path)
+        for attempt in range(50):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(0.02)
     except Exception:
         try:
             os.unlink(tmp)
@@ -171,31 +198,52 @@ def _atomic_write(path: str, payload: Any) -> None:
 
 
 class _FileLock:
-    """Best-effort inter-process advisory lock around state files (AUDF-F014)."""
+    """Thread + inter-process advisory lock around state files (AUDF-F014, F033/F034)."""
 
     def __init__(self, path: str | None):
+        self.path = path
         self.lock_path = (path + ".lock") if path else None
         self._fd: int | None = None
+        self._thread_lock = _path_thread_lock(path)
+        self._thread_held = False
 
     def __enter__(self) -> "_FileLock":
-        if self.lock_path and fcntl is not None:
+        if self._thread_lock is not None:
+            self._thread_lock.acquire()
+            self._thread_held = True
+        if self.lock_path:
             directory = os.path.dirname(os.path.abspath(self.lock_path))
             os.makedirs(directory, exist_ok=True)
             self._fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
             try:
-                fcntl.flock(self._fd, fcntl.LOCK_EX)
+                if fcntl is not None:
+                    fcntl.flock(self._fd, fcntl.LOCK_EX)
+                elif msvcrt is not None:
+                    if os.fstat(self._fd).st_size == 0:
+                        os.write(self._fd, b"\0")
+                    os.lseek(self._fd, 0, 0)
+                    msvcrt.locking(self._fd, msvcrt.LK_LOCK, 1)
             except OSError:
                 os.close(self._fd)
                 self._fd = None
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
-        if self._fd is not None:
-            try:
-                fcntl.flock(self._fd, fcntl.LOCK_UN)
-            finally:
-                os.close(self._fd)
-                self._fd = None
+        try:
+            if self._fd is not None:
+                try:
+                    if fcntl is not None:
+                        fcntl.flock(self._fd, fcntl.LOCK_UN)
+                    elif msvcrt is not None:
+                        os.lseek(self._fd, 0, 0)
+                        msvcrt.locking(self._fd, msvcrt.LK_UNLCK, 1)
+                finally:
+                    os.close(self._fd)
+                    self._fd = None
+        finally:
+            if self._thread_held and self._thread_lock is not None:
+                self._thread_lock.release()
+                self._thread_held = False
 
 
 @dataclass(frozen=True)
@@ -298,17 +346,18 @@ class LocalEventStore:
         return events, seen
 
     def _load(self) -> None:
-        self.events, self.seen = self._read_file()
-        self._file_sig = self._stat()
+        before = self._stat()
+        events, seen = self._read_file()
+        self.events, self.seen, self._file_sig = events, seen, before
 
     def _refresh_if_changed(self) -> None:
         if not self.path:
             return
-        current = self._stat()
-        if current is None or current == self._file_sig:
+        before = self._stat()
+        if before is None or before == self._file_sig:
             return
         events, seen = self._read_file()
-        self.events, self.seen, self._file_sig = events, seen, current
+        self.events, self.seen, self._file_sig = events, seen, before
 
     def _write_events(self, events: list[dict[str, Any]]) -> None:
         if not self.path:
@@ -528,6 +577,10 @@ class FabricRouter:
         if not isinstance(result, dict) or result.get("ok") is not True:
             raise FabricError("adapter send failed")
         receipt = result.get("receipt")
+        if self.require_receipts and self.receipt_verifier is None:
+            # AUDF-F045: requiring receipts without a verifier would accept any
+            # non-null receipt string; fail closed instead.
+            raise FabricError("require_receipts requires a configured receipt_verifier (AUDF-F045)")
         if self.require_receipts and receipt is None:
             raise FabricError("delivery receipt required (AUDF-F026)")
         verified = False
@@ -987,7 +1040,7 @@ class HmacEventAuthenticator:
 class HmacReceiptVerifier:
     """Issue and verify HMAC-SHA256 delivery receipts (local qualification only)."""
 
-    def __init__(self, keys: dict[str, bytes]):
+    def __init__(self, keys: dict[str, bytes], *, expected_claim: str = "delivered"):
         if not isinstance(keys, dict) or not keys:
             raise FabricError("at least one HMAC key is required")
         checked: dict[str, bytes] = {}
@@ -997,8 +1050,11 @@ class HmacReceiptVerifier:
             if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
                 raise FabricError("HMAC secrets must be at least 16 bytes")
             checked[key_id] = bytes(secret)
+        if not isinstance(expected_claim, str) or not expected_claim:
+            raise FabricError("expected_claim required")
         self._keys = checked
         self.issuer_key_id = sorted(checked)[0]
+        self.expected_claim = expected_claim
 
     @staticmethod
     def _receipt_body(event: "Event", adapter_id: str, claim: str) -> dict[str, Any]:
@@ -1025,6 +1081,10 @@ class HmacReceiptVerifier:
         if not isinstance(key_id, str) or key_id not in self._keys:
             return False
         if not isinstance(mac, str) or len(mac) != 64 or not isinstance(claim, str):
+            return False
+        # AUDF-F046: a valid MAC over a non-delivery claim (e.g. "rejected")
+        # must not count as a successful delivery receipt.
+        if claim != self.expected_claim:
             return False
         expected = hmac.new(self._keys[key_id], _canonical(self._receipt_body(event, adapter_id, claim)), hashlib.sha256).hexdigest()
         return hmac.compare_digest(expected, mac)

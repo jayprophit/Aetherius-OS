@@ -466,6 +466,7 @@
       "baseline_reproduced": true,
       "completed_by": "implementer",
       "id": "AUDF-F036",
+      "independent_review_note": "Round 3 found non-canonical IPv4, CGNAT and single-label host gaps (AUDF-F044); hardened in round 3. Transport-level egress controls are still required.",
       "independent_verification": "not_started",
       "regression_test": "tests/test_audf_security_round2.py::test_f036_endpoint_destination_policy",
       "remediation_area": "destination_policy",
@@ -505,12 +506,13 @@
       "baseline_reproduced": true,
       "completed_by": "implementer",
       "id": "AUDF-F039",
+      "independent_review_note": "Round 3 reproduced tamper acceptance after recomputing the unkeyed digest (AUDF-F043); keyed HMAC integrity added, unkeyed default residual remains for compatibility.",
       "independent_verification": "not_started",
       "regression_test": "tests/test_audf_security_round2.py::test_f039_persisted_record_integrity_and_trust_validation",
       "remediation_area": "persisted_integrity",
       "remediation_summary": "Registry/directory files carry SHA-256 integrity digests; reload validates digest, schema, records, endpoints and lease/capability consistency.",
       "severity": "P0",
-      "status": "remediated_pending_independent_acceptance",
+      "status": "remediated_with_residual_pending_independent_acceptance",
       "title": "Persisted service records require stronger integrity and trust-state validation on reload"
     },
     {
@@ -531,16 +533,82 @@
       "baseline_reproduced": true,
       "completed_by": "implementer",
       "id": "AUDF-F041",
+      "independent_review_note": "Round 3 review: symmetric HMAC primitives are local qualification only; production public-key verification and remote receipt authority remain unqualified and must not be counted as accepted.",
       "independent_verification": "not_started",
       "regression_test": "tests/test_audf_security_round2.py::test_f041_hmac_event_authentication_and_verified_receipts",
       "remediation_area": "hmac_primitives",
       "remediation_summary": "Added stdlib HMAC-SHA256 event authenticator and receipt issuer/verifier with constant-time comparison and router integration; public-key/remote production qualification remains an explicit external blocker.",
       "severity": "P0",
-      "status": "remediated_pending_independent_acceptance",
+      "status": "partially_remediated_external_dependency",
       "title": "Production cryptographic callbacks and authenticated remote receipts remain unqualified"
+    },
+    {
+      "baseline_observation": "After a.revoke('svc'), an already-open ServiceDirectory b still returned svc as trusted; a new registration in one registry instance was invisible to another open instance",
+      "baseline_reproduced": true,
+      "completed_by": "reviewer-round3",
+      "id": "AUDF-F042",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_review_round3.py::test_f042_discovery_and_registry_observe_cross_instance_changes",
+      "remediation_area": "cross_process_read_freshness",
+      "remediation_summary": "ServiceDirectory.discover and ProtocolRegistry.get/list refresh from disk under the file lock before answering; revocations and registrations from other processes are observed.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Discovery and registry reads serve stale cross-process state"
+    },
+    {
+      "baseline_observation": "Changed a persisted service trust_state to trusted and endpoint to https://example.org/x, recomputed the public SHA-256 digest, and the directory reloaded the tampered record",
+      "baseline_reproduced": true,
+      "completed_by": "reviewer-round3",
+      "id": "AUDF-F043",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_review_round3.py::test_f043_keyed_integrity_binds_persisted_state_to_key_holder",
+      "remediation_area": "keyed_integrity",
+      "remediation_summary": "ProtocolRegistry and ServiceDirectory accept an integrity_key (>=16 bytes) and then require HMAC-SHA256 integrity blocks for both write and load; tampered or cross-algorithm files fail closed. Residual: deployments that do not supply a key still use an unkeyed digest that detects corruption only.",
+      "severity": "P0",
+      "status": "remediated_with_residual_pending_independent_acceptance",
+      "title": "Unkeyed persisted integrity digest can be recomputed after tampering"
+    },
+    {
+      "baseline_observation": "http://127.1/x, http://0177.0.0.1/x, http://127.0.1/x, http://0x7f.0.0.1/x, http://100.64.0.1/x and http://intranet/x were all accepted for registration",
+      "baseline_reproduced": true,
+      "completed_by": "reviewer-round3",
+      "id": "AUDF-F044",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_review_round3.py::test_f044_endpoint_policy_blocks_noncanonical_and_nonglobal_destinations",
+      "remediation_area": "endpoint_destination_policy",
+      "remediation_summary": "Non-canonical numeric labels (dotted decimal/hex/leading-zero shorthands), non-global IP literals (is_global, covering CGNAT) and single-label hosts are rejected unless private networks are explicitly opted in.",
+      "severity": "P0",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Endpoint destination policy bypassed by non-canonical IPv4 literals, CGNAT and single-label hosts"
+    },
+    {
+      "baseline_observation": "FabricRouter(require_receipts=True) with no receipt_verifier reported delivered for receipt='attacker-string' with receipt_verified False",
+      "baseline_reproduced": true,
+      "completed_by": "reviewer-round3",
+      "id": "AUDF-F045",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_review_round3.py::test_f045_require_receipts_without_verifier_fails_closed",
+      "remediation_area": "receipt_fail_closed",
+      "remediation_summary": "_attempt_send fails closed when require_receipts=True and no receipt_verifier is configured; delivery then queues for retry.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "require_receipts without a receipt verifier accepted arbitrary receipt strings"
+    },
+    {
+      "baseline_observation": "HmacReceiptVerifier accepted an HMAC-valid receipt whose claim was 'rejected'; the router reported delivered with receipt_verified True",
+      "baseline_reproduced": true,
+      "completed_by": "reviewer-round3",
+      "id": "AUDF-F046",
+      "independent_verification": "not_started",
+      "regression_test": "tests/test_audf_review_round3.py::test_f046_signed_non_delivery_receipt_claim_rejected",
+      "remediation_area": "receipt_claim_semantics",
+      "remediation_summary": "HmacReceiptVerifier enforces an expected_claim (default 'delivered'); valid MACs over other claims are rejected and delivery is queued.",
+      "severity": "P1",
+      "status": "remediated_pending_independent_acceptance",
+      "title": "Signed non-delivery receipt claims counted as successful delivery"
     }
   ],
-  "generated_at": "2026-12-25T10:03:53Z",
+  "generated_at": "2026-12-25T09:30:00Z",
   "independent_acceptance": "pending",
   "repository": "jayprophit/Aetherius-OS",
   "schema": "audf.security-findings/v1",
@@ -549,7 +617,9 @@
     "tools/audf_fabric.py"
   ],
   "status_counts": {
-    "remediated_pending_independent_acceptance": 41
+    "partially_remediated_external_dependency": 1,
+    "remediated_pending_independent_acceptance": 43,
+    "remediated_with_residual_pending_independent_acceptance": 2
   },
-  "total": 41
+  "total": 46
 }

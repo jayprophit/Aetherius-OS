@@ -1,0 +1,52 @@
+name: cross-platform-qualification
+
+# Stage 24 Track D: real cross-platform execution probes for AUDF stdlib suites.
+# Free GitHub-hosted public runners only; no paid resources.
+
+on:
+  push:
+    branches:
+      - stage24/qualification-2026-12-25
+      - stage27/audf-integrated-2026-12-25
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audf-cross-platform:
+    name: AUDF tests on ${{ matrix.os }} python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.12']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Environment probe
+        shell: bash
+        run: |
+          python --version
+          python -c "import platform,sys; print(platform.platform()); print(platform.machine()); print(sys.version)"
+          echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH"
+
+      - name: AUDF protocol tests
+        run: python tests/test_audf_protocols.py
+
+      - name: AUDF fabric tests
+        run: python tests/test_audf_fabric.py
+
+      - name: AUDF security regression tests (AUDF-F001..F028)
+        run: python tests/test_audf_security.py
+
+      - name: AUDF round 2 regression tests (AUDF-F029..F041)
+        run: python tests/test_audf_security_round2.py
+
+      - name: AUDF round 3 review tests (AUDF-F042..F046)
+        run: python tests/test_audf_review_round3.py
