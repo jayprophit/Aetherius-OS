@@ -64,3 +64,5 @@ jobs:
         run: CI=true npm test -- --watchAll=false --passWithNoTests
       - name: Build
         run: CI=false npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
