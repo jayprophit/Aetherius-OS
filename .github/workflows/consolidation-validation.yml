@@ -36,11 +36,16 @@ jobs:
         run: npm ci
       - name: Prisma client generation
         run: npm run db:generate
+      - name: Build workspace packages in dependency order
+        run: |
+          for pkg in shared-types game-engine game-ai ledger aetherius-sdk marketplace ranked match-store matchmaking auth blockchain tournaments; do
+            npm run build -w @ledgerlands/$pkg
+          done
       - name: TypeScript typecheck
         run: npm run typecheck
       - name: Unit tests
         run: npm test
-      - name: Build
+      - name: Build applications
         run: npm run build
 
   football-card-game-application:
@@ -55,7 +60,7 @@ jobs:
         with: { node-version: '18' }
       - name: Install football-card-game dependencies
         run: npm install --legacy-peer-deps --no-audit --no-fund
-      - name: Unit tests
-        run: CI=true npm test -- --watchAll=false
+      - name: Unit tests (repository currently has no test files)
+        run: CI=true npm test -- --watchAll=false --passWithNoTests
       - name: Build
         run: CI=false npm run build
