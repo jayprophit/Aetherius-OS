@@ -28,6 +28,7 @@ qualification only (AUDF-F041 boundary remains explicit).
 from __future__ import annotations
 from dataclasses import dataclass, replace
 import hashlib
+import hmac
 import ipaddress
 import json
 import math
@@ -106,8 +107,25 @@ def _canonical_bytes(payload: Any) -> bytes:
     return json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=False).encode("utf-8")
 
 
-def _integrity_digest(body: Mapping[str, Any]) -> str:
-    return "sha256:" + hashlib.sha256(_canonical_bytes(body)).hexdigest()
+def _integrity_digest(body: Mapping[str, Any], key: bytes | None = None) -> str:
+    raw = _canonical_bytes(body)
+    if key is None:
+        return "sha256:" + hashlib.sha256(raw).hexdigest()
+    return "hmac-sha256:" + hmac.new(key, raw, hashlib.sha256).hexdigest()
+
+
+def _normalise_integrity_key(key: Any) -> bytes | None:
+    if key is None:
+        return None
+    if isinstance(key, str):
+        key = key.encode("utf-8")
+    if not isinstance(key, (bytes, bytearray)) or len(key) < 16:
+        raise ProtocolError("integrity_key must be at least 16 bytes when provided")
+    return bytes(key)
+
+
+def _integrity_algorithm(key: bytes | None) -> str:
+    return "hmac-sha256" if key is not None else "sha256"
 
 
 def _atomic_write_json(path: str, payload: Any) -> None:
@@ -214,19 +232,22 @@ def _validate_endpoint(endpoint: Any, policy: EndpointPolicy | None = None) -> N
         ip = ipaddress.ip_address(host_l)
     except ValueError:
         ip = None
+    labels = host_l.split(".")
     if ip is not None:
-        if not policy.allow_private_networks and (
-                ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
-                or ip.is_reserved or ip.is_unspecified):
-            raise ProtocolError("endpoint IP destination is not permitted by policy")
+        if not policy.allow_private_networks and not ip.is_global:
+            raise ProtocolError("endpoint IP destination is not permitted by policy (AUDF-F044)")
         return
+    # AUDF-F044: dotted numeric shorthands, octal/hex labels and leading zeros are
+    # alternative IPv4 encodings accepted by browsers/curl (e.g. 127.1, 0177.0.0.1).
+    if labels and all(re.fullmatch(r"(0x[0-9a-f]+|[0-9]+)", label) for label in labels):
+        raise ProtocolError("endpoint host uses ambiguous numeric form (AUDF-F044)")
+    if any(len(label) > 1 and label.startswith("0") and label.isdigit() for label in labels):
+        raise ProtocolError("endpoint host uses ambiguous numeric form (AUDF-F044)")
     if not policy.allow_private_networks:
         if host_l in BLOCKED_HOSTNAMES or any(host_l.endswith(s) for s in BLOCKED_HOST_SUFFIXES):
             raise ProtocolError("endpoint host is a local or metadata name")
-        # Numeric-looking single-label hosts can be alternative IP encodings (decimal/octal/hex).
-        labels = host_l.split(".")
-        if len(labels) == 1 and re.fullmatch(r"(0x[0-9a-f]+|[0-9]+)", labels[0]):
-            raise ProtocolError("endpoint host uses ambiguous numeric form")
+        if len(labels) == 1:
+            raise ProtocolError("single-label endpoint host not allowed (AUDF-F044)")
 
 
 @dataclass(frozen=True)
@@ -284,25 +305,27 @@ class ProtocolDescriptor:
 class ProtocolRegistry:
     """Durable protocol registry with transactional save and cross-process lock (F028, F031, F033)."""
 
-    def __init__(self, path: str | None = None):
+    def __init__(self, path: str | None = None, *, integrity_key: bytes | str | None = None):
         self.path = path
+        self.integrity_key = _normalise_integrity_key(integrity_key)
         self._lock = threading.RLock()
         self._protocols: dict[str, ProtocolDescriptor] = {}
         if path and os.path.exists(path):
             self._load()
 
-    @staticmethod
-    def _validate_file(data: Any) -> dict[str, ProtocolDescriptor]:
+    def _validate_file(self, data: Any) -> dict[str, ProtocolDescriptor]:
         if not isinstance(data, dict) or data.get("schema") != REGISTRY_SCHEMA:
             raise ProtocolError("malformed protocol registry schema")
         protocols = data.get("protocols")
         if not isinstance(protocols, list):
             raise ProtocolError("malformed protocol registry entries")
         integrity = data.get("integrity")
-        if not isinstance(integrity, dict) or integrity.get("algorithm") != "sha256" or not isinstance(integrity.get("digest"), str):
-            raise ProtocolError("protocol registry integrity block required")
-        expected = _integrity_digest({"schema": REGISTRY_SCHEMA, "protocols": protocols})
-        if integrity["digest"] != expected:
+        expected_alg = _integrity_algorithm(self.integrity_key)
+        if (not isinstance(integrity, dict) or integrity.get("algorithm") != expected_alg
+                or not isinstance(integrity.get("digest"), str)):
+            raise ProtocolError("protocol registry integrity block missing or wrong algorithm (AUDF-F043)")
+        expected = _integrity_digest({"schema": REGISTRY_SCHEMA, "protocols": protocols}, self.integrity_key)
+        if not hmac.compare_digest(integrity["digest"], expected):
             raise ProtocolError("protocol registry integrity digest mismatch")
         loaded: dict[str, ProtocolDescriptor] = {}
         for raw in protocols:
@@ -337,11 +360,12 @@ class ProtocolRegistry:
             data = json.load(f)
         return self._validate_file(data)
 
-    @staticmethod
-    def _payload(protocols: dict[str, ProtocolDescriptor]) -> dict[str, Any]:
+    def _payload(self, protocols: dict[str, ProtocolDescriptor]) -> dict[str, Any]:
         body = {"schema": REGISTRY_SCHEMA,
                 "protocols": [protocols[k].to_dict() for k in sorted(protocols)]}
-        body["integrity"] = {"algorithm": "sha256", "digest": _integrity_digest({"schema": REGISTRY_SCHEMA, "protocols": body["protocols"]})}
+        body["integrity"] = {"algorithm": _integrity_algorithm(self.integrity_key),
+                             "digest": _integrity_digest({"schema": REGISTRY_SCHEMA, "protocols": body["protocols"]},
+                                                         self.integrity_key)}
         return body
 
     def _persist(self, candidate: dict[str, ProtocolDescriptor]) -> None:
@@ -364,13 +388,18 @@ class ProtocolRegistry:
             self._protocols = candidate
 
     def get(self, protocol_id: str) -> ProtocolDescriptor:
-        with self._lock:
+        with self._lock, _FileLock(self.path):
+            # Refresh from disk so cross-process registrations are visible (AUDF-F042).
+            if self.path and os.path.exists(self.path):
+                self._protocols = self._load_current()
             if protocol_id not in self._protocols:
                 raise ProtocolError("unknown protocol: " + str(protocol_id))
             return self._protocols[protocol_id]
 
     def list(self) -> list[dict[str, Any]]:
-        with self._lock:
+        with self._lock, _FileLock(self.path):
+            if self.path and os.path.exists(self.path):
+                self._protocols = self._load_current()
             return [self._protocols[k].to_dict() for k in sorted(self._protocols)]
 
 
@@ -457,7 +486,8 @@ class ServiceDirectory:
     def __init__(self, registry: ProtocolRegistry, *, endpoint_schemes: frozenset[str] = ENDPOINT_SCHEMES,
                  path: str | None = None, clock: Callable[[], float] = time.time,
                  endpoint_policy: EndpointPolicy | None = None,
-                 max_lease_seconds: float = MAX_SERVICE_LEASE_SECONDS):
+                 max_lease_seconds: float = MAX_SERVICE_LEASE_SECONDS,
+                 integrity_key: bytes | str | None = None):
         if not isinstance(registry, ProtocolRegistry):
             raise ProtocolError("protocol registry required")
         if not callable(clock):
@@ -476,6 +506,7 @@ class ServiceDirectory:
         self.path = path
         self.clock = clock
         self.max_lease_seconds = float(max_lease_seconds)
+        self.integrity_key = _normalise_integrity_key(integrity_key)
         self._lock = threading.RLock()
         self._services: dict[str, ServiceRecord] = {}
         if path and os.path.exists(path):
@@ -500,10 +531,12 @@ class ServiceDirectory:
         if not isinstance(entries, list):
             raise ProtocolError("malformed service directory entries")
         integrity = data.get("integrity")
-        if not isinstance(integrity, dict) or integrity.get("algorithm") != "sha256" or not isinstance(integrity.get("digest"), str):
-            raise ProtocolError("service directory integrity block required (AUDF-F039)")
-        expected = _integrity_digest({"schema": DIRECTORY_SCHEMA, "services": entries})
-        if integrity["digest"] != expected:
+        expected_alg = _integrity_algorithm(self.integrity_key)
+        if (not isinstance(integrity, dict) or integrity.get("algorithm") != expected_alg
+                or not isinstance(integrity.get("digest"), str)):
+            raise ProtocolError("service directory integrity block missing or wrong algorithm (AUDF-F039/F043)")
+        expected = _integrity_digest({"schema": DIRECTORY_SCHEMA, "services": entries}, self.integrity_key)
+        if not hmac.compare_digest(integrity["digest"], expected):
             raise ProtocolError("service directory integrity digest mismatch (AUDF-F039)")
         loaded: dict[str, ServiceRecord] = {}
         for raw in entries:
@@ -538,8 +571,9 @@ class ServiceDirectory:
             return
         services = [candidate[k].to_dict() for k in sorted(candidate)]
         payload = {"schema": DIRECTORY_SCHEMA, "services": services,
-                   "integrity": {"algorithm": "sha256",
-                                 "digest": _integrity_digest({"schema": DIRECTORY_SCHEMA, "services": services})}}
+                   "integrity": {"algorithm": _integrity_algorithm(self.integrity_key),
+                                 "digest": _integrity_digest({"schema": DIRECTORY_SCHEMA, "services": services},
+                                                             self.integrity_key)}}
         _atomic_write_json(self.path, payload)
 
     @staticmethod
@@ -649,7 +683,11 @@ class ServiceDirectory:
             raise ProtocolError("discovery time must be finite and non-negative")
         current = float(current)
         out = []
-        with self._lock:
+        with self._lock, _FileLock(self.path):
+            # AUDF-F042: refresh from disk so cross-process revocations and
+            # registrations are observed before discovery answers.
+            if self.path and os.path.exists(self.path):
+                self._services = self._load_current()
             for sid in sorted(self._services):
                 rec = self._services[sid]
                 if rec.trust_state == "revoked":

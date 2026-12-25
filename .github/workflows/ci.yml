@@ -134,6 +134,9 @@ jobs:
       - name: AUDF review round 2 regression tests (AUDF-F029..F041)
         run: python tests/test_audf_security_round2.py
 
+      - name: AUDF independent review round 3 tests (AUDF-F042..F046)
+        run: python tests/test_audf_review_round3.py
+
   secret-scan:
     name: no credential in the tracked tree
     runs-on: ubuntu-latest

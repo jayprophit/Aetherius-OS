@@ -528,6 +528,10 @@ class FabricRouter:
         if not isinstance(result, dict) or result.get("ok") is not True:
             raise FabricError("adapter send failed")
         receipt = result.get("receipt")
+        if self.require_receipts and self.receipt_verifier is None:
+            # AUDF-F045: requiring receipts without a verifier would accept any
+            # non-null receipt string; fail closed instead.
+            raise FabricError("require_receipts requires a configured receipt_verifier (AUDF-F045)")
         if self.require_receipts and receipt is None:
             raise FabricError("delivery receipt required (AUDF-F026)")
         verified = False
@@ -987,7 +991,7 @@ class HmacEventAuthenticator:
 class HmacReceiptVerifier:
     """Issue and verify HMAC-SHA256 delivery receipts (local qualification only)."""
 
-    def __init__(self, keys: dict[str, bytes]):
+    def __init__(self, keys: dict[str, bytes], *, expected_claim: str = "delivered"):
         if not isinstance(keys, dict) or not keys:
             raise FabricError("at least one HMAC key is required")
         checked: dict[str, bytes] = {}
@@ -997,8 +1001,11 @@ class HmacReceiptVerifier:
             if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
                 raise FabricError("HMAC secrets must be at least 16 bytes")
             checked[key_id] = bytes(secret)
+        if not isinstance(expected_claim, str) or not expected_claim:
+            raise FabricError("expected_claim required")
         self._keys = checked
         self.issuer_key_id = sorted(checked)[0]
+        self.expected_claim = expected_claim
 
     @staticmethod
     def _receipt_body(event: "Event", adapter_id: str, claim: str) -> dict[str, Any]:
@@ -1025,6 +1032,10 @@ class HmacReceiptVerifier:
         if not isinstance(key_id, str) or key_id not in self._keys:
             return False
         if not isinstance(mac, str) or len(mac) != 64 or not isinstance(claim, str):
+            return False
+        # AUDF-F046: a valid MAC over a non-delivery claim (e.g. "rejected")
+        # must not count as a successful delivery receipt.
+        if claim != self.expected_claim:
             return False
         expected = hmac.new(self._keys[key_id], _canonical(self._receipt_body(event, adapter_id, claim)), hashlib.sha256).hexdigest()
         return hmac.compare_digest(expected, mac)
