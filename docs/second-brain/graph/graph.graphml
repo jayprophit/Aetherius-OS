@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph id="aetherius" edgedefault="directed">
+    <node id="AUDF-F001"><data key="type">audf_finding</data><data key="label">Update threshold taken from supplied manifest rather than trusted policy</data></node>
+    <node id="AUDF-F002"><data key="type">audf_finding</data><data key="label">Service records can declare themselves trusted without authenticated registration</data></node>
+    <node id="AUDF-F003"><data key="type">audf_finding</data><data key="label">Outbox delivery does not enforce offline or local-only operating modes</data></node>
+    <node id="AUDF-F004"><data key="type">audf_finding</data><data key="label">Preferred adapters can bypass required capability matching</data></node>
+    <node id="AUDF-F005"><data key="type">audf_finding</data><data key="label">Queued events are not reauthorised before delivery</data></node>
+    <node id="AUDF-F006"><data key="type">audf_finding</data><data key="label">Signature verification is optional by default, including remote imports</data></node>
+    <node id="AUDF-F007"><data key="type">audf_finding</data><data key="label">Update expiry is optional</data></node>
+    <node id="AUDF-F008"><data key="type">audf_finding</data><data key="label">Non-finite expiry values bypass expiration checks</data></node>
+    <node id="AUDF-F009"><data key="type">audf_finding</data><data key="label">No update rollback or downgrade protection</data></node>
+    <node id="AUDF-F010"><data key="type">audf_finding</data><data key="label">Downloaded artifact bytes are not verified against declared digest</data></node>
+    <node id="AUDF-F011"><data key="type">audf_finding</data><data key="label">Outbox and dead-letter queues are not persisted</data></node>
+    <node id="AUDF-F012"><data key="type">audf_finding</data><data key="label">Event payloads remain mutable despite frozen event dataclass</data></node>
+    <node id="AUDF-F013"><data key="type">audf_finding</data><data key="label">Failed persistence can leave the in-memory event store incorrectly modified</data></node>
+    <node id="AUDF-F014"><data key="type">audf_finding</data><data key="label">Concurrent event-store writers lack transactional locking</data></node>
+    <node id="AUDF-F015"><data key="type">audf_finding</data><data key="label">Service endpoints are unrestricted and lack destination policy validation</data></node>
+    <node id="AUDF-F016"><data key="type">audf_finding</data><data key="label">Service revocation has no authenticated authority boundary</data></node>
+    <node id="AUDF-F017"><data key="type">audf_finding</data><data key="label">Capability attenuation does not verify the parent grant or delegation chain</data></node>
+    <node id="AUDF-F018"><data key="type">audf_finding</data><data key="label">LWW CRDT lacks authenticated clock bounds and future-timestamp protection</data></node>
+    <node id="AUDF-F019"><data key="type">audf_finding</data><data key="label">Protocol capabilities are not version-specific</data></node>
+    <node id="AUDF-F020"><data key="type">audf_finding</data><data key="label">Semantic version parsing permits noncanonical representations</data></node>
+    <node id="AUDF-F021"><data key="type">audf_finding</data><data key="label">Event storage occurs before required-capability validation</data></node>
+    <node id="AUDF-F022"><data key="type">audf_finding</data><data key="label">Federated routing contains an ineffective conditional ending in 'and False'</data></node>
+    <node id="AUDF-F023"><data key="type">audf_finding</data><data key="label">No comprehensive aggregate message-size or queue-capacity limits</data></node>
+    <node id="AUDF-F024"><data key="type">audf_finding</data><data key="label">Service discovery lacks expiry, heartbeat and freshness verification</data></node>
+    <node id="AUDF-F025"><data key="type">audf_finding</data><data key="label">CRDT lacks deletion tombstones and synchronisation semantics</data></node>
+    <node id="AUDF-F026"><data key="type">audf_finding</data><data key="label">Delivery receipts lack authenticated remote acknowledgement</data></node>
+    <node id="AUDF-F027"><data key="type">audf_finding</data><data key="label">Retry handling lacks exponential backoff and scheduling</data></node>
+    <node id="AUDF-F028"><data key="type">audf_finding</data><data key="label">Trust and protocol registries are not durable across restarts</data></node>
+    <node id="AUDF-F029"><data key="type">audf_finding</data><data key="label">Protocol version capability dictionaries remain mutable despite the frozen descriptor</data></node>
+    <node id="AUDF-F030"><data key="type">audf_finding</data><data key="label">Public service dictionary permits direct modification outside authenticated registration and revocation</data></node>
+    <node id="AUDF-F031"><data key="type">audf_finding</data><data key="label">Protocol registry persistence lacks rollback of in-memory changes when saving fails</data></node>
+    <node id="AUDF-F032"><data key="type">audf_finding</data><data key="label">Service directory persistence lacks equivalent transactional rollback protection</data></node>
+    <node id="AUDF-F033"><data key="type">audf_finding</data><data key="label">Protocol registry lacks cross-process transactional protection</data></node>
+    <node id="AUDF-F034"><data key="type">audf_finding</data><data key="label">Service directory lacks cross-process transactional protection</data></node>
+    <node id="AUDF-F035"><data key="type">audf_finding</data><data key="label">Service clock values require explicit finite-number validation</data></node>
+    <node id="AUDF-F036"><data key="type">audf_finding</data><data key="label">Endpoint scheme validation alone does not prevent unsafe network destinations</data></node>
+    <node id="AUDF-F037"><data key="type">audf_finding</data><data key="label">Lease renewal authorisation receives the existing record rather than the proposed new lease</data></node>
+    <node id="AUDF-F038"><data key="type">audf_finding</data><data key="label">Maximum service lease duration is not enforced</data></node>
+    <node id="AUDF-F039"><data key="type">audf_finding</data><data key="label">Persisted service records require stronger integrity and trust-state validation on reload</data></node>
+    <node id="AUDF-F040"><data key="type">audf_finding</data><data key="label">Concurrent-writer regression test uses sequential writes rather than genuinely concurrent execution</data></node>
+    <node id="AUDF-F041"><data key="type">audf_finding</data><data key="label">Production cryptographic callbacks and authenticated remote receipts remain unqualified</data></node>
+    <node id="WPK-H"><data key="type">work_package</data><data key="label">WPK-H</data></node>
+    <node id="WPK-I"><data key="type">work_package</data><data key="label">WPK-I</data></node>
+    <node id="RET-001"><data key="type">repository_retirement</data><data key="label">jayprophit/Genesis-Model</data></node>
+    <node id="RET-002"><data key="type">repository_retirement</data><data key="label">jayprophit/IDE-Workspace</data></node>
+    <node id="RET-003"><data key="type">repository_retirement</data><data key="label">jayprophit/Pi-Agent</data></node>
+    <node id="RET-004"><data key="type">repository_retirement</data><data key="label">jayprophit/CryptoMonopoly</data></node>
+    <node id="RET-005"><data key="type">repository_retirement</data><data key="label">jayprophit/LedgerLands</data></node>
+    <node id="RET-006"><data key="type">repository_retirement</data><data key="label">jayprophit/Universal-Bridge</data></node>
+    <node id="RET-007"><data key="type">repository_retirement</data><data key="label">jayprophit/Poietek</data></node>
+    <node id="AUDF-FINDINGS-INDEX"><data key="type">index</data><data key="label">AUDF findings index</data></node>
+    <node id="RETIREMENT-INDEX"><data key="type">index</data><data key="label">Repository retirement index</data></node>
+    <edge id="e0" source="AUDF-F001" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e1" source="AUDF-F002" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e2" source="AUDF-F003" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e3" source="AUDF-F004" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e4" source="AUDF-F005" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e5" source="AUDF-F006" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e6" source="AUDF-F007" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e7" source="AUDF-F008" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e8" source="AUDF-F009" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e9" source="AUDF-F010" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e10" source="AUDF-F011" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e11" source="AUDF-F012" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e12" source="AUDF-F013" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e13" source="AUDF-F014" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e14" source="AUDF-F015" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e15" source="AUDF-F016" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e16" source="AUDF-F017" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e17" source="AUDF-F018" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e18" source="AUDF-F019" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e19" source="AUDF-F020" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e20" source="AUDF-F021" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e21" source="AUDF-F022" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e22" source="AUDF-F023" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e23" source="AUDF-F024" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e24" source="AUDF-F025" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e25" source="AUDF-F026" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e26" source="AUDF-F027" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e27" source="AUDF-F028" target="WPK-H"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e28" source="AUDF-F029" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e29" source="AUDF-F030" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e30" source="AUDF-F031" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e31" source="AUDF-F032" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e32" source="AUDF-F033" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e33" source="AUDF-F034" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e34" source="AUDF-F035" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e35" source="AUDF-F036" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e36" source="AUDF-F037" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e37" source="AUDF-F038" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e38" source="AUDF-F039" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e39" source="AUDF-F040" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e40" source="AUDF-F041" target="WPK-I"><data key="relation">REMEDIATED_BY_WORK_PACKAGE</data></edge>
+    <edge id="e41" source="RET-001" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+    <edge id="e42" source="RET-002" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+    <edge id="e43" source="RET-003" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+    <edge id="e44" source="RET-004" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+    <edge id="e45" source="RET-005" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+    <edge id="e46" source="RET-006" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+    <edge id="e47" source="RET-007" target="RETIREMENT-INDEX"><data key="relation">DOCUMENTED_IN</data></edge>
+  </graph>
+</graphml>
