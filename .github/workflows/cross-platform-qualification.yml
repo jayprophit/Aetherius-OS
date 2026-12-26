@@ -8,6 +8,18 @@ on:
     branches:
       - stage24/qualification-2026-12-25
       - stage27/audf-integrated-2026-12-25
+      - stage40/device-platform-qualification-2026-12-26
+  pull_request:
+    branches: [master, main]
+    paths:
+      - "kernel/compute/**"
+      - "tools/audf*.py"
+      - "tests/test_audf*.py"
+      - "src/**"
+      - "components/**"
+      - "scripts/platform-browser-smoke.mjs"
+      - ".github/workflows/cross-platform-qualification.yml"
+      - "package*.json"
   workflow_dispatch:
 
 permissions:
@@ -50,3 +62,66 @@ jobs:
 
       - name: AUDF round 3 review tests (AUDF-F042..F046)
         run: python tests/test_audf_review_round3.py
+
+  compute-cross-platform:
+    name: Portable compute on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: kernel/compute
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install declared compute and test dependencies
+        run: python -m pip install ".[dev]"
+      - name: Execute complete portable compute test suite
+        run: python -m pytest -ra
+
+  shell-cross-platform:
+    name: Shell TypeScript build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  browser-device-smoke:
+    name: Real browser engine and viewport ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated smoke-test dependency (no lockfile change)
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Execute browser interactions at desktop/tablet/phone and TV viewport sizes
+        run: node scripts/platform-browser-smoke.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-device-evidence-${{ matrix.engine }}
+          path: platform-browser-evidence/
+          if-no-files-found: warn
