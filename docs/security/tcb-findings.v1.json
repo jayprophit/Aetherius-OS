@@ -120,6 +120,7 @@
         }
       ],
       "severity": "High",
+      "stage40_note": "Corrected residual oracle accepting reversed two-qubit measurement keys and NaN amplitudes; actual simulator uses format(integer index), q0 at the rightmost bit. Adversarial tests reject reversed and nonfinite results.",
       "status": "remediated_pending_independent_acceptance",
       "title": "Quantum validation checked counts attribute rather than measurement correctness"
     },
@@ -228,6 +229,7 @@
       "severity": "Medium",
       "stage35_residual": "Deadline timeout + cooperative cancellation implemented; Python daemon thread cannot be forcibly killed; enforceable termination requires qualified isolated worker (residual limitation). | Stage 36: cooperative ExecutionControl context with cancellation/deadline checks added and tested; non-cooperative Python daemon threads still cannot be forcibly killed without isolated worker termination.",
       "stage36_note": "Stage 36: cooperative ExecutionControl context with cancellation/deadline checks added and tested; non-cooperative Python daemon threads still cannot be forcibly killed without isolated worker termination.",
+      "stage40_note": "Opt-in require_isolated_execution policy rejects arbitrary thread backends and registers fixed Linux built-in kernels only. Worker is separately spawned, deadline/cancellation kill process group and reap direct worker; actual child tests. Default host-thread mode and third-party sandbox qualification remain residual.",
       "status": "partially_remediated_residual_limitation",
       "title": "No enforced execution deadline or cancellation"
     },
@@ -335,6 +337,7 @@
       "severity": "Medium",
       "stage35_residual": "Concurrent history capacity reservation added; payload/result size caps enforced; pre-allocation memory ceiling requires isolated worker resource limits. | Stage 36: payload/result/history caps remain; pre-allocation memory ceiling still requires isolated worker resource limits.",
       "stage36_note": "Stage 36: payload/result/history caps remain; pre-allocation memory ceiling still requires isolated worker resource limits.",
+      "stage40_note": "Opt-in Linux worker installs RLIMIT_AS/CPU/FSIZE/CORE before kernel import, bounded request/result JSON, resource-error rejection and validates oracle inside same bounded worker. Huge-shot allocation and oversized result tests. Parent/task construction and legacy callback modes are not general memory-isolated; OS/container hostile-code boundaries remain open.",
       "status": "partially_remediated_residual_limitation",
       "title": "No bounded payload, result, or history sizes"
     },
@@ -353,6 +356,7 @@
   "source_revision": "fdfbe4dbcb8796f0576ad63088b2fc5dda3fa78d",
   "stage35_note": "Residual findings reopened and remediated; F015/F022/F024 retain documented residual limitations. Independent acceptance remains 0.",
   "stage36_note": "Stage 36 implementer changes and regression tests; independent acceptance remains 0 recorded. No TCB verdict is claimed.",
+  "stage40_note": "Linux trusted built-in subprocess resource enforcement implemented and local regression tested; independent acceptance unchanged. No generic hostile plugin sandbox or physical hardware claim.",
   "status_counts": {
     "partially_remediated_residual_limitation": 3,
     "remediated_pending_independent_acceptance": 22

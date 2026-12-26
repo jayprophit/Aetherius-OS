@@ -81,5 +81,69 @@
       "owner": "OS"
     }
   ],
-  "status": "owner_authorised"
+  "status": "owner_authorised",
+  "historical_scope_recovery": {
+    "status": "source_bytes_recovered_canonical_published_candidate_mapped",
+    "evidence": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/HANDOFF_SECTION_INDEX.v1.json",
+    "sections_total": 145,
+    "proposed_owner_sections": [
+      {
+        "source_id": "master",
+        "sections": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          57,
+          58,
+          59,
+          74,
+          99,
+          100,
+          101
+        ]
+      },
+      {
+        "source_id": "low-bit",
+        "sections": [
+          6,
+          7,
+          8,
+          9,
+          14,
+          21,
+          28,
+          29,
+          30
+        ]
+      }
+    ],
+    "atomic_mapping": "pending",
+    "full_conversation_coverage": false,
+    "programme_task": "TASK-SCOPE-ATOMIC",
+    "independent_acceptance": false
+  }
 }

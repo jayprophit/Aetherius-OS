@@ -413,6 +413,8 @@ class SecurityPolicy:
     max_result_bytes: int = 262144
     max_history: int = 1000
     task_timeout_s: float = 30.0
+    require_isolated_execution: bool = False
+    worker_memory_bytes: int = 512 * 1024 * 1024
 
     def __post_init__(self):
         if self.allowed_backends is not None:
@@ -421,7 +423,7 @@ class SecurityPolicy:
         if not isinstance(self.denied_backends, tuple) or any(not isinstance(x, str) or not x for x in self.denied_backends):
             raise ValidationError("denied_backends must be tuple of strings")
         for name in ("allow_simulated", "allow_emulated", "allow_network", "require_deterministic",
-                     "require_authenticated_registration"):
+                     "require_authenticated_registration", "require_isolated_execution"):
             if not isinstance(getattr(self, name), bool):
                 raise ValidationError(name + " must be boolean")
         for name in ("max_tasks", "max_payload_bytes", "max_result_bytes", "max_history"):
@@ -430,17 +432,25 @@ class SecurityPolicy:
                 raise ValidationError(name + " must be a positive integer")
         if isinstance(self.max_cost_units, bool) or not isinstance(self.max_cost_units, (int, float)) or not math.isfinite(float(self.max_cost_units)) or float(self.max_cost_units) < 0:
             raise ValidationError("max_cost_units must be finite and non-negative")
+        if (isinstance(self.worker_memory_bytes, bool) or not isinstance(self.worker_memory_bytes, int)
+                or not 32 * 1024 * 1024 <= self.worker_memory_bytes <= 4 * 1024 * 1024 * 1024):
+            raise ValidationError("worker_memory_bytes must be an integer from 32 MiB to 4 GiB")
         if isinstance(self.task_timeout_s, bool) or not isinstance(self.task_timeout_s, (int, float)) or not math.isfinite(float(self.task_timeout_s)) or float(self.task_timeout_s) <= 0:
             raise ValidationError("task_timeout_s must be positive and finite")
 
     def digest(self) -> str:
-        return _digest({"allowed_backends": self.allowed_backends, "denied_backends": self.denied_backends,
+        fields = {"allowed_backends": self.allowed_backends, "denied_backends": self.denied_backends,
                         "allow_simulated": self.allow_simulated, "allow_emulated": self.allow_emulated,
                         "allow_network": self.allow_network, "require_deterministic": self.require_deterministic,
                         "require_authenticated_registration": self.require_authenticated_registration,
                         "max_tasks": self.max_tasks, "max_cost_units": float(self.max_cost_units),
                         "max_payload_bytes": self.max_payload_bytes, "max_result_bytes": self.max_result_bytes,
-                        "max_history": self.max_history, "task_timeout_s": float(self.task_timeout_s)})
+                        "max_history": self.max_history, "task_timeout_s": float(self.task_timeout_s)}
+        # Preserve historical default policy digests and persisted state.
+        if self.require_isolated_execution or self.worker_memory_bytes != 512 * 1024 * 1024:
+            fields.update(require_isolated_execution=self.require_isolated_execution,
+                          worker_memory_bytes=self.worker_memory_bytes)
+        return _digest(fields)
 
 
 class TriComputeBridge:
@@ -693,6 +703,34 @@ class TriComputeBridge:
     def register_backend(self, spec: BackendSpec, executor: Callable[[ComputeTask], Any],
                          validator: Callable[[ComputeTask, Any], bool], *,
                          health_probe: Callable[[], bool] | None = None) -> None:
+        if self.policy.require_isolated_execution:
+            raise SecurityViolation("thread backends disabled by isolated execution policy")
+        self._register_backend(spec, executor, validator, health_probe=health_probe)
+
+    def register_isolated_defaults(self) -> None:
+        """Register only fixed, locally installed resource-bounded kernels.
+
+        Requires explicit isolated policy, Linux resource support and the
+        existing registration authority. No arbitrary plugin code is executed.
+        """
+        from . import isolated_worker
+        if not self.policy.require_isolated_execution:
+            raise SecurityViolation("explicit isolated execution policy required")
+        if not isolated_worker.available():
+            raise SecurityViolation("Linux resource-bounded worker unavailable")
+        # No host execution or host oracle fallback is permitted.
+        def forbidden(*args, **kwargs):
+            raise SecurityViolation("isolated backend cannot run in the host thread")
+        for backend_id, (_, domain, operations, scope) in isolated_worker.BACKENDS.items():
+            spec = BackendSpec(backend_id, domain, operations, scope, version="3.0-isolated-v1",
+                               notes="Trusted built-in kernel in bounded Linux subprocess")
+            self._register_backend(spec, forbidden, forbidden,
+                                   health_probe=isolated_worker.available,
+                                   worker_digest=isolated_worker.implementation_digest())
+
+    def _register_backend(self, spec: BackendSpec, executor: Callable, validator: Callable, *,
+                          health_probe: Callable[[], bool] | None = None,
+                          worker_digest: str | None = None) -> None:
         if not isinstance(spec, BackendSpec):
             raise ValidationError("BackendSpec required")
         if not callable(executor):
@@ -723,8 +761,8 @@ class TriComputeBridge:
         with self._lock:
             if spec.backend_id in self._backends:
                 raise ValidationError("duplicate backend: " + spec.backend_id)
-            executor_digest = _callable_digest(executor)
-            validator_digest = _callable_digest(validator)
+            executor_digest = worker_digest or _callable_digest(executor)
+            validator_digest = worker_digest or _callable_digest(validator)
             chain = _digest({"executor": executor_digest, "validator": validator_digest,
                              "version": spec.version, "domain": spec.domain,
                              "operations": sorted(spec.operations), "scope": spec.scope})
@@ -732,7 +770,8 @@ class TriComputeBridge:
                                                "health_probe": health_probe,
                                                "executor_digest": chain,
                                                "validator_digest": validator_digest,
-                                               "hardware_verified": hardware_verified}
+                                               "hardware_verified": hardware_verified,
+                                               "worker_digest": worker_digest}
 
     def _probe(self, entry: dict[str, Any]) -> bool:
         spec = entry["spec"]
@@ -773,7 +812,8 @@ class TriComputeBridge:
                             "hardware_claim": spec.hardware_claim,
                             "hardware_evidence": spec.hardware_evidence,
                             "hardware_verified": entry.get("hardware_verified", False),
-                            "version": spec.version, "executor_digest": entry["executor_digest"]})
+                            "version": spec.version, "executor_digest": entry["executor_digest"],
+                            "execution_mode": "bounded_linux_subprocess" if entry.get("worker_digest") else "host_thread"})
         out.sort(key=lambda b: (DOMAINS.index(b["domain"]), b["backend_id"]))
         return {"schema": "aetherius.tri-compute-bridge/v2",
                 "policy_digest": self.policy.digest(),
@@ -821,6 +861,8 @@ class TriComputeBridge:
         out = []
         for entry in entries:
             spec = entry["spec"]
+            if self.policy.require_isolated_execution and not entry.get("worker_digest"):
+                continue
             if spec.domain != task.domain or task.operation not in spec.operations:
                 continue
             if not self._probe(entry):
@@ -1018,15 +1060,28 @@ class TriComputeBridge:
         try:
             if cancel_event is not None and cancel_event.is_set():
                 raise ExecutionFailed("execution cancelled before start")
-            raw_result = self._run_with_timeout(entry, task, timeout_s, cancel_event=cancel_event)
-            if cancel_event is not None and cancel_event.is_set():
-                raise ExecutionFailed("execution cancelled")
-            try:
-                valid = entry["validator"](task, raw_result) is True
-            except Exception:
-                valid = False
-            if not valid:
-                raise ExecutionFailed("deterministic validation failed for backend " + spec.backend_id)
+            if entry.get("worker_digest"):
+                from . import isolated_worker
+                # The fixed reference validator runs inside the bounded worker,
+                # not in the host after the resource deadline.
+                raw_result = isolated_worker.execute(
+                    task, spec.backend_id, timeout_s=timeout_s,
+                    memory_bytes=self.policy.worker_memory_bytes,
+                    max_result_bytes=self.policy.max_result_bytes,
+                    max_payload_bytes=self.policy.max_payload_bytes,
+                    cancel_event=cancel_event, expected_digest=entry["worker_digest"])
+            else:
+                if self.policy.require_isolated_execution:
+                    raise SecurityViolation("isolated execution required")
+                raw_result = self._run_with_timeout(entry, task, timeout_s, cancel_event=cancel_event)
+                if cancel_event is not None and cancel_event.is_set():
+                    raise ExecutionFailed("execution cancelled")
+                try:
+                    valid = entry["validator"](task, raw_result) is True
+                except Exception:
+                    valid = False
+                if not valid:
+                    raise ExecutionFailed("deterministic validation failed for backend " + spec.backend_id)
             result_json = _json_value(raw_result)
             result_bytes = len(json.dumps(result_json, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8"))
             if result_bytes > self.policy.max_result_bytes:
@@ -1034,6 +1089,9 @@ class TriComputeBridge:
             frozen_result = _freeze(copy.deepcopy(result_json))
             elapsed = time.monotonic() - started
             metadata = (("hardware_claim", spec.hardware_claim), ("deterministic", spec.deterministic))
+            if entry.get("worker_digest"):
+                metadata += (("execution_mode", "bounded_linux_subprocess"),
+                             ("worker_memory_bytes", self.policy.worker_memory_bytes))
             policy_digest = self.policy.digest()
             provenance = _digest({"task": {"task_id": task.task_id, "domain": task.domain, "operation": task.operation,
                                            "payload": task.payload, "constraints": task.constraints},
@@ -1264,8 +1322,8 @@ def validate_quantum_operation(task: ComputeTask, result: Any) -> bool:
             if not _is_int(value) or value < 0:
                 return False
             total += value
-            idx = int(key[::-1], 2)  # kernel little-endian q0 -> least significant bit
-            if abs(reference[idx]) ** 2 <= 1e-12 and abs(reference[int(key, 2)]) ** 2 <= 1e-12:
+            idx = int(key, 2)  # kernel formats integer index; q0 is rightmost
+            if abs(reference[idx]) ** 2 <= 1e-12:
                 return False  # observed outcome has zero reference probability
         return total == shots
     state = getattr(result, "statevector", None)
@@ -1275,12 +1333,21 @@ def validate_quantum_operation(task: ComputeTask, result: Any) -> bool:
     pivot = next((i for i, a in enumerate(reference) if abs(a) > 1e-9), None)
     if pivot is None:
         return False
-    phase = state[pivot] / reference[pivot]
-    if abs(abs(phase) - 1.0) > 1e-6:
-        return False
-    for a, b in zip(state, reference):
-        if abs(a - phase * b) > 1e-5:
+    try:
+        # NaN comparisons are false, so test finiteness before tolerances.
+        for amplitude in state:
+            if not (math.isfinite(amplitude.real) and math.isfinite(amplitude.imag)):
+                return False
+        phase = state[pivot] / reference[pivot]
+        if not (math.isfinite(phase.real) and math.isfinite(phase.imag)):
             return False
+        if abs(abs(phase) - 1.0) > 1e-6:
+            return False
+        for a, b in zip(state, reference):
+            if abs(a - phase * b) > 1e-5:
+                return False
+    except (TypeError, ValueError, AttributeError, OverflowError):
+        return False
     return True
 
 
