@@ -1,0 +1,68 @@
+{
+  "all_correct": true,
+  "base_commit": "2e2e80b0c982d0f761a584afea35f39f3041fa0c",
+  "capabilities": {
+    "adaptive_precision": true,
+    "binary_dot": true,
+    "binary_gemm": true,
+    "binary_linear": true,
+    "bitset_popcount": true,
+    "gpu_execution": false,
+    "hardware_simd": false,
+    "int2": true,
+    "int4": true,
+    "int8": true,
+    "note": "Host bitset reference path; optional packages are reported for future dispatch, not claimed as active acceleration.",
+    "numpy_installed": false,
+    "padding_mask": true,
+    "scalar_reference": true,
+    "schema": "aetherius.lowbit-accelerator-capabilities/v1",
+    "ternary_dot": true,
+    "ternary_gemm": true,
+    "ternary_linear": true,
+    "torch_installed": false,
+    "word_bits": 30
+  },
+  "correctness": {
+    "binary_gemm_matches_scalar": true,
+    "int2_roundtrip": true,
+    "int4_roundtrip": true,
+    "int8_roundtrip": true,
+    "padding_masked": true,
+    "ternary_gemm_matches_scalar": true
+  },
+  "dimensions": {
+    "K": 128,
+    "M": 16,
+    "N": 16,
+    "repeats": 20,
+    "seed": 7
+  },
+  "evidence_digest": "sha256:e534c7786c06f3d5e4f9ac60fb3ede2df3a1cb256a3510a8ae625a5933012a4d",
+  "generated_at_unix": 1798276201.4719229,
+  "limits": [
+    "Host bitset reference path only; no hardware SIMD/GPU or physical ternary execution claim.",
+    "Timing is CPU/Python-version dependent and is not an independent performance qualification."
+  ],
+  "memory_bytes": {
+    "compression_ratio_estimate": 85.33333333333333,
+    "dense_python_estimate": 131072,
+    "packed_theoretical": 1536
+  },
+  "repository": "jayprophit/Aetherius-OS",
+  "schema": "aetherius.lowbit-benchmark/v1",
+  "stage": "36",
+  "throughput_macs_per_s": {
+    "bitset": 41309301.135453105,
+    "scalar": 24484946.45931017
+  },
+  "timing_s": {
+    "bitset_both_domains": 0.031729415990412235,
+    "scalar_both_domains": 0.05353166698478162,
+    "speedup_scalar_over_bitset": 1.6871305479104133
+  },
+  "worker": {
+    "platform": "ios",
+    "python": "3.14.7"
+  }
+}

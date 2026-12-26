@@ -26,6 +26,7 @@
 #include "aether/gdt.h"
 #include "aether/idt.h"
 #include "aether/kernel.h"
+#include "aether/compute.h"
 #include "aether/sched.h"
 #include "aether/syscall.h"
 
@@ -276,6 +277,9 @@ static void test_every_syscall_number_is_unique(void) {
         AETHER_SYS_WORKSPACE_OPEN, AETHER_SYS_WORKSPACE_READ,
         AETHER_SYS_WORKSPACE_WRITE, AETHER_SYS_WORKSPACE_LIST, AETHER_SYS_KV_GET,
         AETHER_SYS_KV_SET, AETHER_SYS_EVENT_POST, AETHER_SYS_EVENT_WAIT,
+        AETHER_SYS_COMPUTE_SUBMIT, AETHER_SYS_COMPUTE_POLL, AETHER_SYS_COMPUTE_NEXT,
+        AETHER_SYS_COMPUTE_COMPLETE, AETHER_SYS_COMPUTE_CANCEL,
+        AETHER_SYS_COMPUTE_RECOVER, AETHER_SYS_COMPUTE_DISCOVER,
     };
     CHECK_EQ_U64(sizeof(numbers) / sizeof(numbers[0]), (size_t)AETHER_SYS_MAX + 1u);
     for (size_t i = 0; i < sizeof(numbers) / sizeof(numbers[0]); i++) {
@@ -300,6 +304,216 @@ static void test_structures_carry_their_size(void) {
     message.aether_message_header_abi_version = AETHER_ABI_VERSION;
     CHECK_EQ_U64(message.aether_message_header_size, sizeof(aether_message_header));
     CHECK_EQ_U64(message.aether_message_header_size % 8u, 0u);
+}
+
+/* -- Native compute contract ------------------------------------------ */
+
+static const uint64_t COMPUTE_CAP_BIT = 1ull << (AETHER_CAP_COMPUTE - 1u);
+
+static aether_compute_request make_compute_request(uint64_t task_id, uint64_t owner_id,
+                                                   uint64_t domain, uint64_t operation) {
+    aether_compute_request r;
+    memset(&r, 0, sizeof(r));
+    r.aether_compute_request_size = (uint32_t)sizeof(r);
+    r.aether_compute_request_abi_version = AETHER_COMPUTE_ABI_VERSION;
+    r.task_id = task_id;
+    r.owner_id = owner_id;
+    r.domain = domain;
+    r.operation = operation;
+    r.payload_length = 16u;
+    r.timeout_ms = 1000u;
+    r.cost_units = 1u;
+    r.flags = AETHER_COMPUTE_FLAG_DETERMINISTIC;
+    r.result_capacity = 64u;
+    return r;
+}
+
+static int64_t compute_submit_call(aether_compute_request *req, aether_compute_completion *out) {
+    int64_t args[6];
+    args[0] = (int64_t)(uintptr_t)req;
+    args[1] = (int64_t)sizeof(*req);
+    args[2] = (int64_t)(uintptr_t)out;
+    args[3] = (int64_t)sizeof(*out);
+    args[4] = 0;
+    args[5] = 0;
+    return aether_syscall_dispatch(AETHER_SYS_COMPUTE_SUBMIT, args);
+}
+
+static int64_t compute_poll_call(uint64_t task_id, aether_compute_completion *out) {
+    int64_t args[6];
+    args[0] = (int64_t)task_id;
+    args[1] = (int64_t)(uintptr_t)out;
+    args[2] = (int64_t)sizeof(*out);
+    args[3] = 0; args[4] = 0; args[5] = 0;
+    return aether_syscall_dispatch(AETHER_SYS_COMPUTE_POLL, args);
+}
+
+static int64_t compute_complete_call(uint64_t task_id, uint64_t fence, uint64_t state,
+                                     uint64_t result_len, int64_t error_code) {
+    int64_t args[6];
+    args[0] = (int64_t)task_id;
+    args[1] = (int64_t)fence;
+    args[2] = (int64_t)state;
+    args[3] = (int64_t)result_len;
+    args[4] = error_code;
+    args[5] = 0;
+    return aether_syscall_dispatch(AETHER_SYS_COMPUTE_COMPLETE, args);
+}
+
+static int64_t compute_cancel_call(uint64_t task_id, uint64_t fence) {
+    int64_t args[6] = {0, 0, 0, 0, 0, 0};
+    args[0] = (int64_t)task_id;
+    args[1] = (int64_t)fence;
+    return aether_syscall_dispatch(AETHER_SYS_COMPUTE_CANCEL, args);
+}
+
+static int64_t compute_next_call(void) {
+    int64_t args[6] = {0, 0, 0, 0, 0, 0};
+    return aether_syscall_dispatch(AETHER_SYS_COMPUTE_NEXT, args);
+}
+
+static void setup_compute_tests(void) {
+    static int registered = 0;
+    aether_compute_init();
+    if (!registered) {
+        CHECK_EQ_U64(aether_compute_register_syscalls(), 0);
+        registered = 1;
+    }
+    aether_syscall_set_capabilities(COMPUTE_CAP_BIT);
+}
+
+static void test_compute_structures_carry_size_and_abi(void) {
+    aether_compute_request req = make_compute_request(1u, 1u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(req.aether_compute_request_size, sizeof(aether_compute_request));
+    CHECK_EQ_U64(req.aether_compute_request_size % 8u, 0u);
+    CHECK_EQ_U64(req.aether_compute_request_abi_version, AETHER_COMPUTE_ABI_VERSION);
+    aether_compute_completion c;
+    memset(&c, 0, sizeof(c));
+    c.aether_compute_completion_size = (uint32_t)sizeof(c);
+    c.aether_compute_completion_abi_version = AETHER_COMPUTE_ABI_VERSION;
+    CHECK_EQ_U64(c.aether_compute_completion_size, sizeof(aether_compute_completion));
+    CHECK_EQ_U64(c.aether_compute_completion_size % 8u, 0u);
+}
+
+static void test_compute_requires_capability_and_validates_boundary(void) {
+    aether_compute_request req;
+    aether_compute_completion out;
+    int64_t args[6] = {0, 0, 0, 0, 0, 0};
+    setup_compute_tests();
+    aether_syscall_set_capabilities(0u);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EDENIED);
+    aether_syscall_set_capabilities(COMPUTE_CAP_BIT);
+    args[0] = 0; args[1] = (int64_t)sizeof(req); args[2] = (int64_t)(uintptr_t)&out; args[3] = (int64_t)sizeof(out);
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_SUBMIT, args), AETHER_EFAULT);
+    req.aether_compute_request_size = (uint32_t)(sizeof(req) - 8u);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EPROTO);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    req.aether_compute_request_abi_version = 99u;
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EPROTO);
+    req = make_compute_request(10u, 7u, 99u, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_ENOTSUP);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_RUN);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_ENOTSUP);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    req.payload_length = (uint64_t)AETHER_COMPUTE_MAX_PAYLOAD + 1u;
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EOVERFLOW);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    req.timeout_ms = 0u;
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EINVAL);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    req.cost_units = 0u;
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EINVAL);
+    req = make_compute_request(10u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    req.flags = 0x80000000u;
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EINVAL);
+    req = make_compute_request(0u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EINVAL);
+}
+
+static void test_compute_submit_schedule_complete_cancel_and_recover(void) {
+    aether_compute_request req;
+    aether_compute_completion out;
+    setup_compute_tests();
+    req = make_compute_request(101u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_LINEAR);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+    CHECK_EQ_U64(out.state, AETHER_COMPUTE_QUEUED);
+    CHECK(out.fence_token != 0u);
+    memset(&out, 0, sizeof(out));
+    CHECK_EQ_U64(compute_poll_call(101u, &out), 0);
+    CHECK_EQ_U64(out.state, AETHER_COMPUTE_QUEUED);
+    CHECK_EQ_U64((uint64_t)compute_next_call(), 101u);
+    memset(&out, 0, sizeof(out));
+    CHECK_EQ_U64(compute_poll_call(101u, &out), 0);
+    CHECK_EQ_U64(out.state, AETHER_COMPUTE_RUNNING);
+    CHECK_EQ_U64(compute_complete_call(101u, out.fence_token + 1u, AETHER_COMPUTE_COMPLETED, 8u, 0), AETHER_EDENIED);
+    CHECK_EQ_U64(compute_complete_call(101u, out.fence_token, AETHER_COMPUTE_COMPLETED, 8u, 1), AETHER_EINVAL);
+    CHECK_EQ_U64(compute_complete_call(101u, out.fence_token, AETHER_COMPUTE_COMPLETED, 8u, 0), 0);
+    CHECK_EQ_U64(compute_complete_call(101u, out.fence_token, AETHER_COMPUTE_COMPLETED, 8u, 0), AETHER_EBUSY);
+    CHECK_EQ_U64(compute_cancel_call(101u, out.fence_token), AETHER_EBUSY);
+    memset(&out, 0, sizeof(out));
+    CHECK_EQ_U64(compute_poll_call(101u, &out), 0);
+    CHECK_EQ_U64(out.state, AETHER_COMPUTE_COMPLETED);
+    CHECK_EQ_U64(out.result_length, 8u);
+    CHECK_EQ_U64(out.error_code, 0);
+    req = make_compute_request(101u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_LINEAR);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EBUSY);
+    req = make_compute_request(102u, 7u, AETHER_COMPUTE_DOMAIN_TERNARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+    CHECK_EQ_U64(compute_cancel_call(102u, out.fence_token), 0);
+    CHECK_EQ_U64(compute_cancel_call(102u, out.fence_token), 0);
+    memset(&out, 0, sizeof(out));
+    CHECK_EQ_U64(compute_poll_call(102u, &out), 0);
+    CHECK_EQ_U64(out.state, AETHER_COMPUTE_CANCELLED);
+    req = make_compute_request(103u, 7u, AETHER_COMPUTE_DOMAIN_QUANTUM, AETHER_COMPUTE_OP_RUN);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+    CHECK_EQ_U64((uint64_t)compute_next_call(), 103u);
+    {
+        int64_t rargs[6] = {7, 0, 0, 0, 0, 0};
+        CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_RECOVER, rargs), 1u);
+        CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_RECOVER, rargs), 0u);
+    }
+    memset(&out, 0, sizeof(out));
+    CHECK_EQ_U64(compute_poll_call(103u, &out), 0);
+    CHECK_EQ_U64(out.state, AETHER_COMPUTE_FAILED);
+    CHECK_EQ_U64(out.error_code, (uint64_t)AETHER_EIO);
+    req = make_compute_request(104u, 7u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+    CHECK_EQ_U64(compute_complete_call(104u, out.fence_token, AETHER_COMPUTE_FAILED, 0, AETHER_EIO), AETHER_EBUSY);
+    CHECK_EQ_U64((uint64_t)compute_next_call(), 104u);
+    CHECK_EQ_U64(compute_complete_call(104u, out.fence_token, AETHER_COMPUTE_FAILED, 0, 0), AETHER_EINVAL);
+    CHECK_EQ_U64(compute_complete_call(104u, out.fence_token, AETHER_COMPUTE_FAILED, 0, AETHER_EIO), 0);
+    CHECK_EQ_U64(compute_poll_call(999u, &out), AETHER_ENOENT);
+}
+
+static void test_compute_queue_capacity_and_device_discovery(void) {
+    aether_compute_request req;
+    aether_compute_completion out;
+    aether_compute_backend_desc desc[3];
+    int64_t args[6] = {0, 0, 0, 0, 0, 0};
+    setup_compute_tests();
+    for (uint64_t i = 0u; i < AETHER_COMPUTE_MAX_TASKS; i++) {
+        req = make_compute_request(200u + i, 9u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+        CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+    }
+    req = make_compute_request(999u, 9u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_ENOSPC);
+    args[0] = (int64_t)(uintptr_t)desc;
+    args[1] = (int64_t)sizeof(desc);
+    args[2] = 3;
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), 3u);
+    CHECK_EQ_U64(desc[0].domain, AETHER_COMPUTE_DOMAIN_BINARY);
+    CHECK_EQ_U64(desc[0].scope, AETHER_COMPUTE_SCOPE_NATIVE_HOST);
+    CHECK((desc[0].operations_mask & AETHER_COMPUTE_OP_DOT) != 0u);
+    CHECK_EQ_U64(desc[1].domain, AETHER_COMPUTE_DOMAIN_TERNARY);
+    CHECK_EQ_U64(desc[1].scope, AETHER_COMPUTE_SCOPE_SIMULATED);
+    CHECK((desc[1].flags & AETHER_COMPUTE_FLAG_SIMULATED) != 0u);
+    CHECK_EQ_U64(desc[2].domain, AETHER_COMPUTE_DOMAIN_QUANTUM);
+    CHECK_EQ_U64(desc[2].operations_mask, AETHER_COMPUTE_OP_RUN);
+    args[2] = 4;
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), AETHER_EINVAL);
+    args[2] = 1; args[1] = (int64_t)sizeof(aether_compute_backend_desc) - 1;
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), AETHER_EPROTO);
 }
 
 int main(void) {
@@ -331,6 +545,10 @@ int main(void) {
     test_the_abi_version_and_max_are_stable();
     test_every_syscall_number_is_unique();
     test_structures_carry_their_size();
+    test_compute_structures_carry_size_and_abi();
+    test_compute_requires_capability_and_validates_boundary();
+    test_compute_submit_schedule_complete_cancel_and_recover();
+    test_compute_queue_capacity_and_device_discovery();
 
     printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;

@@ -20,7 +20,7 @@
       "completed_by": "implementer",
       "id": "TCB-F002",
       "independent_verification": "not_started",
-      "remediation": "atomic reservation counters under RLock before execution; thread contention test",
+      "remediation": "atomic reservation counters under RLock before execution; thread contention test | Stage 36: reservations carry owner/fence/lease, settlement rolls back in-memory state on persistence failure, cross-process locks use fcntl/msvcrt, and 8 new regression tests cover concurrency/rollback.",
       "reopen_history": [
         {
           "date": "2026-12-25",
@@ -29,6 +29,7 @@
         }
       ],
       "severity": "High",
+      "stage36_note": "Stage 36: reservations carry owner/fence/lease, settlement rolls back in-memory state on persistence failure, cross-process locks use fcntl/msvcrt, and 8 new regression tests cover concurrency/rollback.",
       "status": "remediated_pending_independent_acceptance",
       "title": "Concurrent executions could exceed budgets (non-atomic reservation)"
     },
@@ -36,7 +37,7 @@
       "completed_by": "implementer",
       "id": "TCB-F003",
       "independent_verification": "not_started",
-      "remediation": "conservative failure settlement charges task/cost on attempted execution; test",
+      "remediation": "conservative failure settlement charges task/cost on attempted execution; test | Stage 36: failure settlement is transactional and idempotent; persistence failure rolls back and lease recovery charges only expired reservations once.",
       "reopen_history": [
         {
           "date": "2026-12-25",
@@ -45,6 +46,7 @@
         }
       ],
       "severity": "High",
+      "stage36_note": "Stage 36: failure settlement is transactional and idempotent; persistence failure rolls back and lease recovery charges only expired reservations once.",
       "status": "remediated_pending_independent_acceptance",
       "title": "Failed executions consumed resources without budget charge"
     },
@@ -198,7 +200,7 @@
       "completed_by": "implementer",
       "id": "TCB-F014",
       "independent_verification": "not_started",
-      "remediation": "task signature/idempotent replay returns stored receipt; divergent content raises DuplicateTask",
+      "remediation": "task signature/idempotent replay returns stored receipt; divergent content raises DuplicateTask | Stage 36: durable successful receipts restore full _seen entry including receipt; replay is tested before history-capacity rejection.",
       "reopen_history": [
         {
           "date": "2026-12-25",
@@ -207,6 +209,7 @@
         }
       ],
       "severity": "Medium",
+      "stage36_note": "Stage 36: durable successful receipts restore full _seen entry including receipt; replay is tested before history-capacity rejection.",
       "status": "remediated_pending_independent_acceptance",
       "title": "Duplicate task IDs were not handled idempotently"
     },
@@ -223,7 +226,8 @@
         }
       ],
       "severity": "Medium",
-      "stage35_residual": "Deadline timeout + cooperative cancellation implemented; Python daemon thread cannot be forcibly killed; enforceable termination requires qualified isolated worker (residual limitation).",
+      "stage35_residual": "Deadline timeout + cooperative cancellation implemented; Python daemon thread cannot be forcibly killed; enforceable termination requires qualified isolated worker (residual limitation). | Stage 36: cooperative ExecutionControl context with cancellation/deadline checks added and tested; non-cooperative Python daemon threads still cannot be forcibly killed without isolated worker termination.",
+      "stage36_note": "Stage 36: cooperative ExecutionControl context with cancellation/deadline checks added and tested; non-cooperative Python daemon threads still cannot be forcibly killed without isolated worker termination.",
       "status": "partially_remediated_residual_limitation",
       "title": "No enforced execution deadline or cancellation"
     },
@@ -276,7 +280,7 @@
       "completed_by": "implementer",
       "id": "TCB-F021",
       "independent_verification": "not_started",
-      "remediation": "optional state_path atomic durable JSON with policy digest binding; reload restores budget/history/idempotency",
+      "remediation": "optional state_path atomic durable JSON with policy digest binding; reload restores budget/history/idempotency | Stage 36: active reservations not recovered by another instance; lease TTL/owner/fence tokens; authoritative reload removes records settled elsewhere; Windows msvcrt lock support; rollback on persistence failure; 8 regression tests.",
       "reopen_history": [
         {
           "date": "2026-12-25",
@@ -285,6 +289,7 @@
         }
       ],
       "severity": "Medium",
+      "stage36_note": "Stage 36: active reservations not recovered by another instance; lease TTL/owner/fence tokens; authoritative reload removes records settled elsewhere; Windows msvcrt lock support; rollback on persistence failure; 8 regression tests.",
       "status": "remediated_pending_independent_acceptance",
       "title": "Execution history and budget state not durably persisted"
     },
@@ -301,7 +306,8 @@
         }
       ],
       "severity": "Medium",
-      "stage35_residual": "Transactional ledger outbox + retry hook implemented; wiring to shared authoritative ProgrammeControlStore ledger remains integration work.",
+      "stage35_residual": "Transactional ledger outbox + retry hook implemented; wiring to shared authoritative ProgrammeControlStore ledger remains integration work. | Stage 36: outbox events have unique event_id, claim ownership, receiver-side EventDeduplicator, and authoritative reload prevents stale resurrection. Wiring to A1 authoritative ledger remains integration work.",
+      "stage36_note": "Stage 36: outbox events have unique event_id, claim ownership, receiver-side EventDeduplicator, and authoritative reload prevents stale resurrection. Wiring to A1 authoritative ledger remains integration work.",
       "status": "partially_remediated_residual_limitation",
       "title": "No authenticated connection to ProgrammeControlStore/execution ledger"
     },
@@ -327,7 +333,8 @@
         }
       ],
       "severity": "Medium",
-      "stage35_residual": "Concurrent history capacity reservation added; payload/result size caps enforced; pre-allocation memory ceiling requires isolated worker resource limits.",
+      "stage35_residual": "Concurrent history capacity reservation added; payload/result size caps enforced; pre-allocation memory ceiling requires isolated worker resource limits. | Stage 36: payload/result/history caps remain; pre-allocation memory ceiling still requires isolated worker resource limits.",
+      "stage36_note": "Stage 36: payload/result/history caps remain; pre-allocation memory ceiling still requires isolated worker resource limits.",
       "status": "partially_remediated_residual_limitation",
       "title": "No bounded payload, result, or history sizes"
     },
@@ -345,6 +352,7 @@
   "schema": "aetherius.tcb-findings/v1",
   "source_revision": "fdfbe4dbcb8796f0576ad63088b2fc5dda3fa78d",
   "stage35_note": "Residual findings reopened and remediated; F015/F022/F024 retain documented residual limitations. Independent acceptance remains 0.",
+  "stage36_note": "Stage 36 implementer changes and regression tests; independent acceptance remains 0 recorded. No TCB verdict is claimed.",
   "status_counts": {
     "partially_remediated_residual_limitation": 3,
     "remediated_pending_independent_acceptance": 22

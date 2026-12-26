@@ -47,7 +47,8 @@ HOST_SRC := \
   arch/x86_64/gdt.c \
   arch/x86_64/idt.c \
   kernel/sched.c \
-  kernel/syscall.c
+  kernel/syscall.c \
+  kernel/compute.c
 
 HOST_OBJ := $(patsubst %.c,$(BUILD)/host/%.o,$(HOST_SRC))
 HOST_BIN := $(BUILD)/host/test_kernel
@@ -85,6 +86,7 @@ UEFI_SRC := \
   arch/x86_64/isr.c \
   kernel/sched.c \
   kernel/syscall.c \
+  kernel/compute.c \
   kernel/print.c \
   kernel/main.c \
   mm/memmap.c
