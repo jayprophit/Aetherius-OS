@@ -397,8 +397,15 @@ function Shell() {
         onToggleNotifications={() => setNotificationsOpen((open) => !open)}
       />
 
+      <main
+        className="relative flex-1 min-h-0 overflow-hidden"
+        onContextMenu={desktopContextHandlers.onContextMenu}
+        onTouchStart={desktopContextHandlers.onTouchStart}
+        onTouchEnd={desktopContextHandlers.onTouchEnd}
+        onTouchMove={desktopContextHandlers.onTouchEnd}
+      >
       {sidebarOpen && (
-        <aside className="fixed left-0 top-24 bottom-12 z-40 w-64 max-w-[calc(100vw-1rem)] overflow-y-auto border-r border-gray-200 bg-white/95 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
+        <aside className="absolute left-0 inset-y-0 z-40 w-64 max-w-[calc(100vw-1rem)] overflow-y-auto border-r border-gray-200 bg-white/95 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
           <p className="px-4 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
             Applications
           </p>
@@ -414,7 +421,7 @@ function Shell() {
       )}
 
       {notificationsOpen && (
-        <div className="fixed right-4 top-24 z-40 w-80 max-w-[calc(100vw-2rem)] rounded-md border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
+        <div className="absolute right-4 top-2 z-40 w-80 max-w-[calc(100vw-2rem)] rounded-md border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Notifications</h2>
             <button
@@ -430,13 +437,6 @@ function Shell() {
         </div>
       )}
 
-      <main
-        className="relative flex-1 overflow-hidden"
-        onContextMenu={desktopContextHandlers.onContextMenu}
-        onTouchStart={desktopContextHandlers.onTouchStart}
-        onTouchEnd={desktopContextHandlers.onTouchEnd}
-        onTouchMove={desktopContextHandlers.onTouchEnd}
-      >
         {viewMode === "desktop" ? (
           <Desktop launchApp={launchApp} />
         ) : (

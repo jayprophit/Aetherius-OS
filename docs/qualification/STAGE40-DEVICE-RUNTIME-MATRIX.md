@@ -26,3 +26,12 @@ Browser smoke: install the pinned test-only Playwright dependency as in CI, inst
 engine, run `node scripts/platform-browser-smoke.mjs chromium` from root.
 Codespace startup and free allowance must be verified against the owner's account; no
 Codespace was launched here. Native toolchain and physical device evidence remain required.
+
+## First matrix finding and remediation
+
+Initial CI push 51937999752 and pull request 51938002528 reproduced compact-phone
+(320×640) mode-switch pointer interception in Chromium, Firefox and WebKit.
+Each browser passed six other viewport scenarios, but the fixed-position sidebar's
+hard-coded offset overlapped the wrapped header. The drawer and notification panel
+now live inside the shell workspace instead of overlaying the header from a
+fixed viewport offset. The original seven-profile assertions are unchanged.
