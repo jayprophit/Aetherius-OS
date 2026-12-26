@@ -52,7 +52,7 @@ export const Calculator: React.FC = () => {
     return (
         <div className="h-full bg-gray-100 dark:bg-gray-900 flex flex-col p-4">
             <div className="bg-white dark:bg-gray-800 p-4 rounded-lg mb-4 text-right shadow-inner border border-gray-200 dark:border-gray-700 h-20 flex items-center justify-end">
-                <span className="text-4xl font-mono text-gray-800 dark:text-white truncate">{display}</span>
+                <span role="status" aria-label="Calculator result" className="text-4xl font-mono text-gray-800 dark:text-white truncate">{display}</span>
             </div>
             <div className="grid grid-cols-4 gap-2 flex-1">
                 {['C', '±', '%', '/'].map(btn => (
