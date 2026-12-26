@@ -24,17 +24,24 @@ import os
 import tempfile
 import threading
 import time
+import uuid
 from dataclasses import dataclass, field
 from contextlib import contextmanager
 try:
     import fcntl  # type: ignore
 except Exception:  # pragma: no cover
     fcntl = None  # type: ignore
+try:
+    import msvcrt  # type: ignore
+except Exception:  # pragma: no cover
+    msvcrt = None  # type: ignore
 from typing import Any, Callable
 
 DOMAINS = ("binary", "ternary", "quantum")
 SCOPES = ("native_host", "simulated", "emulated", "hardware")
-STATE_SCHEMA = "aetherius.tri-compute-bridge-state/v1"
+STATE_SCHEMA = "aetherius.tri-compute-bridge-state/v2"
+LEGACY_STATE_SCHEMAS = ("aetherius.tri-compute-bridge-state/v1",)
+EXECUTION_CURRENT = threading.local()
 CONSTRAINT_KEYS = frozenset({"backend_id", "allowed_backends", "denied_backends", "require_deterministic",
                              "max_cost_units", "required_scope", "allow_network", "timeout_s"})
 
@@ -166,6 +173,120 @@ def _atomic_write(path: str, payload: Any) -> None:
         except OSError:
             pass
         raise
+
+
+@contextmanager
+def _cross_process_file_lock(path: str):
+    """Blocking advisory lock with POSIX fcntl or Windows msvcrt; fail closed otherwise."""
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o600)
+    backend = None
+    try:
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            backend = "fcntl"
+        elif msvcrt is not None:  # pragma: no cover - exercised on Windows CI
+            if os.fstat(fd).st_size == 0:
+                os.write(fd, b"\0")
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+            backend = "msvcrt"
+        else:
+            raise BridgeError("no cross-process file-locking primitive available")
+        yield
+    finally:
+        try:
+            if backend == "fcntl" and fcntl is not None:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            elif backend == "msvcrt" and msvcrt is not None:  # pragma: no cover
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        finally:
+            os.close(fd)
+
+
+class ExecutionControl:
+    """Cooperative per-invocation cancellation/deadline context for backend executors."""
+
+    def __init__(self, timeout_s: float, external_cancel: threading.Event | None = None):
+        self._deadline = time.monotonic() + float(timeout_s)
+        self._cancel_event = threading.Event()
+        self._external_cancel = external_cancel
+
+    def cancel(self) -> None:
+        self._cancel_event.set()
+
+    @property
+    def cancelled(self) -> bool:
+        return self._cancel_event.is_set() or (self._external_cancel is not None and self._external_cancel.is_set())
+
+    def remaining_s(self) -> float:
+        return max(0.0, self._deadline - time.monotonic())
+
+    def check(self) -> None:
+        if self.cancelled:
+            raise ExecutionFailed("execution cancelled")
+        if time.monotonic() >= self._deadline:
+            raise ExecutionFailed("execution deadline exceeded")
+
+
+def current_execution_control() -> ExecutionControl | None:
+    return getattr(EXECUTION_CURRENT, "control", None)
+
+
+class EventDeduplicator:
+    """Persistent receiver-side deduplication keyed by mandatory unique event_id."""
+
+    def __init__(self, path: str | None = None):
+        self.path = path
+        self._lock = threading.Lock()
+        self._seen: set[str] = set()
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            if not isinstance(data, dict) or data.get("schema") != "aetherius.event-dedup/v1" or not isinstance(data.get("event_ids"), list):
+                raise BridgeError("malformed event deduplication store")
+            if any(not isinstance(x, str) or not x for x in data["event_ids"]):
+                raise BridgeError("malformed event id in deduplication store")
+            self._seen.update(data["event_ids"])
+
+    def accept(self, event: dict[str, Any]) -> bool:
+        if not isinstance(event, dict) or not isinstance(event.get("event_id"), str) or not event["event_id"]:
+            raise ValidationError("event_id required for receiver deduplication")
+        event_id = event["event_id"]
+        with self._lock:
+            if self.path:
+                with _cross_process_file_lock(self.path + ".lock"):
+                    if os.path.exists(self.path):
+                        with open(self.path, encoding="utf-8") as fh:
+                            data = json.load(fh)
+                        if not isinstance(data, dict) or data.get("schema") != "aetherius.event-dedup/v1" or not isinstance(data.get("event_ids"), list):
+                            raise BridgeError("malformed event deduplication store")
+                        self._seen.update(x for x in data["event_ids"] if isinstance(x, str) and x)
+                    if event_id in self._seen:
+                        return False
+                    self._seen.add(event_id)
+                    _atomic_write(self.path, {"schema": "aetherius.event-dedup/v1", "event_ids": sorted(self._seen)})
+                    return True
+            if event_id in self._seen:
+                return False
+            self._seen.add(event_id)
+            return True
+
+
+class DeduplicatingLedgerSink:
+    """Wrap a ledger sink so each unique event_id is delivered at most once."""
+
+    def __init__(self, sink: Callable[[dict[str, Any]], None], deduplicator: EventDeduplicator):
+        if not callable(sink) or not isinstance(deduplicator, EventDeduplicator):
+            raise ValidationError("sink and EventDeduplicator required")
+        self.sink = sink
+        self.deduplicator = deduplicator
+
+    def __call__(self, event: dict[str, Any]) -> None:
+        if self.deduplicator.accept(event):
+            self.sink(copy.deepcopy(event))
 
 
 @dataclass(frozen=True)
@@ -326,7 +447,8 @@ class TriComputeBridge:
     def __init__(self, policy: SecurityPolicy | None = None, *, state_path: str | None = None,
                  ledger_sink: Callable[[dict[str, Any]], None] | None = None,
                  registration_authority: Callable[[BackendSpec], bool] | None = None,
-                 hardware_verifier: Callable[[BackendSpec], bool] | None = None):
+                 hardware_verifier: Callable[[BackendSpec], bool] | None = None,
+                 worker_id: str | None = None, lease_ttl_s: float = 60.0):
         self.policy = policy if policy is not None else SecurityPolicy()
         if not isinstance(self.policy, SecurityPolicy):
             raise ValidationError("SecurityPolicy required")
@@ -336,6 +458,12 @@ class TriComputeBridge:
             raise ValidationError("registration_authority must be callable")
         if hardware_verifier is not None and not callable(hardware_verifier):
             raise ValidationError("hardware_verifier must be callable")
+        if worker_id is not None and (not isinstance(worker_id, str) or not worker_id):
+            raise ValidationError("worker_id must be a non-empty string")
+        if isinstance(lease_ttl_s, bool) or not isinstance(lease_ttl_s, (int, float)) or not math.isfinite(float(lease_ttl_s)) or float(lease_ttl_s) <= 0:
+            raise ValidationError("lease_ttl_s must be positive and finite")
+        self.worker_id = worker_id or ("worker-%d-%s" % (os.getpid(), uuid.uuid4().hex))
+        self.lease_ttl_s = float(lease_ttl_s)
         self.state_path = state_path
         self.ledger_sink = ledger_sink
         self.registration_authority = registration_authority
@@ -352,24 +480,16 @@ class TriComputeBridge:
         self._reserved_cost = 0.0
         if state_path and os.path.exists(state_path):
             with self._state_tx():
-                self._load_locked()
+                self._load_locked(recover=True)
 
     @contextmanager
     def _state_tx(self):
         with self._lock:
-            fd = None
-            try:
-                if self.state_path and fcntl is not None:
-                    os.makedirs(os.path.dirname(os.path.abspath(self.state_path)), exist_ok=True)
-                    fd = os.open(self.state_path + ".lock", os.O_CREAT | os.O_RDWR, 0o600)
-                    fcntl.flock(fd, fcntl.LOCK_EX)
+            if not self.state_path:
                 yield
-            finally:
-                if fd is not None:
-                    try:
-                        fcntl.flock(fd, fcntl.LOCK_UN)
-                    finally:
-                        os.close(fd)
+                return
+            with _cross_process_file_lock(self.state_path + ".lock"):
+                yield
 
     # ----- persistence (TCB-F021) -----
 
@@ -381,67 +501,135 @@ class TriComputeBridge:
                 "outbox": self._outbox,
                 "history": [dataclasses.asdict(r) for r in self._history]}
 
+    def _snapshot_locked(self) -> dict[str, Any]:
+        return {name: copy.deepcopy(getattr(self, name)) for name in
+                ("tasks_submitted", "cost_spent", "_seen", "_inflight", "_outbox", "_history",
+                 "_reserved_tasks", "_reserved_cost")}
+
+    def _restore_locked(self, snapshot: dict[str, Any]) -> None:
+        for name, value in snapshot.items():
+            setattr(self, name, value)
+
+    def _recount_reservations_locked(self) -> None:
+        self._reserved_tasks = len(self._inflight)
+        self._reserved_cost = float(sum(float(v.get("cost_units", 0.0)) for v in self._inflight.values()))
+
+    def _new_event(self, event: str, **fields: Any) -> dict[str, Any]:
+        out = {"event_id": uuid.uuid4().hex, "event": event, "created_at": time.time()}
+        out.update(fields)
+        return out
+
+    def _recover_expired_locked(self, now: float) -> bool:
+        expired = []
+        for tid, record in sorted(self._inflight.items()):
+            if not isinstance(record, dict):
+                continue
+            expires = record.get("lease_expires_at")
+            legacy = not isinstance(expires, (int, float)) or isinstance(expires, bool)
+            if legacy or float(expires) <= now:
+                expired.append((tid, record))
+        if not expired:
+            return False
+        for tid, record in expired:
+            self._inflight.pop(tid, None)
+            cost = float(record.get("cost_units", 0.0))
+            self.tasks_submitted += 1
+            self.cost_spent += cost
+            self._outbox.append(self._new_event(
+                "failed_recovered", task_id=tid, backend_id=record.get("backend_id"),
+                cost_units=cost, scope=record.get("scope"),
+                reason="crash_recovery_inflight" if not isinstance(record.get("lease_expires_at"), (int, float)) else "lease_expired",
+                owner_id=record.get("owner_id"), fence_token=record.get("fence_token")))
+        self._recount_reservations_locked()
+        return True
+
     def _load_locked(self, *, recover: bool = True) -> None:
         if not self.state_path or not os.path.exists(self.state_path):
             return
         with open(self.state_path, encoding="utf-8") as fh:
             data = json.load(fh)
-        if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
+        if not isinstance(data, dict) or data.get("schema") not in (STATE_SCHEMA,) + LEGACY_STATE_SCHEMAS:
             raise BridgeError("malformed bridge state schema")
         if data.get("policy_digest") != self.policy.digest():
             raise SecurityViolation("durable state policy digest mismatch")
-        self.tasks_submitted = max(self.tasks_submitted, int(data.get("tasks_submitted", 0)))
-        self.cost_spent = max(self.cost_spent, float(data.get("cost_spent", 0.0)))
+        tasks = data.get("tasks_submitted", 0)
+        cost = data.get("cost_spent", 0.0)
+        if isinstance(tasks, bool) or not isinstance(tasks, int) or tasks < 0:
+            raise BridgeError("malformed tasks_submitted in durable state")
+        if isinstance(cost, bool) or not isinstance(cost, (int, float)) or not math.isfinite(float(cost)) or float(cost) < 0:
+            raise BridgeError("malformed cost_spent in durable state")
+        # Disk is authoritative for all shared state while the cross-process lock is held.
+        self.tasks_submitted = tasks
+        self.cost_spent = float(cost)
         if self.tasks_submitted > self.policy.max_tasks or self.cost_spent > self.policy.max_cost_units + 1e-9:
             raise BudgetExceeded("durable state exceeds current policy budget")
-        disk_seen = {}
+        self._seen = {}
         for item in data.get("seen", []):
-            if isinstance(item, dict) and isinstance(item.get("task_id"), str):
-                disk_seen[item["task_id"]] = item.get("signature", "")
-        for k, sig in disk_seen.items():
-            existing = self._seen.get(k)
-            if existing is None or (existing[1] is None and existing[0] == sig):
-                self._seen[k] = (sig, existing[1] if existing else None)
+            if isinstance(item, dict) and isinstance(item.get("task_id"), str) and isinstance(item.get("signature", ""), str):
+                self._seen[item["task_id"]] = (item.get("signature", ""), None)
+        self._inflight = {}
         disk_inflight = data.get("inflight", {})
         if isinstance(disk_inflight, dict):
             for k, v in disk_inflight.items():
-                if k not in self._inflight:
-                    self._inflight[k] = v
-        disk_outbox = data.get("outbox", [])
-        if isinstance(disk_outbox, list):
-            known = {json.dumps(x, sort_keys=True) for x in self._outbox}
-            for ev in disk_outbox:
-                key = json.dumps(ev, sort_keys=True)
-                if key not in known:
-                    self._outbox.append(ev); known.add(key)
+                if isinstance(k, str) and isinstance(v, dict):
+                    rec = copy.deepcopy(v)
+                    rec.setdefault("task_id", k)
+                    self._inflight[k] = rec
+        self._recount_reservations_locked()
+        # Outbox is authoritative; stale local snapshots never resurrect delivered events.
+        self._outbox = []
+        seen_event_ids: set[str] = set()
+        for ev in data.get("outbox", []) if isinstance(data.get("outbox", []), list) else []:
+            if not isinstance(ev, dict):
+                raise BridgeError("malformed outbox event in durable state")
+            item = copy.deepcopy(ev)
+            if not isinstance(item.get("event_id"), str) or not item["event_id"]:
+                canonical = {k: v for k, v in item.items() if k not in ("_claim_owner", "_claim_expires_at")}
+                item["event_id"] = "legacy-" + hashlib.sha256(_canonical(canonical)).hexdigest()
+            if item["event_id"] in seen_event_ids:
+                continue
+            seen_event_ids.add(item["event_id"])
+            self._outbox.append(item)
         existing_history = {r.task_id + ":" + r.provenance_digest for r in self._history}
+        db_seen = dict(self._seen)
         loaded_history = []
         for item in data.get("history", []):
             if isinstance(item, dict):
                 fields = dict(item)
                 fields["metadata"] = tuple(tuple(x) for x in fields.get("metadata", []))
                 fields["result"] = _freeze(copy.deepcopy(fields.get("result")))
-                loaded_history.append(BridgeResult(**fields))
+                try:
+                    loaded_history.append(BridgeResult(**fields))
+                except TypeError as exc:
+                    raise BridgeError("malformed receipt in durable state") from exc
         for receipt in loaded_history:
-            if receipt.task_id + ":" + receipt.provenance_digest not in existing_history:
+            key = receipt.task_id + ":" + receipt.provenance_digest
+            if key not in existing_history:
                 self._history.append(receipt)
-                existing_history.add(receipt.task_id + ":" + receipt.provenance_digest)
+                existing_history.add(key)
         for receipt in self._history:
-            if receipt.task_signature and receipt.task_id not in self._seen:
-                self._seen[receipt.task_id] = (receipt.task_signature, receipt)
-        if recover and self._inflight:
-            crashed = []
-            for tid, record in sorted(self._inflight.items()):
-                cost = float(record.get("cost_units", 0.0))
-                self.tasks_submitted += 1
-                self.cost_spent += cost
-                crashed.append({"event": "failed_recovered", "task_id": tid,
-                                "backend_id": record.get("backend_id"), "cost_units": cost,
-                                "scope": record.get("scope"), "reason": "crash_recovery_inflight"})
-            self._inflight = {}
-            for ev in crashed:
-                self._outbox.append(ev)
-            self._save_locked()
+            sig = receipt.task_signature
+            prior = self._seen.get(receipt.task_id)
+            if prior is not None and prior[1] is not None:
+                continue
+            if prior is not None and prior[0] and sig and prior[0] != sig:
+                raise BridgeError("durable receipt signature conflicts with seen entry")
+            self._seen[receipt.task_id] = (sig or (prior[0] if prior else ""), receipt)
+        del db_seen
+        if recover:
+            if self._recover_expired_locked(time.time()):
+                self._save_locked()
+
+    def recover_expired(self) -> list[dict[str, Any]]:
+        """Reclaim only reservations whose worker lease has expired; fence their results."""
+        with self._state_tx():
+            self._load_locked(recover=False)
+            with self._lock:
+                before = len(self._outbox)
+                changed = self._recover_expired_locked(time.time())
+                if changed:
+                    self._save_locked()
+                return copy.deepcopy([e for e in self._outbox[:max(0, len(self._outbox) - before)]])
 
     def _save_locked(self) -> None:
         if not self.state_path:
@@ -453,26 +641,52 @@ class TriComputeBridge:
             self._save_locked()
 
     def _flush_ledger(self) -> None:
-        if not callable(self.ledger_sink) or not self._outbox:
+        if not callable(self.ledger_sink):
             return
-        with self._lock:
-            pending = list(self._outbox)
-        delivered = []
-        for ev in pending:
-            try:
-                self.ledger_sink(copy.deepcopy(ev))
-                delivered.append(ev)
-            except Exception:
-                break
-        if delivered:
+        while True:
+            claimed = None
             with self._state_tx():
                 self._load_locked(recover=False)
-                for ev in delivered:
-                    try:
-                        self._outbox.remove(ev)
-                    except ValueError:
-                        pass
-                self._save_locked()
+                with self._lock:
+                    now = time.time()
+                    for item in self._outbox:
+                        if not isinstance(item, dict):
+                            continue
+                        if item.get("event_id") in (None, ""):
+                            raise BridgeError("outbox event missing event_id")
+                        if item.get("_claim_owner") and float(item.get("_claim_expires_at", 0.0)) > now:
+                            continue
+                        item["_claim_owner"] = self.worker_id
+                        item["_claim_expires_at"] = now + 30.0
+                        claimed = copy.deepcopy(item)
+                        try:
+                            self._save_locked()
+                        except Exception:
+                            raise
+                        break
+            if claimed is None:
+                return
+            wire = {k: v for k, v in claimed.items() if not k.startswith("_")}
+            try:
+                self.ledger_sink(copy.deepcopy(wire))
+            except Exception:
+                try:
+                    with self._state_tx():
+                        self._load_locked(recover=False)
+                        with self._lock:
+                            for item in self._outbox:
+                                if item.get("event_id") == claimed["event_id"] and item.get("_claim_owner") == self.worker_id:
+                                    item.pop("_claim_owner", None)
+                                    item.pop("_claim_expires_at", None)
+                            self._save_locked()
+                except Exception:
+                    pass
+                return
+            with self._state_tx():
+                self._load_locked(recover=False)
+                with self._lock:
+                    self._outbox = [x for x in self._outbox if x.get("event_id") != claimed["event_id"]]
+                    self._save_locked()
 
     # ----- registration / discovery -----
 
@@ -654,19 +868,34 @@ class TriComputeBridge:
         return _digest({"task_id": task.task_id, "domain": task.domain, "operation": task.operation,
                         "payload": task.payload, "constraints": task.constraints})
 
-    def _run_with_timeout(self, entry: dict[str, Any], task: ComputeTask, timeout_s: float):
+    def _run_with_timeout(self, entry: dict[str, Any], task: ComputeTask, timeout_s: float,
+                          cancel_event: threading.Event | None = None):
         box: dict[str, Any] = {}
+        control = ExecutionControl(timeout_s, cancel_event)
+        executor = entry["executor"]
+        try:
+            params = inspect.signature(executor).parameters
+            accepts_control = "control" in params
+        except (TypeError, ValueError):
+            accepts_control = False
 
         def target():
+            EXECUTION_CURRENT.control = control
             try:
-                box["result"] = entry["executor"](task)
+                if accepts_control:
+                    box["result"] = executor(task, control=control)
+                else:
+                    box["result"] = executor(task)
             except Exception as exc:
                 box["error"] = exc
+            finally:
+                EXECUTION_CURRENT.control = None
 
         thread = threading.Thread(target=target, daemon=True)
         thread.start()
         thread.join(timeout_s)
         if thread.is_alive():
+            control.cancel()
             raise ExecutionFailed("backend execution timed out")
         if "error" in box:
             exc = box["error"]
@@ -686,80 +915,112 @@ class TriComputeBridge:
         if payload_size > self.policy.max_payload_bytes:
             raise ResourceLimit("task payload exceeds max_payload_bytes")
         signature = self._task_signature(task)
+        entry = None
+        spec = None
+        timeout_s = 0.0
+        fence_token = None
         with self._state_tx():
             self._load_locked(recover=False)
             with self._lock:
-                if task.task_id in self._inflight:
-                    raise DuplicateTask("task_id already in flight: " + task.task_id)
-                if len(self._history) + len(self._inflight) >= self.policy.max_history:
-                    raise ResourceLimit("execution history capacity exceeded")
-                previous = self._seen.get(task.task_id)
-                if previous is not None:
-                    prev_sig, prev_result = previous
-                    if prev_sig != signature:
-                        raise DuplicateTask("duplicate task_id with different content: " + task.task_id)
-                    if prev_result is not None:
-                        return prev_result
-                    raise DuplicateTask("task_id already attempted: " + task.task_id)
-                if self.tasks_submitted + len(self._inflight) >= self.policy.max_tasks:
-                    raise BudgetExceeded("task budget exceeded")
-                spec, advisory_used, advisory_rejected = self.select_backend(task, advisory_recommendation=advisory_recommendation)
-                if self.cost_spent + sum(float(v.get("cost_units", 0.0)) for v in self._inflight.values()) + spec.cost_units > self.policy.max_cost_units + 1e-12:
-                    raise BudgetExceeded("cost budget exceeded for backend " + spec.backend_id)
-                entry = self._backends[spec.backend_id]
-                timeout_s = min(float(self.policy.task_timeout_s), float(task.constraints.get("timeout_s", self.policy.task_timeout_s)))
-                if timeout_s <= 0 or not math.isfinite(timeout_s):
-                    raise ValidationError("timeout_s must be positive and finite")
-                reservation = {"task_id": task.task_id, "signature": signature, "backend_id": spec.backend_id,
-                               "cost_units": float(spec.cost_units), "scope": spec.scope,
-                               "reserved_at": time.time()}
-                self._inflight[task.task_id] = reservation
-                self._reserved_tasks += 1
-                self._reserved_cost += float(spec.cost_units)
+                pre_recovery = self._snapshot_locked()
+                if self._recover_expired_locked(time.time()):
+                    try:
+                        self._save_locked()
+                    except Exception as exc:
+                        self._restore_locked(pre_recovery)
+                        raise BridgeError("failed to persist stale-reservation recovery") from exc
+                snapshot = self._snapshot_locked()
                 try:
-                    self._save_locked()
+                    previous = self._seen.get(task.task_id)
+                    if previous is not None:
+                        prev_sig, prev_result = previous
+                        if prev_sig != signature:
+                            raise DuplicateTask("duplicate task_id with different content: " + task.task_id)
+                        if prev_result is not None:
+                            return prev_result
+                        raise DuplicateTask("task_id already attempted: " + task.task_id)
+                    if task.task_id in self._inflight:
+                        raise DuplicateTask("task_id already in flight: " + task.task_id)
+                    # Replay of a completed receipt is handled above, before capacity checks (TCB-F014).
+                    if len(self._history) + len(self._inflight) >= self.policy.max_history:
+                        raise ResourceLimit("execution history capacity exceeded")
+                    if self.tasks_submitted + len(self._inflight) >= self.policy.max_tasks:
+                        raise BudgetExceeded("task budget exceeded")
+                    spec, advisory_used, advisory_rejected = self.select_backend(task, advisory_recommendation=advisory_recommendation)
+                    reserved_cost = sum(float(v.get("cost_units", 0.0)) for v in self._inflight.values())
+                    if self.cost_spent + reserved_cost + spec.cost_units > self.policy.max_cost_units + 1e-12:
+                        raise BudgetExceeded("cost budget exceeded for backend " + spec.backend_id)
+                    entry = self._backends[spec.backend_id]
+                    timeout_s = min(float(self.policy.task_timeout_s), float(task.constraints.get("timeout_s", self.policy.task_timeout_s)))
+                    if timeout_s <= 0 or not math.isfinite(timeout_s):
+                        raise ValidationError("timeout_s must be positive and finite")
+                    fence_token = uuid.uuid4().hex
+                    now = time.time()
+                    reservation = {"task_id": task.task_id, "signature": signature, "backend_id": spec.backend_id,
+                                   "cost_units": float(spec.cost_units), "scope": spec.scope,
+                                   "reserved_at": now, "owner_id": self.worker_id,
+                                   "fence_token": fence_token, "heartbeat_at": now,
+                                   "lease_ttl_s": max(self.lease_ttl_s, timeout_s + 5.0),
+                                   "lease_expires_at": now + max(self.lease_ttl_s, timeout_s + 5.0)}
+                    self._inflight[task.task_id] = reservation
+                    self._recount_reservations_locked()
+                    try:
+                        self._save_locked()
+                    except Exception as exc:
+                        self._restore_locked(snapshot)
+                        raise BridgeError("failed to persist execution reservation") from exc
                 except Exception:
-                    self._inflight.pop(task.task_id, None)
-                    self._reserved_tasks = max(0, self._reserved_tasks - 1)
-                    self._reserved_cost = max(0.0, self._reserved_cost - float(spec.cost_units))
-                    raise BridgeError("failed to persist execution reservation")
+                    self._restore_locked(snapshot)
+                    raise
         started = time.monotonic()
         settled = False
+        receipt: BridgeResult | None = None
 
-        def settle(success: bool, receipt: BridgeResult | None = None, reason: str | None = None):
+        def settle(success: bool, receipt_obj: BridgeResult | None = None, reason: str | None = None):
             nonlocal settled
             if settled:
                 return
             with self._state_tx():
                 self._load_locked(recover=False)
                 with self._lock:
-                    if task.task_id not in self._inflight:
+                    snapshot = self._snapshot_locked()
+                    record = self._inflight.get(task.task_id)
+                    if (record is None or record.get("owner_id") != self.worker_id
+                            or record.get("fence_token") != fence_token):
                         settled = True
-                        return
+                        raise ExecutionFailed("execution reservation lost or fenced")
                     self._inflight.pop(task.task_id, None)
-                    self._reserved_tasks = max(0, self._reserved_tasks - 1)
-                    self._reserved_cost = max(0.0, self._reserved_cost - float(spec.cost_units))
+                    self._recount_reservations_locked()
                     self.tasks_submitted += 1
                     self.cost_spent += float(spec.cost_units)
-                    if success and receipt is not None:
-                        self._history.append(receipt)
-                        self._seen[task.task_id] = (signature, receipt)
-                        self._outbox.append({"event": "executed", "task_id": task.task_id,
-                                             "backend_id": spec.backend_id, "cost_units": float(spec.cost_units),
-                                             "provenance_digest": receipt.provenance_digest,
-                                             "scope": spec.scope, "validated": True})
+                    if success and receipt_obj is not None:
+                        self._history.append(receipt_obj)
+                        self._seen[task.task_id] = (signature, receipt_obj)
+                        self._outbox.append(self._new_event(
+                            "executed", task_id=task.task_id,
+                            backend_id=spec.backend_id, cost_units=float(spec.cost_units),
+                            provenance_digest=receipt_obj.provenance_digest,
+                            scope=spec.scope, validated=True))
                     else:
                         self._seen.pop(task.task_id, None)
-                        self._outbox.append({"event": "failed", "task_id": task.task_id,
-                                             "backend_id": spec.backend_id, "cost_units": float(spec.cost_units),
-                                             "scope": spec.scope, "reason": reason or "execution_failed"})
-                    self._save_locked()
+                        self._outbox.append(self._new_event(
+                            "failed", task_id=task.task_id,
+                            backend_id=spec.backend_id, cost_units=float(spec.cost_units),
+                            scope=spec.scope, reason=reason or "execution_failed"))
+                    try:
+                        self._save_locked()
+                    except Exception as exc:
+                        self._restore_locked(snapshot)
+                        settled = True
+                        raise BridgeError("failed to persist settlement") from exc
                     settled = True
 
         try:
             if cancel_event is not None and cancel_event.is_set():
                 raise ExecutionFailed("execution cancelled before start")
-            raw_result = self._run_with_timeout(entry, task, timeout_s)
+            raw_result = self._run_with_timeout(entry, task, timeout_s, cancel_event=cancel_event)
+            if cancel_event is not None and cancel_event.is_set():
+                raise ExecutionFailed("execution cancelled")
             try:
                 valid = entry["validator"](task, raw_result) is True
             except Exception:
@@ -789,7 +1050,7 @@ class TriComputeBridge:
                                    advisory_rejected_reason=advisory_rejected, provenance_digest=provenance,
                                    cost_units=float(spec.cost_units), elapsed_s=elapsed, metadata=metadata,
                                    task_signature=signature)
-            settle(True, receipt)
+            settle(True, receipt_obj=receipt)
         except Exception as exc:
             try:
                 settle(False, reason=type(exc).__name__)

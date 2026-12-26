@@ -1,6 +1,6 @@
 # Aetherius Syscall ABI, version 1
 
-**Status:** proposed, version 1
+**Status:** proposed, version 1 (extended with append-only compute syscalls 20–26)
 **Header:** `native/kernel/include/aether/syscall.h`
 **Owner:** Aetherius kernel
 
@@ -94,9 +94,23 @@ renumbered; a retired number stays retired.
 | 17 | `KV_SET` | request pointer | 0, or negative |
 | 18 | `EVENT_POST` | event pointer | 0, or negative |
 | 19 | `EVENT_WAIT` | timeout ms | event, or negative |
+| 20 | `COMPUTE_SUBMIT` | request ptr, request length, completion ptr, completion capacity | 0, or negative |
+| 21 | `COMPUTE_POLL` | task id, completion ptr, completion capacity | 0, or negative |
+| 22 | `COMPUTE_NEXT` | — | task id marked RUNNING, or negative |
+| 23 | `COMPUTE_COMPLETE` | task id, fence token, state, result length, error code | 0, or negative |
+| 24 | `COMPUTE_CANCEL` | task id, fence token | 0, or negative |
+| 25 | `COMPUTE_RECOVER` | owner id (0 = all RUNNING tasks) | recovered count, or negative |
+| 26 | `COMPUTE_DISCOVER` | descriptor buffer, capacity, max count | descriptor count, or negative |
 
-The highest assigned number is 19, exposed as `AETHER_SYS_MAX`. A
-binding may size its dispatch table from it.
+The highest assigned number is 26, exposed as `AETHER_SYS_MAX`. A
+binding may size its dispatch table from it. Numbers 20–26 implement the
+versioned compute contract in `include/aether/compute.h`: capability
+`AETHER_CAP_COMPUTE` is checked before admission or control; requests use
+`AETHER_COMPUTE_ABI_VERSION`, explicit domain/operation/scope flags,
+bounded payload/result lengths, owner ids, fencing tokens, terminal-state
+rejection and recovery of abandoned RUNNING tasks. The kernel reports
+binary host and simulated ternary/quantum backends explicitly; simulated
+descriptors are not physical hardware claims.
 
 ## Capabilities
 

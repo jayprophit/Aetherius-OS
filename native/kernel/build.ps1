@@ -56,7 +56,8 @@ $hostSources = @(
     'arch/x86_64/gdt.c',
     'arch/x86_64/idt.c',
     'kernel/sched.c',
-    'kernel/syscall.c'
+    'kernel/syscall.c',
+    'kernel/compute.c'
 ) | ForEach-Object { Join-Path $Root $_ }
 
 $hostDir = Join-Path $Build 'host'

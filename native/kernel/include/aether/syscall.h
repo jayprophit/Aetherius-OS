@@ -84,10 +84,17 @@ extern "C" {
 #define AETHER_SYS_KV_SET 17u           /* key, klen, val, vlen -> int64    */
 #define AETHER_SYS_EVENT_POST 18u       /* type, payload, len -> int64      */
 #define AETHER_SYS_EVENT_WAIT 19u       /* timeout_ms -> int64              */
+#define AETHER_SYS_COMPUTE_SUBMIT 20u   /* req ptr, len, out ptr, cap -> 0  */
+#define AETHER_SYS_COMPUTE_POLL 21u     /* task_id, out ptr, cap -> 0       */
+#define AETHER_SYS_COMPUTE_NEXT 22u     /* -> task_id or negative           */
+#define AETHER_SYS_COMPUTE_COMPLETE 23u /* task_id, fence, state, len, err  */
+#define AETHER_SYS_COMPUTE_CANCEL 24u   /* task_id, fence -> 0              */
+#define AETHER_SYS_COMPUTE_RECOVER 25u  /* owner_id (0=all) -> count        */
+#define AETHER_SYS_COMPUTE_DISCOVER 26u /* out ptr, capacity, max -> count  */
 
 /* The highest number assigned so far. A binding can use this to size a
  * dispatch table. */
-#define AETHER_SYS_MAX 19u
+#define AETHER_SYS_MAX 26u
 
 /* ------------------------------------------------------------------------ */
 /* Errors                                                                   */
@@ -132,7 +139,8 @@ typedef uint64_t aether_capability_t;
 #define AETHER_CAP_KV ((aether_capability_t)6u)
 #define AETHER_CAP_BROWSER ((aether_capability_t)7u)
 #define AETHER_CAP_MODEL ((aether_capability_t)8u)
-#define AETHER_CAP_MAX ((aether_capability_t)8u)
+#define AETHER_CAP_COMPUTE ((aether_capability_t)9u)
+#define AETHER_CAP_MAX ((aether_capability_t)9u)
 
 /* ------------------------------------------------------------------------ */
 /* Cross-boundary structures                                                */
