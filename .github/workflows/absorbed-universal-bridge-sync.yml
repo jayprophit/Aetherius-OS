@@ -16,7 +16,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev
       - name: Compile and test migrated Universal-Bridge sync/session/buffer group (C++17)
         run: |
-          g++ -std=c++17 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \
+          g++ -std=c++20 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \
             absorbed/universal_bridge/core/src/protocol_capabilities.cpp \
             absorbed/universal_bridge/core/src/bridge_core.cpp \
             absorbed/universal_bridge/core/src/sync_guard.cpp \
@@ -24,7 +24,7 @@ jobs:
             absorbed/universal_bridge/core/tests/sync_guard_test.cpp \
             -o /tmp/sync_guard_test
           /tmp/sync_guard_test
-          g++ -std=c++17 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \
+          g++ -std=c++20 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \
             absorbed/universal_bridge/core/src/protocol_capabilities.cpp \
             absorbed/universal_bridge/core/src/bridge_core.cpp \
             absorbed/universal_bridge/core/src/session_store.cpp \

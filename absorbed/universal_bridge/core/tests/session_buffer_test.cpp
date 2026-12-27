@@ -1,5 +1,7 @@
 #include "ubridge/core/realtime_buffer.hpp"
 #include "ubridge/core/session_store.hpp"
+#include <array>
+#include <span>
 #include <cassert>
 #include <filesystem>
 #include <fstream>
