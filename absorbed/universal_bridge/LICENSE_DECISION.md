@@ -1,0 +1,8 @@
+# Universal-Bridge licensing decision (Stage 74)
+
+- Source repository: `jayprophit/Universal-Bridge` (id 1348733671).
+- Rights evidence: repository owner `jayprophit`; contributors API lists `jayprophit` (47 contributions) and automation bot only; README states AI tools are not authors/copyright holders; project owner Jonathan Powell is the human author/rights holder.
+- Original `LICENSE` is proprietary/all rights reserved; legacy `v0.4.0-legacy-cc0` remains CC0 and is preserved in the source Git bundle release. `licenses/EULA.md` states no production EULA approved; no commercial distribution is made here.
+- Standing owner authorisation (Stage 74) permits licensing remediation for owner-controlled original IP. The owner-controlled profile/protocol data copied here is relicensed for internal consolidation under the destination Agent-Bridge AGPL-3.0 terms, preserving the original notice and attribution in `LICENSE-UNIVERSAL-BRIDGE.txt`.
+- Third-party components remain under their own licences and are not relicensed. `docs/UPSTREAM-PROVENANCE.json` records dependency/reference mode; no third-party source is copied by this package.
+- Scope: only `profiles/*.json` and the registry adapter are integrated here; remaining native C++ application components require separate functional migration and review before any source-repository retirement.

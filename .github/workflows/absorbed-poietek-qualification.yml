@@ -1,0 +1,16 @@
+name: absorbed-poietek-qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  poietek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock tsx@4
+      - name: Run absorbed Poietek creative catalogue tests
+        run: npx --no-install tsx --test absorbed/poietek/sound_recipes.test.ts

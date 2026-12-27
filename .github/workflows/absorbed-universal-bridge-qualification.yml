@@ -1,0 +1,21 @@
+name: absorbed-universal-bridge-qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run native C++ protocol capabilities tests
+        run: make -C absorbed/universal_bridge/native test
+      - name: Run Python profile registry tests and Python-to-C++ native probe
+        run: |
+          python3 -m unittest tests.test_universal_bridge_absorbed -q
+          python3 tools/universal_bridge_native_probe.py --probe absorbed/universal_bridge/native/build/probe --out absorbed-universal-bridge-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: absorbed-universal-bridge-evidence
+          path: absorbed-universal-bridge-report.json
