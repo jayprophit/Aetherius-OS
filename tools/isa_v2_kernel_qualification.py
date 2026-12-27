@@ -14,6 +14,8 @@ from services.isa_v2_compute_worker import (TernaryIsaV2Worker, DOMAIN_TERNARY, 
     FLAG_DETERMINISTIC, STATE_QUEUED, STATE_RUNNING, STATE_COMPLETED, STATE_FAILED,
     STATE_CANCELLED, ERROR_CODES)
 
+KERNEL_EIO = -8  # native/kernel/include/aether/syscall.h AETHER_EIO
+
 class Bridge:
     def __init__(self, binary):
         self.p = subprocess.Popen([str(binary)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -80,7 +82,7 @@ def main():
         _, t = b.cmd("POLL 503")
         polls["recover_poll"] = t
         eio_raw = int(t[5])
-        checks["recover_polled_eio"] = t[0] == "POLL_OK" and int(t[2]) == STATE_FAILED and eio_raw in (ERROR_CODES["EIO"], (1 << 64) + ERROR_CODES["EIO"])
+        checks["recover_polled_eio"] = t[0] == "POLL_OK" and int(t[2]) == STATE_FAILED and eio_raw in (KERNEL_EIO, (1 << 64) + KERNEL_EIO)
         # 5) Binary + quantum hybrid scheduling via kernel with explicit simulated scope
         _, t = b.cmd("SUBMIT 504 7 1 1 1000 1"); f4 = int(t[2])
         _, t = b.cmd("SUBMIT 505 7 3 4 1000 1")
@@ -96,7 +98,7 @@ def main():
               "classification":"NATIVE_KERNEL_HOST_HARNESS_WITH_SOFTWARE_TERNARY_WORKER",
               "physical_ternary_hardware":False,"physical_quantum_hardware":False,
               "kernel_sources":["native/kernel/kernel/compute.c","native/kernel/kernel/syscall.c","native/kernel/kernel/sched.c"],
-              "worker":"services/isa_v2_compute_worker.py",
+              "worker":"services/isa_v2_compute_worker.py","kernel_error_codes":{"AETHER_EIO":-8,"AETHER_EDENIED":-13},
               "checks":checks,"polls":polls,"ok":all(checks.values()),
               "timestamp":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
