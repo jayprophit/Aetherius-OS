@@ -1,0 +1,48 @@
+{
+ "schema": "aetherius.consolidation-migration/v1",
+ "stage": 98,
+ "source_repository": "jayprophit/Universal-Bridge",
+ "source_commit": "c7be53bfbd03206daaac39194fe0c44e24032519",
+ "canonical_destination": "jayprophit/Aetherius-OS",
+ "scope": "coherent functional group: core sync authorization guard and required protocol/bridge types",
+ "files": [
+  {
+   "source_api_file": "tmp/ub_bridge_core_hpp.json",
+   "destination": "absorbed/universal_bridge/core/include/ubridge/core/bridge_core.hpp",
+   "sha256": "08f19eb18257532743b4d21f33a2f76e158212eeb4c3858b5304bf5e11aa941b"
+  },
+  {
+   "source_api_file": "tmp/ub_proto_hpp.json",
+   "destination": "absorbed/universal_bridge/core/include/ubridge/core/protocol_capabilities.hpp",
+   "sha256": "2f1155f0a6e52abd136dc998f4caa2bbba25370260acefc932671558540abbb2"
+  },
+  {
+   "source_api_file": "tmp/ub_sync_guard_hpp.json",
+   "destination": "absorbed/universal_bridge/core/include/ubridge/core/sync_guard.hpp",
+   "sha256": "5185fb3fdceaef402976098e9b0f6fec3b484da0076f3da99589e539e39addec"
+  },
+  {
+   "source_api_file": "tmp/ub_bridge_core_cpp.json",
+   "destination": "absorbed/universal_bridge/core/src/bridge_core.cpp",
+   "sha256": "d7d18c354c6a945ed48d0800ef51efa5411379b23a5e22dbddb8b579010e475f"
+  },
+  {
+   "source_api_file": "tmp/ub_proto_cpp.json",
+   "destination": "absorbed/universal_bridge/core/src/protocol_capabilities.cpp",
+   "sha256": "57ab14e8291136a86a3bb3b9eb138962dfee0b620954521e19f114eb9ff7161b"
+  },
+  {
+   "source_api_file": "tmp/ub_sync_guard_src.json",
+   "destination": "absorbed/universal_bridge/core/src/sync_guard.cpp",
+   "sha256": "a03efcfa94de123220277b29b815a59545fe228da16a90a689514f553efd562d"
+  }
+ ],
+ "owner_authorisation": "Owner Stage 78/81/96/98 directives authorise relicensing and functional migration of owner-controlled original IP into Aetherius-OS. Original proprietary LICENSE remains preserved; copied owner-authored core files are integrated under Aetherius-OS AGPL-3.0 terms for internal consolidation. Dependencies are C++ standard library only.",
+ "functional_qualification": "clean-runner compile and unit test workflow absorbed-universal-bridge-sync.yml",
+ "retirement_status": "source remains active pending full migration/retirement gates",
+ "not_claimed": [
+  "full Universal-Bridge absorption complete",
+  "source deletion",
+  "all components migrated"
+ ]
+}

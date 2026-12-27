@@ -1,0 +1,23 @@
+name: absorbed-universal-bridge-sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - absorbed/universal_bridge/core/**
+      - .github/workflows/absorbed-universal-bridge-sync.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test migrated Universal-Bridge sync guard (C++17)
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \
+            absorbed/universal_bridge/core/src/protocol_capabilities.cpp \
+            absorbed/universal_bridge/core/src/bridge_core.cpp \
+            absorbed/universal_bridge/core/src/sync_guard.cpp \
+            absorbed/universal_bridge/core/tests/sync_guard_test.cpp \
+            -o /tmp/sync_guard_test
+          /tmp/sync_guard_test
