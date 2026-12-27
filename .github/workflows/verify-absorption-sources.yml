@@ -1,0 +1,49 @@
+name: Verify absorption sources
+on:
+  pull_request:
+    paths: ['.github/workflows/verify-absorption-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Poietek
+            branch: main
+            pin: '6917206379a47740cc9559a349006b0d12a52b35'
+          - name: IDE-Workspace
+            branch: master
+            pin: 'f6ae5725defb0c50590ad6078839296505b7183f'
+          - name: Universal-Bridge
+            branch: main
+            pin: 'c7be53bfbd03206daaac39194fe0c44e24032519'
+    steps:
+      - name: Verify public Git refs and recoverable bundle without executing source
+        env:
+          SOURCE: ${{ matrix.name }}
+          BRANCH: ${{ matrix.branch }}
+          PIN: ${{ matrix.pin }}
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          git clone --bare "https://github.com/jayprophit/$SOURCE.git" original
+          test "$(git -C original rev-parse "refs/heads/$BRANCH")" = "$PIN"
+          git -C original for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags > evidence/refs.txt
+          git -C original bundle create "$PWD/evidence/source.bundle" --branches --tags
+          git clone --bare evidence/source.bundle restored
+          git -C restored fsck --full
+          git -C restored for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags | diff -u evidence/refs.txt -
+          git -C restored ls-tree -rlz "$PIN" > evidence/tree.nul
+          git -C restored show "${PIN}:LICENSE" > evidence/LICENSE
+          (cd evidence && sha256sum source.bundle tree.nul refs.txt LICENSE > SHA256SUMS)
+          echo "Git branches and tags only. Check LFS, submodules, releases, issues, licensing and runtime parity separately." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-${{ matrix.name }}
+          path: evidence/
+          retention-days: 14

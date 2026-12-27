@@ -1,9 +1,27 @@
-# Estate Structure and Absorption Plan
+# Canonical repository ownership
+
+Updated 27 December 2026. The seven retained projects are Aetherius OS, Aetherius ONE, Genesis, Ergynth, Agent-Bridge, MAT and Hive Mind. Genesis owns Genesis-Model. The historical plan below is preserved for provenance only.
+
+| Source | Canonical owner | Capability to preserve |
+|---|---|---|
+| IDE-Workspace | Aetherius OS | Standalone editor, build and development tools. Aetherius ONE consumes versioned interfaces. |
+| Poietek | Aetherius OS | Audio production, project persistence and playback |
+| Universal-Bridge | Aetherius OS | Hardware and DAW session interoperability, with its proprietary and legacy rights kept separate |
+
+Standalone operation does not require keeping an original repository. Delete each original after verified functional absorption, recoverable preservation, licence and security checks, dependency cutover and independent qualification. The IDE workspace state module alone does not complete IDE migration.
+
+The Verify absorption sources workflow checks the pinned public branches and tags by restoring a Git bundle. Its temporary artifacts must be preserved durably before retirement. Reconcile changes since the pin, LFS objects, submodules and GitHub-only records separately. A successful bundle restore does not establish runtime parity. Keep Universal-Bridge outside the AGPL distribution until the applicable rights and integration boundary are documented.
+
+---
+
+## Superseded plan from 23 December 2026
+
+### Estate Structure and Absorption Plan
 
 **Date:** 2026-12-23
 **Scope:** the 28 starred repositories + Athena app alias. Unstarred learning repositories are outside this plan.
 
-## Main projects (kept)
+#### Main projects (kept)
 
 | Project | Role | Absorbs / receives |
 |---|---|---|
@@ -13,7 +31,7 @@
 | **Genesis-Model** | Canonical Genesis model/organism repository | duplicate `Genesis` repo, `hive-mind-rea-template` as shared agent communication bridge |
 | **Materials-Atlas-Table-Codex---MAT** | Scientific materials atlas and generated book | kept standalone |
 
-## Apps (kept standalone)
+#### Apps (kept standalone)
 
 - **Universal-Bridge** — DAW/device/hardware bridge app.
 - **Poietek** — music production suite / DAW app.
@@ -22,11 +40,11 @@
 - **football-card-game** — football card game app.
 - **IDE-Workspace** — standalone IDE, also part of Aetherius-OS and Aetherius One.
 
-## Book (kept standalone)
+#### Book (kept standalone)
 
 - **THE-ARCHITECTURE-OF-SHADOWS** — PDF/EPUB reference book and build scripts; not merged into app code.
 
-## Structural changes requested
+#### Structural changes requested
 
 - **Pi-Agent → Aetherius One:** Pi-Agent is the foundation for Aetherius One; merge Pi-Agent into Aetherius_One, preserve provenance/CI/tests, then retire old Pi-Agent repo.
 - **IDE-Workspace → Aetherius-OS + Aetherius One + standalone IDE:** IDE is part of Aetherius OS and Aetherius One, and remains a standalone IDE. Its UI/workspace is shared into both main projects; the standalone IDE repository is not deleted while it remains a standalone product.
@@ -36,7 +54,7 @@
 - **aetherium, QVA-merged, Quantum-OS:** their `ABSORBED.md` material is absorbed/verified into **Aetherius-OS**.
 - **All other starred repos:** see `STARRED-REPO-ABSORPTION-MAP.md`; copy unique content into destination, dedupe, test, then delete old repo in a final batch.
 
-## Deletion gate
+#### Deletion gate
 
 No old repository is deleted until its destination contains the merged content, de-duplication is recorded, destination tests/CI pass, and the evidence commit is linked. Deletion is the final step.
 
