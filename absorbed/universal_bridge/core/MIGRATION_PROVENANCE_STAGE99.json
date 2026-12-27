@@ -27,5 +27,13 @@
  "not_claimed": [
   "full Universal-Bridge absorption",
   "source deletion"
+ ],
+ "third_party_dependencies": [
+  {
+   "name": "nlohmann/json",
+   "license": "MIT",
+   "usage": "session_store.cpp JSON serialization",
+   "distribution": "installed as Ubuntu system package nlohmann-json3-dev in CI; not copied into repository; third-party rights unaffected"
+  }
  ]
 }

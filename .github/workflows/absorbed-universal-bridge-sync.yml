@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install third-party MIT JSON dependency (nlohmann-json3-dev)
+        run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev
       - name: Compile and test migrated Universal-Bridge sync/session/buffer group (C++17)
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \

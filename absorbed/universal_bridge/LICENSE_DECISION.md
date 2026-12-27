@@ -16,3 +16,6 @@ Owner-authorised internal consolidation relicenses the owner-authored C++ core f
 ## Stage 99 functional migration addendum
 
 Additional owner-authored core components `realtime_buffer.hpp`, `session_store.hpp`, and `session_store.cpp` migrated under the same owner-authorised internal consolidation licensing scope. Original source notice remains preserved; source repository remains active.
+
+
+Stage 99 dependency note: `session_store.cpp` uses the third-party MIT-licensed `nlohmann/json` header, supplied as an Ubuntu system package (`nlohmann-json3-dev`) in qualification CI and not relicensed or copied into this repository. Third-party rights remain unaffected.
