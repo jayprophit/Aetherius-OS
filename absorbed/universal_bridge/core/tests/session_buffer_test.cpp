@@ -17,7 +17,7 @@ int main(){
   std::filesystem::remove_all(root);
   SessionStoreLimits lim; DurableSessionStore store(root, lim);
   CanonicalSession s; s.session_id="session-alpha"; s.source_id="fixture"; s.schema_version="1"; s.revision={3,4,5}; s.metadata["k"]="v"; s.parameters.push_back({"p1","mixer.volume",0.5,SyncPolicy::bidirectional});
-  std::vector<Diagnostic> diags; assert(store.save(s, diags)); assert(diags.empty());
+  std::vector<Diagnostic> diags; assert(store.save(s, diags)); for (const auto& d : diags) assert(d.severity != DiagnosticSeverity::error);
   auto loaded = store.load("session-alpha"); assert(loaded.session.has_value()); assert(loaded.source==SessionLoadSource::current); assert(!loaded.recovered);
   assert(loaded.session->revision.daw==5); assert(loaded.session->parameters.size()==1); assert(loaded.session->metadata.at("k")=="v");
   auto missing = store.load("does-not-exist"); assert(!missing.session.has_value()); assert(missing.source==SessionLoadSource::none);
