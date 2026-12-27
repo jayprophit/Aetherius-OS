@@ -1,0 +1,13 @@
+{
+ "schema": "aetherius.consolidation-migration/v1",
+ "stage": 100,
+ "scope": "Aetherius-owned integration layer connecting migrated Universal-Bridge core: BridgeRuntime (session store + sync guard + SPSC realtime queue + protocol capability plan)",
+ "files": [
+  "absorbed/universal_bridge/core/include/aetherius/bridge_runtime.hpp",
+  "absorbed/universal_bridge/core/src/bridge_runtime.cpp",
+  "absorbed/universal_bridge/core/tests/bridge_integration_test.cpp"
+ ],
+ "licence": "New Aetherius-owned integration code; no third-party code copied; links migrated owner-authorised core and MIT nlohmann/json system dependency.",
+ "qualification": "clean-runner C++20 compile -Wall -Wextra -Werror plus end-to-end save/sync/reject/buffer/process/reload/restart and concurrent SPSC stress test",
+ "retirement_status": "Universal-Bridge partial; source active"
+}

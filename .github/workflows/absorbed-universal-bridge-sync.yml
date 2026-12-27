@@ -31,3 +31,12 @@ jobs:
             absorbed/universal_bridge/core/tests/session_buffer_test.cpp \
             -o /tmp/session_buffer_test
           /tmp/session_buffer_test
+          g++ -std=c++20 -Wall -Wextra -Werror -Iabsorbed/universal_bridge/core/include \
+            absorbed/universal_bridge/core/src/protocol_capabilities.cpp \
+            absorbed/universal_bridge/core/src/bridge_core.cpp \
+            absorbed/universal_bridge/core/src/sync_guard.cpp \
+            absorbed/universal_bridge/core/src/session_store.cpp \
+            absorbed/universal_bridge/core/src/bridge_runtime.cpp \
+            absorbed/universal_bridge/core/tests/bridge_integration_test.cpp \
+            -pthread -o /tmp/bridge_integration_test
+          /tmp/bridge_integration_test
