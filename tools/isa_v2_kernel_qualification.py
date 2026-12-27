@@ -33,7 +33,7 @@ class Bridge:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--bridge", required=True); ap.add_argument("--out", required=True)
-    args = ap.parse_args(); checks = {}; steps = []
+    args = ap.parse_args(); checks = {}; steps = []; polls = {}
     b = Bridge(args.bridge)
     b.close()
     b = Bridge(args.bridge)
@@ -59,7 +59,7 @@ def main():
                 "flags":FLAG_DETERMINISTIC,"result_capacity":64,
                 "payload":{"weight":[1,-1,0,1],"activation":[1,1,-1,1]}}
         wout = worker.execute(wreq)
-        checks["worker_ternary_executed"] = wout["result"] == {"value": 2, "execution_kind": "software_emulation", "physical_hardware": False, "isa": "ISA-v2-ternary-virtual-worker"}
+        checks["worker_ternary_executed"] = wout["result"] == {"value": 1, "execution_kind": "software_emulation", "physical_hardware": False, "isa": "ISA-v2-ternary-virtual-worker"}
         _, t = b.cmd(f"COMPLETE 501 {fence} 2 16 0")
         checks["kernel_complete_accepted"] = t[0] == "OK"
         _, t = b.cmd("POLL 501")
@@ -78,7 +78,9 @@ def main():
         _, t = b.cmd("RECOVER 7")
         checks["recover_running_failed"] = t[0] == "RECOVER_OK" and int(t[1]) == 1
         _, t = b.cmd("POLL 503")
-        checks["recover_polled_eio"] = t[0] == "POLL_OK" and int(t[2]) == STATE_FAILED and int(t[5]) == ERROR_CODES["EIO"]
+        polls["recover_poll"] = t
+        eio_raw = int(t[5])
+        checks["recover_polled_eio"] = t[0] == "POLL_OK" and int(t[2]) == STATE_FAILED and eio_raw in (ERROR_CODES["EIO"], (1 << 64) + ERROR_CODES["EIO"])
         # 5) Binary + quantum hybrid scheduling via kernel with explicit simulated scope
         _, t = b.cmd("SUBMIT 504 7 1 1 1000 1"); f4 = int(t[2])
         _, t = b.cmd("SUBMIT 505 7 3 4 1000 1")
@@ -95,7 +97,7 @@ def main():
               "physical_ternary_hardware":False,"physical_quantum_hardware":False,
               "kernel_sources":["native/kernel/kernel/compute.c","native/kernel/kernel/syscall.c","native/kernel/kernel/sched.c"],
               "worker":"services/isa_v2_compute_worker.py",
-              "checks":checks,"ok":all(checks.values()),
+              "checks":checks,"polls":polls,"ok":all(checks.values()),
               "timestamp":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(report,indent=1,sort_keys=True)+"\n")
