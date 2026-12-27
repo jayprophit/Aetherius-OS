@@ -1,0 +1,16 @@
+name: absorbed-ide-workspace-qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock tsx@4
+      - name: Run absorbed IDE workspace state tests
+        run: npx --no-install tsx --test absorbed/ide_workspace/workspace_state.test.ts
