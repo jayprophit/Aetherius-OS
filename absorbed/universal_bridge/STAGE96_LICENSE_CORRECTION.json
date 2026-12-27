@@ -1,0 +1,10 @@
+{
+ "schema": "aetherius.license-destination-correction/v1",
+ "stage": 96,
+ "source_repository": "Universal-Bridge",
+ "canonical_destination": "Aetherius-OS",
+ "prior_document_sha256": "efd276c4a6aeb7d5ff4294b5e7b1953ecc6df1b583a9ac449aa2223cc356a935",
+ "correction": "Destination name corrected from Agent-Bridge to Aetherius-OS per owner Stage 79/81 canonical ownership decision; ownership/relicensing substance unchanged; third-party components remain under own licences.",
+ "functional_migration_complete": false,
+ "source_retired": false
+}
