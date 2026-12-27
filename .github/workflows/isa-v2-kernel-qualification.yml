@@ -1,0 +1,28 @@
+name: isa-v2-kernel-qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel-isa-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native kernel host tests and compute bridge
+        run: |
+          make -C native/kernel test
+          make -C native/kernel kernel-bridge
+      - name: Run kernel-issued compute requests through ISA v2 ternary worker
+        run: |
+          python3 tools/isa_v2_kernel_qualification.py --bridge native/kernel/build/host-bridge/kernel_compute_bridge --out isa-v2-kernel-report.json
+      - name: Run ISA v2 worker and HAL tests
+        run: |
+          python3 -m unittest tests.test_isa_v2_compute_worker -q
+          python3 research/build86/hal/test_hal.py
+      - name: Upload kernel ISA v2 qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isa-v2-kernel-qualification
+          path: isa-v2-kernel-report.json

@@ -35,7 +35,7 @@ HOST_CFLAGS := -std=c11 -Wall -Wextra -Werror -Wpedantic -Wshadow \
 # cheaper than finding it on a crashed machine.
 FREESTANDING_WARN := -Wmissing-prototypes -Wstrict-prototypes -Wold-style-definition
 
-.PHONY: all test uefi clean check
+.PHONY: all test kernel-bridge uefi clean check
 
 all: test
 
@@ -55,6 +55,24 @@ HOST_BIN := $(BUILD)/host/test_kernel
 
 test: $(HOST_BIN)
 	@$(HOST_BIN)
+
+# Kernel compute host bridge (line protocol over actual kernel syscall/compute.c)
+BRIDGE_SRC := \
+  tests/kernel_compute_bridge.c \
+  arch/x86_64/gdt.c \
+  arch/x86_64/idt.c \
+  kernel/sched.c \
+  kernel/syscall.c \
+  kernel/compute.c
+BRIDGE_OBJ := $(patsubst %.c,$(BUILD)/host-bridge/%.o,$(BRIDGE_SRC))
+BRIDGE_BIN := $(BUILD)/host-bridge/kernel_compute_bridge
+kernel-bridge: $(BRIDGE_BIN)
+$(BUILD)/host-bridge/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(HOST_CFLAGS) -c $< -o $@
+$(BRIDGE_BIN): $(BRIDGE_OBJ)
+	@mkdir -p $(dir $@)
+	$(CC) $(BRIDGE_OBJ) -o $@
 
 $(BUILD)/host/%.o: %.c
 	@mkdir -p $(dir $@)
