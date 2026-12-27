@@ -11,3 +11,8 @@
 ## Stage 98 functional migration addendum
 
 Owner-authorised internal consolidation relicenses the owner-authored C++ core files `bridge_core`, `protocol_capabilities`, and `sync_guard` into Aetherius-OS under AGPL-3.0 terms, preserving original notice/provenance in `core/MIGRATION_PROVENANCE.json` and `LICENSE-UNIVERSAL-BRIDGE.txt`. Third-party rights remain unaffected. Source repository is not retired by this partial migration.
+
+
+## Stage 99 functional migration addendum
+
+Additional owner-authored core components `realtime_buffer.hpp`, `session_store.hpp`, and `session_store.cpp` migrated under the same owner-authorised internal consolidation licensing scope. Original source notice remains preserved; source repository remains active.

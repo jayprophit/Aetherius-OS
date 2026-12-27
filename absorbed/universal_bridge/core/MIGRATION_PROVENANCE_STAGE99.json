@@ -1,0 +1,31 @@
+{
+ "schema": "aetherius.consolidation-migration/v1",
+ "stage": 99,
+ "source_repository": "jayprophit/Universal-Bridge",
+ "source_commit": "c7be53bfbd03206daaac39194fe0c44e24032519",
+ "canonical_destination": "jayprophit/Aetherius-OS",
+ "group": "realtime SPSC buffer + durable session snapshot store integrated with Stage98 bridge core",
+ "files": [
+  {
+   "source_api_file": "tmp/ub_realtime_buffer_hpp.json",
+   "destination": "absorbed/universal_bridge/core/include/ubridge/core/realtime_buffer.hpp",
+   "sha256": "0c860a75bdfc684da5c8ba28ae1432f8f313fea90c2d26dc7d71c4a77b2b3447"
+  },
+  {
+   "source_api_file": "tmp/ub_session_store_hpp.json",
+   "destination": "absorbed/universal_bridge/core/include/ubridge/core/session_store.hpp",
+   "sha256": "6e97afe09c3e6d34216d2bebe4331e9ed64bf9202a2fbca4cea46e4566d7b626"
+  },
+  {
+   "source_api_file": "tmp/ub_session_store_cpp.json",
+   "destination": "absorbed/universal_bridge/core/src/session_store.cpp",
+   "sha256": "4a061035e8ababf41f70a71da1edba52ea8c95ca2bce6eec8370614efc77718c"
+  }
+ ],
+ "owner_authorisation": "Same owner-authorised internal consolidation scope as Stage98; original LICENSE preserved; these owner-authored files are migrated under Aetherius-OS AGPL-3.0 terms; standard library only.",
+ "retirement_status": "source remains active; partial migration only",
+ "not_claimed": [
+  "full Universal-Bridge absorption",
+  "source deletion"
+ ]
+}
