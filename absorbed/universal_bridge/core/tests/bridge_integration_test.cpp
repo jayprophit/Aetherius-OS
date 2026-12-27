@@ -26,8 +26,9 @@ int main() {
         assert(runtime.process_next_update(diags));
         assert(runtime.queued_events() == 0);
         assert(runtime.active_session() && runtime.active_session()->revision.daw == 14);
-        // stale operation rejected after update
-        auto stale = runtime.request_sync(request);
+        // stale operation rejected after update: expected old revision vs actual new revision
+        SyncRequest stale_req = request; stale_req.actual = runtime.active_session()->revision;
+        auto stale = runtime.request_sync(stale_req);
         assert(!stale.may_execute);
         bool stale_found = false; for (const auto& d : stale.diagnostics) if (d.code == "stale_revision") stale_found = true;
         assert(stale_found);
