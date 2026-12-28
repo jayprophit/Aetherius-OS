@@ -1,6 +1,6 @@
 # Fork Provenance Index — live upstream ingestion
 
-**Generated:** 2026-12-23T03:21:36Z · **Live forks:** 353 · **Provenance ingested:** 353 · **Other users' upstream repos:** 353 · **Own upstream forks:** 0
+**Generated:** 2026-12-28T13:17:39Z · **Live forks:** 353 · **Provenance ingested:** 353 · **Other users' upstream repos:** 353 · **Own upstream forks:** 0
 
 > Provenance ingestion records **parent repository, owner, licence, head commit SHA, sizes and URLs** for each fork. **No upstream source code has been vendored or copied** into Aetherius. Licence, security, purpose and test review remain required before adoption.
 
@@ -91,7 +91,7 @@
 - `depthai-core` ← `luxonis/depthai-core` · `MIT` · head `aeed6c5219fd` · layer `ROBOTICS_AND_EMBODIMENT`
 - `drake` ← `RobotLocomotion/drake` · `NOASSERTION` · head `24ad2b3193df` · layer `ROBOTICS_AND_EMBODIMENT`
 - `FAST_LIO` ← `hku-mars/FAST_LIO` · `GPL-2.0` · head `7cc4175de6f8` · layer `NETWORK`
-- `genesis-world` ← `Genesis-Embodied-AI/genesis-world` · `Apache-2.0` · head `2f55cb19358f` · layer `ROBOTICS_AND_EMBODIMENT`
+- `genesis-world` ← `Genesis-Embodied-AI/genesis-world` · `Apache-2.0` · head `f790c7a24689` · layer `ROBOTICS_AND_EMBODIMENT`
 - … 39 more in `project-fork-intake/Genesis/UPSTREAM-PROVENANCE.json`
 
 ### Genesis-Model
