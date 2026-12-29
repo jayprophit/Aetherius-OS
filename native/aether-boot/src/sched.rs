@@ -5,6 +5,7 @@
 //! are integer-only by contract until userspace brings xsave management.
 
 use core::arch::asm;
+use core::sync::atomic::{AtomicUsize, Ordering};
 
 use aether_boot_logic::sched::Scheduler;
 
@@ -115,7 +116,7 @@ unsafe fn enable_fpu() {
 }
 
 /// Spawn two tasks and run until both finish. Returns (switches, all_done).
-pub fn run_demo(task_a: extern "C" fn(), task_b: extern "C" fn()) -> (u64, bool) {
+fn run_tasks(task_a: extern "C" fn(), task_b: extern "C" fn()) -> (u64, bool) {
     unsafe {
         enable_fpu();
         SCHEDULER = Some(Scheduler::new());
@@ -141,6 +142,65 @@ pub fn run_demo(task_a: extern "C" fn(), task_b: extern "C" fn()) -> (u64, bool)
         let done = SCHEDULER.as_ref().unwrap().remaining() == 0;
         (switches, done)
     }
+}
+
+// Actual machine-layer regression: the short task finishes while the
+// long task still has three yields. Each remaining yield must resume
+// the same task without a raw context switch or replayed progress.
+static SHORT_STEPS: AtomicUsize = AtomicUsize::new(0);
+static LONG_STEPS: AtomicUsize = AtomicUsize::new(0);
+
+extern "C" fn probe_short() {
+    SHORT_STEPS.fetch_add(1, Ordering::Relaxed);
+    crate::idt::serial_emit("SCHED-PROBE: short before yield\n");
+    sched_yield();
+    SHORT_STEPS.fetch_add(1, Ordering::Relaxed);
+    crate::idt::serial_emit("SCHED-PROBE: short finished\n");
+    task_done();
+}
+
+extern "C" fn probe_long() {
+    for round in 0..4u32 {
+        if LONG_STEPS.fetch_add(1, Ordering::Relaxed) >= 8 {
+            crate::idt::serial_emit("SCHED-PROBE: long replay detected\n");
+            task_done();
+        }
+        crate::idt::serial_emit("SCHED-PROBE: long before yield ");
+        crate::idt::serial_emit_u32(round);
+        crate::idt::serial_emit("\n");
+        sched_yield();
+        if LONG_STEPS.fetch_add(1, Ordering::Relaxed) >= 8 {
+            crate::idt::serial_emit("SCHED-PROBE: long replay detected\n");
+            task_done();
+        }
+        crate::idt::serial_emit("SCHED-PROBE: long after yield ");
+        crate::idt::serial_emit_u32(round);
+        crate::idt::serial_emit("\n");
+    }
+    task_done();
+}
+
+pub fn run_demo(task_a: extern "C" fn(), task_b: extern "C" fn()) -> (u64, bool) {
+    SHORT_STEPS.store(0, Ordering::Relaxed);
+    LONG_STEPS.store(0, Ordering::Relaxed);
+    let (switches, done) = run_tasks(probe_short, probe_long);
+    let short_steps = SHORT_STEPS.load(Ordering::Relaxed);
+    let long_steps = LONG_STEPS.load(Ordering::Relaxed);
+    crate::idt::serial_emit("SCHED-PROBE: switch_count=");
+    crate::idt::serial_emit_u32(switches as u32);
+    crate::idt::serial_emit(" short_steps=");
+    crate::idt::serial_emit_u32(short_steps as u32);
+    crate::idt::serial_emit(" long_steps=");
+    crate::idt::serial_emit_u32(long_steps as u32);
+    crate::idt::serial_emit("\n");
+    if !done || switches != 5 || short_steps != 2 || long_steps != 8 {
+        crate::idt::serial_emit("SCHED-PROBE: FAILED\n");
+        // Do not emit the original symmetric demo markers; the existing
+        // QEMU gate must fail when this prerequisite is not satisfied.
+        return (switches, false);
+    }
+    crate::idt::serial_emit("SCHED-PROBE: PASS\n");
+    run_tasks(task_a, task_b)
 }
 
 pub fn switches() -> u64 {
