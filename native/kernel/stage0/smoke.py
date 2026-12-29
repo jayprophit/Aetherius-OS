@@ -14,7 +14,7 @@ args = parser.parse_args()
 args.serial.unlink(missing_ok=True)
 cmd = [
     args.qemu, "-nodefaults", "-display", "none", "-vga", "std",
-    "-machine", "q35,accel=tcg", "-cpu", "qemu64", "-m", "512",
+    "-machine", "q35,accel=tcg", "-cpu", "max", "-m", "512",
     "-drive", f"if=pflash,format=raw,readonly=on,file={args.ovmf}",
     "-drive", f"file={args.esp},format=raw,if=ide",
     "-serial", f"file:{args.serial}", "-no-reboot",
