@@ -516,6 +516,67 @@ static void test_compute_queue_capacity_and_device_discovery(void) {
     CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), AETHER_EPROTO);
 }
 
+static void test_compute_discover_respects_declared_capacity(void) {
+    aether_compute_backend_desc desc[3];
+    unsigned char before[sizeof(desc)];
+    int64_t args[6] = {0, 0, 0, 0, 0, 0};
+    setup_compute_tests();
+    memset(desc, 0xA5, sizeof(desc));
+    memcpy(before, desc, sizeof(desc));
+    args[0] = (int64_t)(uintptr_t)desc;
+    args[1] = (int64_t)sizeof(desc[0]);
+    args[2] = 3;
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), AETHER_EPROTO);
+    CHECK(memcmp(desc, before, sizeof(desc)) == 0);
+    args[1] = -1;
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), AETHER_EPROTO);
+    CHECK(memcmp(desc, before, sizeof(desc)) == 0);
+    args[1] = (int64_t)(sizeof(desc[0]) * 2u);
+    args[2] = 2;
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_COMPUTE_DISCOVER, args), 2u);
+    CHECK_EQ_U64(desc[0].domain, AETHER_COMPUTE_DOMAIN_BINARY);
+    CHECK_EQ_U64(desc[1].domain, AETHER_COMPUTE_DOMAIN_TERNARY);
+    CHECK(memcmp(&desc[2], before + sizeof(desc[0]) * 2u, sizeof(desc[2])) == 0);
+}
+
+static void test_compute_result_is_bounded_by_submitted_capacity(void) {
+    aether_compute_request req;
+    aether_compute_completion out;
+    uint64_t fence;
+    setup_compute_tests();
+    for (uint64_t i = 0; i < 3u; i++) {
+        uint64_t domain = (uint64_t)(i + 1u);
+        uint64_t id = 400u + i;
+        req = make_compute_request(id, 9u, domain,
+              domain == AETHER_COMPUTE_DOMAIN_QUANTUM ? AETHER_COMPUTE_OP_RUN : AETHER_COMPUTE_OP_DOT);
+        req.result_capacity = i;
+        CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+        fence = out.fence_token;
+        CHECK_EQ_U64(compute_next_call(), id);
+        CHECK_EQ_U64(compute_complete_call(id, fence, AETHER_COMPUTE_COMPLETED, i + 1u, 0),
+                     AETHER_EOVERFLOW);
+        CHECK_EQ_U64(compute_poll_call(id, &out), 0);
+        CHECK_EQ_U64(out.state, AETHER_COMPUTE_RUNNING);
+        CHECK_EQ_U64(out.result_length, 0u);
+        CHECK_EQ_U64(compute_complete_call(id, fence, AETHER_COMPUTE_COMPLETED, i, 0), 0);
+        CHECK_EQ_U64(compute_poll_call(id, &out), 0);
+        CHECK_EQ_U64(out.state, AETHER_COMPUTE_COMPLETED);
+        CHECK_EQ_U64(out.result_length, i);
+    }
+}
+
+static void test_compute_id_cannot_collide_with_signed_error(void) {
+    aether_compute_request req;
+    aether_compute_completion out;
+    setup_compute_tests();
+    req = make_compute_request(UINT64_MAX, 1u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), AETHER_EINVAL);
+    CHECK_EQ_U64(compute_next_call(), AETHER_EAGAIN);
+    req = make_compute_request((uint64_t)INT64_MAX, 1u, AETHER_COMPUTE_DOMAIN_BINARY, AETHER_COMPUTE_OP_DOT);
+    CHECK_EQ_U64(compute_submit_call(&req, &out), 0);
+    CHECK_EQ_U64(compute_next_call(), INT64_MAX);
+}
+
 int main(void) {
     test_kernel_code_descriptor();
     test_kernel_data_descriptor();
@@ -549,6 +610,9 @@ int main(void) {
     test_compute_requires_capability_and_validates_boundary();
     test_compute_submit_schedule_complete_cancel_and_recover();
     test_compute_queue_capacity_and_device_discovery();
+    test_compute_discover_respects_declared_capacity();
+    test_compute_result_is_bounded_by_submitted_capacity();
+    test_compute_id_cannot_collide_with_signed_error();
 
     printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;
