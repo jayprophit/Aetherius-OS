@@ -1,6 +1,15 @@
 name: isa-v2-kernel-qualification
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'native/kernel/**'
+      - 'services/isa_v2_compute_worker.py'
+      - 'tests/test_isa_v2_compute_worker.py'
+      - 'tools/isa_v2_kernel_qualification.py'
+      - 'research/build86/hal/**'
+      - '.github/workflows/isa-v2-kernel-qualification.yml'
 permissions:
   contents: read
 jobs:
@@ -10,9 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build native kernel host tests and compute bridge
+        shell: bash
         run: |
-          make -C native/kernel test
+          set -euo pipefail
+          make -C native/kernel test | tee native-host-test.log
           make -C native/kernel kernel-bridge
+          cc -std=c11 -Wall -Wextra -Werror -Wpedantic -Wshadow -Wno-unused-parameter \
+            -fsanitize=address,undefined -fno-omit-frame-pointer -O1 -g -I native/kernel/include \
+            native/kernel/tests/test_kernel.c native/kernel/arch/x86_64/gdt.c \
+            native/kernel/arch/x86_64/idt.c native/kernel/kernel/sched.c \
+            native/kernel/kernel/syscall.c native/kernel/kernel/compute.c -o native-host-sanitized
+          ./native-host-sanitized | tee native-host-sanitized.log
       - name: Run kernel-issued compute requests through ISA v2 ternary worker
         run: |
           python3 tools/isa_v2_kernel_qualification.py --bridge native/kernel/build/host-bridge/kernel_compute_bridge --out isa-v2-kernel-report.json
@@ -25,4 +42,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: isa-v2-kernel-qualification
-          path: isa-v2-kernel-report.json
+          path: |
+            isa-v2-kernel-report.json
+            native-host-test.log
+            native-host-sanitized.log
+          if-no-files-found: error
