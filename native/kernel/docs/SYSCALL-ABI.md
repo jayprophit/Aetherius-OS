@@ -140,6 +140,26 @@ and can log why:
 The reason code is shifted left by 32 bits, so it does not collide with
 the grant.
 
+### Host-testable native C boundary
+
+The local C capability cache retains only bits for the known IDs 1 through
+`AETHER_CAP_MAX` (ID 0 remains the explicit "no capability required" value).
+Unknown IDs fail closed before subtracting or shifting, including values
+above the 64-bit bitmask. Registration rejects a null handler, and the
+internal C dispatcher rejects null argument vectors for registered calls
+with EFAULT; invalid or unregistered call numbers still yield ENOSYS.
+
+The x86-64 GNU/Clang inline stub binds argument slots 3, 4 and 5 to the
+specific R10, R8 and R9 registers instead of generic register constraints.
+The compile-only probe `python3 tools/test_native_syscall_abi.py` checks the
+compiler's emitted six-argument register mapping. It does not execute an
+Aetherius syscall instruction in the host OS. The native host arithmetic
+and policy tests additionally exercise the capability and dispatch guards.
+
+These are host-C and assembly-emission qualifications. They do not establish
+a booted C kernel, mapped/writable user addresses, a real hardware backend,
+or the actual machine-level syscall trap and return path.
+
 ## Structures that cross the boundary
 
 Every structure that crosses the boundary begins with its own size and the

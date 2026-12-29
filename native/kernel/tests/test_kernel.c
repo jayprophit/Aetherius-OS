@@ -259,6 +259,44 @@ static void test_capability_gating_allows_with_the_grant(void) {
     CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_MEMORY_UNMAP, args), AETHER_EDENIED);
 }
 
+static int g_boundary_handler_calls = 0;
+
+static int64_t handler_count_calls(int64_t *args) {
+    (void)args;
+    g_boundary_handler_calls++;
+    return 7;
+}
+
+static void test_dispatch_rejects_null_registration_and_argument_vector(void) {
+    size_t before = aether_syscall_registered_count();
+    CHECK_EQ_U64(aether_syscall_register(AETHER_SYS_READ, 0), -1);
+    CHECK_EQ_U64(aether_syscall_registered_count(), before);
+    CHECK_EQ_U64(aether_syscall_register(AETHER_SYS_READ, handler_count_calls), 0);
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_READ, 0), AETHER_EFAULT);
+    CHECK_EQ_U64(g_boundary_handler_calls, 0);
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_MAX + 1, 0), AETHER_ENOSYS);
+    int64_t args[6] = {0};
+    CHECK_EQ_U64(aether_syscall_dispatch(AETHER_SYS_READ, args), 7);
+    CHECK_EQ_U64(g_boundary_handler_calls, 1);
+}
+
+static void test_capability_registry_rejects_unknown_ids_without_shift_aliases(void) {
+    aether_syscall_set_capabilities(UINT64_MAX);
+    CHECK_EQ_U64(aether_syscall_capabilities(), UINT64_MAX >> (64u - AETHER_CAP_MAX));
+    CHECK(aether_syscall_has_capability(AETHER_CAP_NONE));
+    for (uint64_t cap = 1u; cap <= AETHER_CAP_MAX; cap++) {
+        CHECK(aether_syscall_has_capability(cap));
+    }
+    CHECK(!aether_syscall_has_capability(AETHER_CAP_MAX + 1u));
+    CHECK(!aether_syscall_has_capability(64u));
+    CHECK(!aether_syscall_has_capability(65u));
+    CHECK(!aether_syscall_has_capability(UINT64_MAX));
+    aether_syscall_set_capabilities(1ull);
+    CHECK(aether_syscall_has_capability(AETHER_CAP_FS_READ));
+    CHECK(!aether_syscall_has_capability(65u));
+    CHECK(!aether_syscall_has_capability(AETHER_CAP_FS_WRITE));
+}
+
 static void test_the_abi_version_and_max_are_stable(void) {
     CHECK_EQ_U64(AETHER_ABI_VERSION, 1u);
     CHECK_EQ_U64(aether_syscall_max(), AETHER_SYS_MAX);
@@ -603,6 +641,8 @@ int main(void) {
     test_a_duplicate_registration_is_refused();
     test_capability_gating_refuses_without_the_grant();
     test_capability_gating_allows_with_the_grant();
+    test_dispatch_rejects_null_registration_and_argument_vector();
+    test_capability_registry_rejects_unknown_ids_without_shift_aliases();
     test_the_abi_version_and_max_are_stable();
     test_every_syscall_number_is_unique();
     test_structures_carry_their_size();

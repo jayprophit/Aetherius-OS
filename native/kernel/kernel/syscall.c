@@ -17,13 +17,10 @@
  * the grants that apply to the currently running agent.
  */
 
-#include "aether/syscall.h"
-#include "aether/print.h"
+#include "aether/kernel.h"
 
 /* The maximum number of syscall arguments any call takes. */
 #define AETHER_MAX_SYSCALL_ARGS 6u
-
-typedef int64_t (*aether_syscall_handler)(int64_t *args);
 
 /* The syscall table, indexed by number. A NULL entry is ENOSYS. */
 static aether_syscall_handler g_handlers[AETHER_SYS_MAX + 1u] = {0};
@@ -32,8 +29,12 @@ static aether_syscall_handler g_handlers[AETHER_SYS_MAX + 1u] = {0};
  * this from the policy engine; it never widens it on its own. */
 static uint64_t g_capabilities = 0u;
 
+_Static_assert(AETHER_CAP_MAX > 0u && AETHER_CAP_MAX <= 64u,
+               "capability registry must fit its uint64_t cache");
+
 void aether_syscall_set_capabilities(uint64_t capabilities) {
-    g_capabilities = capabilities;
+    const uint64_t known = UINT64_MAX >> (64u - AETHER_CAP_MAX);
+    g_capabilities = capabilities & known;
 }
 
 uint64_t aether_syscall_capabilities(void) {
@@ -45,13 +46,17 @@ int aether_syscall_has_capability(aether_capability_t capability) {
     if (capability == AETHER_CAP_NONE) {
         return 1;
     }
-    return (g_capabilities & (1ull << (capability - 1u))) != 0ull;
+    /* Refuse unknown identifiers before subtracting or shifting. */
+    if (capability > AETHER_CAP_MAX) {
+        return 0;
+    }
+    return (g_capabilities & (UINT64_C(1) << (capability - 1u))) != 0ull;
 }
 
 /* Register a handler for a syscall number. Refuses a duplicate so a
  * second registration cannot silently shadow the first. */
 int aether_syscall_register(uint32_t number, aether_syscall_handler handler) {
-    if (number > AETHER_SYS_MAX) {
+    if (number > AETHER_SYS_MAX || handler == 0) {
         return -1;
     }
     if (g_handlers[number] != 0) {
@@ -73,6 +78,10 @@ int64_t aether_syscall_dispatch(int64_t number, int64_t *args) {
     aether_syscall_handler handler = g_handlers[number];
     if (handler == 0) {
         return AETHER_ENOSYS;
+    }
+    /* The internal entry contract always supplies six argument slots. */
+    if (args == 0) {
+        return AETHER_EFAULT;
     }
     return handler(args);
 }

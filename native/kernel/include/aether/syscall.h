@@ -245,10 +245,14 @@ static inline int64_t aether_syscall6(int64_t nr,
                                       int64_t a0, int64_t a1, int64_t a2,
                                       int64_t a3, int64_t a4, int64_t a5) {
     int64_t ret;
+    /* Ordinary "r" operands do not constrain the kernel ABI registers. */
+    register int64_t arg3 __asm__("r10") = a3;
+    register int64_t arg4 __asm__("r8") = a4;
+    register int64_t arg5 __asm__("r9") = a5;
     __asm__ volatile(
         "syscall"
         : "=a"(ret)
-        : "a"(nr), "D"(a0), "S"(a1), "d"(a2), "r"(a3), "r"(a4), "r"(a5)
+        : "a"(nr), "D"(a0), "S"(a1), "d"(a2), "r"(arg3), "r"(arg4), "r"(arg5)
         : "rcx", "r11", "memory");
     return ret;
 }
