@@ -50,8 +50,14 @@ EFI_STATUS efi_main(EFI_HANDLE image, EFI_SYSTEM_TABLE *system)
     count = map_size / stride;
     for (UINTN i = 0; i < count; i++) {
         EFI_MEMORY_DESCRIPTOR entry;
-        /* UEFI can return extended descriptors and arbitrary stride. */
-        CopyMem(&entry, (UINT8 *)map + i * stride, sizeof(entry));
+        /* UEFI can return extended descriptors and arbitrary stride.
+         * Copy the bounded wire bytes directly: GNU-EFI 4's packaged
+         * CopyMem alias can have the firmware ABI while the C header's
+         * wrapper mode declares it with the compiler's native ABI. */
+        const UINT8 *wire = (const UINT8 *)map + i * stride;
+        UINT8 *local = (UINT8 *)&entry;
+        for (UINTN byte = 0; byte < sizeof(entry); byte++)
+            local[byte] = wire[byte];
         fail_stage = 5;
         fail_index = i;
         fail_start = entry.PhysicalStart;
