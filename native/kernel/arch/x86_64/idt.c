@@ -61,14 +61,54 @@ void aether_pit_bytes(uint16_t divisor, uint8_t out[2]) {
     out[1] = (uint8_t)((divisor >> 8) & 0xFFu);
 }
 
+/*
+ * floor(remainder * 1000 / hz), with remainder < hz and hz != 0.
+ * The uncommon overflowing-product path accumulates the multiplier's ten
+ * binary digits while keeping the residue below hz. Comparing with
+ * hz - residue avoids overflow on each double and addition; no wide
+ * division or compiler runtime helper is required in freestanding C.
+ */
+static uint64_t scaled_remainder_ms(uint64_t remainder, uint64_t hz) {
+    if (remainder <= UINT64_MAX / 1000u) {
+        return (remainder * 1000u) / hz;
+    }
+    uint64_t quotient = 0u;
+    uint64_t residue = 0u;
+    for (uint32_t bit = 512u; bit != 0u; bit >>= 1u) {
+        quotient *= 2u;
+        if (residue >= hz - residue) {
+            residue -= hz - residue;
+            quotient += 1u;
+        } else {
+            residue += residue;
+        }
+        if ((1000u & bit) != 0u) {
+            if (residue >= hz - remainder) {
+                residue -= hz - remainder;
+                quotient += 1u;
+            } else {
+                residue += remainder;
+            }
+        }
+    }
+    return quotient;
+}
+
 uint64_t aether_ticks_to_ms(uint64_t ticks, uint64_t hz) {
     if (hz == 0u) {
         return 0u;
     }
-    /* Saturating: ticks * 1000 overflows for absurd tick counts, and a
-     * wrapped value would be a lie. */
-    if (ticks > UINT64_MAX / 1000u) {
-        return UINT64_MAX / hz;
+    if (ticks <= UINT64_MAX / 1000u) {
+        return (ticks * 1000u) / hz;
     }
-    return (ticks * 1000u) / hz;
+    const uint64_t whole = ticks / hz;
+    if (whole > UINT64_MAX / 1000u) {
+        return UINT64_MAX;
+    }
+    const uint64_t integral = whole * 1000u;
+    const uint64_t fraction = scaled_remainder_ms(ticks % hz, hz);
+    if (fraction > UINT64_MAX - integral) {
+        return UINT64_MAX;
+    }
+    return integral + fraction;
 }
