@@ -2,12 +2,13 @@ name: isa-v2-kernel-qualification
 on:
   workflow_dispatch:
   pull_request:
-    branches: [master]
+    branches: [master, fix/dot-native-compute-bounds]
     paths:
       - 'native/kernel/**'
       - 'services/isa_v2_compute_worker.py'
       - 'tests/test_isa_v2_compute_worker.py'
       - 'tools/isa_v2_kernel_qualification.py'
+      - 'tools/test_native_syscall_abi.py'
       - 'research/build86/hal/**'
       - '.github/workflows/isa-v2-kernel-qualification.yml'
 permissions:
@@ -29,7 +30,12 @@ jobs:
             native/kernel/tests/test_kernel.c native/kernel/arch/x86_64/gdt.c \
             native/kernel/arch/x86_64/idt.c native/kernel/kernel/sched.c \
             native/kernel/kernel/syscall.c native/kernel/kernel/compute.c -o native-host-sanitized
-          ./native-host-sanitized | tee native-host-sanitized.log
+          UBSAN_OPTIONS=halt_on_error=1 ./native-host-sanitized | tee native-host-sanitized.log
+      - name: Verify x86-64 syscall register ABI without executing host syscalls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/test_native_syscall_abi.py -v 2>&1 | tee native-syscall-abi.log
       - name: Run kernel-issued compute requests through ISA v2 ternary worker
         run: |
           python3 tools/isa_v2_kernel_qualification.py --bridge native/kernel/build/host-bridge/kernel_compute_bridge --out isa-v2-kernel-report.json
@@ -46,4 +52,5 @@ jobs:
             isa-v2-kernel-report.json
             native-host-test.log
             native-host-sanitized.log
+            native-syscall-abi.log
           if-no-files-found: error
