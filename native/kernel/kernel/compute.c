@@ -18,13 +18,18 @@ typedef struct aether_compute_slot {
 static aether_compute_slot g_compute_slots[AETHER_COMPUTE_MAX_TASKS];
 static uint64_t g_compute_next_sequence = 1u;
 
-static aether_compute_completion *compute_find_completion(uint64_t task_id) {
+static aether_compute_slot *compute_find_slot(uint64_t task_id) {
     for (size_t i = 0u; i < AETHER_COMPUTE_MAX_TASKS; i++) {
         if (g_compute_slots[i].used && g_compute_slots[i].request.task_id == task_id) {
-            return &g_compute_slots[i].completion;
+            return &g_compute_slots[i];
         }
     }
     return 0;
+}
+
+static aether_compute_completion *compute_find_completion(uint64_t task_id) {
+    aether_compute_slot *slot = compute_find_slot(task_id);
+    return slot != 0 ? &slot->completion : 0;
 }
 
 static int compute_domain_accepts_op(uint64_t domain, uint64_t operation) {
@@ -78,7 +83,8 @@ static int64_t compute_submit_handler(int64_t *args) {
         request.aether_compute_request_abi_version != AETHER_COMPUTE_ABI_VERSION) {
         return AETHER_EPROTO;
     }
-    if (request.task_id == 0u || request.owner_id == 0u) {
+    /* NEXT returns a signed task id; negative values are error codes. */
+    if (request.task_id == 0u || request.task_id > (uint64_t)INT64_MAX || request.owner_id == 0u) {
         return AETHER_EINVAL;
     }
     if (!compute_domain_accepts_op(request.domain, request.operation)) {
@@ -184,6 +190,7 @@ static int64_t compute_next_handler(int64_t *args) {
 
 static int64_t compute_complete_handler(int64_t *args) {
     aether_compute_completion *completion;
+    aether_compute_slot *slot;
     const uint64_t task_id = (uint64_t)args[0];
     const uint64_t fence = (uint64_t)args[1];
     const uint64_t target_state = (uint64_t)args[2];
@@ -196,10 +203,11 @@ static int64_t compute_complete_handler(int64_t *args) {
     if (task_id == 0u) {
         return AETHER_EINVAL;
     }
-    completion = compute_find_completion(task_id);
-    if (completion == 0) {
+    slot = compute_find_slot(task_id);
+    if (slot == 0) {
         return AETHER_ENOENT;
     }
+    completion = &slot->completion;
     if (completion->fence_token != fence) {
         return AETHER_EDENIED;
     }
@@ -210,7 +218,8 @@ static int64_t compute_complete_handler(int64_t *args) {
         target_state != (uint64_t)AETHER_COMPUTE_FAILED) {
         return AETHER_EINVAL;
     }
-    if (result_length > (uint64_t)AETHER_COMPUTE_MAX_RESULT) {
+    if (result_length > slot->request.result_capacity ||
+        result_length > (uint64_t)AETHER_COMPUTE_MAX_RESULT) {
         return AETHER_EOVERFLOW;
     }
     if (target_state == (uint64_t)AETHER_COMPUTE_COMPLETED && error_code != 0) {
@@ -291,7 +300,9 @@ static int64_t compute_discover_handler(int64_t *args) {
     if (max_count == 0u || max_count > (uint64_t)AETHER_COMPUTE_MAX_DEVICES) {
         return AETHER_EINVAL;
     }
-    if (out_cap < (uint64_t)sizeof(aether_compute_backend_desc)) {
+    /* Check all descriptors before the first write. max_count has already
+     * been bounded to MAX_DEVICES, so multiplication cannot overflow. */
+    if (args[1] < 0 || out_cap < max_count * (uint64_t)sizeof(aether_compute_backend_desc)) {
         return AETHER_EPROTO;
     }
     out_ptr = (aether_compute_backend_desc *)(uintptr_t)args[0];
