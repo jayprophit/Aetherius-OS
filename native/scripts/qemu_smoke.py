@@ -15,6 +15,7 @@ from pathlib import Path
 
 MARKERS = [
     "AETHERIUS-BOOT v0.1.0",
+    "TIMEKEEPING: software-boundary ratio_ms=1000 saturated_ms=18446744073709551615 rounded_ms=999 boundary_ms=18428315757951600014",
     "MEMMAP: regions=",
     "ALLOC: total_frames=",
     "INT: breakpoint OK",
