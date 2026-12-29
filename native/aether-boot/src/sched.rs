@@ -78,6 +78,14 @@ unsafe extern "C" fn context_switch(old_rsp: *mut u64, new_rsp: u64, old_fx: *mu
 fn switch_to(next: usize) {
     unsafe {
         let previous = CURRENT;
+        // A cooperative yield can select the same task after all other
+        // tasks have finished. It is already executing with the correct
+        // register/stack state. Passing its earlier saved RSP back into
+        // context_switch would restore a stale frame (and falsely record
+        // a machine switch). Keep execution in place.
+        if previous == next {
+            return;
+        }
         CURRENT = next;
         SWITCHES += 1;
         context_switch(
