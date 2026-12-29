@@ -62,7 +62,8 @@ int32_t aether_pit_divisor(uint32_t hz);
 /* The two bytes written to the PIT data port for a divisor. */
 void aether_pit_bytes(uint16_t divisor, uint8_t out[2]);
 
-/* Convert a tick count to milliseconds at a given rate. */
+/* Return floor(ticks * 1000 / hz), saturating the final milliseconds to
+ * UINT64_MAX. A zero rate returns zero for compatibility. */
 uint64_t aether_ticks_to_ms(uint64_t ticks, uint64_t hz);
 
 #endif /* AETHER_IDT_H */
