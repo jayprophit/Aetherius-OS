@@ -208,6 +208,7 @@ def main() -> int:
         "stderr": mkesp["stderr"][-1000:],
     }
     if mkesp["rc"] != 0 or not esp.exists():
+        print("ESP_DIAG rc=%s exists=%s out=%r err=%r" % (mkesp["rc"], esp.exists(), mkesp["stdout"][-600:], mkesp["stderr"][-600:]))
         return finish(evidence, "ESP_BUILD_FAILED", 1)
 
     ovmf = find_ovmf()
