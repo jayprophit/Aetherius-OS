@@ -17,6 +17,8 @@ _LAZY = {
     "QuantumUnavailableError": "quantum", "RemoteQPUBackend": "quantum", "probs_of": "quantum",
     "pack_ternary": "ternary", "ter_dot": "ternary", "ter_linear": "ternary", "to_ter_ref": "ternary",
     "TERNARY_EXECUTION_CLASS": "ternary", "TERNARY_DOMAIN": "ternary", "labelled_ternary_result": "ternary",
+    "EXECUTION_CLASSES": "execution", "COMPUTATIONAL_DOMAINS": "execution",
+    "validate_backend_record": "execution", "execution_report": "execution", "taxonomy": "execution",
     "TriComputeBridge": "bridge", "BackendSpec": "bridge", "ComputeTask": "bridge", "BridgeResult": "bridge", "SecurityPolicy": "bridge",
     "LowBitError": "lowbit_accel", "PackedBinary": "lowbit_accel", "PackedTernary": "lowbit_accel",
     "pack_binary": "lowbit_accel", "pack_ternary": "lowbit_accel",
