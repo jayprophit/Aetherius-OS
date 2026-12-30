@@ -2458,7 +2458,7 @@ todos:
 - id: TODO-APP-007
   title: Add OOXML import/export and an original template registry
   project: aetherius-os
-  status: OPEN
+  status: DONE
   priority: 2
   source:
     kind: build-audit
@@ -2473,7 +2473,7 @@ todos:
   - The app suite imports and exports DOCX, PPTX and XLSX, or a documented subset
   - An original template registry maps template ids to WriterDocument, Spreadsheet and SlideDeck structures
   - No OpenAI reference template is redistributed
-  resolution: null
+  resolution: "Resolved 2026-12-30. apps/aetherius-app-suite/src/ooxml.ts is a dependency-free OOXML adapter that round-trips a documented subset: stored-ZIP packaging with a clear rejection of compressed entries; DOCX text, Heading1..6, ListBullet, Code and line breaks (exportDocx/importDocx); XLSX numbers, inline strings, formulas with cached values (exportXlsx/importXlsx); PPTX slide order, titles, text element geometry in EMU/px and speaker notes (exportPptx/importPptx). apps/aetherius-app-suite/src/office-templates.ts holds the original template registry: eight Aetherius templates across writer, spreadsheet and slides that build fresh WriterDocument, Spreadsheet and SlideDeck structures; no OpenAI/Codex template is read, copied or redistributed. Spreadsheet gains cellsList() for adapters. Tests in apps/aetherius-app-suite/tests/ooxml.test.ts; the app catalogue test count was regenerated; Aetherius Apps run 52687470026 and Aetherius OS run 52687469914 passed."
 - id: TODO-APP-008
   title: Add CRM, driver-based forecasting and analytics modules
   project: aetherius-os
