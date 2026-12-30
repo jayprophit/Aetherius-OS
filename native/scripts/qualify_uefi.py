@@ -125,6 +125,34 @@ def pe_evidence(path: Path) -> dict:
         "is_x86_64": machine == 0x8664,
         "is_efi_application": subsystem == 10,
     })
+    try:
+        opt = pe_off + 24
+        out["opt_magic"] = hex(struct.unpack_from("<H", data, opt)[0])
+        entry_rva = struct.unpack_from("<I", data, opt + 16)[0]
+        out["entry_rva"] = hex(entry_rva)
+        out["image_base"] = hex(struct.unpack_from("<Q", data, opt + 24)[0])
+        out["section_alignment"] = hex(struct.unpack_from("<I", data, opt + 32)[0])
+        out["file_alignment"] = hex(struct.unpack_from("<I", data, opt + 36)[0])
+        out["subsystem_version"] = "%d.%d" % struct.unpack_from("<HH", data, opt + 48)
+        out["size_of_image"] = hex(struct.unpack_from("<I", data, opt + 56)[0])
+        num_dirs = struct.unpack_from("<I", data, opt + 108)[0]
+        out["number_of_rva_sizes"] = num_dirs
+        if num_dirs > 5:
+            reloc_rva, reloc_size = struct.unpack_from("<II", data, opt + 112 + 5 * 8)
+            out["reloc_directory"] = {"rva": hex(reloc_rva), "size": reloc_size}
+        nsec = struct.unpack_from("<H", data, pe_off + 6)[0]
+        opt_size = struct.unpack_from("<H", data, pe_off + 20)[0]
+        sec_off = opt + opt_size
+        sections = []
+        for i in range(nsec):
+            base = sec_off + i * 40
+            name = data[base:base + 8].rstrip(b"\x00").decode("latin1")
+            vsize, vaddr, rsize, roff = struct.unpack_from("<IIII", data, base + 8)
+            chars = struct.unpack_from("<I", data, base + 36)[0]
+            sections.append({"name": name, "vaddr": hex(vaddr), "vsize": vsize, "raw_size": rsize, "raw_off": roff, "chars": hex(chars)})
+        out["sections"] = sections
+    except Exception as exc:  # diagnostics must never hide the artefact
+        out["pe_parse_error"] = str(exc)
     return out
 
 
@@ -195,6 +223,7 @@ def main() -> int:
 
     pe = pe_evidence(artefact)
     evidence["artefact"] = pe
+    print("PE_DIAG " + json.dumps(pe, sort_keys=True)[:2000])
     if not pe.get("is_x86_64") or not pe.get("is_efi_application"):
         return finish(evidence, "BUILD_INVALID", 1)
 
