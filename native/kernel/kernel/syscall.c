@@ -18,6 +18,7 @@
  */
 
 #include "aether/syscall.h"
+#include "aether/kernel.h"
 #include "aether/print.h"
 
 /* The maximum number of syscall arguments any call takes. */
