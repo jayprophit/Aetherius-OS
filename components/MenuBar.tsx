@@ -73,7 +73,7 @@ export const MenuBar: React.FC<{
       ref={barRef}
       role="menubar"
       aria-label="Application menu"
-      className="z-30 flex h-9 items-center gap-1 border-b border-gray-200 bg-white/90 px-2 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/90"
+      className="z-30 flex min-h-9 shrink-0 flex-wrap items-center gap-1 border-b border-gray-200 bg-white/90 px-2 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/90"
     >
       <div className="flex items-center gap-1 px-2" aria-hidden="true">
         <AetherialIcon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
@@ -91,7 +91,7 @@ export const MenuBar: React.FC<{
               onMouseEnter={() => {
                 if (open.menuId !== null && !isOpen) setOpen({ menuId: menu.id, subId: null });
               }}
-              className={`rounded px-3 py-1 text-sm transition-colors ${
+              className={`rounded px-2 sm:px-3 py-1 text-sm transition-colors ${
                 isOpen
                   ? "bg-blue-600 text-white"
                   : "text-gray-700 hover:bg-black/5 dark:text-gray-200 dark:hover:bg-white/10"

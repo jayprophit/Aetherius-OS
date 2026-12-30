@@ -166,7 +166,7 @@ export const TopBar: React.FC<{
 
   return (
     <>
-      <header className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xl border-b border-black/10 dark:border-white/10 h-16 flex-shrink-0 flex items-center justify-between px-4 z-20 relative transition-colors duration-300">
+      <header className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xl border-b border-black/10 dark:border-white/10 min-h-16 flex-shrink-0 flex flex-wrap items-center justify-between gap-y-1 px-2 py-1 sm:px-4 z-20 relative transition-colors duration-300">
         {/* Left section */}
         <div className="flex items-center space-x-3">
           <button onClick={toggleLeftSidebar} className={ICON_BUTTON_CLASSES} title="Toggle Side Navigation Menu">
@@ -190,7 +190,7 @@ export const TopBar: React.FC<{
         </div>
 
         {/* Right section */}
-        <div className="flex items-center space-x-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-2">
           
           {/* Locale Info */}
           {systemLocale && (

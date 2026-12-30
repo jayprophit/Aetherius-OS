@@ -68,6 +68,16 @@ class TestIsolatedPolicy(unittest.TestCase):
             with self.assertRaises(ValidationError):
                 SecurityPolicy(worker_memory_bytes=bad)
 
+    @unittest.skipIf(isolated_worker.available(), "actual unavailable-platform test")
+    def test_actual_unsupported_platform_fails_closed(self):
+        b = TriComputeBridge(SecurityPolicy(require_isolated_execution=True),
+                             registration_authority=lambda s: True)
+        with self.assertRaises(SecurityViolation):
+            b.register_isolated_defaults()
+        self.assertFalse(b.discover())
+        with self.assertRaises(NoEligibleBackend):
+            b.execute(binary())
+
     def test_policy_digest_bound_to_enforcement_mode_and_ceiling(self):
         p = SecurityPolicy()
         isolated = SecurityPolicy(require_isolated_execution=True)

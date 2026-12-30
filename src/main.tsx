@@ -114,7 +114,7 @@ function Shell() {
   const [pinnedAppIds, setPinnedAppIds] = useState<string[]>([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<"desktop" | "mobile">("desktop");
+  const [viewMode, setViewMode] = useState<"desktop" | "mobile">(() => window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop");
   const [zoom, setZoom] = useState(1);
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
 
@@ -397,8 +397,15 @@ function Shell() {
         onToggleNotifications={() => setNotificationsOpen((open) => !open)}
       />
 
+      <main
+        className="relative flex-1 min-h-0 overflow-hidden"
+        onContextMenu={desktopContextHandlers.onContextMenu}
+        onTouchStart={desktopContextHandlers.onTouchStart}
+        onTouchEnd={desktopContextHandlers.onTouchEnd}
+        onTouchMove={desktopContextHandlers.onTouchEnd}
+      >
       {sidebarOpen && (
-        <aside className="fixed left-0 top-16 bottom-12 z-40 w-64 overflow-y-auto border-r border-gray-200 bg-white/95 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
+        <aside className="absolute left-0 inset-y-0 z-40 w-64 max-w-[calc(100vw-1rem)] overflow-y-auto border-r border-gray-200 bg-white/95 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
           <p className="px-4 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
             Applications
           </p>
@@ -414,7 +421,7 @@ function Shell() {
       )}
 
       {notificationsOpen && (
-        <div className="fixed right-4 top-20 z-40 w-80 rounded-md border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
+        <div className="absolute right-4 top-2 z-40 w-80 max-w-[calc(100vw-2rem)] rounded-md border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/95">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Notifications</h2>
             <button
@@ -430,13 +437,6 @@ function Shell() {
         </div>
       )}
 
-      <main
-        className="relative flex-1 overflow-hidden"
-        onContextMenu={desktopContextHandlers.onContextMenu}
-        onTouchStart={desktopContextHandlers.onTouchStart}
-        onTouchEnd={desktopContextHandlers.onTouchEnd}
-        onTouchMove={desktopContextHandlers.onTouchEnd}
-      >
         {viewMode === "desktop" ? (
           <Desktop launchApp={launchApp} />
         ) : (
@@ -456,10 +456,12 @@ function Shell() {
             key={win.id}
             className="absolute pointer-events-auto bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 shadow-2xl flex flex-col"
             style={{
-              left: win.isMaximized ? 8 : win.position.x,
-              top: win.isMaximized ? 8 : win.position.y,
+              left: win.isMaximized ? 8 : `min(${win.position.x}px, max(8px, calc(100vw - ${win.size.width}px - 8px)))`,
+              top: win.isMaximized ? 8 : `min(${win.position.y}px, max(8px, calc(100dvh - ${win.size.height}px - 8px)))`,
               width: win.isMaximized ? "calc(100vw - 16px)" : win.size.width,
-              height: win.isMaximized ? "calc(100vh - 120px)" : win.size.height,
+              height: win.isMaximized ? "calc(100dvh - 16px)" : win.size.height,
+              maxWidth: "calc(100vw - 16px)",
+              maxHeight: "calc(100dvh - 16px)",
               zIndex: win.zIndex,
               display: win.isMinimized ? "none" : "flex",
             }}
@@ -538,7 +540,7 @@ function Shell() {
                 </button>
               </div>
             </div>
-            <div className="flex-1 overflow-hidden">{renderAppContent(win)}</div>
+            <div className="flex-1 min-h-0 overflow-auto">{renderAppContent(win)}</div>
             <div
               className="absolute bottom-0 right-0 h-4 w-4 cursor-se-resize"
               style={{ touchAction: "none" }}
