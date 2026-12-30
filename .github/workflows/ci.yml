@@ -46,6 +46,11 @@ jobs:
       - name: test
         run: npm test
 
+      # The C kernel host suite is part of the gate, not an optional extra
+      # (TODO-KRN-006). It needs GNU make and a C compiler, both present here.
+      - name: kernel host suite
+        run: npm run test:kernel
+
       - name: build
         run: npm run build
 
