@@ -201,7 +201,12 @@ def main() -> int:
     # ESP image
     esp = OUT / "esp.img"
     mkesp = run([sys.executable, str(ROOT / "native" / "scripts" / "mkesp.py"), str(artefact), str(esp)], timeout=120)
-    evidence["esp"] = {"rc": mkesp["rc"], "size": esp.stat().st_size if esp.exists() else 0}
+    evidence["esp"] = {
+        "rc": mkesp["rc"],
+        "size": esp.stat().st_size if esp.exists() else 0,
+        "stdout": mkesp["stdout"][-1000:],
+        "stderr": mkesp["stderr"][-1000:],
+    }
     if mkesp["rc"] != 0 or not esp.exists():
         return finish(evidence, "ESP_BUILD_FAILED", 1)
 
