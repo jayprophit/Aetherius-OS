@@ -1,0 +1,40 @@
+name: C UEFI Stage-0 firmware diagnostic qualification
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'native/kernel/stage0/**'
+      - '.github/workflows/native-c-stage0.yml'
+permissions:
+  contents: read
+jobs:
+  stage0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNU-EFI and virtual firmware
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnu-efi qemu-system-x86 ovmf
+      - name: Build freestanding C EFI application
+        run: |
+          set -eu
+          EFI_LIB=$(dirname "$(dpkg -L gnu-efi | grep '/crt0-efi-x86_64.o$' | head -n 1)")
+          make -C native/kernel/stage0 EFI_LIB="$EFI_LIB"
+          file native/kernel/stage0/build/aether-c-stage0.efi
+          objdump -p native/kernel/stage0/build/aether-c-stage0.efi | grep 'EFI application'
+      - name: Boot C Stage-0 in QEMU
+        run: |
+          set -eu
+          cd native/kernel/stage0
+          python3 ../../scripts/mkesp.py build/aether-c-stage0.efi build/esp.img
+          OVMF=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -n 1)
+          test -n "$OVMF"
+          python3 smoke.py build/esp.img build/serial.log --ovmf "$OVMF"
+          sha256sum build/aether-c-stage0.efi build/esp.img build/serial.log > build/evidence.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-uefi-stage0-evidence
+          path: native/kernel/stage0/build/
