@@ -58,6 +58,7 @@ These are implementer/CI results at exact revisions; they are not independent qu
 | **Genesis** | Owner-original model, cognition, learning, memory, embodied world, native Hive Mind, Singular Mind and Smart Mesh |
 | **Aetherius ONE** | Provider-neutral agent orchestration, engineering harness, IDE, visual development, Pi-Agent and IDE-Workspace consolidation |
 | **Agent Bridge** | Authenticated protocol adapters, service discovery, tool execution, cross-project communication and hardware interoperability |
+| **Hive Mind** | Shared agent communication bridge — local Hermes/Ollama/OpenClaw + REA stack, federation and agent protocol adapters ([source](https://github.com/jayprophit/hive-mind)) |
 | **MAT / Codex** | Scientific knowledge, materials data, calculation, simulation, evidence and publication |
 | **Poietek** | Transitional creative/audio subsystem destined for OS integration |
 | **Universal Bridge** | Transitional hardware/session interoperability subsystem destined for Poietek; preserve licensing boundaries |
