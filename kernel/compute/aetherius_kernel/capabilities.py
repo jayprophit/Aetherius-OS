@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from .execution import execution_report
+
 
 @dataclass(frozen=True)
 class BackendCapability:
@@ -19,6 +21,13 @@ class BackendCapability:
     reason: str
     limits: dict
     evidence: list[str]
+    # Separated execution facts (see execution.py). Additive: the historical
+    # execution_class values above are preserved unchanged.
+    classification: str = ""
+    mechanism: str = ""
+    qualification: str = "UNQUALIFIED"
+    authorisation: str = "DEFAULT"
+    hardware_claim: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -38,6 +47,11 @@ BINARY_BACKEND = BackendCapability(
         "kernel/compute/tests/test_binary.py",
         "research/build85/kernel_binary/test_kernel_binary.py",
     ],
+    classification='SOFTWARE_ACCELERATED',
+    mechanism='SOFTWARE_ACCELERATED',
+    qualification='HOST_TESTED',
+    authorisation='DEFAULT',
+    hardware_claim=False,
 )
 
 TERNARY_BACKEND = BackendCapability(
@@ -54,6 +68,11 @@ TERNARY_BACKEND = BackendCapability(
         "kernel/compute/tests/test_ternary.py",
         "research/build85/kernel_ternary/test_kernel_ternary.py",
     ],
+    classification='SIMULATED',
+    mechanism='SIMULATED',
+    qualification='SIMULATED_TESTED',
+    authorisation='DEFAULT',
+    hardware_claim=False,
 )
 
 QUANTUM_SIM_BACKEND = BackendCapability(
@@ -74,6 +93,11 @@ QUANTUM_SIM_BACKEND = BackendCapability(
         "kernel/compute/tests/test_quantum.py",
         "research/build85/kernel_quantum/test_quantum.py",
     ],
+    classification='SIMULATED',
+    mechanism='SIMULATED',
+    qualification='SIMULATED_TESTED',
+    authorisation='DEFAULT',
+    hardware_claim=False,
 )
 
 QUANTUM_HW_BACKEND = BackendCapability(
@@ -87,6 +111,11 @@ QUANTUM_HW_BACKEND = BackendCapability(
     ),
     limits={"provider": None, "device": None, "shots": None},
     evidence=["kernel/compute/aetherius_kernel/quantum.py#RemoteQPUBackend"],
+    classification='BLOCKED_DEPENDENCY',
+    mechanism='REMOTE_HARDWARE',
+    qualification='BLOCKED',
+    authorisation='DISABLED',
+    hardware_claim=False,
 )
 
 NATIVE_KERNEL = BackendCapability(
@@ -103,22 +132,29 @@ NATIVE_KERNEL = BackendCapability(
         "native/kernel/tests/test_kernel.c",
         "native/kernel/build/host/test_kernel.exe",
     ],
+    classification='NATIVE_HARDWARE',
+    mechanism='NATIVE_HARDWARE',
+    qualification='HOST_TESTED',
+    authorisation='DEFAULT',
+    hardware_claim=True,
 )
 
 
 def capability_report() -> dict:
+    backends = [
+        BINARY_BACKEND.to_dict(),
+        TERNARY_BACKEND.to_dict(),
+        QUANTUM_SIM_BACKEND.to_dict(),
+        QUANTUM_HW_BACKEND.to_dict(),
+        NATIVE_KERNEL.to_dict(),
+    ]
     return {
         "schema_version": "1.0.0",
         "kernel": "aetherius-compute",
         "version": "0.1.0",
         "verdict": "PARTIAL_COMPLETE",
-        "backends": [
-            BINARY_BACKEND.to_dict(),
-            TERNARY_BACKEND.to_dict(),
-            QUANTUM_SIM_BACKEND.to_dict(),
-            QUANTUM_HW_BACKEND.to_dict(),
-            NATIVE_KERNEL.to_dict(),
-        ],
+        "backends": backends,
+        "execution_validation": execution_report(backends),
         "claims": {
             "binary_host_integer": True,
             "binary_custom_isa": False,
