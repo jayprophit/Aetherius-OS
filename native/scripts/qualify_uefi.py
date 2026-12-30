@@ -261,7 +261,9 @@ def main() -> int:
     evidence["negative_control"] = "not yet automated at this stage; the marker check itself rejects firmware-only output"
 
     if all(m in text for m in KERNEL_MARKERS):
+        print("BOOT_DIAG status=VM_BOOT_QUALIFIED exit=%r serial=%r" % (exited, text[-1500:]))
         return finish(evidence, "VM_BOOT_QUALIFIED", 0)
+    print("BOOT_DIAG status=BOOT_FAILED exit=%r found=%r missing=%r serial=%r" % (exited, evidence["markers_found"], evidence["markers_missing"], text[-1500:]))
     return finish(evidence, "BOOT_FAILED", 1)
 
 
