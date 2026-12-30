@@ -2245,7 +2245,8 @@ todos:
 - id: TODO-KRN-014
   title: Keep ternary and quantum execution simulation-only and fail closed
   project: aetherius-os
-  status: OPEN
+  status: DONE
+  resolution: "Resolved 2026-12-30. Ternary results now carry the SIMULATED label on every labelled path: kernel/compute/aetherius_kernel/ternary.py defines TERNARY_EXECUTION_CLASS = SIMULATED, TERNARY_DOMAIN = TERNARY_SIMULATED and labelled_ternary_result(); dispatch.py gives TernaryKernel execution_class SIMULATED, domain TERNARY_SIMULATED, dot_labelled()/linear_labelled(), and QuantumKernel execution_class SIMULATED. Quantum results already carry domain QUANTUM_SIMULATED and metadata.execution_class SIMULATED. RemoteQPUBackend is explicitly disabled by default (enabled False, available False) and every call raises QuantumUnavailableError QUANTUM_HARDWARE_BLOCKED_DEPENDENCY. New tests in kernel/compute/tests/test_simulation_only.py prove offline deterministic simulation, SIMULATED labels, fail-closed remote QPU and no HARDWARE claim in the capability report or manifest. Aetherius OS workflow run 52688922083 passed (kernel-tests, kernel-arm64-tests and the rest of the gate)."
   priority: 2
   source:
     kind: owner-decision
