@@ -188,6 +188,11 @@ export class Spreadsheet {
     return cells;
   }
 
+  /** Every populated cell, cloned, for adapters and exports. */
+  cellsList(): SheetCell[] {
+    return [...this.cells.values()].map((cell) => structuredClone(cell));
+  }
+
   remove(ref: string): boolean {
     const key = normaliseRef(ref);
     const existed = this.cells.delete(key);
