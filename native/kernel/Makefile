@@ -90,10 +90,14 @@ $(HOST_BIN): $(HOST_OBJ)
 # framebuffer and its exit path. Without it the kernel cannot be built,
 # and that is stated rather than worked around.
 UEFI_CFLAGS := $(CFLAGS) $(FREESTANDING_WARN) -I/usr/include/efi \
-               -I/usr/include/efi/x86_64 -fshort-wchar -mno-red-zone
+               -I/usr/include/efi/x86_64 -fshort-wchar -mno-red-zone -fPIC
 
+# The kernel links as a relocatable ELF shared object against its own entry
+# code (entry.S) and needs no gnu-efi runtime library: it talks to the UEFI
+# tables through the pointers it is handed. objcopy then converts the ELF
+# image into the PE32+ EFI application the firmware loads.
 UEFI_LDFLAGS := -nostdlib -znocombreloc -T target/x86_64-unknown-uefi.lds \
-                -shared -Bsymbolic -L/usr/lib -lgnuefi -lelf
+                -shared -Bsymbolic
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
@@ -111,6 +115,7 @@ UEFI_SRC := \
 
 UEFI_OBJ := $(patsubst %.c,$(BUILD)/uefi/%.o,$(UEFI_SRC))
 UEFI_ASM := $(BUILD)/uefi/arch/x86_64/entry.o
+UEFI_ELF := $(BUILD)/uefi/aether-boot.so
 UEFI_BIN := $(BUILD)/uefi/aether-boot.efi
 
 uefi: $(UEFI_BIN)
@@ -123,9 +128,15 @@ $(BUILD)/uefi/%.o: %.S
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(UEFI_BIN): $(UEFI_OBJ) $(UEFI_ASM)
+$(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM)
 	@mkdir -p $(dir $@)
 	$(CC) $(UEFI_LDFLAGS) $(UEFI_OBJ) $(UEFI_ASM) -o $@
+
+$(UEFI_BIN): $(UEFI_ELF)
+	@mkdir -p $(dir $@)
+	objcopy -j .text -j .sdata -j .data -j .rodata -j .dynamic -j .dynsym \
+	        -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc \
+	        --target efi-app-x86_64 --subsystem=10 $< $@
 
 # ---------------------------------------------------------------------------
 # Gates
