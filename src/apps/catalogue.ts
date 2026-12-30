@@ -227,7 +227,7 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "status": "PARTIAL",
     "lastVerified": "2026-10-29",
     "hasSource": true,
-    "testFiles": 11,
+    "testFiles": 12,
     "testScript": "node --test \"tests/*.test.ts\""
   },
   {
