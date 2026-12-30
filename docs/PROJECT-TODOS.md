@@ -4,7 +4,7 @@
 > file; edit the YAML and regenerate.
 
 - Source date: 2026-11-04
-- Tasks: **342** (256 open, 86 done)
+- Tasks: **342** (255 open, 87 done)
 
 ## By project
 
@@ -16,7 +16,7 @@
 | aetherium | 2 | 0 |
 | aetherius-commerce | 1 | 0 |
 | aetherius-health-library | 3 | 1 |
-| aetherius-os | 68 | 22 |
+| aetherius-os | 67 | 23 |
 | aetherius-os-prototype | 2 | 0 |
 | aetherius-os-worldclass-prototype | 2 | 0 |
 | agent-bridge | 17 | 18 |
@@ -2876,10 +2876,10 @@ Acceptance:
 - [ ] An original template registry maps template ids to WriterDocument, Spreadsheet and SlideDeck structures
 - [ ] No OpenAI reference template is redistributed
 
-### ⬜ TODO-APP-008 — Add CRM, driver-based forecasting and analytics modules
+### ✅ TODO-APP-008 — Add CRM, driver-based forecasting and analytics modules
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** build-audit — 2026-10-29: docs/CODEX-LIBRARY-INVENTORY-2026-10-29.md
 
 The commerce slice handles orders, payments and entitlements but has no leads, accounts, stages or pipeline forecast. The sovereign finance slice reports actuals, budgets, tax and reconciliation but has no driver-based revenue, headcount, working-capital or financing forecast. The analytics-dashboard template has no general counterpart. These are separate domain modules, not a single screen.
@@ -2889,6 +2889,10 @@ Evidence:
 ```
 apps/aetherius-commerce/src/commerce.ts has no lead or pipeline entity. apps/sovereign-financial-os/src/finance.ts has budgetVariance() but no driver forecast. The analytics-dashboard.xlsx template has sheets Dashboard, Data & Targets and _Chart Helpers.
 ```
+
+Resolution:
+
+Resolved 2026-12-30. CRM: apps/aetherius-commerce/src/crm.ts adds CrmService with leads, accounts, pipeline stages with a probability, opportunities and pipelineForecast(), which weights each open opportunity by its stage probability in integer Money; tests in apps/aetherius-commerce/tests/crm.test.ts. Forecast: apps/sovereign-financial-os/src/forecast.ts adds driverForecast(), projecting revenue from units/growth/price, payroll from headcount/hires/cost per head, working capital from DSO/DPO/DIO days, and interest and closing cash from opening cash, drawdown and rate; tests in apps/sovereign-financial-os/tests/forecast.test.ts. Analytics: apps/aetherius-analytics/src/domain.ts adds the KPI contract (defineKpi, recordKpi, kpiSummary, kpiReport: unit, source, target, direction, latest/previous/delta and meetsTarget); tests in apps/aetherius-analytics/tests/kpi.test.ts. The Aetherius Apps workflow (typecheck:apps + test:apps) passed on branch consolidation/crm-forecast-analytics in run 52683914067.
 
 Acceptance:
 
