@@ -199,6 +199,7 @@ def main() -> int:
         return finish(evidence, "BUILD_INVALID", 1)
 
     # ESP image
+    OUT.mkdir(parents=True, exist_ok=True)
     esp = OUT / "esp.img"
     mkesp = run([sys.executable, str(ROOT / "native" / "scripts" / "mkesp.py"), str(artefact), str(esp)], timeout=120)
     evidence["esp"] = {
