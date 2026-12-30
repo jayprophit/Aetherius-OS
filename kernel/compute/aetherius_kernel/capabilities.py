@@ -36,6 +36,10 @@ class BackendCapability:
     hardware_target: str = ""
     availability: str = ""
     boot_qualified: bool | None = None
+    intended_mechanism: str = ""
+    demonstrated_mechanism: str = ""
+    execution_readiness: str = ""
+    artifact_available: bool | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -66,6 +70,10 @@ BINARY_BACKEND = BackendCapability(
     topology='INDIVIDUAL',
     hardware_target='CPU',
     availability='AVAILABLE',
+    intended_mechanism='SOFTWARE_ACCELERATED',
+    demonstrated_mechanism='HARDWARE_EXECUTION',
+    execution_readiness='HOST_TEST_ONLY',
+    artifact_available=True,
 )
 
 TERNARY_BACKEND = BackendCapability(
@@ -93,6 +101,10 @@ TERNARY_BACKEND = BackendCapability(
     topology='INDIVIDUAL',
     hardware_target='CPU',
     availability='AVAILABLE',
+    intended_mechanism='SIMULATED',
+    demonstrated_mechanism='SIMULATION_EXECUTION',
+    execution_readiness='HOST_TEST_ONLY',
+    artifact_available=True,
 )
 
 QUANTUM_SIM_BACKEND = BackendCapability(
@@ -124,6 +136,10 @@ QUANTUM_SIM_BACKEND = BackendCapability(
     topology='INDIVIDUAL',
     hardware_target='CPU',
     availability='AVAILABLE',
+    intended_mechanism='SIMULATED',
+    demonstrated_mechanism='SIMULATION_EXECUTION',
+    execution_readiness='HOST_TEST_ONLY',
+    artifact_available=True,
 )
 
 QUANTUM_HW_BACKEND = BackendCapability(
@@ -148,6 +164,10 @@ QUANTUM_HW_BACKEND = BackendCapability(
     topology='DISTRIBUTED',
     hardware_target='QPU',
     availability='BLOCKED',
+    intended_mechanism='REMOTE_HARDWARE',
+    demonstrated_mechanism='NONE',
+    execution_readiness='NOT_READY',
+    artifact_available=False,
 )
 
 NATIVE_KERNEL = BackendCapability(
@@ -168,7 +188,7 @@ NATIVE_KERNEL = BackendCapability(
     mechanism='NATIVE_HARDWARE',
     qualification='HOST_TESTED',
     authorisation='DEFAULT',
-    hardware_claim=True,
+    hardware_claim=False,
     representation='BINARY',
     acceleration='NONE',
     location='LOCAL',
@@ -176,6 +196,10 @@ NATIVE_KERNEL = BackendCapability(
     hardware_target='CPU',
     availability='AVAILABLE',
     boot_qualified=False,
+    intended_mechanism='NATIVE_HARDWARE',
+    demonstrated_mechanism='HOST_TEST_EXECUTION',
+    execution_readiness='HOST_TEST_ONLY',
+    artifact_available=True,
 )
 
 
