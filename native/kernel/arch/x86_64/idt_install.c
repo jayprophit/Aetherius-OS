@@ -7,6 +7,7 @@
  * Stage-0 kernel does not yet own a PIC/PIT handler for hardware IRQs.
  */
 
+#include "aether/gdt.h"
 #include "aether/idt.h"
 #include "aether/machine.h"
 
