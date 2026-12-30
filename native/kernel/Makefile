@@ -89,8 +89,10 @@ $(HOST_BIN): $(HOST_OBJ)
 # the UEFI boot services are how a kernel gets its memory map, its
 # framebuffer and its exit path. Without it the kernel cannot be built,
 # and that is stated rather than worked around.
-UEFI_CFLAGS := $(CFLAGS) $(FREESTANDING_WARN) -I/usr/include/efi \
-               -I/usr/include/efi/x86_64 -fshort-wchar -mno-red-zone -fPIC
+# gnu-efi's headers use old-style declarations; -isystem keeps their
+# diagnostics out of the kernel's -Werror while our own code stays strict.
+UEFI_CFLAGS := $(CFLAGS) $(FREESTANDING_WARN) -isystem /usr/include/efi \
+               -isystem /usr/include/efi/x86_64 -fshort-wchar -mno-red-zone -fPIC
 
 # The kernel links as a relocatable ELF shared object against its own entry
 # code (entry.S) and needs no gnu-efi runtime library: it talks to the UEFI
