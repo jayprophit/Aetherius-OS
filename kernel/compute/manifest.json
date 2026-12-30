@@ -22,7 +22,11 @@
       "location": "LOCAL",
       "topology": "INDIVIDUAL",
       "hardware_target": "CPU",
-      "availability": "AVAILABLE"
+      "availability": "AVAILABLE",
+      "intended_mechanism": "SOFTWARE_ACCELERATED",
+      "demonstrated_mechanism": "HARDWARE_EXECUTION",
+      "execution_readiness": "HOST_TEST_ONLY",
+      "artifact_available": true
     },
     "ternary": {
       "implementation": "dual uint64 bit-masks",
@@ -41,7 +45,11 @@
       "location": "LOCAL",
       "topology": "INDIVIDUAL",
       "hardware_target": "CPU",
-      "availability": "AVAILABLE"
+      "availability": "AVAILABLE",
+      "intended_mechanism": "SIMULATED",
+      "demonstrated_mechanism": "SIMULATION_EXECUTION",
+      "execution_readiness": "HOST_TEST_ONLY",
+      "artifact_available": true
     },
     "quantum": {
       "implementation": "local state-vector simulator",
@@ -61,7 +69,11 @@
       "location": "LOCAL",
       "topology": "INDIVIDUAL",
       "hardware_target": "CPU",
-      "availability": "AVAILABLE"
+      "availability": "AVAILABLE",
+      "intended_mechanism": "SIMULATED",
+      "demonstrated_mechanism": "SIMULATION_EXECUTION",
+      "execution_readiness": "HOST_TEST_ONLY",
+      "artifact_available": true
     },
     "remote_qpu": {
       "execution_class": "BLOCKED_DEPENDENCY",
@@ -78,7 +90,11 @@
       "location": "REMOTE",
       "topology": "DISTRIBUTED",
       "hardware_target": "QPU",
-      "availability": "BLOCKED"
+      "availability": "BLOCKED",
+      "intended_mechanism": "REMOTE_HARDWARE",
+      "demonstrated_mechanism": "NONE",
+      "execution_readiness": "NOT_READY",
+      "artifact_available": false
     },
     "native_kernel": {
       "implementation": "x86_64 C scaffold (GDT, IDT, scheduler, syscall ABI)",
@@ -91,7 +107,7 @@
       "mechanism": "NATIVE_HARDWARE",
       "qualification": "HOST_TESTED",
       "authorisation": "DEFAULT",
-      "hardware_claim": true,
+      "hardware_claim": false,
       "available": true,
       "representation": "BINARY",
       "acceleration": "NONE",
@@ -99,7 +115,15 @@
       "topology": "INDIVIDUAL",
       "hardware_target": "CPU",
       "availability": "AVAILABLE",
-      "boot_qualified": false
+      "boot_qualified": false,
+      "intended_mechanism": "NATIVE_HARDWARE",
+      "demonstrated_mechanism": "HOST_TEST_EXECUTION",
+      "execution_readiness": "HOST_TEST_ONLY",
+      "artifact_available": true,
+      "evidence": [
+        "native/kernel/tests/test_kernel.c",
+        "native/kernel/build/host/test_kernel.exe"
+      ]
     }
   },
   "provenance": {
@@ -171,7 +195,6 @@
     ],
     "hardware_required_qualification": {
       "NATIVE_HARDWARE": [
-        "HOST_TESTED",
         "HARDWARE_QUALIFIED",
         "INDEPENDENTLY_ACCEPTED"
       ],
@@ -184,6 +207,25 @@
         "INDEPENDENTLY_ACCEPTED"
       ]
     },
+    "demonstrated_mechanisms": [
+      "NONE",
+      "HOST_TEST_EXECUTION",
+      "SIMULATION_EXECUTION",
+      "EMULATION_EXECUTION",
+      "VM_BOOT_EXECUTION",
+      "HARDWARE_EXECUTION",
+      "REMOTE_EXECUTION",
+      "DISTRIBUTED_EXECUTION"
+    ],
+    "execution_readiness": [
+      "NOT_READY",
+      "HOST_TEST_ONLY",
+      "BUILD_QUALIFIED",
+      "VM_BOOT_QUALIFIED",
+      "VM_OPERATIONALLY_QUALIFIED",
+      "HARDWARE_BOOT_QUALIFIED",
+      "INDEPENDENTLY_ACCEPTED"
+    ],
     "attributes": {
       "domain": [
         "BINARY",
@@ -217,6 +259,28 @@
         "DISTRIBUTED",
         "HYBRID",
         "BLOCKED_DEPENDENCY"
+      ],
+      "intended_mechanism": [
+        "NATIVE_HARDWARE",
+        "SIMULATED",
+        "EMULATED",
+        "VIRTUALISED",
+        "SOFTWARE_ACCELERATED",
+        "HARDWARE_ACCELERATED",
+        "REMOTE_HARDWARE",
+        "DISTRIBUTED",
+        "HYBRID",
+        "BLOCKED_DEPENDENCY"
+      ],
+      "demonstrated_mechanism": [
+        "NONE",
+        "HOST_TEST_EXECUTION",
+        "SIMULATION_EXECUTION",
+        "EMULATION_EXECUTION",
+        "VM_BOOT_EXECUTION",
+        "HARDWARE_EXECUTION",
+        "REMOTE_EXECUTION",
+        "DISTRIBUTED_EXECUTION"
       ],
       "acceleration": [
         "NONE",
@@ -266,6 +330,15 @@
         "OWNER_AUTHORISED",
         "DISABLED",
         "BLOCKED"
+      ],
+      "execution_readiness": [
+        "NOT_READY",
+        "HOST_TEST_ONLY",
+        "BUILD_QUALIFIED",
+        "VM_BOOT_QUALIFIED",
+        "VM_OPERATIONALLY_QUALIFIED",
+        "HARDWARE_BOOT_QUALIFIED",
+        "INDEPENDENTLY_ACCEPTED"
       ]
     }
   }
