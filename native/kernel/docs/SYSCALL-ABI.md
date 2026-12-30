@@ -112,6 +112,15 @@ rejection and recovery of abandoned RUNNING tasks. The kernel reports
 binary host and simulated ternary/quantum backends explicitly; simulated
 descriptors are not physical hardware claims.
 
+COMPUTE_NEXT returns a signed positive task identity, so submitted task IDs
+must be in the range 1 through INT64_MAX. COMPUTE_COMPLETE rejects a result
+longer than the admitted request's result_capacity (even when below the
+global maximum) without changing the running request. COMPUTE_DISCOVER
+requires space for all requested descriptors before writing any bytes;
+negative or insufficient capacities are rejected with EPROTO. This
+host-tested validation does not establish that a caller-supplied address
+is mapped and writable in a future isolated userspace entry path.
+
 ## Capabilities
 
 The kernel is the only authority. A caller asks; the kernel answers from
