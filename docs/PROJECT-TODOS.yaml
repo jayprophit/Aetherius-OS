@@ -2075,7 +2075,8 @@ todos:
 - id: TODO-KRN-006
   title: Add the C kernel host test suite to the Aetherius-OS build gate
   project: aetherius-os
-  status: OPEN
+  status: DONE
+  resolution: "Resolved 2026-12-30. scripts/kernel-host-test.mjs runs the C kernel host suite cross-platform (make -C native/kernel test on POSIX, native/kernel/build.ps1 via pwsh or Windows PowerShell on Windows) and passes the suite's exit code through; package.json defines test:kernel and npm run verify now invokes it after test:apps and before build; the ci.yml verify job runs it as the kernel host suite step. A failing kernel host suite therefore fails the gate."
   priority: 2
   source:
     kind: build-audit
@@ -2552,7 +2553,8 @@ todos:
 - id: TODO-SEC-001
   title: Add the secret scan to the build gate
   project: aetherius-os
-  status: OPEN
+  status: DONE
+  resolution: "Resolved 2026-12-30. The secret scan is part of the gate: npm run secret-scan runs tools/scan_for_secrets.py over the tracked tree (git ls-files) and exits 1 on a finding, npm run verify chains it first, and the GitHub Actions ci.yml workflow has separate secret-scan and secret-history jobs that fail the run. build.yaml records the 2026-10-27 verify with the scan clean (970 files, 5 allowlisted). Provider-side revocation of the original keys remains an owner action tracked separately."
   priority: 1
   source:
     kind: build-audit
@@ -5867,7 +5869,7 @@ todos:
 - id: TODO-PRED-001
   title: The predecessor migration register does not exist yet
   project: aetherius-os
-  status: OPEN
+  status: DONE
   priority: 1
   source:
     kind: owner-audit
@@ -5910,7 +5912,7 @@ todos:
 - id: TODO-PRED-003
   title: Nothing has been captured for a predecessor yet
   project: aetherius-os
-  status: OPEN
+  status: DONE
   priority: 1
   source:
     kind: owner-audit
@@ -5932,7 +5934,7 @@ todos:
 - id: TODO-PRED-004
   title: The archived absorption claims have never been checked
   project: aetherial-platform
-  status: OPEN
+  status: DONE
   priority: 1
   source:
     kind: owner-audit
