@@ -217,7 +217,9 @@ def main() -> int:
         while time.time() < deadline:
             if serial.exists():
                 text = serial.read_text(errors="replace")
-                if all(marker in text for marker in KERNEL_MARKERS) and proc.poll() is not None:
+                if all(marker in text for marker in KERNEL_MARKERS):
+                    # The kernel has emitted its full boot evidence; the app
+                    # may sit in firmware idle afterwards, so stop here.
                     break
             if proc.poll() is not None:
                 # give the firmware a moment to flush the serial file
