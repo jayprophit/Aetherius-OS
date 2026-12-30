@@ -80,11 +80,14 @@ pub fn pit_bytes(divisor: u16) -> (u8, u8) {
     (divisor as u8, (divisor >> 8) as u8)
 }
 
+/// Return floor(ticks * 1000 / hz), saturating the final milliseconds
+/// rather than the numerator. A zero rate returns zero for compatibility.
 pub fn ticks_to_ms(ticks: u64, hz: u64) -> u64 {
     if hz == 0 {
         return 0;
     }
-    ticks.saturating_mul(1000) / hz
+    let milliseconds = (ticks as u128) * 1000 / (hz as u128);
+    milliseconds.min(u64::MAX as u128) as u64
 }
 
 #[cfg(test)]
@@ -146,5 +149,29 @@ mod tests {
     fn tick_conversion() {
         assert_eq!(ticks_to_ms(200, 100), 2000);
         assert_eq!(ticks_to_ms(1, 0), 0);
+    }
+
+    #[test]
+    fn tick_conversion_saturates_final_quotient_not_intermediate() {
+        assert_eq!(ticks_to_ms(u64::MAX, u64::MAX), 1000);
+        assert_eq!(ticks_to_ms(u64::MAX, 1000), u64::MAX);
+        assert_eq!(ticks_to_ms(u64::MAX, 999), u64::MAX);
+        assert_eq!(ticks_to_ms(u64::MAX, 1001), 18428315757951600014);
+        assert_eq!(ticks_to_ms(u64::MAX - 1, u64::MAX), 999);
+        assert_eq!(ticks_to_ms(u64::MAX / 2, u64::MAX), 499);
+        assert_eq!(ticks_to_ms(0, u64::MAX), 0);
+    }
+
+    #[test]
+    fn tick_conversion_monotonic_across_intermediate_wrap() {
+        let boundary = u64::MAX / 1000;
+        for hz in [1, 2, 100, 1000, u64::MAX] {
+            let before = ticks_to_ms(boundary, hz);
+            let after = ticks_to_ms(boundary + 1, hz);
+            assert!(after >= before);
+            let expected = ((boundary as u128 + 1) * 1000 / hz as u128)
+                .min(u64::MAX as u128) as u64;
+            assert_eq!(after, expected);
+        }
     }
 }

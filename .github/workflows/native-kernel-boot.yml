@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run C kernel host test suite
         run: make -C native/kernel test
+      - name: Check C native timekeeping against arbitrary-precision oracle
+        run: python3 tools/test_native_timekeeping.py
 
   native-uefi-boot:
     name: Rust UEFI boot build and QEMU serial smoke

@@ -89,6 +89,27 @@ fn main() -> Status {
 
     emit("AETHERIUS-BOOT v0.1.0 x86_64-uefi");
 
+    // Exercise software boundary vectors in the actual freestanding image;
+    // black_box keeps constant arithmetic from becoming a static marker.
+    // These are synthetic tick/rate inputs, not measured hardware ticks.
+    let convert = aether_boot_logic::int::ticks_to_ms;
+    let max = core::hint::black_box(u64::MAX);
+    let ratio_ms = convert(max, core::hint::black_box(max));
+    let saturated_ms = convert(max, core::hint::black_box(999));
+    let rounded_ms = convert(max - 1, core::hint::black_box(max));
+    let boundary_ms = convert(max, core::hint::black_box(1001));
+    if ratio_ms != 1000 || saturated_ms != u64::MAX || rounded_ms != 999
+        || boundary_ms != 18428315757951600014
+    {
+        emit("TIMEKEEPING: software-boundary selftest FAILED");
+        return Status::ABORTED;
+    }
+    let mut timekeeping_line = alloc::string::String::new();
+    let _ = core::write!(&mut timekeeping_line,
+        "TIMEKEEPING: software-boundary ratio_ms={ratio_ms} saturated_ms={saturated_ms} rounded_ms={rounded_ms} boundary_ms={boundary_ms}");
+    emit(&timekeeping_line);
+
+
     // Framebuffer: report the active GOP mode; fill the top band as proof
     // of write access using our own offset math.
     let mut fb_line = alloc::string::String::from("GOP: unavailable");
