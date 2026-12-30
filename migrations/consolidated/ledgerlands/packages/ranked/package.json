@@ -11,7 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "vitest": "5.0.1"
+    "vitest": "5.1.2"
   },
   "dependencies": {
     "@ledgerlands/game-engine": "^0.1.0",
