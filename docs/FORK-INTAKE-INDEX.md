@@ -18,7 +18,7 @@ Canonical routing is `FORK-ABSORPTION-MAP.json`; live upstream provenance is `FO
 | [Pi-Agent](https://github.com/jayprophit/Pi-Agent) | 13 | `AGENT_AND_DEVELOPER`, `AI_MODEL_RUNTIME`, `SECURITY_AND_IDENTITY` | [docs/FORK-INTAKE.md](https://github.com/jayprophit/Pi-Agent/blob/main/docs/FORK-INTAKE.md) |
 | [Poietek](https://github.com/jayprophit/Poietek) | 36 | `AUDIO_AND_MUSIC`, `CREATIVE_MEDIA_AND_GAMES` | [docs/FORK-INTAKE.md](https://github.com/jayprophit/Poietek/blob/main/docs/FORK-INTAKE.md) |
 | [Universal-Bridge](https://github.com/jayprophit/Universal-Bridge) | 24 | `AUDIO_AND_MUSIC`, `REFERENCE_AND_LEARNING` | [docs/FORK-INTAKE.md](https://github.com/jayprophit/Universal-Bridge/blob/main/docs/FORK-INTAKE.md) |
-| [hive-mind-rea-template](https://github.com/jayprophit/hive-mind-rea-template) | 6 | `DOCKER_CONTAINERS`, `FRONTEND`, `FULLSTACK`, `OBSERVABILITY_AND_TOOLCHAIN` | [docs/FORK-INTAKE.md](https://github.com/jayprophit/hive-mind-rea-template/blob/main/docs/FORK-INTAKE.md) |
+| [hive-mind](https://github.com/jayprophit/hive-mind) | 6 | `DOCKER_CONTAINERS`, `FRONTEND`, `FULLSTACK`, `OBSERVABILITY_AND_TOOLCHAIN` | [docs/FORK-INTAKE.md](https://github.com/jayprophit/hive-mind/blob/main/docs/FORK-INTAKE.md) |
 
 ## Verification
 
