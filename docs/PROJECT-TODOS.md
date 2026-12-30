@@ -4,7 +4,7 @@
 > file; edit the YAML and regenerate.
 
 - Source date: 2026-11-04
-- Tasks: **342** (255 open, 87 done)
+- Tasks: **342** (254 open, 88 done)
 
 ## By project
 
@@ -16,7 +16,7 @@
 | aetherium | 2 | 0 |
 | aetherius-commerce | 1 | 0 |
 | aetherius-health-library | 3 | 1 |
-| aetherius-os | 67 | 23 |
+| aetherius-os | 66 | 24 |
 | aetherius-os-prototype | 2 | 0 |
 | aetherius-os-worldclass-prototype | 2 | 0 |
 | agent-bridge | 17 | 18 |
@@ -2856,10 +2856,10 @@ Acceptance:
 - [ ] The feed, groups and events are mounted in the host UI
 - [ ] Chat consumes the Agent-Bridge messaging primitive instead of a private copy
 
-### ⬜ TODO-APP-007 — Add OOXML import/export and an original template registry
+### ✅ TODO-APP-007 — Add OOXML import/export and an original template registry
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** build-audit — 2026-10-29: docs/CODEX-LIBRARY-INVENTORY-2026-10-29.md
 
 The Office modules export Markdown, CSV and slide outlines only. They cannot open or write DOCX, PPTX or XLSX, so the 20 Codex reference templates cannot be used as layouts. A converter or a dependency-free OOXML adapter and an original Aetherius template registry are needed. The OpenAI templates are reference material and must not be shipped as Aetherius templates.
@@ -2869,6 +2869,10 @@ Evidence:
 ```
 WriterDocument.toMarkdown(), Spreadsheet.toCsv() and SlideDeck.toOutline() are the only export paths. The inventory records 7 PPTX, 7 DOCX and 6 XLSX reference files, none importable.
 ```
+
+Resolution:
+
+Resolved 2026-12-30. apps/aetherius-app-suite/src/ooxml.ts is a dependency-free OOXML adapter that round-trips a documented subset: stored-ZIP packaging with a clear rejection of compressed entries; DOCX text, Heading1..6, ListBullet, Code and line breaks (exportDocx/importDocx); XLSX numbers, inline strings, formulas with cached values (exportXlsx/importXlsx); PPTX slide order, titles, text element geometry in EMU/px and speaker notes (exportPptx/importPptx). apps/aetherius-app-suite/src/office-templates.ts holds the original template registry: eight Aetherius templates across writer, spreadsheet and slides that build fresh WriterDocument, Spreadsheet and SlideDeck structures; no OpenAI/Codex template is read, copied or redistributed. Spreadsheet gains cellsList() for adapters. Tests in apps/aetherius-app-suite/tests/ooxml.test.ts; the app catalogue test count was regenerated; Aetherius Apps run 52687470026 and Aetherius OS run 52687469914 passed.
 
 Acceptance:
 
