@@ -138,7 +138,8 @@ $(UEFI_BIN): $(UEFI_ELF)
 	@mkdir -p $(dir $@)
 	objcopy -j .text -j .sdata -j .data -j .rodata -j .dynamic -j .dynsym \
 	        -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc \
-	        --target efi-app-x86_64 --subsystem=10 $< $@
+	        --input-target=elf64-x86-64 --output-target=efi-app-x86_64 \
+	        --subsystem=10 $< $@
 
 # ---------------------------------------------------------------------------
 # Gates
