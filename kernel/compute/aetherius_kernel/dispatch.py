@@ -16,7 +16,15 @@ from .quantum import (
     QuantumProgram,
     RemoteQPUBackend,
 )
-from .ternary import pack_ternary, ter_dot, ter_linear, to_ter_ref
+from .ternary import (
+    TERNARY_DOMAIN,
+    TERNARY_EXECUTION_CLASS,
+    labelled_ternary_result,
+    pack_ternary,
+    ter_dot,
+    ter_linear,
+    to_ter_ref,
+)
 
 
 class BinaryKernel:
@@ -42,6 +50,10 @@ class BinaryKernel:
 
 class TernaryKernel:
     word_bits = 64
+    # Simulated, never hardware: the dual bit-mask encoding runs on the host
+    # CPU and makes no ternary-CPU claim.
+    domain = TERNARY_DOMAIN
+    execution_class = TERNARY_EXECUTION_CLASS
 
     def dot(self, weights, activations) -> int:
         wp, wn, K, pad = pack_ternary(weights)
@@ -60,8 +72,17 @@ class TernaryKernel:
             raise ValueError("weights and activations must have the same K")
         return [int(x) for x in ter_linear(Wp, Wn, ap, an, K, pad)]
 
+    def dot_labelled(self, weights, activations) -> dict:
+        """dot() with the SIMULATED execution class attached to the result."""
+        return labelled_ternary_result(self.dot(weights, activations), operation="dot")
+
+    def linear_labelled(self, weights, activations) -> dict:
+        """linear() with the SIMULATED execution class attached to the result."""
+        return labelled_ternary_result(self.linear(weights, activations), operation="linear")
+
 
 class QuantumKernel:
+    execution_class = "SIMULATED"
     def __init__(self, backend=None):
         self.backend = backend or LocalStatevectorBackend()
 
