@@ -28,6 +28,14 @@ class BackendCapability:
     qualification: str = "UNQUALIFIED"
     authorisation: str = "DEFAULT"
     hardware_claim: bool = False
+    # Orthogonal execution attributes (see execution.py).
+    representation: str = ""
+    acceleration: str = ""
+    location: str = ""
+    topology: str = ""
+    hardware_target: str = ""
+    availability: str = ""
+    boot_qualified: bool | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -52,6 +60,12 @@ BINARY_BACKEND = BackendCapability(
     qualification='HOST_TESTED',
     authorisation='DEFAULT',
     hardware_claim=False,
+    representation='BINARY',
+    acceleration='SOFTWARE',
+    location='LOCAL',
+    topology='INDIVIDUAL',
+    hardware_target='CPU',
+    availability='AVAILABLE',
 )
 
 TERNARY_BACKEND = BackendCapability(
@@ -73,6 +87,12 @@ TERNARY_BACKEND = BackendCapability(
     qualification='SIMULATED_TESTED',
     authorisation='DEFAULT',
     hardware_claim=False,
+    representation='BALANCED_TERNARY',
+    acceleration='SOFTWARE',
+    location='LOCAL',
+    topology='INDIVIDUAL',
+    hardware_target='CPU',
+    availability='AVAILABLE',
 )
 
 QUANTUM_SIM_BACKEND = BackendCapability(
@@ -98,6 +118,12 @@ QUANTUM_SIM_BACKEND = BackendCapability(
     qualification='SIMULATED_TESTED',
     authorisation='DEFAULT',
     hardware_claim=False,
+    representation='COMPLEX_AMPLITUDE',
+    acceleration='SOFTWARE',
+    location='LOCAL',
+    topology='INDIVIDUAL',
+    hardware_target='CPU',
+    availability='AVAILABLE',
 )
 
 QUANTUM_HW_BACKEND = BackendCapability(
@@ -116,6 +142,12 @@ QUANTUM_HW_BACKEND = BackendCapability(
     qualification='BLOCKED',
     authorisation='DISABLED',
     hardware_claim=False,
+    representation='COMPLEX_AMPLITUDE',
+    acceleration='HARDWARE',
+    location='REMOTE',
+    topology='DISTRIBUTED',
+    hardware_target='QPU',
+    availability='BLOCKED',
 )
 
 NATIVE_KERNEL = BackendCapability(
@@ -137,6 +169,13 @@ NATIVE_KERNEL = BackendCapability(
     qualification='HOST_TESTED',
     authorisation='DEFAULT',
     hardware_claim=True,
+    representation='BINARY',
+    acceleration='NONE',
+    location='LOCAL',
+    topology='INDIVIDUAL',
+    hardware_target='CPU',
+    availability='AVAILABLE',
+    boot_qualified=False,
 )
 
 
