@@ -9,32 +9,66 @@
       "implementation": "packed uint64 XNOR + popcount",
       "execution_class": "NATIVE_HOST",
       "hardware_isa": false,
-      "verified": true
+      "verified": true,
+      "domain": "BINARY",
+      "classification": "SOFTWARE_ACCELERATED",
+      "mechanism": "SOFTWARE_ACCELERATED",
+      "qualification": "HOST_TESTED",
+      "authorisation": "DEFAULT",
+      "hardware_claim": false,
+      "available": true
     },
     "ternary": {
       "implementation": "dual uint64 bit-masks",
       "execution_class": "SIMULATED",
       "hardware_ternary": false,
-      "verified": true
+      "verified": true,
+      "domain": "TERNARY",
+      "classification": "SIMULATED",
+      "mechanism": "SIMULATED",
+      "qualification": "SIMULATED_TESTED",
+      "authorisation": "DEFAULT",
+      "hardware_claim": false,
+      "available": true
     },
     "quantum": {
       "implementation": "local state-vector simulator",
       "execution_class": "SIMULATED",
       "max_qubits": 24,
       "hardware_quantum": false,
-      "verified": true
+      "verified": true,
+      "domain": "QUANTUM",
+      "classification": "SIMULATED",
+      "mechanism": "SIMULATED",
+      "qualification": "SIMULATED_TESTED",
+      "authorisation": "DEFAULT",
+      "hardware_claim": false,
+      "available": true
     },
     "remote_qpu": {
       "execution_class": "BLOCKED_DEPENDENCY",
       "available": false,
-      "reason": "No provider, credentials, device, or budget configured"
+      "reason": "No provider, credentials, device, or budget configured",
+      "domain": "QUANTUM",
+      "classification": "BLOCKED_DEPENDENCY",
+      "mechanism": "REMOTE_HARDWARE",
+      "qualification": "BLOCKED",
+      "authorisation": "DISABLED",
+      "hardware_claim": false
     },
     "native_kernel": {
       "implementation": "x86_64 C scaffold (GDT, IDT, scheduler, syscall ABI)",
       "execution_class": "NATIVE_HOST",
       "bootable_general_purpose_os": false,
       "host_checks": 126,
-      "host_failures": 0
+      "host_failures": 0,
+      "domain": "OS_KERNEL",
+      "classification": "NATIVE_HARDWARE",
+      "mechanism": "NATIVE_HARDWARE",
+      "qualification": "HOST_TESTED",
+      "authorisation": "DEFAULT",
+      "hardware_claim": true,
+      "available": true
     }
   },
   "provenance": {
@@ -55,5 +89,69 @@
     "quantum_simulated": true,
     "quantum_hardware": false,
     "bootable_general_purpose_os": false
+  },
+  "execution_taxonomy": {
+    "schema_version": "1.0.0",
+    "execution_classes": [
+      "NATIVE_HARDWARE",
+      "SIMULATED",
+      "EMULATED",
+      "VIRTUALISED",
+      "SOFTWARE_ACCELERATED",
+      "HARDWARE_ACCELERATED",
+      "REMOTE_HARDWARE",
+      "DISTRIBUTED",
+      "HYBRID",
+      "BLOCKED_DEPENDENCY"
+    ],
+    "legacy_execution_classes": [
+      "NATIVE_HOST"
+    ],
+    "domains": [
+      "BINARY",
+      "TERNARY",
+      "QUANTUM",
+      "HYBRID",
+      "LOW_BIT",
+      "NEUROMORPHIC",
+      "DISTRIBUTED",
+      "OS_KERNEL"
+    ],
+    "qualification": [
+      "UNQUALIFIED",
+      "HOST_TESTED",
+      "SIMULATED_TESTED",
+      "EMULATED_TESTED",
+      "VM_BOOT_QUALIFIED",
+      "HARDWARE_QUALIFIED",
+      "INDEPENDENTLY_ACCEPTED",
+      "BLOCKED"
+    ],
+    "authorisation": [
+      "DEFAULT",
+      "OWNER_AUTHORISED",
+      "DISABLED",
+      "BLOCKED"
+    ],
+    "hardware_classes": [
+      "NATIVE_HARDWARE",
+      "HARDWARE_ACCELERATED",
+      "REMOTE_HARDWARE"
+    ],
+    "hardware_required_qualification": {
+      "NATIVE_HARDWARE": [
+        "HOST_TESTED",
+        "HARDWARE_QUALIFIED",
+        "INDEPENDENTLY_ACCEPTED"
+      ],
+      "HARDWARE_ACCELERATED": [
+        "HARDWARE_QUALIFIED",
+        "INDEPENDENTLY_ACCEPTED"
+      ],
+      "REMOTE_HARDWARE": [
+        "HARDWARE_QUALIFIED",
+        "INDEPENDENTLY_ACCEPTED"
+      ]
+    }
   }
 }
