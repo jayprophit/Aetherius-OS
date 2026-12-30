@@ -199,7 +199,7 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "status": "PARTIAL",
     "lastVerified": "2026-10-30",
     "hasSource": true,
-    "testFiles": 1,
+    "testFiles": 2,
     "testScript": "node --test tests/*.test.ts"
   },
   {
@@ -465,7 +465,7 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "status": "PARTIAL",
     "lastVerified": "2026-11-02",
     "hasSource": true,
-    "testFiles": 1,
+    "testFiles": 2,
     "testScript": "node --test tests/*.test.ts"
   },
   {
@@ -2117,7 +2117,7 @@ export const APP_CATALOGUE: CatalogueEntry[] = [
     "status": "PARTIAL",
     "lastVerified": "2026-11-02",
     "hasSource": true,
-    "testFiles": 1,
+    "testFiles": 2,
     "testScript": "node --test \"tests/*.test.ts\""
   },
   {
