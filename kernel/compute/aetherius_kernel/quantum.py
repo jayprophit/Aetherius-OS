@@ -257,6 +257,10 @@ class LocalStatevectorBackend:
 class RemoteQPUBackend:
     name = "RemoteQPUBackend"
     execution_class = "BLOCKED_DEPENDENCY"
+    # Disabled by default: no provider, credentials, device or budget are
+    # configured. Every call fails closed rather than inventing a result.
+    enabled = False
+    available = False
 
     def run(self, prog: QuantumProgram, **kwargs) -> ExecutionResult:
         raise QuantumUnavailableError(
