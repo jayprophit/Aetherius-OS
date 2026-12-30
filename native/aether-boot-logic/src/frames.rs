@@ -46,34 +46,73 @@ impl FrameAllocator {
         }
     }
 
-    /// Adopt conventional regions. Regions are frame-aligned down/up so only
-    /// whole frames are ever handed out. Returns false when nothing usable.
+    /// Adopt one complete, page-aligned firmware snapshot. A malformed,
+    /// contradictory, over-capacity, or repeated map is rejected atomically.
+    /// This remains bookkeeping only: no firmware pages are acquired here.
     pub fn adopt(&mut self, descriptors: &[Descriptor]) -> bool {
+        if self.region_count != 0 {
+            return false;
+        }
+
+        // Validate the complete non-empty map before accepting any usable
+        // region. An unrepresentable or unaligned reserved interval must
+        // not be ignored: it might conflict with conventional memory.
         for descriptor in descriptors {
+            if descriptor.page_count != 0 && Self::checked_end(descriptor).is_none() {
+                return false;
+            }
+        }
+
+        // Build a new snapshot off to the side so each failure leaves the
+        // allocator empty. The bounds are intentional; never silently
+        // report a partial map as an adopted snapshot.
+        let mut candidate = Self::empty();
+        for (index, descriptor) in descriptors.iter().enumerate() {
             if descriptor.kind != MemoryKind::Conventional || descriptor.page_count == 0 {
                 continue;
             }
-            // Align start up to a frame boundary; UEFI already reports
-            // page-aligned regions, so this is normally a no-op guard.
-            let start = descriptor.phys_start.div_ceil(PAGE_BYTES);
-            let end = descriptor
-                .phys_start
-                .saturating_add(descriptor.page_count.saturating_mul(PAGE_BYTES))
-                / PAGE_BYTES;
-            if end <= start || self.region_count >= self.regions.len() {
-                continue;
+            if candidate.region_count >= candidate.regions.len() {
+                return false;
             }
-            let count = end - start;
-            self.regions[self.region_count] = Region {
+            let Some(end) = Self::checked_end(descriptor) else {
+                return false;
+            };
+            for (other_index, other) in descriptors.iter().enumerate() {
+                if index == other_index || other.page_count == 0 {
+                    continue;
+                }
+                let Some(other_end) = Self::checked_end(other) else {
+                    return false;
+                };
+                if descriptor.phys_start < other_end && other.phys_start < end {
+                    return false;
+                }
+            }
+            let start = descriptor.phys_start / PAGE_BYTES;
+            let count = descriptor.page_count;
+            candidate.regions[candidate.region_count] = Region {
                 start_frame: start,
                 frame_count: count,
                 next_free: start,
             };
-            self.region_count += 1;
-            self.total_frames += count;
-            self.free_frames += count;
+            candidate.region_count += 1;
+            // Non-overlapping representable byte intervals imply their
+            // total frame count fits in u64.
+            candidate.total_frames += count;
+            candidate.free_frames += count;
         }
-        self.total_frames > 0
+        if candidate.region_count == 0 {
+            return false;
+        }
+        *self = candidate;
+        true
+    }
+
+    fn checked_end(descriptor: &Descriptor) -> Option<u64> {
+        if descriptor.phys_start % PAGE_BYTES != 0 {
+            return None;
+        }
+        descriptor.phys_start.checked_add(descriptor.page_count.checked_mul(PAGE_BYTES)?)
     }
 
     pub fn alloc(&mut self) -> Result<Frame, AllocError> {
@@ -130,7 +169,10 @@ impl FrameAllocator {
             self.free_frames += 1;
             // Rewind cursors so freed frames are reused promptly.
             for region in self.regions[..self.region_count].iter_mut() {
-                if number >= region.start_frame && number < region.next_free {
+                if number >= region.start_frame
+                    && number < region.start_frame + region.frame_count
+                    && number < region.next_free
+                {
                     region.next_free = number;
                 }
             }
@@ -215,4 +257,90 @@ mod tests {
         assert_eq!(frame.0 % PAGE_BYTES, 0);
         assert_eq!(frame.0, 0x100000);
     }
+
+    fn desc(kind: MemoryKind, start: u64, pages: u64) -> Descriptor {
+        Descriptor { kind, phys_start: start, page_count: pages }
+    }
+
+    #[test]
+    fn rejects_overlapping_conventional_regions_atomically() {
+        let mut allocator = FrameAllocator::empty();
+        let map = [
+            desc(MemoryKind::Conventional, 0x1000, 3),
+            desc(MemoryKind::Conventional, 0x2000, 2),
+        ];
+        assert!(!allocator.adopt(&map));
+        assert_eq!(allocator.total_frames(), 0);
+        assert_eq!(allocator.free_frames(), 0);
+        assert_eq!(allocator.alloc(), Err(AllocError::Exhausted));
+        assert!(allocator.adopt(&descriptors()));
+    }
+
+    #[test]
+    fn rejects_reserved_overlap_in_either_order() {
+        let mut allocator = FrameAllocator::empty();
+        let usable = desc(MemoryKind::Conventional, 0x1000, 3);
+        let reserved = desc(MemoryKind::Reserved, 0x2000, 1);
+        for map in [[usable, reserved], [reserved, usable]] {
+            assert!(!allocator.adopt(&map));
+            assert_eq!(allocator.alloc(), Err(AllocError::Exhausted));
+        }
+    }
+
+    #[test]
+    fn repeated_adoption_cannot_corrupt_frame_accounting() {
+        let mut allocator = FrameAllocator::empty();
+        assert!(allocator.adopt(&descriptors()));
+        let frame = allocator.alloc().unwrap();
+        assert!(!allocator.adopt(&descriptors()));
+        assert_eq!(allocator.total_frames(), 6);
+        assert_eq!(allocator.free_frames(), 5);
+        assert_eq!(allocator.free(frame), Ok(()));
+        assert_eq!(allocator.free_frames(), 6);
+    }
+
+    #[test]
+    fn invalid_alignment_and_overflow_are_rejected_atomically() {
+        let usable = desc(MemoryKind::Conventional, 0x1000, 1);
+        let invalid = [
+            desc(MemoryKind::Conventional, 0x2001, 2),
+            desc(MemoryKind::Conventional, u64::MAX - 4095, 1),
+            desc(MemoryKind::Conventional, 0x2000, u64::MAX),
+            desc(MemoryKind::Reserved, u64::MAX - 4095, 2),
+        ];
+        for bad in invalid {
+            let mut allocator = FrameAllocator::empty();
+            assert!(!allocator.adopt(&[usable, bad]));
+            assert_eq!(allocator.total_frames(), 0);
+            assert_eq!(allocator.free_frames(), 0);
+        }
+    }
+
+    #[test]
+    fn oversized_map_is_not_silently_truncated() {
+        let mut allocator = FrameAllocator::empty();
+        let map: Vec<_> = (0..33)
+            .map(|i| desc(MemoryKind::Conventional, (i + 1) * PAGE_BYTES, 1))
+            .collect();
+        assert!(!allocator.adopt(&map));
+        assert_eq!(allocator.alloc(), Err(AllocError::Exhausted));
+    }
+
+    #[test]
+    fn adjacent_regions_reuse_and_tracking_bound() {
+        let mut allocator = FrameAllocator::empty();
+        let map = [
+            desc(MemoryKind::Conventional, 0x1000, 256),
+            desc(MemoryKind::Conventional, 0x101000, 1),
+        ];
+        assert!(allocator.adopt(&map));
+        let frames: Vec<_> = (0..256).map(|_| allocator.alloc().unwrap()).collect();
+        assert_eq!(allocator.total_frames(), 257);
+        assert_eq!(allocator.free_frames(), 1);
+        assert_eq!(allocator.alloc(), Err(AllocError::Exhausted));
+        assert_eq!(allocator.free(frames[0]), Ok(()));
+        assert_eq!(allocator.alloc(), Ok(frames[0]));
+        assert_eq!(allocator.free_frames(), 1);
+    }
+
 }
