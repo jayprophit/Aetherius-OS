@@ -4,19 +4,19 @@
 > file; edit the YAML and regenerate.
 
 - Source date: 2026-11-04
-- Tasks: **342** (261 open, 81 done)
+- Tasks: **342** (256 open, 86 done)
 
 ## By project
 
 | Project | Open | Done |
 |---|---|---|
 | aetherial | 4 | 0 |
-| aetherial-platform | 7 | 0 |
+| aetherial-platform | 6 | 1 |
 | aetherion-engine | 2 | 0 |
 | aetherium | 2 | 0 |
 | aetherius-commerce | 1 | 0 |
 | aetherius-health-library | 3 | 1 |
-| aetherius-os | 72 | 18 |
+| aetherius-os | 68 | 22 |
 | aetherius-os-prototype | 2 | 0 |
 | aetherius-os-worldclass-prototype | 2 | 0 |
 | agent-bridge | 17 | 18 |
@@ -179,10 +179,10 @@ Acceptance:
 - [ ] The licence review is closed before anything is integrated
 - [ ] The CI runs, so the repository is not a build that cannot be built
 
-### ⬜ TODO-PRED-004 — The archived absorption claims have never been checked
+### ✅ TODO-PRED-004 — The archived absorption claims have never been checked
 
 - **Project:** aetherial-platform
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** owner-audit — Aetherius_GitHub_Diagnostic_2026-10-21.md P0-3
 
 Two repositories are archived with an ABSORBED.md notice. The directive is clear that the notice is a claim and not proof of incorporation, and that one of them is GPLv3, so it cannot be integrated into a proprietary product without rights clearance.
@@ -613,10 +613,10 @@ Acceptance:
 - [ ] Every library file is read and classified
 - [ ] The content is routed to the project it belongs to
 
-### ⬜ TODO-PRED-001 — The predecessor migration register does not exist yet
+### ✅ TODO-PRED-001 — The predecessor migration register does not exist yet
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** owner-audit — Aetherius_GitHub_Diagnostic_2026-10-21.md P0-1
 
 The directive gives a state machine, a relation vocabulary, a disposition vocabulary and a registry contract, and the programme had none of it. The fork routing register classifies forks by how they are used; it does not track a predecessor's journey from identified to deleted and reconciled.
@@ -659,10 +659,10 @@ Acceptance:
 - [ ] The finding is closed by something that runs, not by a description
 - [ ] The evidence is reproducible on this machine
 
-### ⬜ TODO-PRED-003 — Nothing has been captured for a predecessor yet
+### ✅ TODO-PRED-003 — Nothing has been captured for a predecessor yet
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** owner-audit — Aetherius_GitHub_Diagnostic_2026-10-21.md P0-2
 
 The directive requires a full mirror and bundle, a SHA-256 of each, a git fsck, the LFS objects verified separately, the issues, pull requests, wiki and releases inventoried, a secret scan of the tree, the history and the artifacts, two independent verified copies, a test restoration, and an immutable evidence manifest. None of it had been done for any predecessor.
@@ -707,10 +707,10 @@ Acceptance:
 - [ ] The third-party forks are not touched, because they are not the owner's data
 - [ ] The scan report names the file and the kind of credential, never the value
 
-### ⬜ TODO-SEC-001 — Add the secret scan to the build gate
+### ✅ TODO-SEC-001 — Add the secret scan to the build gate
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** build-audit — 2026-10-20 conversation extraction, 12 OpenRouter keys found
 
 The conversation corpus held twelve live-looking OpenRouter keys that had been pasted into chat. The extractor now redacts before writing, and the corpus is clean, but the scan that found them is a one-off script rather than a gate. The repositories are public, so a credential that reaches a commit is published, and the conversation material is exactly the kind of place credentials end up.
@@ -720,6 +720,10 @@ Evidence:
 ```
 "12 hit(s)" for openrouter_key across research/codex-history/index.jsonl and threads.json, before the extractor was taught to redact. Local cleanup on 2026-11-04 redacted every located plaintext copy: Documents/openrouter.txt, Documents/openCDE-agent/openrouter.txt, and two .env copies under the retired Hermes profile in Documents/Codex. That retired profile's Google, Hugging Face, xAI and Ollama token copies were redacted as well. A re-scan of the codex-history corpus found 0 plaintext OpenRouter keys. The live Hermes OPENROUTER_API_KEY in %LOCALAPPDATA%/hermes/.env was preserved because it is a working configuration value, not a corpus copy. Provider-side revocation remains owner-only.
 ```
+
+Resolution:
+
+Resolved 2026-12-30. The secret scan is part of the gate: npm run secret-scan runs tools/scan_for_secrets.py over the tracked tree (git ls-files) and exits 1 on a finding, npm run verify chains it first, and the GitHub Actions ci.yml workflow has separate secret-scan and secret-history jobs that fail the run. build.yaml records the 2026-10-27 verify with the scan clean (970 files, 5 allowlisted). Provider-side revocation of the original keys remains an owner action tracked separately.
 
 Acceptance:
 
@@ -3061,10 +3065,10 @@ Acceptance:
 - [ ] A Rust, a TypeScript and a Python binding are generated from the same header
 - [ ] A test proves the generated number table matches the header
 
-### ⬜ TODO-KRN-006 — Add the C kernel host test suite to the Aetherius-OS build gate
+### ✅ TODO-KRN-006 — Add the C kernel host test suite to the Aetherius-OS build gate
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** build-audit — native/kernel/build.ps1, 2026-10-20
 
 The C kernel's host suite runs in under a second and covers the kernel's pure logic. It belongs in the Aetherius-OS verify command so that a change to the kernel cannot land without its tests running.
@@ -3074,6 +3078,10 @@ Evidence:
 ```
 "126 checks, 0 failures" from native/kernel/build.ps1, run outside the Aetherius-OS gate.
 ```
+
+Resolution:
+
+Resolved 2026-12-30. scripts/kernel-host-test.mjs runs the C kernel host suite cross-platform (make -C native/kernel test on POSIX, native/kernel/build.ps1 via pwsh or Windows PowerShell on Windows) and passes the suite's exit code through; package.json defines test:kernel and npm run verify now invokes it after test:apps and before build; the ci.yml verify job runs it as the kernel host suite step. A failing kernel host suite therefore fails the gate.
 
 Acceptance:
 
