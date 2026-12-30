@@ -17,6 +17,26 @@ import numpy as np
 
 from .binary import _POP16, _u64, WORD, pack_bits
 
+# Every ternary result is a simulation on the host CPU: no ternary CPU is
+# claimed or contacted. Callers that need the label alongside the value use
+# ``labelled_ternary_result`` so a simulated result is never mistaken for
+# hardware execution.
+TERNARY_EXECUTION_CLASS = "SIMULATED"
+TERNARY_DOMAIN = "TERNARY_SIMULATED"
+
+
+def labelled_ternary_result(value, *, operation: str, K: int | None = None) -> dict:
+    """Wrap a ternary result with its explicit SIMULATED execution class."""
+    result = {
+        "domain": TERNARY_DOMAIN,
+        "execution_class": TERNARY_EXECUTION_CLASS,
+        "operation": str(operation),
+        "value": value,
+    }
+    if K is not None:
+        result["K"] = int(K)
+    return result
+
 
 def pack_ternary(tv: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, int]:
     """Pack ``{-1,0,+1}`` (last axis K) into ``(pos, neg, K, pad)``."""
