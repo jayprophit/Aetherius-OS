@@ -13,6 +13,8 @@ export * from "./journal.ts";
 export * from "./mail.ts";
 export * from "./media.ts";
 export * from "./notes.ts";
+export * from "./office-templates.ts";
+export * from "./ooxml.ts";
 export * from "./office.ts";
 export * from "./paint.ts";
 export * from "./photos.ts";
