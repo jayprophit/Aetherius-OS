@@ -16,7 +16,13 @@
       "qualification": "HOST_TESTED",
       "authorisation": "DEFAULT",
       "hardware_claim": false,
-      "available": true
+      "available": true,
+      "representation": "BINARY",
+      "acceleration": "SOFTWARE",
+      "location": "LOCAL",
+      "topology": "INDIVIDUAL",
+      "hardware_target": "CPU",
+      "availability": "AVAILABLE"
     },
     "ternary": {
       "implementation": "dual uint64 bit-masks",
@@ -29,7 +35,13 @@
       "qualification": "SIMULATED_TESTED",
       "authorisation": "DEFAULT",
       "hardware_claim": false,
-      "available": true
+      "available": true,
+      "representation": "BALANCED_TERNARY",
+      "acceleration": "SOFTWARE",
+      "location": "LOCAL",
+      "topology": "INDIVIDUAL",
+      "hardware_target": "CPU",
+      "availability": "AVAILABLE"
     },
     "quantum": {
       "implementation": "local state-vector simulator",
@@ -43,7 +55,13 @@
       "qualification": "SIMULATED_TESTED",
       "authorisation": "DEFAULT",
       "hardware_claim": false,
-      "available": true
+      "available": true,
+      "representation": "COMPLEX_AMPLITUDE",
+      "acceleration": "SOFTWARE",
+      "location": "LOCAL",
+      "topology": "INDIVIDUAL",
+      "hardware_target": "CPU",
+      "availability": "AVAILABLE"
     },
     "remote_qpu": {
       "execution_class": "BLOCKED_DEPENDENCY",
@@ -54,7 +72,13 @@
       "mechanism": "REMOTE_HARDWARE",
       "qualification": "BLOCKED",
       "authorisation": "DISABLED",
-      "hardware_claim": false
+      "hardware_claim": false,
+      "representation": "COMPLEX_AMPLITUDE",
+      "acceleration": "HARDWARE",
+      "location": "REMOTE",
+      "topology": "DISTRIBUTED",
+      "hardware_target": "QPU",
+      "availability": "BLOCKED"
     },
     "native_kernel": {
       "implementation": "x86_64 C scaffold (GDT, IDT, scheduler, syscall ABI)",
@@ -68,7 +92,14 @@
       "qualification": "HOST_TESTED",
       "authorisation": "DEFAULT",
       "hardware_claim": true,
-      "available": true
+      "available": true,
+      "representation": "BINARY",
+      "acceleration": "NONE",
+      "location": "LOCAL",
+      "topology": "INDIVIDUAL",
+      "hardware_target": "CPU",
+      "availability": "AVAILABLE",
+      "boot_qualified": false
     }
   },
   "provenance": {
@@ -91,7 +122,7 @@
     "bootable_general_purpose_os": false
   },
   "execution_taxonomy": {
-    "schema_version": "1.0.0",
+    "schema_version": "1.1.0",
     "execution_classes": [
       "NATIVE_HARDWARE",
       "SIMULATED",
@@ -151,6 +182,90 @@
       "REMOTE_HARDWARE": [
         "HARDWARE_QUALIFIED",
         "INDEPENDENTLY_ACCEPTED"
+      ]
+    },
+    "attributes": {
+      "domain": [
+        "BINARY",
+        "TERNARY",
+        "QUANTUM",
+        "HYBRID",
+        "LOW_BIT",
+        "NEUROMORPHIC",
+        "DISTRIBUTED",
+        "OS_KERNEL"
+      ],
+      "representation": [
+        "BINARY",
+        "BALANCED_TERNARY",
+        "INT8",
+        "INT4",
+        "INT2",
+        "FP32",
+        "FP16",
+        "COMPLEX_AMPLITUDE",
+        "SPIKING_EVENT"
+      ],
+      "mechanism": [
+        "NATIVE_HARDWARE",
+        "SIMULATED",
+        "EMULATED",
+        "VIRTUALISED",
+        "SOFTWARE_ACCELERATED",
+        "HARDWARE_ACCELERATED",
+        "REMOTE_HARDWARE",
+        "DISTRIBUTED",
+        "HYBRID",
+        "BLOCKED_DEPENDENCY"
+      ],
+      "acceleration": [
+        "NONE",
+        "SOFTWARE",
+        "HARDWARE",
+        "HYBRID"
+      ],
+      "location": [
+        "LOCAL",
+        "REMOTE",
+        "EDGE",
+        "CLOUD",
+        "DISTRIBUTED"
+      ],
+      "topology": [
+        "INDIVIDUAL",
+        "PARALLEL",
+        "DISTRIBUTED",
+        "HYBRID"
+      ],
+      "hardware_target": [
+        "NONE",
+        "CPU",
+        "GPU",
+        "NPU",
+        "FPGA",
+        "QPU",
+        "MIXED"
+      ],
+      "availability": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "BLOCKED"
+      ],
+      "qualification": [
+        "UNQUALIFIED",
+        "HOST_TESTED",
+        "SIMULATED_TESTED",
+        "EMULATED_TESTED",
+        "VM_BOOT_QUALIFIED",
+        "HARDWARE_QUALIFIED",
+        "INDEPENDENTLY_ACCEPTED",
+        "BLOCKED"
+      ],
+      "authorisation": [
+        "DEFAULT",
+        "OWNER_AUTHORISED",
+        "DISABLED",
+        "BLOCKED"
       ]
     }
   }
