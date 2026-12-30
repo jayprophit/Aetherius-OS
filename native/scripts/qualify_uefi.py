@@ -179,7 +179,18 @@ def main() -> int:
     build = run(["make", "-C", str(KERNEL), "uefi"], timeout=300)
     evidence["build"] = build
     artefact = KERNEL / "build" / "uefi" / "aether-boot.efi"
+    if artefact.exists():
+        evidence["artefact_sha256"] = hashlib.sha256(artefact.read_bytes()).hexdigest()
+        evidence["artefact_size"] = artefact.stat().st_size
     if build["rc"] != 0 or not artefact.exists():
+        elf = KERNEL / "build" / "uefi" / "aether-boot.so"
+        diag = {"elf_exists": elf.exists()}
+        if elf.exists():
+            diag["elf_size"] = elf.stat().st_size
+            diag["elf_magic"] = elf.read_bytes()[:16].hex()
+            diag["file"] = run(["file", str(elf)], timeout=20)["stdout"].strip()
+            diag["readelf"] = run(["readelf", "-h", str(elf)], timeout=20)["stdout"][-1200:]
+        evidence["build_diagnostics"] = diag
         return finish(evidence, "BUILD_FAILED", 1)
 
     pe = pe_evidence(artefact)
