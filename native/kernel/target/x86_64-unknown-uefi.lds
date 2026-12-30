@@ -1,11 +1,11 @@
 /*
  * Aetherius x86-64 UEFI linker layout.
  *
- * The kernel is linked as a position-independent shared object so the
- * firmware can relocate it; gnu-objcopy then converts this ELF image into
- * a PE32+ EFI application (--target efi-app-x86_64 --subsystem=10) keeping
- * the sections listed in the Makefile. Keep .rela.* and .reloc: they become
- * the PE base relocation table.
+ * Every PE section handed to objcopy is page aligned: the firmware's PE
+ * loader rejects images whose section VirtualAddress is not a multiple of
+ * SectionAlignment (EFI_UNSUPPORTED). The kernel is linked as a
+ * position-independent ELF shared object; objcopy converts it to the PE32+
+ * EFI application (--target efi-app-x86_64 --subsystem=10).
  */
 
 OUTPUT_FORMAT("elf64-x86-64")
@@ -17,11 +17,20 @@ SECTIONS
     . = 0;
     ImageBase = .;
 
+    . = ALIGN(4096);
     .hash : { *(.hash) }
     .gnu.hash : { *(.gnu.hash) }
+
+    . = ALIGN(4096);
     .dynsym : { *(.dynsym) }
+
+    . = ALIGN(4096);
     .dynstr : { *(.dynstr) }
+
+    . = ALIGN(4096);
     .rel : { *(.rel) *(.rel.*) }
+
+    . = ALIGN(4096);
     .rela : { *(.rela) *(.rela.*) }
 
     . = ALIGN(4096);
@@ -33,7 +42,10 @@ SECTIONS
     . = ALIGN(4096);
     .data : { *(.data) *(.data.*) *(.sdata) *(.sdata.*) }
 
+    . = ALIGN(4096);
     .dynamic : { *(.dynamic) }
+
+    . = ALIGN(4096);
     .got : { *(.got) *(.got.plt) }
     .reloc : { *(.reloc) }
 
