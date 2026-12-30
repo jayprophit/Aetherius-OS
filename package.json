@@ -15,6 +15,7 @@
     "typecheck:apps": "tsc -p apps/tsconfig.json --noEmit",
     "test": "vitest run",
     "test:apps": "node apps/verify.mjs",
+    "test:kernel": "node scripts/kernel-host-test.mjs",
     "registry:validate": "vitest run src/programme src/state",
     "build:manifest": "vitest run src/programme/buildManifest.test.ts src/programme/workspaceRegistry.test.ts",
     "build:manifest:report": "vitest run src/programme/buildReport.test.ts src/programme/todoReport.test.ts",
@@ -30,7 +31,7 @@
     "desktop:icon": "node scripts/generate-pwa-icons.mjs && node scripts/generate-tauri-icons.mjs",
     "desktop:dev": "npm run build && npx tauri dev",
     "desktop:build": "npm run build && npx tauri build",
-    "verify": "npm run secret-scan && npm run typecheck && npm run typecheck:apps && npm test && npm run test:apps && npm run build"
+    "verify": "npm run secret-scan && npm run typecheck && npm run typecheck:apps && npm test && npm run test:apps && npm run test:kernel && npm run build"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
