@@ -99,10 +99,37 @@ BOOT_QUALIFICATIONS = ("VM_BOOT_QUALIFIED", "HARDWARE_QUALIFIED", "INDEPENDENTLY
 
 # Qualification required before a hardware classification may be recorded.
 REQUIRED_QUALIFICATION = {
-    "NATIVE_HARDWARE": ("HOST_TESTED", "HARDWARE_QUALIFIED", "INDEPENDENTLY_ACCEPTED"),
+    "NATIVE_HARDWARE": ("HARDWARE_QUALIFIED", "INDEPENDENTLY_ACCEPTED"),
     "HARDWARE_ACCELERATED": ("HARDWARE_QUALIFIED", "INDEPENDENTLY_ACCEPTED"),
     "REMOTE_HARDWARE": ("HARDWARE_QUALIFIED", "INDEPENDENTLY_ACCEPTED"),
 }
+
+# Demonstrated mechanism describes what has actually been executed: a kernel
+# artifact whose host tests ran has demonstrated host-side testing, not a
+# boot, and a future native ternary CPU demonstrates hardware execution only
+# when it has actually run there.
+DEMONSTRATED_MECHANISMS = (
+    "NONE",
+    "HOST_TEST_EXECUTION",
+    "SIMULATION_EXECUTION",
+    "EMULATION_EXECUTION",
+    "VM_BOOT_EXECUTION",
+    "HARDWARE_EXECUTION",
+    "REMOTE_EXECUTION",
+    "DISTRIBUTED_EXECUTION",
+)
+
+# Qualification lifecycle, in order. HOST_TEST_ONLY is deliberately below
+# VM_BOOT_QUALIFIED: artifact availability is not execution readiness.
+EXECUTION_READINESS = (
+    "NOT_READY",
+    "HOST_TEST_ONLY",
+    "BUILD_QUALIFIED",
+    "VM_BOOT_QUALIFIED",
+    "VM_OPERATIONALLY_QUALIFIED",
+    "HARDWARE_BOOT_QUALIFIED",
+    "INDEPENDENTLY_ACCEPTED",
+)
 
 
 def rationalise(execution_class: str) -> str:
@@ -124,10 +151,14 @@ def taxonomy() -> dict[str, Any]:
         "hardware_required_qualification": {
             key: list(value) for key, value in REQUIRED_QUALIFICATION.items()
         },
+        "demonstrated_mechanisms": list(DEMONSTRATED_MECHANISMS),
+        "execution_readiness": list(EXECUTION_READINESS),
         "attributes": {
             "domain": list(COMPUTATIONAL_DOMAINS),
             "representation": list(NUMERICAL_REPRESENTATIONS),
             "mechanism": list(EXECUTION_CLASSES),
+            "intended_mechanism": list(EXECUTION_CLASSES),
+            "demonstrated_mechanism": list(DEMONSTRATED_MECHANISMS),
             "acceleration": list(ACCELERATION_MODES),
             "location": list(EXECUTION_LOCATIONS),
             "topology": list(EXECUTION_TOPOLOGIES),
@@ -135,6 +166,7 @@ def taxonomy() -> dict[str, Any]:
             "availability": list(AVAILABILITY_STATES),
             "qualification": list(QUALIFICATION_STATUSES),
             "authorisation": list(AUTHORISATION_STATES),
+            "execution_readiness": list(EXECUTION_READINESS),
         },
     }
 
@@ -146,8 +178,11 @@ def validate_backend_record(record: Mapping[str, Any]) -> list[str]:
     if domain not in COMPUTATIONAL_DOMAINS:
         problems.append(f"unknown computational domain: {domain!r}")
 
+    # ``execution_class`` is a legacy identifier and is OPTIONAL: records
+    # written after taxonomy 1.0 may rely on ``classification`` alone. When it
+    # is present it must be a known class or a known legacy class.
     legacy = record.get("execution_class")
-    if legacy not in EXECUTION_CLASSES and legacy not in LEGACY_EXECUTION_CLASSES:
+    if legacy is not None and legacy not in EXECUTION_CLASSES and legacy not in LEGACY_EXECUTION_CLASSES:
         problems.append(f"unknown execution_class: {legacy!r}")
 
     classification = record.get("classification")
@@ -170,7 +205,18 @@ def validate_backend_record(record: Mapping[str, Any]) -> list[str]:
     hardware_claim = bool(record.get("hardware_claim", False))
     evidence = record.get("evidence") or []
 
-    if classification in HARDWARE_CLASSES:
+    # A host-tested OS kernel scaffold has an *intended* native mechanism and
+    # a host-test-only demonstrated mechanism. It is not a hardware claim and
+    # not a boot, so the generic hardware-qualification rule does not apply;
+    # boot_qualified must be explicitly false (checked below for OS_KERNEL).
+    unqualified_kernel_scaffold = (
+        domain == "OS_KERNEL"
+        and classification == "NATIVE_HARDWARE"
+        and hardware_claim is False
+        and record.get("boot_qualified") is False
+        and qualification == "HOST_TESTED"
+    )
+    if classification in HARDWARE_CLASSES and not unqualified_kernel_scaffold:
         if not hardware_claim:
             problems.append(f"hardware classification {classification} recorded without a hardware claim")
         allowed = REQUIRED_QUALIFICATION.get(classification, ())
@@ -203,6 +249,19 @@ def validate_backend_record(record: Mapping[str, Any]) -> list[str]:
         value = record.get(field)
         if value is not None and value not in allowed:
             problems.append(f"unknown {field}: {value!r}")
+
+    intended = record.get("intended_mechanism")
+    if intended and intended not in EXECUTION_CLASSES:
+        problems.append(f"unknown intended_mechanism: {intended!r}")
+    demonstrated = record.get("demonstrated_mechanism")
+    if demonstrated and demonstrated not in DEMONSTRATED_MECHANISMS:
+        problems.append(f"unknown demonstrated_mechanism: {demonstrated!r}")
+    readiness = record.get("execution_readiness")
+    if readiness and readiness not in EXECUTION_READINESS:
+        problems.append(f"unknown execution_readiness: {readiness!r}")
+    artifact_available = record.get("artifact_available")
+    if artifact_available is not None and not isinstance(artifact_available, bool):
+        problems.append("artifact_available must be a boolean")
 
     availability = record.get("availability")
     if availability == "AVAILABLE" and not available:
