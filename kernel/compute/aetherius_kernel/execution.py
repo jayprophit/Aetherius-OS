@@ -70,6 +70,33 @@ QUALIFICATION_STATUSES = (
 
 AUTHORISATION_STATES = ("DEFAULT", "OWNER_AUTHORISED", "DISABLED", "BLOCKED")
 
+# Orthogonal execution attributes. A single classification cannot express that
+# a computation is, for example, remote + distributed + hardware-accelerated
+# + hybrid at the same time; these dimensions can coexist independently.
+NUMERICAL_REPRESENTATIONS = (
+    "BINARY",
+    "BALANCED_TERNARY",
+    "INT8",
+    "INT4",
+    "INT2",
+    "FP32",
+    "FP16",
+    "COMPLEX_AMPLITUDE",
+    "SPIKING_EVENT",
+)
+
+ACCELERATION_MODES = ("NONE", "SOFTWARE", "HARDWARE", "HYBRID")
+
+EXECUTION_LOCATIONS = ("LOCAL", "REMOTE", "EDGE", "CLOUD", "DISTRIBUTED")
+
+EXECUTION_TOPOLOGIES = ("INDIVIDUAL", "PARALLEL", "DISTRIBUTED", "HYBRID")
+
+HARDWARE_TARGETS = ("NONE", "CPU", "GPU", "NPU", "FPGA", "QPU", "MIXED")
+
+AVAILABILITY_STATES = ("AVAILABLE", "UNAVAILABLE", "BLOCKED")
+
+BOOT_QUALIFICATIONS = ("VM_BOOT_QUALIFIED", "HARDWARE_QUALIFIED", "INDEPENDENTLY_ACCEPTED")
+
 # Qualification required before a hardware classification may be recorded.
 REQUIRED_QUALIFICATION = {
     "NATIVE_HARDWARE": ("HOST_TESTED", "HARDWARE_QUALIFIED", "INDEPENDENTLY_ACCEPTED"),
@@ -87,7 +114,7 @@ def rationalise(execution_class: str) -> str:
 
 def taxonomy() -> dict[str, Any]:
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "execution_classes": list(EXECUTION_CLASSES),
         "legacy_execution_classes": list(LEGACY_EXECUTION_CLASSES),
         "domains": list(COMPUTATIONAL_DOMAINS),
@@ -96,6 +123,18 @@ def taxonomy() -> dict[str, Any]:
         "hardware_classes": list(HARDWARE_CLASSES),
         "hardware_required_qualification": {
             key: list(value) for key, value in REQUIRED_QUALIFICATION.items()
+        },
+        "attributes": {
+            "domain": list(COMPUTATIONAL_DOMAINS),
+            "representation": list(NUMERICAL_REPRESENTATIONS),
+            "mechanism": list(EXECUTION_CLASSES),
+            "acceleration": list(ACCELERATION_MODES),
+            "location": list(EXECUTION_LOCATIONS),
+            "topology": list(EXECUTION_TOPOLOGIES),
+            "hardware_target": list(HARDWARE_TARGETS),
+            "availability": list(AVAILABILITY_STATES),
+            "qualification": list(QUALIFICATION_STATUSES),
+            "authorisation": list(AUTHORISATION_STATES),
         },
     }
 
@@ -151,6 +190,39 @@ def validate_backend_record(record: Mapping[str, Any]) -> list[str]:
 
     if hardware_claim and classification not in HARDWARE_CLASSES:
         problems.append(f"hardware claim recorded for a non-hardware classification {classification}")
+
+    # Orthogonal attributes: optional on legacy records, validated when present.
+    for field, allowed in (
+        ("representation", NUMERICAL_REPRESENTATIONS),
+        ("acceleration", ACCELERATION_MODES),
+        ("location", EXECUTION_LOCATIONS),
+        ("topology", EXECUTION_TOPOLOGIES),
+        ("hardware_target", HARDWARE_TARGETS),
+        ("availability", AVAILABILITY_STATES),
+    ):
+        value = record.get(field)
+        if value is not None and value not in allowed:
+            problems.append(f"unknown {field}: {value!r}")
+
+    availability = record.get("availability")
+    if availability == "AVAILABLE" and not available:
+        problems.append("availability AVAILABLE disagrees with available=False")
+    if availability in ("UNAVAILABLE", "BLOCKED") and available:
+        problems.append(f"availability {availability} disagrees with available=True")
+
+    # An OS kernel record distinguishes its intended native mechanism from a
+    # demonstrated boot: host-tested scaffolding is boot_qualified=False.
+    if domain == "OS_KERNEL":
+        boot_qualified = record.get("boot_qualified")
+        if not isinstance(boot_qualified, bool):
+            problems.append("an OS_KERNEL record must state boot_qualified true or false")
+        elif boot_qualified:
+            if qualification not in BOOT_QUALIFICATIONS:
+                problems.append("boot_qualified requires a boot or hardware qualification")
+            if not evidence:
+                problems.append("boot_qualified requires boot evidence")
+        elif qualification in BOOT_QUALIFICATIONS:
+            problems.append("boot_qualified is false but a boot qualification is recorded")
 
     return problems
 
