@@ -2477,7 +2477,7 @@ todos:
 - id: TODO-APP-008
   title: Add CRM, driver-based forecasting and analytics modules
   project: aetherius-os
-  status: OPEN
+  status: DONE
   priority: 2
   source:
     kind: build-audit
@@ -2493,7 +2493,7 @@ todos:
   - A CRM module records leads, accounts, stages and a weighted pipeline
   - A forecast module projects revenue, headcount, working capital and financing from drivers
   - An analytics module renders KPIs from a defined data contract
-  resolution: null
+  resolution: "Resolved 2026-12-30. CRM: apps/aetherius-commerce/src/crm.ts adds CrmService with leads, accounts, pipeline stages with a probability, opportunities and pipelineForecast(), which weights each open opportunity by its stage probability in integer Money; tests in apps/aetherius-commerce/tests/crm.test.ts. Forecast: apps/sovereign-financial-os/src/forecast.ts adds driverForecast(), projecting revenue from units/growth/price, payroll from headcount/hires/cost per head, working capital from DSO/DPO/DIO days, and interest and closing cash from opening cash, drawdown and rate; tests in apps/sovereign-financial-os/tests/forecast.test.ts. Analytics: apps/aetherius-analytics/src/domain.ts adds the KPI contract (defineKpi, recordKpi, kpiSummary, kpiReport: unit, source, target, direction, latest/previous/delta and meetsTarget); tests in apps/aetherius-analytics/tests/kpi.test.ts. The Aetherius Apps workflow (typecheck:apps + test:apps) passed on branch consolidation/crm-forecast-analytics in run 52683914067."
 - id: TODO-REPO-001
   title: Build the GitHub repository registry as the reverse-engineering corpus
   project: aetherius-os
