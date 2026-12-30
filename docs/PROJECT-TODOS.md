@@ -4,7 +4,7 @@
 > file; edit the YAML and regenerate.
 
 - Source date: 2026-11-04
-- Tasks: **342** (254 open, 88 done)
+- Tasks: **342** (253 open, 89 done)
 
 ## By project
 
@@ -16,7 +16,7 @@
 | aetherium | 2 | 0 |
 | aetherius-commerce | 1 | 0 |
 | aetherius-health-library | 3 | 1 |
-| aetherius-os | 66 | 24 |
+| aetherius-os | 65 | 25 |
 | aetherius-os-prototype | 2 | 0 |
 | aetherius-os-worldclass-prototype | 2 | 0 |
 | agent-bridge | 17 | 18 |
@@ -3225,10 +3225,10 @@ Acceptance:
 - [ ] A named device has recorded boot, storage, network, power-cycle and soak evidence
 - [ ] The support matrix is updated only from those results
 
-### ⬜ TODO-KRN-014 — Keep ternary and quantum execution simulation-only and fail closed
+### ✅ TODO-KRN-014 — Keep ternary and quantum execution simulation-only and fail closed
 
 - **Project:** aetherius-os
-- **Status:** OPEN
+- **Status:** DONE
 - **Source:** owner-decision — docs/adr/ADR-002-KERNEL-PLATFORM.md, section 8
 
 Ternary arithmetic and quantum state-vector simulation run locally and offline in v1. An optional online QPU or FPGA backend may exist later, but it is disabled by default, requires an explicit owner decision and credentials, and fails closed with a named blocked-dependency error.
@@ -3238,6 +3238,10 @@ Evidence:
 ```
 kernel/compute/manifest.json records ternary and quantum as simulated. Remote QPU access fails closed with QUANTUM_HARDWARE_BLOCKED_DEPENDENCY. No hardware backend exists.
 ```
+
+Resolution:
+
+Resolved 2026-12-30. Ternary results now carry the SIMULATED label on every labelled path: kernel/compute/aetherius_kernel/ternary.py defines TERNARY_EXECUTION_CLASS = SIMULATED, TERNARY_DOMAIN = TERNARY_SIMULATED and labelled_ternary_result(); dispatch.py gives TernaryKernel execution_class SIMULATED, domain TERNARY_SIMULATED, dot_labelled()/linear_labelled(), and QuantumKernel execution_class SIMULATED. Quantum results already carry domain QUANTUM_SIMULATED and metadata.execution_class SIMULATED. RemoteQPUBackend is explicitly disabled by default (enabled False, available False) and every call raises QuantumUnavailableError QUANTUM_HARDWARE_BLOCKED_DEPENDENCY. New tests in kernel/compute/tests/test_simulation_only.py prove offline deterministic simulation, SIMULATED labels, fail-closed remote QPU and no HARDWARE claim in the capability report or manifest. Aetherius OS workflow run 52688922083 passed (kernel-tests, kernel-arm64-tests and the rest of the gate).
 
 Acceptance:
 
