@@ -24,14 +24,14 @@
 
 #include <efi.h>
 
-static int aether_breakpoint_self_test(void) __attribute__((unused))
+static int __attribute__((unused)) aether_breakpoint_self_test(void)
 {
     uint64_t before = aether_isr_breakpoint_hits();
     __asm__ volatile("int3" : : : "memory");
     return (aether_isr_breakpoint_hits() == before + 1u) ? 0 : -1;
 }
 
-static int aether_scheduler_self_test(void) __attribute__((unused))
+static int __attribute__((unused)) aether_scheduler_self_test(void)
 {
     aether_scheduler scheduler;
     int32_t first_task;
@@ -57,7 +57,7 @@ static int aether_scheduler_self_test(void) __attribute__((unused))
     return 0;
 }
 
-int64_t aether_efi_main(void *image_handle, void *system_table) EFIAPI
+int64_t EFIAPI aether_efi_main(void *image_handle, void *system_table)
 {
     uint64_t saved_flags = 0;
     uint64_t regions = 0;
