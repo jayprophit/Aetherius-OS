@@ -24,14 +24,14 @@
 
 #include <efi.h>
 
-static int aether_breakpoint_self_test(void)
+static int aether_breakpoint_self_test(void) __attribute__((unused))
 {
     uint64_t before = aether_isr_breakpoint_hits();
     __asm__ volatile("int3" : : : "memory");
     return (aether_isr_breakpoint_hits() == before + 1u) ? 0 : -1;
 }
 
-static int aether_scheduler_self_test(void)
+static int aether_scheduler_self_test(void) __attribute__((unused))
 {
     aether_scheduler scheduler;
     int32_t first_task;
