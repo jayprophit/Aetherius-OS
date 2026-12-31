@@ -101,7 +101,7 @@ EFI_LIBDIR ?= /usr/lib
 EFI_CRT := $(EFI_LIBDIR)/crt0-efi-x86_64.o
 EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
 UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS) -shared -Bsymbolic \
-                -Wl,--defsym,efi_main=aether_efi_main
+                -Wl,-z,notext -Wl,--defsym,efi_main=aether_efi_main
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
