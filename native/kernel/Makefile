@@ -107,7 +107,7 @@ EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
 # script value. The system file is never modified.
 EFI_LDS_LOCAL := $(BUILD)/uefi/gnuefi.lds
 UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS_LOCAL) -shared -Bsymbolic \
-                -Wl,--defsym,efi_main=aether_efi_main
+                -Wl,--no-eh-frame-hdr -Wl,--defsym,efi_main=aether_efi_main
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
