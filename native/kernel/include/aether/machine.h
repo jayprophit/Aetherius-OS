@@ -12,16 +12,19 @@
 
 #include "aether/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-/* EFIAPI calling convention for UEFI firmware interfaces (Microsoft x64 ABI). */
+#ifndef EFIAPI
 #if defined(_MSC_VER)
 #define EFIAPI __cdecl
 #else
 #define EFIAPI __attribute__((ms_abi))
 #endif
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* EFIAPI calling convention for UEFI firmware interfaces (Microsoft x64 ABI). */
 
 /* --- io.c --------------------------------------------------------------- */
 uint8_t aether_inb(uint16_t port);
@@ -62,7 +65,7 @@ int aether_memmap_snapshot(void *system_table, uint64_t *regions, uint64_t *desc
 
 /* --- main.c ------------------------------------------------------------- */
 /* Called from crt0 with the firmware arguments in Microsoft x64 ABI. */
-int64_t aether_efi_main(void *image_handle, void *system_table) EFIAPI;
+int64_t EFIAPI aether_efi_main(void *image_handle, void *system_table);
 
 #ifdef __cplusplus
 }
