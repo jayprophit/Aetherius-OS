@@ -16,6 +16,13 @@
 extern "C" {
 #endif
 
+/* EFIAPI calling convention for UEFI firmware interfaces (Microsoft x64 ABI). */
+#if defined(_MSC_VER)
+#define EFIAPI __cdecl
+#else
+#define EFIAPI __attribute__((ms_abi))
+#endif
+
 /* --- io.c --------------------------------------------------------------- */
 uint8_t aether_inb(uint16_t port);
 void aether_outb(uint16_t port, uint8_t value);
@@ -54,8 +61,8 @@ uint64_t aether_isr_breakpoint_hits(void);
 int aether_memmap_snapshot(void *system_table, uint64_t *regions, uint64_t *descriptor_size);
 
 /* --- main.c ------------------------------------------------------------- */
-/* Called from entry.S with the firmware arguments in SysV registers. */
-int64_t aether_efi_main(void *image_handle, void *system_table);
+/* Called from crt0 with the firmware arguments in Microsoft x64 ABI. */
+int64_t aether_efi_main(void *image_handle, void *system_table) EFIAPI;
 
 #ifdef __cplusplus
 }
