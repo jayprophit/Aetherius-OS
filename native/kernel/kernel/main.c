@@ -57,7 +57,7 @@ static int aether_scheduler_self_test(void)
     return 0;
 }
 
-int64_t aether_efi_main(void *image_handle, void *system_table)
+int64_t aether_efi_main(void *image_handle, void *system_table) EFIAPI
 {
     uint64_t saved_flags = 0;
     uint64_t regions = 0;
