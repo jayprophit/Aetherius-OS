@@ -106,8 +106,8 @@ EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
 # in a shared object the linker rejects it, as a hidden one it resolves to the
 # script value. The system file is never modified.
 EFI_LDS_LOCAL := $(BUILD)/uefi/gnuefi.lds
-UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS_LOCAL) -shared -Bsymbolic \
-                -Wl,--no-eh-frame-hdr -Wl,--defsym,efi_main=aether_efi_main
+UEFI_LDFLAGS := -nostdlib -nostartfiles -nodefaultlibs -znocombreloc -T $(EFI_LDS_LOCAL) -shared -Bsymbolic \
+                -Wl,--no-eh-frame-hdr -Wl,--entry,_start -Wl,--defsym,efi_main=aether_efi_main
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
@@ -144,16 +144,19 @@ $(EFI_LDS_LOCAL): $(EFI_LDS)
 	sed -E 's/^([[:space:]]*)([A-Za-z_][A-Za-z0-9_]*) = \.;/\1HIDDEN(\2 = .);/' $(EFI_LDS) > $@
 	@grep -q 'HIDDEN(ImageBase' $@ || { echo 'gnu-efi linker script did not contain ImageBase = .; :' >&2; cat $@ >&2; exit 1; }
 
-$(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM) $(EFI_LDS_LOCAL)
+$(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM) $(EFI_LDS_LOCAL) $(EFI_CRT) Makefile
 	@mkdir -p $(dir $@)
 	$(CC) $(UEFI_LDFLAGS) $(EFI_CRT) $(UEFI_OBJ) $(UEFI_ASM) -L$(EFI_LIBDIR) -lefi -lgnuefi -o $@
 
 $(UEFI_BIN): $(UEFI_ELF)
 	@mkdir -p $(dir $@)
+	readelf -h -S -r -W $< > $(BUILD)/uefi/elf-layout.txt
+	objdump -d --disassemble=_start $< > $(BUILD)/uefi/entry-disassembly.txt
 	objcopy -j .text -j .sdata -j .data -j .rodata -j .dynamic -j .dynsym \
 	        -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc -j .bss \
 	        --input-target=elf64-x86-64 --output-target=efi-app-x86_64 \
 	        --subsystem=10 $< $@
+	objdump -p $@ > $(BUILD)/uefi/pe-layout.txt
 
 # ---------------------------------------------------------------------------
 # Gates
