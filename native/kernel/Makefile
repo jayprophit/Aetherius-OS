@@ -100,8 +100,14 @@ UEFI_CFLAGS := $(CFLAGS) $(FREESTANDING_WARN) -isystem /usr/include/efi \
 EFI_LIBDIR ?= /usr/lib
 EFI_CRT := $(EFI_LIBDIR)/crt0-efi-x86_64.o
 EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
-UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS) -shared -Bsymbolic \
-                -Wl,-z,notext -Wl,--defsym,efi_main=aether_efi_main
+# A build-local copy of the distribution linker script in which the ImageBase
+# symbol is hidden (non-preemptible). crt0-efi-x86_64.o carries an
+# R_X86_64_PC32 relocation against ImageBase; as a default-visibility symbol
+# in a shared object the linker rejects it, as a hidden one it resolves to the
+# script value. The system file is never modified.
+EFI_LDS_LOCAL := $(BUILD)/uefi/gnuefi.lds
+UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS_LOCAL) -shared -Bsymbolic \
+                -Wl,--defsym,efi_main=aether_efi_main
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
@@ -133,7 +139,12 @@ $(BUILD)/uefi/%.o: %.S
 	$(CC) $(CFLAGS) -c $< -o $@
 	objcopy --redefine-sym _start=aether_legacy_start $@
 
-$(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM)
+$(EFI_LDS_LOCAL): $(EFI_LDS)
+	@mkdir -p $(dir $@)
+	sed -E 's/ImageBase = \.;/HIDDEN(ImageBase = .);/' $(EFI_LDS) > $@
+	@grep -q 'HIDDEN(ImageBase' $@ || { echo 'gnu-efi linker script did not contain ImageBase = .; :' >&2; cat $@ >&2; exit 1; }
+
+$(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM) $(EFI_LDS_LOCAL)
 	@mkdir -p $(dir $@)
 	$(CC) $(UEFI_LDFLAGS) $(EFI_CRT) $(UEFI_OBJ) $(UEFI_ASM) -L$(EFI_LIBDIR) -lefi -lgnuefi -o $@
 
