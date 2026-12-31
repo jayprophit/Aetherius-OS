@@ -92,14 +92,16 @@ $(HOST_BIN): $(HOST_OBJ)
 # gnu-efi's headers use old-style declarations; -isystem keeps their
 # diagnostics out of the kernel's -Werror while our own code stays strict.
 UEFI_CFLAGS := $(CFLAGS) $(FREESTANDING_WARN) -isystem /usr/include/efi \
-               -isystem /usr/include/efi/x86_64 -fshort-wchar -mno-red-zone -fPIC
+               -isystem /usr/include/efi/x86_64 -fshort-wchar -mno-red-zone -fPIC -DGNU_EFI_USE_MS_ABI -mgeneral-regs-only
 
-# The kernel links as a relocatable ELF shared object against its own entry
-# code (entry.S) and needs no gnu-efi runtime library: it talks to the UEFI
-# tables through the pointers it is handed. objcopy then converts the ELF
-# image into the PE32+ EFI application the firmware loads.
-UEFI_LDFLAGS := -nostdlib -znocombreloc -T target/x86_64-unknown-uefi.lds \
-                -shared -Bsymbolic
+# Use the distribution GNU-EFI startup and linker layout. The startup
+# supplies the PE relocation section and applies ELF dynamic relocations
+# before calling the System V efi_main. Keep the kernel ISR assembly.
+EFI_LIBDIR ?= /usr/lib
+EFI_CRT := $(EFI_LIBDIR)/crt0-efi-x86_64.o
+EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
+UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS) -shared -Bsymbolic \
+                -Wl,--defsym,efi_main=aether_efi_main
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
@@ -129,15 +131,16 @@ $(BUILD)/uefi/%.o: %.c
 $(BUILD)/uefi/%.o: %.S
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
+	objcopy --redefine-sym _start=aether_legacy_start $@
 
 $(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM)
 	@mkdir -p $(dir $@)
-	$(CC) $(UEFI_LDFLAGS) $(UEFI_OBJ) $(UEFI_ASM) -o $@
+	$(CC) $(UEFI_LDFLAGS) $(EFI_CRT) $(UEFI_OBJ) $(UEFI_ASM) -L$(EFI_LIBDIR) -lefi -lgnuefi -o $@
 
 $(UEFI_BIN): $(UEFI_ELF)
 	@mkdir -p $(dir $@)
 	objcopy -j .text -j .sdata -j .data -j .rodata -j .dynamic -j .dynsym \
-	        -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc \
+	        -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc -j .bss \
 	        --input-target=elf64-x86-64 --output-target=efi-app-x86_64 \
 	        --subsystem=10 $< $@
 
