@@ -11,12 +11,13 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { statSync } from "node:fs";
+import { classifyPlatformReadiness } from "./platform-readiness.mjs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const strict = process.argv.includes("--strict");
-const jsonOnly = process.argv.includes("--json");
+// Output is always structured JSON; --json remains a compatible no-op.
 
 function probe(command, args = []) {
   try {
@@ -36,14 +37,23 @@ function probe(command, args = []) {
 
 function env(name) {
   const value = process.env[name];
-  return value ? { status: "SET", detail: value } : { status: "MISSING", detail: `${name} is not set` };
+  try {
+    if (value && statSync(value).isDirectory()) {
+      return { status: "SET", detail: `${name} points to an existing directory` };
+    }
+  } catch { /* missing or inaccessible directory */ }
+  return { status: "MISSING", detail: `${name} must point to an existing directory` };
 }
 
-function file(relative) {
+function file(relative, type = "file") {
   const path = join(ROOT, relative);
-  return existsSync(path)
-    ? { status: "PRESENT", detail: relative }
-    : { status: "MISSING", detail: `${relative} does not exist` };
+  try {
+    const info = statSync(path);
+    if (type === "dir" ? info.isDirectory() : info.isFile()) {
+      return { status: "PRESENT", detail: relative };
+    }
+  } catch { /* missing or inaccessible path */ }
+  return { status: "MISSING", detail: `${relative} is not an accessible ${type}` };
 }
 
 const checks = {
@@ -53,7 +63,7 @@ const checks = {
     node: process.version,
   },
   desktop: {
-    node: { status: "AVAILABLE", detail: process.version },
+    node: { status: Number(process.versions.node.split(".")[0]) >= 22 ? "AVAILABLE" : "MISSING", detail: process.version },
     cargo: probe("cargo", ["--version"]),
     rustc: probe("rustc", ["--version"]),
     tauriConfig: file("src-tauri/tauri.conf.json"),
@@ -64,8 +74,9 @@ const checks = {
     androidHome: env("ANDROID_HOME"),
     androidSdkRoot: env("ANDROID_SDK_ROOT"),
     ndkHome: env("NDK_HOME"),
+    androidNdkHome: env("ANDROID_NDK_HOME"),
     adb: probe("adb", ["version"]),
-    generatedProject: file("src-tauri/gen/android"),
+    generatedProject: file("src-tauri/gen/android", "dir"),
   },
   ios: {
     availableOnThisHost: process.platform === "darwin",
@@ -73,7 +84,7 @@ const checks = {
       process.platform === "darwin"
         ? probe("xcodebuild", ["-version"])
         : { status: "NOT_APPLICABLE", detail: "iOS builds require macOS and Xcode" },
-    generatedProject: file("src-tauri/gen/apple"),
+    generatedProject: file("src-tauri/gen/apple", "dir"),
   },
   vm: {
     docker: probe("docker", ["--version"]),
@@ -88,49 +99,22 @@ const checks = {
   },
 };
 
-const desktopRequired = ["cargo", "rustc", "tauriConfig", "cargoManifest"];
-const desktopBlocked = desktopRequired.filter((key) => checks.desktop[key].status === "MISSING");
-
+const readiness = classifyPlatformReadiness(checks);
 const report = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),
   strict,
-  desktop: {
-    status: desktopBlocked.length === 0 ? "BUILDABLE" : "BLOCKED",
-    blockedBy: desktopBlocked,
-    checks: checks.desktop,
-  },
-  android: {
-    status:
-      checks.android.javaHome.status === "SET" &&
-      (checks.android.androidHome.status === "SET" || checks.android.androidSdkRoot.status === "SET") &&
-      checks.android.adb.status === "AVAILABLE"
-        ? "BUILDABLE"
-        : "BLOCKED",
-    checks: checks.android,
-  },
-  ios: {
-    status:
-      checks.ios.xcodebuild.status === "AVAILABLE" ? "BUILDABLE" : "BLOCKED",
-    checks: checks.ios,
-  },
-  vm: {
-    status:
-      checks.vm.docker.status === "AVAILABLE" && checks.vm.compose.status === "AVAILABLE"
-        ? "BUILDABLE"
-        : "BLOCKED",
-    checks: checks.vm,
-  },
-  web: {
-    status: checks.web.dist.status === "PRESENT" ? "BUILDABLE" : "UNVERIFIED",
-    checks: checks.web,
-  },
+  qualification: "PRECHECK_ONLY",
+  // BUILDABLE is retained for compatibility and means prerequisites are
+  // present, not that a package was built, signed, installed or tested.
+  ...readiness,
   host: checks.host,
 };
 
 console.log(JSON.stringify(report, null, 2));
 
-if (strict && desktopBlocked.length > 0) {
-  console.error(`Desktop toolchain incomplete: ${desktopBlocked.join(", ")}`);
+// --strict retains the established desktop-only failure contract.
+if (strict && readiness.desktop.blockedBy.length > 0) {
+  console.error(`Desktop toolchain incomplete: ${readiness.desktop.blockedBy.join(", ")}`);
   process.exitCode = 1;
 }
