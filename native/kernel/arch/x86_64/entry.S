@@ -1,29 +1,15 @@
 /*
- * Aetherius x86-64 UEFI entry point and interrupt stubs.
+ * Aetherius x86-64 UEFI interrupt stubs.
  *
- * The firmware enters a PE32+ EFI application with the Microsoft x64 ABI:
- * RCX = ImageHandle, RDX = SystemTable. The C code is System V, so _start
- * moves the arguments into RDI/RSI, aligns the stack and calls
- * aether_efi_main, restoring the firmware stack pointer before returning.
+ * The GNU-EFI crt0 provides the UEFI entry point (_start) which calls
+ * efi_main (aliased to aether_efi_main). This file provides only the
+ * exception/interrupt stubs and the ISR stub table.
  *
  * Every exception stub pushes a dummy error code when the CPU does not
  * push one, then the vector number, and joins the common path. The common
  * path saves all general registers so the C handler receives an exact
  * aether_interrupt_frame and iretq resumes cleanly.
  */
-
-    .text
-    .globl _start
-    .type _start, @function
-_start:
-    movq %rsp, %rbx
-    andq $-16, %rsp
-    movq %rcx, %rdi
-    movq %rdx, %rsi
-    call aether_efi_main
-    movq %rbx, %rsp
-    ret
-    .size _start, .-_start
 
     .macro AETHER_ISR_NOERR n
     .globl isr_stub_\n
