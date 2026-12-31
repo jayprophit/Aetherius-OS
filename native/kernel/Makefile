@@ -141,7 +141,7 @@ $(BUILD)/uefi/%.o: %.S
 
 $(EFI_LDS_LOCAL): $(EFI_LDS)
 	@mkdir -p $(dir $@)
-	sed -E 's/ImageBase = \.;/HIDDEN(ImageBase = .);/' $(EFI_LDS) > $@
+	sed -E 's/^([[:space:]]*)([A-Za-z_][A-Za-z0-9_]*) = \.;/\1HIDDEN(\2 = .);/' $(EFI_LDS) > $@
 	@grep -q 'HIDDEN(ImageBase' $@ || { echo 'gnu-efi linker script did not contain ImageBase = .; :' >&2; cat $@ >&2; exit 1; }
 
 $(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM) $(EFI_LDS_LOCAL)
