@@ -96,7 +96,7 @@ UEFI_CFLAGS := $(CFLAGS) $(FREESTANDING_WARN) -isystem /usr/include/efi \
 
 # Use the distribution GNU-EFI startup and linker layout. The startup
 # supplies the PE relocation section and applies ELF dynamic relocations
-# before calling the System V efi_main. Keep the kernel ISR assembly.
+# before calling efi_main (Microsoft x64 ABI). Keep the kernel ISR assembly.
 EFI_LIBDIR ?= /usr/lib
 EFI_CRT := $(EFI_LIBDIR)/crt0-efi-x86_64.o
 EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
@@ -106,8 +106,8 @@ EFI_LDS := $(EFI_LIBDIR)/elf_x86_64_efi.lds
 # in a shared object the linker rejects it, as a hidden one it resolves to the
 # script value. The system file is never modified.
 EFI_LDS_LOCAL := $(BUILD)/uefi/gnuefi.lds
-UEFI_LDFLAGS := -nostdlib -nostartfiles -nodefaultlibs -znocombreloc -T $(EFI_LDS_LOCAL) -shared -Bsymbolic \
-                -Wl,--no-eh-frame-hdr -Wl,--entry,_start -Wl,--defsym,efi_main=aether_efi_main
+UEFI_LDFLAGS := -nostdlib -znocombreloc -T $(EFI_LDS_LOCAL) -shared -Bsymbolic \
+                -Wl,--no-eh-frame-hdr -Wl,--defsym,efi_main=aether_efi_main
 
 UEFI_SRC := \
   arch/x86_64/gdt.c \
@@ -137,14 +137,13 @@ $(BUILD)/uefi/%.o: %.c
 $(BUILD)/uefi/%.o: %.S
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
-	objcopy --redefine-sym _start=aether_legacy_start $@
 
 $(EFI_LDS_LOCAL): $(EFI_LDS)
 	@mkdir -p $(dir $@)
 	sed -E 's/^([[:space:]]*)([A-Za-z_][A-Za-z0-9_]*) = \.;/\1HIDDEN(\2 = .);/' $(EFI_LDS) > $@
 	@grep -q 'HIDDEN(ImageBase' $@ || { echo 'gnu-efi linker script did not contain ImageBase = .; :' >&2; cat $@ >&2; exit 1; }
 
-$(UEFI_ELF): $(UEFI_OBJ) $(UEFI_ASM) $(EFI_LDS_LOCAL) $(EFI_CRT) Makefile
+$(UEFI_ELF): $(EFI_CRT) $(UEFI_OBJ) $(UEFI_ASM) $(EFI_LDS_LOCAL)
 	@mkdir -p $(dir $@)
 	$(CC) $(UEFI_LDFLAGS) $(EFI_CRT) $(UEFI_OBJ) $(UEFI_ASM) -L$(EFI_LIBDIR) -lefi -lgnuefi -o $@
 
