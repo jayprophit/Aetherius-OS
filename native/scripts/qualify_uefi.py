@@ -221,6 +221,18 @@ def main() -> int:
         evidence["build_diagnostics"] = diag
         return finish(evidence, "BUILD_FAILED", 1)
 
+    # Collect ELF/PE diagnostics
+    diag_files = {
+        "elf_layout": KERNEL / "build" / "uefi" / "elf-layout.txt",
+        "entry_disassembly": KERNEL / "build" / "uefi" / "entry-disassembly.txt",
+        "pe_layout": KERNEL / "build" / "uefi" / "pe-layout.txt",
+    }
+    for key, path in diag_files.items():
+        if path.exists():
+            evidence[key] = path.read_text(errors="replace")[-5000:]
+        else:
+            evidence[key] = "missing"
+
     pe = pe_evidence(artefact)
     evidence["artefact"] = pe
     print("PE_DIAG " + json.dumps(pe, sort_keys=True)[:2000])
